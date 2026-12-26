@@ -28,97 +28,61 @@
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="5.0" />
-              </initialValue>
             </variable>
             <variable name="lrVelSlow">
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="1.0" />
-              </initialValue>
             </variable>
             <variable name="lrAcc">
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="50.0" />
-              </initialValue>
             </variable>
             <variable name="lrDec">
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="50.0" />
-              </initialValue>
             </variable>
             <variable name="lrJerk">
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="500.0" />
-              </initialValue>
             </variable>
             <variable name="lrStopDec">
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="200.0" />
-              </initialValue>
             </variable>
             <variable name="lrHomePos">
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="0.0" />
-              </initialValue>
             </variable>
             <variable name="bDirPositive">
               <type>
                 <BOOL />
               </type>
-              <initialValue>
-                <simpleValue value="FALSE" />
-              </initialValue>
             </variable>
             <variable name="bSensorNC">
               <type>
                 <BOOL />
               </type>
-              <initialValue>
-                <simpleValue value="FALSE" />
-              </initialValue>
             </variable>
             <variable name="eHomingMode">
               <type>
                 <derived name="SMC_HOMING_MODE" />
               </type>
-              <initialValue>
-                <simpleValue value="SMC_HOMING_MODE.FAST_BSLOW_STOP_S" />
-              </initialValue>
             </variable>
             <variable name="bReturnToZero">
               <type>
                 <BOOL />
               </type>
-              <initialValue>
-                <simpleValue value="FALSE" />
-              </initialValue>
             </variable>
             <variable name="tTimeout">
               <type>
                 <TIME />
               </type>
-              <initialValue>
-                <simpleValue value="TIME#30s0ms" />
-              </initialValue>
             </variable>
           </struct>
         </baseType>
@@ -127,18 +91,18 @@
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_HomeConfig :
 STRUCT
-    lrVelFast     : LREAL           := 5.0;                                // Sensore hizli yaklasma hizi [u/s]
-    lrVelSlow     : LREAL           := 1.0;                                // Sensorden yavas cikis hizi [u/s]
-    lrAcc         : LREAL           := 50.0;                               // Home ivmelenme [u/s2]
-    lrDec         : LREAL           := 50.0;                               // Home yavaslama [u/s2]
-    lrJerk        : LREAL           := 500.0;                              // Home jerk [u/s3]
-    lrStopDec     : LREAL           := 200.0;                              // Iptal/durus yavaslama ivmesi [u/s2]
-    lrHomePos     : LREAL           := 0.0;                                // Home tamamlaninca atanacak pozisyon [u]
-    bDirPositive  : BOOL            := FALSE;                              // FALSE = Negatif yon, TRUE = Pozitif yon (orn. Z icin TRUE)
-    bSensorNC     : BOOL            := FALSE;                              // FALSE = NO sensor (TRUE=gordu), TRUE = NC sensor (FALSE=gordu)
-    eHomingMode   : SMC_HOMING_MODE := SMC_HOMING_MODE.FAST_BSLOW_STOP_S;  // SMC_Homing arama sekansi
-    bReturnToZero : BOOL            := FALSE;                              // TRUE = Home sonrasi 0.0 pozisyonuna git
-    tTimeout      : TIME            := T#30S;                              // Sensor arama maksimum suresi
+    lrVelFast     : LREAL;           // Sensore hizli yaklasma hizi [u/s]
+    lrVelSlow     : LREAL;           // Sensorden yavas cikis hizi [u/s]
+    lrAcc         : LREAL;           // Home ivmelenme [u/s2]
+    lrDec         : LREAL;           // Home yavaslama [u/s2]
+    lrJerk        : LREAL;           // Home jerk [u/s3]
+    lrStopDec     : LREAL;           // Iptal/durus yavaslama ivmesi [u/s2]
+    lrHomePos     : LREAL;           // Home tamamlaninca atanacak pozisyon [u]
+    bDirPositive  : BOOL;            // FALSE = Negatif yon, TRUE = Pozitif yon (orn. Z icin TRUE)
+    bSensorNC     : BOOL;            // FALSE = NO sensor (TRUE=gordu), TRUE = NC sensor (FALSE=gordu)
+    eHomingMode   : SMC_HOMING_MODE; // SMC_Homing arama sekansi
+    bReturnToZero : BOOL;            // TRUE = Home sonrasi 0.0 pozisyonuna git
+    tTimeout      : TIME;            // Sensor arama maksimum suresi
 END_STRUCT
 END_TYPE</xhtml>
             </InterfaceAsPlainText>

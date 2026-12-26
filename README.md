@@ -9,11 +9,16 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 - `plcopen/AxisControlFB_PLCopenXML.xml`: Tek eksen kontrol paketi (`ST_AxisConfig`, `AxisControlFB`).
 - `plcopen/ModeControlFB_PLCopenXML.xml`: Çalışma modu ve yardımcı mod yönetim bloğu (`ModeControlFB`).
 - `plcopen/HomeFB_PLCopenXML.xml`: Z öncelikli ana Home bloğu (`HomeFB`), ayrı Gantry Home bloğu (`GantryHomeFB`) ve ortak ayar yapısı (`ST_HomeConfig`).
+- `plcopen/RetainGVL_PLCopenXML.xml`: Tüm kalıcı makine, eksen, Gantry ve Home ayarlarını tek merkezde toplayan `VAR_GLOBAL RETAIN` listesi (`RetainGVL`).
 - `plcopen/Gantry_Trace.export`: DIADesigner-AX 2.2 için doğrudan `Project → Import...` ile eklenebilen hazır 4 diyagramlı Trace objesi (`Gantry_Trace`).
 
 ## Mevcut Modüller
 
-### 1. `FB_Gantry` (`plcopen/FB_Gantry_PLCopenXML.xml`)
+### 1. `RetainGVL` (`plcopen/RetainGVL_PLCopenXML.xml`)
+- **Merkezi Kalıcı Parametreler (`VAR_GLOBAL RETAIN`):** `ST_AxisConfig`, `ST_GantryConfig` ve `ST_HomeConfig` struct tipleri sabit değer gömülü olmayan saf şablonlar olarak tanımlıdır; tüm değiştirilebilir ilk/kalıcı değerler `RetainGVL` içinde tutulur (`{attribute 'qualified_only'}`).
+- **İçerik:** `RetainGVL.iGantryMode`, `RetainGVL.lrInchDist`, `RetainGVL.stAxisCfg`, `RetainGVL.stGantryCfg`, `RetainGVL.stHomeCfgZ`, `RetainGVL.stHomeCfgX`, `RetainGVL.stHomeCfgY`.
+
+### 2. `FB_Gantry` (`plcopen/FB_Gantry_PLCopenXML.xml`)
 - **Topoloji:** Sanal Master (`io_VirtualMaster`) üzerinden `io_Master` (`X` veya `Y`) ve `io_Slave` eksenlerinin `1:1` `MC_GearIn` kuplajı.
 - **Durum Makinesi:** `E_GantryState` (`CASE` tabanlı, minimum `ENUM` kullanımı), First-Out hata kilitleme (`o_udiErrorID`) ve okunabilir metin çıkışı (`out_ErrorString`).
 - **Home ve Güvenlik Davranışı (Otomatik Hareket Yok):**
@@ -21,7 +26,7 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
   - `i_bHomed = FALSE`: Fiziksel hareket olmadan `VirtualMaster` ve `Slave` yazılımsal pozisyon eşitleme (`MC_SetPosition`) ile Gantry aktif edilir.
 - **Acil Duruş ve `NcReset`:** Sürekli Skew izleme, arıza anında akıllı senkron / bağımsız QuickStop (`GANTRY_FAULT_STOP`), tek tetikle otomatik retry'lı `MC_Reset` ve `i_bEnable` aktifse (Skew limit içindeyken) otomatik yeniden kuplaj.
 
-### 2. `AxisControlFB` (`plcopen/AxisControlFB_PLCopenXML.xml`)
+### 3. `AxisControlFB` (`plcopen/AxisControlFB_PLCopenXML.xml`)
 - **Amaç:** 5 eksenin her biri (`X`, `Y`, `Z`, `Slave`, `VirtualMaster`) için sade, düz `CASE` durum makinesiyle (`o_iState: 0..90`, ek `ENUM` yok) tek eksen yönetimi.
 - **Desteklenen Fonksiyonlar:** `MC_Power`, `MC_Reset`, `MC_Stop` (normal & QuickStop), `MC_Jog`, `SMC_Inch` (`IncJog`), `MC_MoveAbsolute`, `MC_MoveRelative`, `MC_SetPosition`.
 - **Mod Bazlı Jog / IncJog:** Aynı `i_bJogPos` / `i_bJogNeg` bitleri `i_iMode` girişine göre `2=Jog` modunda `MC_Jog` (`30`), `3=IncJog` modunda `SMC_Inch` (`35`, adım mesafesi `i_lrInchDist`) çalıştırır; diğer modlarda `106` uyarısı ile engellenir.
@@ -29,14 +34,14 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 - **Reset / Hata Jog Koruması:** `i_bReset` (`NcReset`) aktifken veya blok `ERROR (90)` / `RESETTING (80)` / `STOPPING (70)` adımlarındayken tüm Jog ve hareket bitleri (`i_bJogPos`, `i_bJogNeg`, `i_bMoveAbs`, `i_bMoveRel`, `i_bSetPos`) otomatik olarak `FALSE` yapılır. Harici bir değişken `TRUE` kalmışsa `_bJogLockout` kilidi devreye girer, bit bırakılana kadar yeniden hareket engellenir (`105` uyarısı).
 - **Hata Takibi:** Tüm 19 hata/uyarı durumu `CASE o_udiErrorID OF` üzerinden `out_ErrorString` metnine ve `o_dwAxisErrorID` çıkışına aktarılır.
 
-### 3. `ModeControlFB` (`plcopen/ModeControlFB_PLCopenXML.xml`)
+### 4. `ModeControlFB` (`plcopen/ModeControlFB_PLCopenXML.xml`)
 - **Ana Çalışma Modları (`o_iActiveMode`):** `1=AUTO`, `2=JOG` *(varsayılan)*, `3=INCJOG`, `4=MPG`, `5=HOME`, `6=MDI`. Seçim bitleri (`i_bSelAuto..i_bSelMDI`) trigger (`R_TRIG`) mantığıyla çalışır; geçiş tamamlansa da alarm üretse de otomatik `FALSE`'a döner.
 - **Yardımcı Çalışma Modları (`Auto`/`MDI` içinde aktif):** `MPG Sim` (`o_bMpgSim`) ve `SingleBlock` (`o_bSingleBlock`).
 - **Home ve Mod Değişim Kilitleri:** `i_bAllHomed = FALSE` iken yalnızca `JOG`, `INCJOG`, `MPG`, `HOME` açılabilir; `AUTO`/`MDI` seçimi `108` uyarısı ile engellenir ve `AUTO`/`MDI` içindeyken Home kaybolursa otomatik `JOG` moduna geçer. Eksen hareketliyken (`102`), `Auto` (`103`), `MDI` (`104`), `Home` (`105`) veya harici kilit (`106`) aktifken ya da birden fazla mod aynı anda tetiklendiğinde (`101`) mod geçişini, `Auto`/`MDI` çalışırken `MPG Sim` değişimini (`107`) engeller; tüm sebepleri `out_ErrorString` ile bildirir.
 
-### 4. `HomeFB` ve `GantryHomeFB` (`plcopen/HomeFB_PLCopenXML.xml`)
+### 5. `HomeFB` ve `GantryHomeFB` (`plcopen/HomeFB_PLCopenXML.xml`)
 - **`HomeFB` (Z Öncelikli Ana Home Bloğu):** Yalnızca `HOME (5)` modunda çalışır. `i_bHomeAll` tetiklendiğinde her zaman önce `Axis_Z` (`SMC_Homing`), ardından `i_iGantryMode` (`0=Yok`, `1=X+Slave`, `2=Y+Slave`) seçimine göre diğer eksenler (ve Gantry varsa `o_bStartGantryHome` üzerinden `GantryHomeFB`) eşzamanlı Home alır. Tek eksen `i_bHomeX`/`i_bHomeY` komutları da `Z` Home olmadan engellenir (`102`).
 - **`GantryHomeFB` (Ayrı Gantry Home Bloğu):** `X+Slave` veya `Y+Slave` Gantry çiftini `FB_Gantry` kuplajını bozmadan `Axis_VirtualMaster` üzerinden senkron `SMC_Homing` ile Home'lar, ardından `Master` ve `Slave` pozisyonlarını aynı çevrimde `MC_SetPosition` ile eşitler. Tek sensör (`i_bMasterSensor`) veya çift sensör (`i_bUseDualSensor`) destekler; her iki blok da tüm hataları `out_ErrorString` ile bildirir.
 
-### 5. `Gantry_Trace.export` (`plcopen/Gantry_Trace.export`)
+### 6. `Gantry_Trace.export` (`plcopen/Gantry_Trace.export`)
 - DIADesigner-AX 2.2 (`EtherCAT_Task`) için doğrudan `PLC_PRG` içindeki `fbGantry`, `fbAxisVirtual`, `fbAxisX` ve `fbAxisSlave` çıkışlarını 4 ayrı diyagramda (`Pozisyonlar`, `Hizlar`, `Sapma_Skew`, `Durum_ve_Hatalar`) kaydeden hazır Trace objesi.

@@ -28,57 +28,36 @@
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="500.0" />
-              </initialValue>
             </variable>
             <variable name="lrDec">
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="500.0" />
-              </initialValue>
             </variable>
             <variable name="lrJerk">
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="5000.0" />
-              </initialValue>
             </variable>
             <variable name="lrStopDec">
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="2000.0" />
-              </initialValue>
             </variable>
             <variable name="lrQuickStopDec">
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="5000.0" />
-              </initialValue>
             </variable>
             <variable name="lrQuickStopJerk">
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="50000.0" />
-              </initialValue>
             </variable>
             <variable name="tTimeout">
               <type>
                 <TIME />
               </type>
-              <initialValue>
-                <simpleValue value="T#5S" />
-              </initialValue>
             </variable>
           </struct>
         </baseType>
@@ -87,13 +66,13 @@
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_AxisConfig :
 STRUCT
-    lrAcc           : LREAL := 500.0;   // Normal hareket ivmesi (Jog / MoveAbs / MoveRel)
-    lrDec           : LREAL := 500.0;   // Normal hareket yavaslama ivmesi
-    lrJerk          : LREAL := 5000.0;  // Normal hareket jerk degeri (0 = trapez profil)
-    lrStopDec       : LREAL := 2000.0;  // Normal durus (i_bStop) yavaslama ivmesi
-    lrQuickStopDec  : LREAL := 5000.0;  // Acil durus (i_bQuickStop) yavaslama ivmesi
-    lrQuickStopJerk : LREAL := 50000.0; // Acil durus jerk degeri
-    tTimeout        : TIME  := T#5S;    // Enerjilenme / durus / reset zaman asimi
+    lrAcc           : LREAL; // Normal hareket ivmesi (Jog / IncJog / MoveAbs / MoveRel)
+    lrDec           : LREAL; // Normal hareket yavaslama ivmesi
+    lrJerk          : LREAL; // Normal hareket jerk degeri (0 = trapez profil)
+    lrStopDec       : LREAL; // Normal durus (i_bStop) yavaslama ivmesi
+    lrQuickStopDec  : LREAL; // Acil durus (i_bQuickStop) yavaslama ivmesi
+    lrQuickStopJerk : LREAL; // Acil durus jerk degeri
+    tTimeout        : TIME;  // Enerjilenme / durus / reset zaman asimi
 END_STRUCT
 END_TYPE</xhtml>
             </InterfaceAsPlainText>
