@@ -8,6 +8,7 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 - `plcopen/FB_Gantry_PLCopenXML.xml`: Gantry kuplaj ve güvenlik paketi (`E_GantryState`, `ST_GantryConfig`, `FB_Gantry`).
 - `plcopen/AxisControlFB_PLCopenXML.xml`: Tek eksen kontrol paketi (`ST_AxisConfig`, `AxisControlFB`).
 - `plcopen/FB_GantryTraceTest_PLCopenXML.xml`: 5 senaryoyu tek tetikle (~11 sn) çalıştıran otomatik CODESYS Trace test bloğu (`FB_GantryTraceTest`).
+- `plcopen/Gantry_Trace.export`: DIADesigner-AX 2.2 için doğrudan `Project → Import...` ile eklenebilen hazır 4 diyagramlı Trace objesi (`Gantry_Trace`).
 
 ## Mevcut Modüller
 
