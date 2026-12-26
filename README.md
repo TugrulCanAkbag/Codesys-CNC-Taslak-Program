@@ -11,7 +11,7 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 
 ### `FB_Gantry` (`plcopen/FB_Gantry_PLCopenXML.xml`)
 - **Topoloji:** Sanal Master (`io_VirtualMaster`) üzerinden `io_Master` (`X` veya `Y`) ve `io_Slave` eksenlerinin `1:1` `MC_GearIn` kuplajı.
-- **Durum Makinesi:** `E_GantryState` (`CASE` tabanlı, minimum `ENUM` kullanımı) ve First-Out hata kilitleme (`o_udiErrorID`).
+- **Durum Makinesi:** `E_GantryState` (`CASE` tabanlı, minimum `ENUM` kullanımı), First-Out hata kilitleme (`o_udiErrorID`) ve okunabilir metin çıkışı (`out_ErrorString`).
 - **Home Davranışı:**
   - `i_bHomed = TRUE`: Fiziksel Slave toplama (`GANTRY_ALIGN_SLAVE`) + `VirtualMaster` pozisyon eşitleme.
   - `i_bHomed = FALSE`: Fiziksel hareket olmadan `VirtualMaster` ve `Slave` yazılımsal pozisyon eşitleme (`MC_SetPosition`).

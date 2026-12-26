@@ -336,6 +336,11 @@ END_TYPE</xhtml>
                 <UDINT />
               </type>
             </variable>
+            <variable name="out_ErrorString">
+              <type>
+                <string />
+              </type>
+            </variable>
             <variable name="o_eState">
               <type>
                 <derived name="E_GantryState" />
@@ -1322,7 +1327,28 @@ o_bActive := (_eState = E_GantryState.GANTRY_ACTIVE);
 o_bError  := (_eState = E_GantryState.GANTRY_FAULT) OR (_eState = E_GantryState.GANTRY_FAULT_STOP);
 o_bBusy   := (_eState &lt;&gt; E_GantryState.GANTRY_IDLE)
          AND (_eState &lt;&gt; E_GantryState.GANTRY_ACTIVE)
-         AND (_eState &lt;&gt; E_GantryState.GANTRY_FAULT);</xhtml>
+         AND (_eState &lt;&gt; E_GantryState.GANTRY_FAULT);
+
+// Hata kodunu okunabilir metin cikisina cevir (o_udiErrorID ile tek noktadan senkron)
+CASE o_udiErrorID OF
+    0:   out_ErrorString := 'Hata yok';
+    100: out_ErrorString := '100: On kontrol - Eksen(ler) enerjili (Power On) degil';
+    101: out_ErrorString := '101: On kontrol - Eksen(ler) durgun (Standstill) degil';
+    102: out_ErrorString := '102: On kontrol - Toplama mesafesi lrMaxAlignDistance asiyor';
+    201: out_ErrorString := '201: VirtualMaster eksen hatasi (bError / errorstop)';
+    202: out_ErrorString := '202: Master eksen hatasi (bError / errorstop)';
+    203: out_ErrorString := '203: Slave eksen hatasi (bError / errorstop)';
+    204: out_ErrorString := '204: Calisma aninda eksen enerjisi (Power) dustu';
+    205: out_ErrorString := '205: Master-Slave pozisyon sapma (Skew) limiti asildi';
+    206: out_ErrorString := '206: Kuplaj (InGear) koptu veya CommandAborted geldi';
+    301: out_ErrorString := '301: MC_SetPosition (pozisyon esitleme) hatasi';
+    302: out_ErrorString := '302: MC_GearIn (kuplaj kurma) hatasi';
+    304: out_ErrorString := '304: MC_Reset basarisiz / eksen alarmi temizlenemedi';
+    305: out_ErrorString := '305: Islem zaman asimi (tTimeout / tAlignTimeout)';
+    306: out_ErrorString := '306: Slave toplama hatasi veya Master hareket algilandi';
+ELSE
+    out_ErrorString := 'Bilinmeyen Gantry hatasi';
+END_CASE;</xhtml>
           </ST>
         </body>
         <addData>
@@ -1341,6 +1367,7 @@ VAR_OUTPUT
     o_bBusy          : BOOL;            // Gecis, toplama, durus veya reset islemi suruyor
     o_bError         : BOOL;            // Hata aktif (3 eksen durduruldu, NcReset bekleniyor)
     o_udiErrorID     : UDINT;           // Ilk olusan kok hata kodu (First-Out Latch, 0 = Hata yok)
+    out_ErrorString  : STRING;          // Aktif o_udiErrorID hata kodunun okunabilir metin aciklamasi
     o_eState         : E_GantryState;   // Anlik durum makinesi adimi (izleme icin)
     o_lrCurrentSkew  : LREAL;           // Anlik sapma: ABS((Master - Slave) - Offset)
     o_lrMaxSkewSeen  : LREAL;           // Aktif calisma boyunca gorulen en yuksek sapma
