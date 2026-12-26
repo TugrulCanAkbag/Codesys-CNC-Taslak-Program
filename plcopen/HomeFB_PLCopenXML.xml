@@ -1,0 +1,2134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-26T20:30:00" />
+  <contentHeader name="CodesysHomeControl" modificationDateTime="2026-12-26T20:30:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation xmlns="" />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name="ST_HomeConfig">
+        <baseType>
+          <struct>
+            <variable name="lrVelFast">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="5.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrVelSlow">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrAcc">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="50.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrDec">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="50.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrJerk">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="500.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrStopDec">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="200.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrHomePos">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="bDirPositive">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="bSensorNC">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="eHomingMode">
+              <type>
+                <derived name="SMC_HOMING_MODE" />
+              </type>
+              <initialValue>
+                <simpleValue value="SMC_HOMING_MODE.FAST_BSLOW_STOP_S" />
+              </initialValue>
+            </variable>
+            <variable name="bReturnToZero">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="tTimeout">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#30s0ms" />
+              </initialValue>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_HomeConfig :
+STRUCT
+    lrVelFast     : LREAL           := 5.0;                                // Sensore hizli yaklasma hizi [u/s]
+    lrVelSlow     : LREAL           := 1.0;                                // Sensorden yavas cikis hizi [u/s]
+    lrAcc         : LREAL           := 50.0;                               // Home ivmelenme [u/s2]
+    lrDec         : LREAL           := 50.0;                               // Home yavaslama [u/s2]
+    lrJerk        : LREAL           := 500.0;                              // Home jerk [u/s3]
+    lrStopDec     : LREAL           := 200.0;                              // Iptal/durus yavaslama ivmesi [u/s2]
+    lrHomePos     : LREAL           := 0.0;                                // Home tamamlaninca atanacak pozisyon [u]
+    bDirPositive  : BOOL            := FALSE;                              // FALSE = Negatif yon, TRUE = Pozitif yon (orn. Z icin TRUE)
+    bSensorNC     : BOOL            := FALSE;                              // FALSE = NO sensor (TRUE=gordu), TRUE = NC sensor (FALSE=gordu)
+    eHomingMode   : SMC_HOMING_MODE := SMC_HOMING_MODE.FAST_BSLOW_STOP_S;  // SMC_Homing arama sekansi
+    bReturnToZero : BOOL            := FALSE;                              // TRUE = Home sonrasi 0.0 pozisyonuna git
+    tTimeout      : TIME            := T#30S;                              // Sensor arama maksimum suresi
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">706d4593-a97f-42f3-bb93-21c16d78e3cd</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
+    <pous>
+      <pou name="GantryHomeFB" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_iMode">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="5" />
+              </initialValue>
+            </variable>
+            <variable name="i_bGantryActive">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bMasterSensor">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bSlaveSensor">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bUseDualSensor">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="i_lrPositionOffset">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="i_stConfig">
+              <type>
+                <derived name="ST_HomeConfig" />
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_bHomed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bBusy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bDone">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_udiErrorID">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="out_ErrorString">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="o_iState">
+              <type>
+                <INT />
+              </type>
+            </variable>
+          </outputVars>
+          <inOutVars>
+            <variable name="io_VirtualMaster">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+            <variable name="io_Master">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+            <variable name="io_Slave">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+          </inOutVars>
+          <localVars>
+            <variable name="_iState">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iPrevState">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="-1" />
+              </initialValue>
+            </variable>
+            <variable name="_bEntry">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bAllPowered">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAnyFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bDynamicsOk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bMasterHit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bSlaveHit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bRefSw">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="_eDir">
+              <type>
+                <derived name="MC_DIRECTION" />
+              </type>
+              <initialValue>
+                <simpleValue value="MC_DIRECTION.negative" />
+              </initialValue>
+            </variable>
+            <variable name="_bRunTimeout">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_tActiveTimeout">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#30s0ms" />
+              </initialValue>
+            </variable>
+            <variable name="_bCmdHomeVirtual">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdSetPosMaster">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdSetPosSlave">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdStopVirtual">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_fbRtrigStart">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigReset">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbTonTimeout">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="_fbHoming">
+              <type>
+                <derived name="SMC_Homing" />
+              </type>
+            </variable>
+            <variable name="_fbSetPosMaster">
+              <type>
+                <derived name="MC_SetPosition" />
+              </type>
+            </variable>
+            <variable name="_fbSetPosSlave">
+              <type>
+                <derived name="MC_SetPosition" />
+              </type>
+            </variable>
+            <variable name="_fbStopVirtual">
+              <type>
+                <derived name="MC_Stop" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// GantryHomeFB - AYRI GANTRY HOME BLOGU (X+Slave veya Y+Slave)
+//   Not: Motion_PRG icinde FB_Gantry'den ONCE cagrilmalidir (0 cevrim gecikme).
+//        Gantry kuplaji bozulmadan VirtualMaster uzerinden senkron Home alir,
+//        ardindan Master ve Slave pozisyonlarini ayni cevrimde esitler.
+//
+// DURUM ADIMLARI (o_iState)
+//    0 : IDLE           - i_bStart tetigi bekleniyor
+//   10 : CHECK_READY    - VirtualMaster Standstill + Gantry InGear teyidi
+//   20 : HOMING_VIRTUAL - VirtualMaster uzerinden senkron SMC_Homing
+//   30 : SYNC_POSITIONS - Master ve Slave pozisyonlarini ayni cevrimde esitle
+//   70 : STOPPING       - VirtualMaster uzerinden senkron MC_Stop
+//   75 : STOP_RELEASE   - MC_Stop birakiliyor, Standstill bekleniyor
+//   90 : ERROR          - Hata kilitli, i_bReset tetigi bekleniyor
+//
+// HATA KODLARI (o_udiErrorID / out_ErrorString)
+//    0 : Hata yok
+//  101 : Home baslatmak icin HOME modu (5) secili olmali
+//  103 : Gantry aktif degil - Gantry Home baslatilamaz
+//  104 : Gantry eksenleri enerjili (Power ON) degil
+//  105 : Gecersiz Home hiz veya ivme parametresi (&lt;= 0)
+//  106 : VirtualMaster durgun (Standstill) degil
+//  201 : Gantry eksenlerinden birinde ariza (errorstop)
+//  202 : Home sirasinda Gantry kuplaji veya enerji dustu
+//  301 : VirtualMaster SMC_Homing hatasi veya CommandAborted
+//  302 : Master/Slave MC_SetPosition esitleme hatasi
+//  303 : Gantry Home zaman asimi (sensor gorulmedi)
+//  304 : Gantry Home durdurma (MC_Stop) hatasi veya zaman asimi
+// ============================================================================
+
+// ============================================================================
+// 1. KENAR TESPITI, SENSOR VE EKSEN DURUMLARI
+// ============================================================================
+_fbRtrigStart(CLK := i_bStart);
+_fbRtrigReset(CLK := i_bReset);
+
+_bAllPowered := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off)
+            AND io_Master.bRegulatorRealState AND io_Master.bDriveStartRealState AND (io_Master.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off)
+            AND io_Slave.bRegulatorRealState  AND io_Slave.bDriveStartRealState  AND (io_Slave.nAxisState  &lt;&gt; SMC_AXIS_STATE.power_off);
+
+_bAnyFault   := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop)
+             OR io_Master.bError        OR (io_Master.nAxisState        = SMC_AXIS_STATE.errorstop)
+             OR io_Slave.bError         OR (io_Slave.nAxisState         = SMC_AXIS_STATE.errorstop);
+
+_bDynamicsOk := (i_stConfig.lrVelFast &gt; 0.0) AND (i_stConfig.lrVelSlow &gt; 0.0)
+            AND (i_stConfig.lrAcc &gt; 0.0)     AND (i_stConfig.lrDec &gt; 0.0)
+            AND (i_stConfig.lrStopDec &gt; 0.0);
+
+// Sensor polaritesi (SMC_Homing: bReferenceSwitch TRUE=acik, FALSE=algilandi)
+IF i_stConfig.bSensorNC THEN
+    _bMasterHit := NOT i_bMasterSensor;
+    _bSlaveHit  := NOT i_bSlaveSensor;
+ELSE
+    _bMasterHit := i_bMasterSensor;
+    _bSlaveHit  := i_bSlaveSensor;
+END_IF;
+
+IF i_bUseDualSensor THEN
+    _bRefSw := NOT (_bMasterHit OR _bSlaveHit);
+ELSE
+    _bRefSw := NOT _bMasterHit;
+END_IF;
+
+IF i_stConfig.bDirPositive THEN
+    _eDir := MC_DIRECTION.positive;
+ELSE
+    _eDir := MC_DIRECTION.negative;
+END_IF;
+
+// Gantry kuplaji koparsa, enerji giderse veya eksen arizalanirsa Home bilgisi dusurulur
+IF o_bHomed AND ((NOT i_bGantryActive) OR (NOT _bAllPowered) OR _bAnyFault) THEN
+    o_bHomed := FALSE;
+END_IF;
+
+// ============================================================================
+// 2. RESET VE TRIGGER SIFIRLAMA
+// ============================================================================
+IF _fbRtrigReset.Q THEN
+    o_udiErrorID := 0;
+    o_bDone      := FALSE;
+    IF (_iState = 20) OR (_iState = 30) THEN
+        _iState := 70;
+    ELSIF _iState = 90 THEN
+        _iState := 0;
+    END_IF;
+END_IF;
+
+// ============================================================================
+// 3. ADIM GIRIS TESPITI VE KOMUT BAYRAKLARINI SIFIRLAMA
+// ============================================================================
+_bEntry := (_iState &lt;&gt; _iPrevState);
+IF _bEntry THEN
+    _iPrevState := _iState;
+END_IF;
+
+_bCmdHomeVirtual  := FALSE;
+_bCmdSetPosMaster := FALSE;
+_bCmdSetPosSlave  := FALSE;
+_bCmdStopVirtual  := FALSE;
+_bRunTimeout      := FALSE;
+_tActiveTimeout   := i_stConfig.tTimeout;
+
+// ============================================================================
+// 4. ANA DURUM MAKINESI (CASE)
+// ============================================================================
+CASE _iState OF
+
+    // ------------------------------------------------------------------------
+    // 0: IDLE (TETIK BEKLENIYOR)
+    // ------------------------------------------------------------------------
+    0:
+        IF (o_udiErrorID = 101) AND (i_iMode = 5) THEN
+            o_udiErrorID := 0;
+        END_IF;
+
+        IF _fbRtrigStart.Q THEN
+            IF i_iMode &lt;&gt; 5 THEN
+                o_udiErrorID := 101;
+            ELSIF _bAnyFault THEN
+                o_udiErrorID := 201;
+                _iState      := 90;
+            ELSIF NOT _bAllPowered THEN
+                o_udiErrorID := 104;
+            ELSIF NOT i_bGantryActive THEN
+                o_udiErrorID := 103;
+            ELSIF NOT _bDynamicsOk THEN
+                o_udiErrorID := 105;
+                _iState      := 90;
+            ELSE
+                o_bHomed     := FALSE;
+                o_bDone      := FALSE;
+                o_udiErrorID := 0;
+                _iState      := 10;
+            END_IF;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 10: CHECK_READY (VIRTUAL STANDSTILL + MASTER/SLAVE IN_SYNC TEYIDI)
+    // ------------------------------------------------------------------------
+    10:
+        _bRunTimeout    := TRUE;
+        _tActiveTimeout := T#3S;
+
+        IF i_bStop OR (i_iMode &lt;&gt; 5) THEN
+            _iState := 0;
+        ELSIF _bAnyFault THEN
+            o_udiErrorID := 201;
+            _iState      := 90;
+        ELSIF (NOT _bAllPowered) OR (NOT i_bGantryActive) THEN
+            o_udiErrorID := 202;
+            _iState      := 90;
+        ELSIF (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill)
+          AND (io_Master.nAxisState        = SMC_AXIS_STATE.synchronized_motion)
+          AND (io_Slave.nAxisState         = SMC_AXIS_STATE.synchronized_motion) THEN
+            _iState := 20;
+        ELSIF _fbTonTimeout.Q THEN
+            o_udiErrorID := 106;
+            _iState      := 90;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 20: HOMING_VIRTUAL (VirtualMaster UZERINDEN SENKRON SMC_Homing)
+    // ------------------------------------------------------------------------
+    20:
+        _bRunTimeout      := TRUE;
+        _tActiveTimeout   := i_stConfig.tTimeout;
+        _bCmdHomeVirtual  := TRUE;
+
+        IF _bAnyFault THEN
+            _bCmdHomeVirtual := FALSE;
+            o_udiErrorID     := 201;
+            _iState          := 90;
+        ELSIF (NOT _bAllPowered) OR (NOT i_bGantryActive) THEN
+            _bCmdHomeVirtual := FALSE;
+            o_udiErrorID     := 202;
+            _iState          := 90;
+        ELSIF i_bStop OR (i_iMode &lt;&gt; 5) THEN
+            _bCmdHomeVirtual := FALSE;
+            _iState          := 70;
+        ELSIF (NOT _bEntry) AND (_fbHoming.bError OR _fbHoming.bCommandAborted) THEN
+            _bCmdHomeVirtual := FALSE;
+            o_udiErrorID     := 301;
+            _iState          := 90;
+        ELSIF _fbTonTimeout.Q THEN
+            _bCmdHomeVirtual := FALSE;
+            o_udiErrorID     := 303;
+            _iState          := 70;
+        ELSIF (NOT _bEntry) AND _fbHoming.bDone THEN
+            _bCmdHomeVirtual := FALSE;
+            _iState          := 30;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 30: SYNC_POSITIONS (Master VE Slave POZISYONLARINI AYNI CEVRIMDE ESITLE)
+    // ------------------------------------------------------------------------
+    30:
+        _bRunTimeout      := TRUE;
+        _tActiveTimeout   := T#3S;
+        _bCmdSetPosMaster := TRUE;
+        _bCmdSetPosSlave  := TRUE;
+
+        IF _bAnyFault THEN
+            _bCmdSetPosMaster := FALSE;
+            _bCmdSetPosSlave  := FALSE;
+            o_udiErrorID      := 201;
+            _iState           := 90;
+        ELSIF (NOT _bAllPowered) OR (NOT i_bGantryActive) THEN
+            _bCmdSetPosMaster := FALSE;
+            _bCmdSetPosSlave  := FALSE;
+            o_udiErrorID      := 202;
+            _iState           := 90;
+        ELSIF ((NOT _bEntry) AND (_fbSetPosMaster.Error OR _fbSetPosSlave.Error)) OR _fbTonTimeout.Q THEN
+            _bCmdSetPosMaster := FALSE;
+            _bCmdSetPosSlave  := FALSE;
+            o_udiErrorID      := 302;
+            _iState           := 90;
+        ELSIF (NOT _bEntry) AND _fbSetPosMaster.Done AND _fbSetPosSlave.Done THEN
+            _bCmdSetPosMaster := FALSE;
+            _bCmdSetPosSlave  := FALSE;
+            o_bHomed          := TRUE;
+            o_bDone           := TRUE;
+            _iState           := 0;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 70: STOPPING (VirtualMaster SENKRON DURUS)
+    // ------------------------------------------------------------------------
+    70:
+        _bRunTimeout     := TRUE;
+        _tActiveTimeout  := T#5S;
+        _bCmdStopVirtual := _bAllPowered AND (NOT _bAnyFault);
+
+        IF (NOT _bAllPowered) OR _bAnyFault THEN
+            _bCmdStopVirtual := FALSE;
+            IF o_udiErrorID = 0 THEN
+                o_udiErrorID := 202;
+            END_IF;
+            _iState := 90;
+        ELSIF ((NOT _bEntry) AND _fbStopVirtual.Error) OR _fbTonTimeout.Q THEN
+            _bCmdStopVirtual := FALSE;
+            IF o_udiErrorID = 0 THEN
+                o_udiErrorID := 304;
+            END_IF;
+            _iState := 90;
+        ELSIF (NOT _bEntry) AND _fbStopVirtual.Done THEN
+            _bCmdStopVirtual := FALSE;
+            _iState          := 75;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 75: STOP_RELEASE (MC_Stop BIRAKILDI - STANDSTILL BEKLENIYOR)
+    // ------------------------------------------------------------------------
+    75:
+        _bRunTimeout    := TRUE;
+        _tActiveTimeout := T#3S;
+
+        IF io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.stopping THEN
+            IF o_udiErrorID &lt;&gt; 0 THEN
+                _iState := 90;
+            ELSE
+                _iState := 0;
+            END_IF;
+        ELSIF _fbTonTimeout.Q THEN
+            IF o_udiErrorID = 0 THEN
+                o_udiErrorID := 304;
+            END_IF;
+            _iState := 90;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 90: ERROR (HATA KILITLI - i_bReset BEKLENIYOR)
+    // ------------------------------------------------------------------------
+    90:
+        ;
+
+END_CASE;
+
+// Trigger mantigi: islenen i_bStart bitini otomatik FALSE yap
+i_bStart := FALSE;
+
+// ============================================================================
+// 5. ZAMANLAYICI VE SOFTMOTION FB CAGRILARI
+// ============================================================================
+_fbTonTimeout(
+    IN := _bRunTimeout AND (NOT _bEntry),
+    PT := _tActiveTimeout
+);
+
+_fbHoming(
+    Axis             := io_VirtualMaster,
+    bExecute         := _bCmdHomeVirtual,
+    fHomePosition    := i_stConfig.lrHomePos,
+    fVelocitySlow    := i_stConfig.lrVelSlow,
+    fVelocityFast    := i_stConfig.lrVelFast,
+    fAcceleration    := i_stConfig.lrAcc,
+    fDeceleration    := i_stConfig.lrDec,
+    fJerk            := i_stConfig.lrJerk,
+    nDirection       := _eDir,
+    bReferenceSwitch := _bRefSw,
+    nHomingMode      := i_stConfig.eHomingMode,
+    bReturnToZero    := i_stConfig.bReturnToZero
+);
+
+_fbSetPosMaster(
+    Axis     := io_Master,
+    Execute  := _bCmdSetPosMaster,
+    Position := i_stConfig.lrHomePos,
+    Mode     := FALSE
+);
+
+_fbSetPosSlave(
+    Axis     := io_Slave,
+    Execute  := _bCmdSetPosSlave,
+    Position := i_stConfig.lrHomePos - i_lrPositionOffset,
+    Mode     := FALSE
+);
+
+_fbStopVirtual(
+    Axis         := io_VirtualMaster,
+    Execute      := _bCmdStopVirtual,
+    Deceleration := i_stConfig.lrStopDec,
+    Jerk         := i_stConfig.lrJerk
+);
+
+// ============================================================================
+// 6. CIKISLARIN VE out_ErrorString METNININ GUNCELLENMESI
+// ============================================================================
+o_iState := _iState;
+o_bBusy  := (_iState = 10) OR (_iState = 20) OR (_iState = 30) OR (_iState = 70) OR (_iState = 75);
+o_bError := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0);
+
+CASE o_udiErrorID OF
+    0:   out_ErrorString := 'Hata yok';
+    101: out_ErrorString := '101: Home baslatmak icin HOME modu (5) secili olmali';
+    103: out_ErrorString := '103: Gantry aktif degil - Gantry Home baslatilamaz';
+    104: out_ErrorString := '104: Gantry eksenleri enerjili (Power ON) degil';
+    105: out_ErrorString := '105: Gecersiz Home hiz veya ivme parametresi (&lt;= 0)';
+    106: out_ErrorString := '106: VirtualMaster durgun (Standstill) degil';
+    201: out_ErrorString := '201: Gantry eksenlerinden birinde ariza (errorstop)';
+    202: out_ErrorString := '202: Home sirasinda Gantry kuplaji veya enerji dustu';
+    301: out_ErrorString := '301: VirtualMaster SMC_Homing hatasi veya CommandAborted';
+    302: out_ErrorString := '302: Master/Slave MC_SetPosition esitleme hatasi';
+    303: out_ErrorString := '303: Gantry Home zaman asimi (sensor gorulmedi)';
+    304: out_ErrorString := '304: Gantry Home durdurma (MC_Stop) hatasi veya zaman asimi';
+ELSE
+    out_ErrorString := 'Bilinmeyen Gantry Home hatasi';
+END_CASE;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK GantryHomeFB
+VAR_INPUT
+    i_bStart           : BOOL;          // Gantry Home baslatma tetigi (otomatik FALSE olur)
+    i_bStop            : BOOL;          // Durdurma talebi
+    i_bReset           : BOOL;          // Hata temizleme (bNcReset)
+    i_iMode            : INT   := 5;    // Aktif calisma modu (5 = HOME olmali)
+    i_bGantryActive    : BOOL;          // fbGantry.o_bActive (Gantry kuplaj aktif olmali)
+    i_bMasterSensor    : BOOL;          // Master eksen Home sensoru
+    i_bSlaveSensor     : BOOL;          // Opsiyonel Slave eksen Home sensoru
+    i_bUseDualSensor   : BOOL  := FALSE;// FALSE = tek sensor (Master), TRUE = cift sensor (Master + Slave)
+    i_lrPositionOffset : LREAL := 0.0;  // Mekanik offset (stGantryCfg.lrPositionOffset)
+    i_stConfig         : ST_HomeConfig; // Home hiz, ivme, yon, sensor ve zaman asimi ayarlari
+END_VAR
+
+VAR_OUTPUT
+    o_bHomed           : BOOL;          // Gantry Home tamamlandi ve gecerli
+    o_bBusy            : BOOL;          // Gantry Home suruyor
+    o_bDone            : BOOL;          // Son Gantry Home islemi tamamlandi
+    o_bError           : BOOL;          // Hata aktif
+    o_udiErrorID       : UDINT;         // Hata kodu (0 = Hata yok)
+    out_ErrorString    : STRING;        // Hata kodunun okunabilir metin aciklamasi
+    o_iState           : INT;           // Durum makinesi adimi (0..90)
+END_VAR
+
+VAR_IN_OUT
+    io_VirtualMaster   : AXIS_REF_SM3;  // Sanal Master ekseni
+    io_Master          : AXIS_REF_SM3;  // Fiziksel Master ekseni (Axis_X veya Axis_Y)
+    io_Slave           : AXIS_REF_SM3;  // Fiziksel Slave ekseni (Axis_Slave)
+END_VAR
+
+VAR
+    _iState            : INT          := 0;
+    _iPrevState        : INT          := -1;
+    _bEntry            : BOOL         := FALSE;
+    _bAllPowered       : BOOL;
+    _bAnyFault         : BOOL;
+    _bDynamicsOk       : BOOL;
+    _bMasterHit        : BOOL;
+    _bSlaveHit         : BOOL;
+    _bRefSw            : BOOL         := TRUE;
+    _eDir              : MC_DIRECTION := MC_DIRECTION.negative;
+    _bRunTimeout       : BOOL;
+    _tActiveTimeout    : TIME         := T#30S;
+
+    _bCmdHomeVirtual   : BOOL;
+    _bCmdSetPosMaster  : BOOL;
+    _bCmdSetPosSlave   : BOOL;
+    _bCmdStopVirtual   : BOOL;
+
+    _fbRtrigStart      : R_TRIG;
+    _fbRtrigReset      : R_TRIG;
+    _fbTonTimeout      : TON;
+
+    _fbHoming          : SMC_Homing;
+    _fbSetPosMaster    : MC_SetPosition;
+    _fbSetPosSlave     : MC_SetPosition;
+    _fbStopVirtual     : MC_Stop;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">5514e318-7fdd-42be-92a0-466bf8ebcebc</ObjectId>
+          </data>
+        </addData>
+      </pou>
+      <pou name="HomeFB" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bHomeAll">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bHomeZ">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bHomeX">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bHomeY">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_iMode">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="5" />
+              </initialValue>
+            </variable>
+            <variable name="i_iGantryMode">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="i_bSensorZ">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bSensorX">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bSensorY">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bGantryHomeBusy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bGantryHomed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bGantryHomeError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_stCfgZ">
+              <type>
+                <derived name="ST_HomeConfig" />
+              </type>
+            </variable>
+            <variable name="i_stCfgX">
+              <type>
+                <derived name="ST_HomeConfig" />
+              </type>
+            </variable>
+            <variable name="i_stCfgY">
+              <type>
+                <derived name="ST_HomeConfig" />
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_bAllHomed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bHomedZ">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bHomedX">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bHomedY">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bStartGantryHome">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bStopGantryHome">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bBusy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bDone">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_udiErrorID">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="out_ErrorString">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="o_iState">
+              <type>
+                <INT />
+              </type>
+            </variable>
+          </outputVars>
+          <inOutVars>
+            <variable name="io_AxisZ">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+            <variable name="io_AxisX">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+            <variable name="io_AxisY">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+          </inOutVars>
+          <localVars>
+            <variable name="_iState">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iPrevState">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="-1" />
+              </initialValue>
+            </variable>
+            <variable name="_bEntry">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_iCmdCount">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iCmdSelect">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_bRunOthers">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bHomedZ">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bHomedX">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bHomedY">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bStepXDone">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bStepYDone">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bStepGantryDone">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bGantryStarted">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bPoweredZ">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bPoweredX">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bPoweredY">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bFaultZ">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bFaultX">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bFaultY">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bDynOkZ">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bDynOkX">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bDynOkY">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bRefSwZ">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="_bRefSwX">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="_bRefSwY">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="_eDirZ">
+              <type>
+                <derived name="MC_DIRECTION" />
+              </type>
+              <initialValue>
+                <simpleValue value="MC_DIRECTION.negative" />
+              </initialValue>
+            </variable>
+            <variable name="_eDirX">
+              <type>
+                <derived name="MC_DIRECTION" />
+              </type>
+              <initialValue>
+                <simpleValue value="MC_DIRECTION.negative" />
+              </initialValue>
+            </variable>
+            <variable name="_eDirY">
+              <type>
+                <derived name="MC_DIRECTION" />
+              </type>
+              <initialValue>
+                <simpleValue value="MC_DIRECTION.negative" />
+              </initialValue>
+            </variable>
+            <variable name="_bRunTimeout">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_tActiveTimeout">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#30s0ms" />
+              </initialValue>
+            </variable>
+            <variable name="_bWaitGantryAck">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdHomeZ">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdHomeX">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdHomeY">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdStopZ">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdStopX">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdStopY">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_fbRtrigHomeAll">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigHomeZ">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigHomeX">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigHomeY">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigReset">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbTonTimeout">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="_fbTonGantryAck">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="_fbHomeZ">
+              <type>
+                <derived name="SMC_Homing" />
+              </type>
+            </variable>
+            <variable name="_fbHomeX">
+              <type>
+                <derived name="SMC_Homing" />
+              </type>
+            </variable>
+            <variable name="_fbHomeY">
+              <type>
+                <derived name="SMC_Homing" />
+              </type>
+            </variable>
+            <variable name="_fbStopZ">
+              <type>
+                <derived name="MC_Stop" />
+              </type>
+            </variable>
+            <variable name="_fbStopX">
+              <type>
+                <derived name="MC_Stop" />
+              </type>
+            </variable>
+            <variable name="_fbStopY">
+              <type>
+                <derived name="MC_Stop" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// HomeFB - ANA HOME SIRA VE TEK EKSENLER (Z -&gt; X &amp; Y / GANTRY)
+//   Oncelik: Her zaman once Z ekseni Home alir, Z bitmeden X/Y/Gantry baslamaz.
+//   Gantry ekseni (i_iGantryMode = 1 veya 2) ayri GantryHomeFB blogu ile alinir.
+//
+// DURUM ADIMLARI (o_iState)
+//    0 : IDLE             - Home tetigi bekleniyor (i_bHomeAll / Z / X / Y)
+//   20 : HOME_Z           - Z ekseni SMC_Homing (ilk oncelik)
+//   30 : HOME_OTHERS      - Z sonrasi X ve Y (Gantry varsa GantryHomeFB + diger eksen)
+//   31 : HOME_X_ONLY      - Tekil X ekseni SMC_Homing (Gantry degilse)
+//   32 : HOME_Y_ONLY      - Tekil Y ekseni SMC_Homing (Gantry degilse)
+//   35 : HOME_GANTRY_ONLY - Tekil Gantry ekseni (GantryHomeFB tetigi)
+//   70 : STOPPING         - Aktif Home islemlerini durdur (MC_Stop + GantryStop)
+//   75 : STOP_RELEASE     - MC_Stop birakiliyor, Standstill bekleniyor
+//   90 : ERROR            - Hata kilitli, i_bReset bekleniyor
+//
+// HATA KODLARI (o_udiErrorID / out_ErrorString)
+//    0 : Hata yok
+//  101 : Home baslatmak icin HOME modu (5) secili olmali
+//  102 : Once Z ekseni Home alinmalidir
+//  103 : Eksenler enerjili (Power ON) degil - Home engellendi
+//  104 : Eksen durgun (Standstill) degil - Home reddedildi
+//  105 : Gecersiz Home hiz veya ivme parametresi (&lt;= 0)
+//  106 : Gecersiz GantryMode degeri (0, 1 veya 2 olmali)
+//  107 : Birden fazla Home komutu ayni anda tetiklendi
+//  108 : GantryHomeFB yanit vermedi (baglantiyi kontrol edin)
+//  201 : Eksen veya surucu arizasi (errorstop)
+//  202 : Home sirasinda eksen enerjisi (Power) dustu
+//  301 : Z ekseni SMC_Homing hatasi veya CommandAborted
+//  302 : X ekseni SMC_Homing hatasi veya CommandAborted
+//  303 : Y ekseni SMC_Homing hatasi veya CommandAborted
+//  304 : GantryHomeFB hatasi (GantryHomeFB.out_ErrorString bakin)
+//  305 : Home zaman asimi (sensor gorulmedi)
+//  306 : Home durdurma (MC_Stop) hatasi veya zaman asimi
+// ============================================================================
+
+// ============================================================================
+// 1. KENAR TESPITI, EKSEN DURUMLARI VE SENSOR POLARITESI
+// ============================================================================
+_fbRtrigHomeAll(CLK := i_bHomeAll);
+_fbRtrigHomeZ(CLK   := i_bHomeZ);
+_fbRtrigHomeX(CLK   := i_bHomeX);
+_fbRtrigHomeY(CLK   := i_bHomeY);
+_fbRtrigReset(CLK   := i_bReset);
+
+_bPoweredZ := io_AxisZ.bRegulatorRealState AND io_AxisZ.bDriveStartRealState AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+_bPoweredX := io_AxisX.bRegulatorRealState AND io_AxisX.bDriveStartRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+_bPoweredY := io_AxisY.bRegulatorRealState AND io_AxisY.bDriveStartRealState AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+
+_bFaultZ   := io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
+_bFaultX   := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
+_bFaultY   := io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
+
+_bDynOkZ   := (i_stCfgZ.lrVelFast &gt; 0.0) AND (i_stCfgZ.lrVelSlow &gt; 0.0) AND (i_stCfgZ.lrAcc &gt; 0.0) AND (i_stCfgZ.lrDec &gt; 0.0) AND (i_stCfgZ.lrStopDec &gt; 0.0);
+_bDynOkX   := (i_stCfgX.lrVelFast &gt; 0.0) AND (i_stCfgX.lrVelSlow &gt; 0.0) AND (i_stCfgX.lrAcc &gt; 0.0) AND (i_stCfgX.lrDec &gt; 0.0) AND (i_stCfgX.lrStopDec &gt; 0.0);
+_bDynOkY   := (i_stCfgY.lrVelFast &gt; 0.0) AND (i_stCfgY.lrVelSlow &gt; 0.0) AND (i_stCfgY.lrAcc &gt; 0.0) AND (i_stCfgY.lrDec &gt; 0.0) AND (i_stCfgY.lrStopDec &gt; 0.0);
+
+// Sensor polaritesi (SMC_Homing: bReferenceSwitch TRUE=acik, FALSE=algilandi)
+IF i_stCfgZ.bSensorNC THEN _bRefSwZ := i_bSensorZ; ELSE _bRefSwZ := NOT i_bSensorZ; END_IF;
+IF i_stCfgX.bSensorNC THEN _bRefSwX := i_bSensorX; ELSE _bRefSwX := NOT i_bSensorX; END_IF;
+IF i_stCfgY.bSensorNC THEN _bRefSwY := i_bSensorY; ELSE _bRefSwY := NOT i_bSensorY; END_IF;
+
+IF i_stCfgZ.bDirPositive THEN _eDirZ := MC_DIRECTION.positive; ELSE _eDirZ := MC_DIRECTION.negative; END_IF;
+IF i_stCfgX.bDirPositive THEN _eDirX := MC_DIRECTION.positive; ELSE _eDirX := MC_DIRECTION.negative; END_IF;
+IF i_stCfgY.bDirPositive THEN _eDirY := MC_DIRECTION.positive; ELSE _eDirY := MC_DIRECTION.negative; END_IF;
+
+// Enerji kesilirse veya surucu arizalanirsa ilgili eksenin Home bilgisi otomatik dusurulur
+IF _bHomedZ AND ((NOT _bPoweredZ) OR _bFaultZ) THEN _bHomedZ := FALSE; END_IF;
+IF _bHomedX AND ((NOT _bPoweredX) OR _bFaultX) THEN _bHomedX := FALSE; END_IF;
+IF _bHomedY AND ((NOT _bPoweredY) OR _bFaultY) THEN _bHomedY := FALSE; END_IF;
+
+// ============================================================================
+// 2. RESET YONLENDIRMESI
+// ============================================================================
+IF _fbRtrigReset.Q THEN
+    o_udiErrorID := 0;
+    o_bDone      := FALSE;
+    IF (_iState = 20) OR (_iState = 30) OR (_iState = 31) OR (_iState = 32) OR (_iState = 35) THEN
+        _iState := 70;
+    ELSIF _iState = 90 THEN
+        _iState := 0;
+    END_IF;
+END_IF;
+
+// ============================================================================
+// 3. ADIM GIRIS TESPITI VE KOMUT BAYRAKLARINI SIFIRLAMA
+// ============================================================================
+_bEntry := (_iState &lt;&gt; _iPrevState);
+IF _bEntry THEN
+    _iPrevState := _iState;
+END_IF;
+
+_bCmdHomeZ         := FALSE;
+_bCmdHomeX         := FALSE;
+_bCmdHomeY         := FALSE;
+_bCmdStopZ         := FALSE;
+_bCmdStopX         := FALSE;
+_bCmdStopY         := FALSE;
+o_bStartGantryHome := FALSE;
+o_bStopGantryHome  := FALSE;
+_bRunTimeout       := FALSE;
+_bWaitGantryAck    := FALSE;
+_tActiveTimeout    := i_stCfgZ.tTimeout;
+
+// ============================================================================
+// 4. ANA DURUM MAKINESI (CASE)
+// ============================================================================
+CASE _iState OF
+
+    // ------------------------------------------------------------------------
+    // 0: IDLE (HOME TETIGI BEKLENIYOR)
+    // ------------------------------------------------------------------------
+    0:
+        IF (o_udiErrorID = 101) AND (i_iMode = 5) THEN
+            o_udiErrorID := 0;
+        END_IF;
+
+        _iCmdCount  := 0;
+        _iCmdSelect := 0;
+        IF _fbRtrigHomeAll.Q THEN _iCmdCount := _iCmdCount + 1; _iCmdSelect := 1; END_IF;
+        IF _fbRtrigHomeZ.Q   THEN _iCmdCount := _iCmdCount + 1; _iCmdSelect := 2; END_IF;
+        IF _fbRtrigHomeX.Q   THEN _iCmdCount := _iCmdCount + 1; _iCmdSelect := 3; END_IF;
+        IF _fbRtrigHomeY.Q   THEN _iCmdCount := _iCmdCount + 1; _iCmdSelect := 4; END_IF;
+
+        IF _iCmdCount &gt; 1 THEN
+            o_udiErrorID := 107;
+        ELSIF _iCmdCount = 1 THEN
+            IF i_iMode &lt;&gt; 5 THEN
+                o_udiErrorID := 101;
+            ELSIF (i_iGantryMode &lt; 0) OR (i_iGantryMode &gt; 2) THEN
+                o_udiErrorID := 106;
+            ELSE
+                CASE _iCmdSelect OF
+                    1: // Home All: Once Z, sonra X &amp; Y / Gantry
+                        IF _bFaultZ OR _bFaultX OR _bFaultY THEN
+                            o_udiErrorID := 201;
+                            _iState      := 90;
+                        ELSIF (NOT _bPoweredZ) OR (NOT _bPoweredX) OR (NOT _bPoweredY) THEN
+                            o_udiErrorID := 103;
+                        ELSIF io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill THEN
+                            o_udiErrorID := 104;
+                        ELSIF ((i_iGantryMode &lt;&gt; 1) AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill))
+                           OR ((i_iGantryMode &lt;&gt; 2) AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill)) THEN
+                            o_udiErrorID := 104;
+                        ELSIF (NOT _bDynOkZ)
+                           OR ((i_iGantryMode &lt;&gt; 1) AND (NOT _bDynOkX))
+                           OR ((i_iGantryMode &lt;&gt; 2) AND (NOT _bDynOkY)) THEN
+                            o_udiErrorID := 105;
+                            _iState      := 90;
+                        ELSE
+                            _bHomedZ     := FALSE;
+                            _bHomedX     := FALSE;
+                            _bHomedY     := FALSE;
+                            _bRunOthers  := TRUE;
+                            o_bDone      := FALSE;
+                            o_udiErrorID := 0;
+                            _iState      := 20;
+                        END_IF;
+
+                    2: // Sadece Z Home
+                        IF _bFaultZ THEN
+                            o_udiErrorID := 201;
+                            _iState      := 90;
+                        ELSIF NOT _bPoweredZ THEN
+                            o_udiErrorID := 103;
+                        ELSIF io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill THEN
+                            o_udiErrorID := 104;
+                        ELSIF NOT _bDynOkZ THEN
+                            o_udiErrorID := 105;
+                            _iState      := 90;
+                        ELSE
+                            _bHomedZ     := FALSE;
+                            _bRunOthers  := FALSE;
+                            o_bDone      := FALSE;
+                            o_udiErrorID := 0;
+                            _iState      := 20;
+                        END_IF;
+
+                    3: // Sadece X Home (once Z Home zorunlu)
+                        IF NOT _bHomedZ THEN
+                            o_udiErrorID := 102;
+                        ELSIF i_iGantryMode = 1 THEN
+                            o_bDone      := FALSE;
+                            o_udiErrorID := 0;
+                            _iState      := 35;
+                        ELSIF _bFaultX THEN
+                            o_udiErrorID := 201;
+                            _iState      := 90;
+                        ELSIF NOT _bPoweredX THEN
+                            o_udiErrorID := 103;
+                        ELSIF io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill THEN
+                            o_udiErrorID := 104;
+                        ELSIF NOT _bDynOkX THEN
+                            o_udiErrorID := 105;
+                            _iState      := 90;
+                        ELSE
+                            _bHomedX     := FALSE;
+                            o_bDone      := FALSE;
+                            o_udiErrorID := 0;
+                            _iState      := 31;
+                        END_IF;
+
+                    4: // Sadece Y Home (once Z Home zorunlu)
+                        IF NOT _bHomedZ THEN
+                            o_udiErrorID := 102;
+                        ELSIF i_iGantryMode = 2 THEN
+                            o_bDone      := FALSE;
+                            o_udiErrorID := 0;
+                            _iState      := 35;
+                        ELSIF _bFaultY THEN
+                            o_udiErrorID := 201;
+                            _iState      := 90;
+                        ELSIF NOT _bPoweredY THEN
+                            o_udiErrorID := 103;
+                        ELSIF io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill THEN
+                            o_udiErrorID := 104;
+                        ELSIF NOT _bDynOkY THEN
+                            o_udiErrorID := 105;
+                            _iState      := 90;
+                        ELSE
+                            _bHomedY     := FALSE;
+                            o_bDone      := FALSE;
+                            o_udiErrorID := 0;
+                            _iState      := 32;
+                        END_IF;
+                END_CASE;
+            END_IF;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 20: HOME_Z (ILK ONCELIK: Z EKSENI SMC_Homing)
+    // ------------------------------------------------------------------------
+    20:
+        _bRunTimeout    := TRUE;
+        _tActiveTimeout := i_stCfgZ.tTimeout;
+        _bCmdHomeZ      := TRUE;
+
+        IF _bFaultZ THEN
+            _bCmdHomeZ   := FALSE;
+            o_udiErrorID := 201;
+            _iState      := 90;
+        ELSIF NOT _bPoweredZ THEN
+            _bCmdHomeZ   := FALSE;
+            o_udiErrorID := 202;
+            _iState      := 90;
+        ELSIF i_bStop OR (i_iMode &lt;&gt; 5) THEN
+            _bCmdHomeZ := FALSE;
+            _iState    := 70;
+        ELSIF (NOT _bEntry) AND (_fbHomeZ.bError OR _fbHomeZ.bCommandAborted) THEN
+            _bCmdHomeZ   := FALSE;
+            o_udiErrorID := 301;
+            _iState      := 90;
+        ELSIF _fbTonTimeout.Q THEN
+            _bCmdHomeZ   := FALSE;
+            o_udiErrorID := 305;
+            _iState      := 70;
+        ELSIF (NOT _bEntry) AND _fbHomeZ.bDone THEN
+            _bCmdHomeZ := FALSE;
+            _bHomedZ   := TRUE;
+            IF _bRunOthers THEN
+                _iState := 30;
+            ELSE
+                o_bDone := TRUE;
+                _iState := 0;
+            END_IF;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 30: HOME_OTHERS (Z SONRASI X VE Y / GANTRY ESZAMANLI HOME)
+    // ------------------------------------------------------------------------
+    30:
+        IF _bEntry THEN
+            _bStepXDone      := FALSE;
+            _bStepYDone      := FALSE;
+            _bStepGantryDone := FALSE;
+            _bGantryStarted  := FALSE;
+        END_IF;
+
+        _bRunTimeout    := TRUE;
+        _tActiveTimeout := i_stCfgX.tTimeout;
+        IF i_stCfgY.tTimeout &gt; _tActiveTimeout THEN
+            _tActiveTimeout := i_stCfgY.tTimeout;
+        END_IF;
+
+        IF i_bStop OR (i_iMode &lt;&gt; 5) THEN
+            _iState := 70;
+        ELSIF _bFaultX OR _bFaultY THEN
+            o_udiErrorID := 201;
+            _iState      := 70;
+        ELSIF (NOT _bPoweredX) OR (NOT _bPoweredY) THEN
+            o_udiErrorID := 202;
+            _iState      := 70;
+        ELSIF _fbTonTimeout.Q THEN
+            o_udiErrorID := 305;
+            _iState      := 70;
+        ELSE
+            CASE i_iGantryMode OF
+                0: // Gantry Yok: X ve Y bagimsiz SMC_Homing
+                    _bCmdHomeX := NOT _bStepXDone;
+                    _bCmdHomeY := NOT _bStepYDone;
+
+                    IF (NOT _bEntry) AND _bCmdHomeX AND (_fbHomeX.bError OR _fbHomeX.bCommandAborted) THEN
+                        o_udiErrorID := 302;
+                        _iState      := 70;
+                    ELSIF (NOT _bEntry) AND _bCmdHomeY AND (_fbHomeY.bError OR _fbHomeY.bCommandAborted) THEN
+                        o_udiErrorID := 303;
+                        _iState      := 70;
+                    ELSE
+                        IF (NOT _bEntry) AND _bCmdHomeX AND _fbHomeX.bDone THEN
+                            _bStepXDone := TRUE;
+                            _bHomedX    := TRUE;
+                            _bCmdHomeX  := FALSE;
+                        END_IF;
+                        IF (NOT _bEntry) AND _bCmdHomeY AND _fbHomeY.bDone THEN
+                            _bStepYDone := TRUE;
+                            _bHomedY    := TRUE;
+                            _bCmdHomeY  := FALSE;
+                        END_IF;
+                        IF _bStepXDone AND _bStepYDone THEN
+                            o_bDone := TRUE;
+                            _iState := 0;
+                        END_IF;
+                    END_IF;
+
+                1: // X+Slave Gantry (GantryHomeFB) + Y bagimsiz (SMC_Homing)
+                    _bCmdHomeY         := NOT _bStepYDone;
+                    o_bStartGantryHome := (NOT _bGantryStarted) AND (NOT _bStepGantryDone);
+                    _bWaitGantryAck    := o_bStartGantryHome;
+
+                    IF (NOT _bEntry) AND i_bGantryHomeBusy THEN
+                        _bGantryStarted    := TRUE;
+                        o_bStartGantryHome := FALSE;
+                    END_IF;
+
+                    IF (NOT _bEntry) AND _bCmdHomeY AND (_fbHomeY.bError OR _fbHomeY.bCommandAborted) THEN
+                        o_udiErrorID := 303;
+                        _iState      := 70;
+                    ELSIF (NOT _bEntry) AND i_bGantryHomeError THEN
+                        o_udiErrorID := 304;
+                        _iState      := 70;
+                    ELSIF _fbTonGantryAck.Q THEN
+                        o_udiErrorID := 108;
+                        _iState      := 70;
+                    ELSE
+                        IF (NOT _bEntry) AND _bCmdHomeY AND _fbHomeY.bDone THEN
+                            _bStepYDone := TRUE;
+                            _bHomedY    := TRUE;
+                            _bCmdHomeY  := FALSE;
+                        END_IF;
+                        IF _bGantryStarted AND (NOT i_bGantryHomeBusy) AND i_bGantryHomed THEN
+                            _bStepGantryDone := TRUE;
+                        END_IF;
+                        IF _bStepYDone AND _bStepGantryDone THEN
+                            o_bDone := TRUE;
+                            _iState := 0;
+                        END_IF;
+                    END_IF;
+
+                2: // Y+Slave Gantry (GantryHomeFB) + X bagimsiz (SMC_Homing)
+                    _bCmdHomeX         := NOT _bStepXDone;
+                    o_bStartGantryHome := (NOT _bGantryStarted) AND (NOT _bStepGantryDone);
+                    _bWaitGantryAck    := o_bStartGantryHome;
+
+                    IF (NOT _bEntry) AND i_bGantryHomeBusy THEN
+                        _bGantryStarted    := TRUE;
+                        o_bStartGantryHome := FALSE;
+                    END_IF;
+
+                    IF (NOT _bEntry) AND _bCmdHomeX AND (_fbHomeX.bError OR _fbHomeX.bCommandAborted) THEN
+                        o_udiErrorID := 302;
+                        _iState      := 70;
+                    ELSIF (NOT _bEntry) AND i_bGantryHomeError THEN
+                        o_udiErrorID := 304;
+                        _iState      := 70;
+                    ELSIF _fbTonGantryAck.Q THEN
+                        o_udiErrorID := 108;
+                        _iState      := 70;
+                    ELSE
+                        IF (NOT _bEntry) AND _bCmdHomeX AND _fbHomeX.bDone THEN
+                            _bStepXDone := TRUE;
+                            _bHomedX    := TRUE;
+                            _bCmdHomeX  := FALSE;
+                        END_IF;
+                        IF _bGantryStarted AND (NOT i_bGantryHomeBusy) AND i_bGantryHomed THEN
+                            _bStepGantryDone := TRUE;
+                        END_IF;
+                        IF _bStepXDone AND _bStepGantryDone THEN
+                            o_bDone := TRUE;
+                            _iState := 0;
+                        END_IF;
+                    END_IF;
+            END_CASE;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 31: HOME_X_ONLY (TEKIL X EKSENI HOME)
+    // ------------------------------------------------------------------------
+    31:
+        _bRunTimeout    := TRUE;
+        _tActiveTimeout := i_stCfgX.tTimeout;
+        _bCmdHomeX      := TRUE;
+
+        IF _bFaultX THEN
+            _bCmdHomeX   := FALSE;
+            o_udiErrorID := 201;
+            _iState      := 90;
+        ELSIF NOT _bPoweredX THEN
+            _bCmdHomeX   := FALSE;
+            o_udiErrorID := 202;
+            _iState      := 90;
+        ELSIF i_bStop OR (i_iMode &lt;&gt; 5) THEN
+            _bCmdHomeX := FALSE;
+            _iState    := 70;
+        ELSIF (NOT _bEntry) AND (_fbHomeX.bError OR _fbHomeX.bCommandAborted) THEN
+            _bCmdHomeX   := FALSE;
+            o_udiErrorID := 302;
+            _iState      := 90;
+        ELSIF _fbTonTimeout.Q THEN
+            _bCmdHomeX   := FALSE;
+            o_udiErrorID := 305;
+            _iState      := 70;
+        ELSIF (NOT _bEntry) AND _fbHomeX.bDone THEN
+            _bCmdHomeX := FALSE;
+            _bHomedX   := TRUE;
+            o_bDone    := TRUE;
+            _iState    := 0;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 32: HOME_Y_ONLY (TEKIL Y EKSENI HOME)
+    // ------------------------------------------------------------------------
+    32:
+        _bRunTimeout    := TRUE;
+        _tActiveTimeout := i_stCfgY.tTimeout;
+        _bCmdHomeY      := TRUE;
+
+        IF _bFaultY THEN
+            _bCmdHomeY   := FALSE;
+            o_udiErrorID := 201;
+            _iState      := 90;
+        ELSIF NOT _bPoweredY THEN
+            _bCmdHomeY   := FALSE;
+            o_udiErrorID := 202;
+            _iState      := 90;
+        ELSIF i_bStop OR (i_iMode &lt;&gt; 5) THEN
+            _bCmdHomeY := FALSE;
+            _iState    := 70;
+        ELSIF (NOT _bEntry) AND (_fbHomeY.bError OR _fbHomeY.bCommandAborted) THEN
+            _bCmdHomeY   := FALSE;
+            o_udiErrorID := 303;
+            _iState      := 90;
+        ELSIF _fbTonTimeout.Q THEN
+            _bCmdHomeY   := FALSE;
+            o_udiErrorID := 305;
+            _iState      := 70;
+        ELSIF (NOT _bEntry) AND _fbHomeY.bDone THEN
+            _bCmdHomeY := FALSE;
+            _bHomedY   := TRUE;
+            o_bDone    := TRUE;
+            _iState    := 0;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 35: HOME_GANTRY_ONLY (TEKIL GANTRY EKSENI HOME - GantryHomeFB UZERINDEN)
+    // ------------------------------------------------------------------------
+    35:
+        IF _bEntry THEN
+            _bGantryStarted := FALSE;
+        END_IF;
+
+        o_bStartGantryHome := NOT _bGantryStarted;
+        _bWaitGantryAck    := o_bStartGantryHome;
+
+        IF (NOT _bEntry) AND i_bGantryHomeBusy THEN
+            _bGantryStarted    := TRUE;
+            o_bStartGantryHome := FALSE;
+        END_IF;
+
+        IF i_bStop OR (i_iMode &lt;&gt; 5) THEN
+            o_bStartGantryHome := FALSE;
+            _iState            := 70;
+        ELSIF (NOT _bEntry) AND i_bGantryHomeError THEN
+            o_bStartGantryHome := FALSE;
+            o_udiErrorID       := 304;
+            _iState            := 90;
+        ELSIF _fbTonGantryAck.Q THEN
+            o_bStartGantryHome := FALSE;
+            o_udiErrorID       := 108;
+            _iState            := 90;
+        ELSIF _bGantryStarted AND (NOT i_bGantryHomeBusy) AND i_bGantryHomed THEN
+            o_bDone := TRUE;
+            _iState := 0;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 70: STOPPING (BAGIMSIZ EKSENLERE MC_Stop + GANTRY'YE DURDURMA TALEBI)
+    // ------------------------------------------------------------------------
+    70:
+        _bRunTimeout    := TRUE;
+        _tActiveTimeout := T#5S;
+
+        // Gantry kuplajli eksene asla dogrudan MC_Stop verilmez (GantryHomeFB durdurur)
+        _bCmdStopZ := _bPoweredZ AND (NOT _bFaultZ) AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill);
+        _bCmdStopX := (i_iGantryMode &lt;&gt; 1) AND _bPoweredX AND (NOT _bFaultX) AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill);
+        _bCmdStopY := (i_iGantryMode &lt;&gt; 2) AND _bPoweredY AND (NOT _bFaultY) AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill);
+        o_bStopGantryHome := ((i_iGantryMode = 1) OR (i_iGantryMode = 2)) AND i_bGantryHomeBusy;
+
+        IF ((NOT _bEntry) AND ((_bCmdStopZ AND _fbStopZ.Error) OR (_bCmdStopX AND _fbStopX.Error) OR (_bCmdStopY AND _fbStopY.Error))) OR _fbTonTimeout.Q THEN
+            _bCmdStopZ := FALSE;
+            _bCmdStopX := FALSE;
+            _bCmdStopY := FALSE;
+            IF o_udiErrorID = 0 THEN
+                o_udiErrorID := 306;
+            END_IF;
+            _iState := 90;
+        ELSIF ((NOT _bCmdStopZ) OR ((NOT _bEntry) AND _fbStopZ.Done))
+          AND ((NOT _bCmdStopX) OR ((NOT _bEntry) AND _fbStopX.Done))
+          AND ((NOT _bCmdStopY) OR ((NOT _bEntry) AND _fbStopY.Done))
+          AND (NOT o_bStopGantryHome) THEN
+            _bCmdStopZ := FALSE;
+            _bCmdStopX := FALSE;
+            _bCmdStopY := FALSE;
+            _iState    := 75;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 75: STOP_RELEASE (MC_Stop BIRAKILDI - STANDSTILL BEKLENIYOR)
+    // ------------------------------------------------------------------------
+    75:
+        _bRunTimeout    := TRUE;
+        _tActiveTimeout := T#3S;
+
+        IF (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.stopping)
+       AND ((i_iGantryMode = 1) OR (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.stopping))
+       AND ((i_iGantryMode = 2) OR (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.stopping)) THEN
+            IF o_udiErrorID &lt;&gt; 0 THEN
+                _iState := 90;
+            ELSE
+                _iState := 0;
+            END_IF;
+        ELSIF _fbTonTimeout.Q THEN
+            IF o_udiErrorID = 0 THEN
+                o_udiErrorID := 306;
+            END_IF;
+            _iState := 90;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 90: ERROR (HATA KILITLI - i_bReset BEKLENIYOR)
+    // ------------------------------------------------------------------------
+    90:
+        ;
+
+END_CASE;
+
+// Trigger mantigi: islenen tum Home tetik bitlerini otomatik FALSE yap
+i_bHomeAll := FALSE;
+i_bHomeZ   := FALSE;
+i_bHomeX   := FALSE;
+i_bHomeY   := FALSE;
+
+// ============================================================================
+// 5. ZAMANLAYICILAR VE SOFTMOTION FB CAGRILARI
+// ============================================================================
+_fbTonTimeout(
+    IN := _bRunTimeout AND (NOT _bEntry),
+    PT := _tActiveTimeout
+);
+
+_fbTonGantryAck(
+    IN := _bWaitGantryAck AND (NOT _bEntry),
+    PT := T#2S
+);
+
+_fbHomeZ(
+    Axis             := io_AxisZ,
+    bExecute         := _bCmdHomeZ,
+    fHomePosition    := i_stCfgZ.lrHomePos,
+    fVelocitySlow    := i_stCfgZ.lrVelSlow,
+    fVelocityFast    := i_stCfgZ.lrVelFast,
+    fAcceleration    := i_stCfgZ.lrAcc,
+    fDeceleration    := i_stCfgZ.lrDec,
+    fJerk            := i_stCfgZ.lrJerk,
+    nDirection       := _eDirZ,
+    bReferenceSwitch := _bRefSwZ,
+    nHomingMode      := i_stCfgZ.eHomingMode,
+    bReturnToZero    := i_stCfgZ.bReturnToZero
+);
+
+_fbHomeX(
+    Axis             := io_AxisX,
+    bExecute         := _bCmdHomeX,
+    fHomePosition    := i_stCfgX.lrHomePos,
+    fVelocitySlow    := i_stCfgX.lrVelSlow,
+    fVelocityFast    := i_stCfgX.lrVelFast,
+    fAcceleration    := i_stCfgX.lrAcc,
+    fDeceleration    := i_stCfgX.lrDec,
+    fJerk            := i_stCfgX.lrJerk,
+    nDirection       := _eDirX,
+    bReferenceSwitch := _bRefSwX,
+    nHomingMode      := i_stCfgX.eHomingMode,
+    bReturnToZero    := i_stCfgX.bReturnToZero
+);
+
+_fbHomeY(
+    Axis             := io_AxisY,
+    bExecute         := _bCmdHomeY,
+    fHomePosition    := i_stCfgY.lrHomePos,
+    fVelocitySlow    := i_stCfgY.lrVelSlow,
+    fVelocityFast    := i_stCfgY.lrVelFast,
+    fAcceleration    := i_stCfgY.lrAcc,
+    fDeceleration    := i_stCfgY.lrDec,
+    fJerk            := i_stCfgY.lrJerk,
+    nDirection       := _eDirY,
+    bReferenceSwitch := _bRefSwY,
+    nHomingMode      := i_stCfgY.eHomingMode,
+    bReturnToZero    := i_stCfgY.bReturnToZero
+);
+
+_fbStopZ(
+    Axis         := io_AxisZ,
+    Execute      := _bCmdStopZ,
+    Deceleration := i_stCfgZ.lrStopDec,
+    Jerk         := i_stCfgZ.lrJerk
+);
+
+_fbStopX(
+    Axis         := io_AxisX,
+    Execute      := _bCmdStopX,
+    Deceleration := i_stCfgX.lrStopDec,
+    Jerk         := i_stCfgX.lrJerk
+);
+
+_fbStopY(
+    Axis         := io_AxisY,
+    Execute      := _bCmdStopY,
+    Deceleration := i_stCfgY.lrStopDec,
+    Jerk         := i_stCfgY.lrJerk
+);
+
+// ============================================================================
+// 6. CIKISLARIN VE out_ErrorString METNININ GUNCELLENMESI
+// ============================================================================
+o_iState  := _iState;
+o_bHomedZ := _bHomedZ;
+
+CASE i_iGantryMode OF
+    1: // X ekseni GantryHomeFB uzerinden takip edilir
+        o_bHomedX := i_bGantryHomed;
+        o_bHomedY := _bHomedY;
+    2: // Y ekseni GantryHomeFB uzerinden takip edilir
+        o_bHomedX := _bHomedX;
+        o_bHomedY := i_bGantryHomed;
+ELSE
+    o_bHomedX := _bHomedX;
+    o_bHomedY := _bHomedY;
+END_CASE;
+
+o_bAllHomed := o_bHomedZ AND o_bHomedX AND o_bHomedY;
+o_bBusy     := (_iState = 20) OR (_iState = 30) OR (_iState = 31) OR (_iState = 32)
+            OR (_iState = 35) OR (_iState = 70) OR (_iState = 75);
+o_bError    := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0);
+
+CASE o_udiErrorID OF
+    0:   out_ErrorString := 'Hata yok';
+    101: out_ErrorString := '101: Home baslatmak icin HOME modu (5) secili olmali';
+    102: out_ErrorString := '102: Once Z ekseni Home alinmalidir';
+    103: out_ErrorString := '103: Eksenler enerjili (Power ON) degil - Home engellendi';
+    104: out_ErrorString := '104: Eksen durgun (Standstill) degil - Home reddedildi';
+    105: out_ErrorString := '105: Gecersiz Home hiz veya ivme parametresi (&lt;= 0)';
+    106: out_ErrorString := '106: Gecersiz GantryMode degeri (0, 1 veya 2 olmali)';
+    107: out_ErrorString := '107: Birden fazla Home komutu ayni anda tetiklendi';
+    108: out_ErrorString := '108: GantryHomeFB yanit vermedi (baglantiyi kontrol edin)';
+    201: out_ErrorString := '201: Eksen veya surucu arizasi (errorstop)';
+    202: out_ErrorString := '202: Home sirasinda eksen enerjisi (Power) dustu';
+    301: out_ErrorString := '301: Z ekseni SMC_Homing hatasi veya CommandAborted';
+    302: out_ErrorString := '302: X ekseni SMC_Homing hatasi veya CommandAborted';
+    303: out_ErrorString := '303: Y ekseni SMC_Homing hatasi veya CommandAborted';
+    304: out_ErrorString := '304: GantryHomeFB hatasi (GantryHomeFB.out_ErrorString bakin)';
+    305: out_ErrorString := '305: Home zaman asimi (sensor gorulmedi)';
+    306: out_ErrorString := '306: Home durdurma (MC_Stop) hatasi veya zaman asimi';
+ELSE
+    out_ErrorString := 'Bilinmeyen Home hatasi';
+END_CASE;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK HomeFB
+VAR_INPUT
+    // --- Home Baslatma Tetikleri (Trigger: islem sonrasi otomatik FALSE olur) ---
+    i_bHomeAll         : BOOL;          // Tam Home sirasini baslat (Once Z, sonra X &amp; Y / Gantry)
+    i_bHomeZ           : BOOL;          // Sadece Z ekseni Home baslat
+    i_bHomeX           : BOOL;          // Sadece X ekseni Home baslat (Z Home zorunlu)
+    i_bHomeY           : BOOL;          // Sadece Y ekseni Home baslat (Z Home zorunlu)
+    i_bStop            : BOOL;          // Home islemini durdur
+    i_bReset           : BOOL;          // Hata temizleme (bNcReset)
+
+    // --- Mod ve Gantry Yapilandirmasi ---
+    i_iMode            : INT   := 5;    // Aktif calisma modu (ModeControlFB.o_iActiveMode; 5 = HOME)
+    i_iGantryMode      : INT   := 0;    // 0 = Gantry Yok, 1 = X+Slave Gantry, 2 = Y+Slave Gantry
+
+    // --- Tek Eksen Home Sensorleri ---
+    i_bSensorZ         : BOOL;          // Z ekseni Home sensoru
+    i_bSensorX         : BOOL;          // X ekseni Home sensoru (i_iGantryMode &lt;&gt; 1 ise)
+    i_bSensorY         : BOOL;          // Y ekseni Home sensoru (i_iGantryMode &lt;&gt; 2 ise)
+
+    // --- GantryHomeFB El Sikisma Girisleri ---
+    i_bGantryHomeBusy  : BOOL;          // fbGantryHome.o_bBusy
+    i_bGantryHomed     : BOOL;          // fbGantryHome.o_bHomed
+    i_bGantryHomeError : BOOL;          // fbGantryHome.o_bError
+
+    // --- Eksen Bazli Home Ayarlari ---
+    i_stCfgZ           : ST_HomeConfig; // Z ekseni Home ayarlari (orn. bDirPositive := TRUE)
+    i_stCfgX           : ST_HomeConfig; // X ekseni Home ayarlari
+    i_stCfgY           : ST_HomeConfig; // Y ekseni Home ayarlari
+END_VAR
+
+VAR_OUTPUT
+    o_bAllHomed        : BOOL;          // Tum eksenler Home alindi (Motion_PRG.bAllHomed'a baglanir)
+    o_bHomedZ          : BOOL;          // Z ekseni Home tamam
+    o_bHomedX          : BOOL;          // X ekseni Home tamam (GantryMode=1 ise GantryHomeFB'den gelir)
+    o_bHomedY          : BOOL;          // Y ekseni Home tamam (GantryMode=2 ise GantryHomeFB'den gelir)
+    o_bStartGantryHome : BOOL;          // fbGantryHome.i_bStart girisine baglanir
+    o_bStopGantryHome  : BOOL;          // fbGantryHome.i_bStop girisine baglanir
+    o_bBusy            : BOOL;          // Home islemi devam ediyor (fbMode.i_bHomingActive'e baglanir)
+    o_bDone            : BOOL;          // Son Home komutu tamamlandi
+    o_bError           : BOOL;          // Hata aktif
+    o_udiErrorID       : UDINT;         // Hata kodu (0 = Hata yok)
+    out_ErrorString    : STRING;        // Hata kodunun okunabilir metin aciklamasi
+    o_iState           : INT;           // Durum makinesi adimi (0..90)
+END_VAR
+
+VAR_IN_OUT
+    io_AxisZ           : AXIS_REF_SM3;  // Z ekseni
+    io_AxisX           : AXIS_REF_SM3;  // X ekseni
+    io_AxisY           : AXIS_REF_SM3;  // Y ekseni
+END_VAR
+
+VAR
+    _iState            : INT          := 0;
+    _iPrevState        : INT          := -1;
+    _bEntry            : BOOL         := FALSE;
+    _iCmdCount         : INT          := 0;
+    _iCmdSelect        : INT          := 0;
+    _bRunOthers        : BOOL         := FALSE;
+
+    _bHomedZ           : BOOL         := FALSE;
+    _bHomedX           : BOOL         := FALSE;
+    _bHomedY           : BOOL         := FALSE;
+    _bStepXDone        : BOOL         := FALSE;
+    _bStepYDone        : BOOL         := FALSE;
+    _bStepGantryDone   : BOOL         := FALSE;
+    _bGantryStarted    : BOOL         := FALSE;
+
+    _bPoweredZ         : BOOL;
+    _bPoweredX         : BOOL;
+    _bPoweredY         : BOOL;
+    _bFaultZ           : BOOL;
+    _bFaultX           : BOOL;
+    _bFaultY           : BOOL;
+    _bDynOkZ           : BOOL;
+    _bDynOkX           : BOOL;
+    _bDynOkY           : BOOL;
+    _bRefSwZ           : BOOL         := TRUE;
+    _bRefSwX           : BOOL         := TRUE;
+    _bRefSwY           : BOOL         := TRUE;
+    _eDirZ             : MC_DIRECTION := MC_DIRECTION.negative;
+    _eDirX             : MC_DIRECTION := MC_DIRECTION.negative;
+    _eDirY             : MC_DIRECTION := MC_DIRECTION.negative;
+    _bRunTimeout       : BOOL;
+    _tActiveTimeout    : TIME         := T#30S;
+    _bWaitGantryAck    : BOOL;
+
+    _bCmdHomeZ         : BOOL;
+    _bCmdHomeX         : BOOL;
+    _bCmdHomeY         : BOOL;
+    _bCmdStopZ         : BOOL;
+    _bCmdStopX         : BOOL;
+    _bCmdStopY         : BOOL;
+
+    _fbRtrigHomeAll    : R_TRIG;
+    _fbRtrigHomeZ      : R_TRIG;
+    _fbRtrigHomeX      : R_TRIG;
+    _fbRtrigHomeY      : R_TRIG;
+    _fbRtrigReset      : R_TRIG;
+    _fbTonTimeout      : TON;
+    _fbTonGantryAck    : TON;
+
+    _fbHomeZ           : SMC_Homing;
+    _fbHomeX           : SMC_Homing;
+    _fbHomeY           : SMC_Homing;
+    _fbStopZ           : MC_Stop;
+    _fbStopX           : MC_Stop;
+    _fbStopY           : MC_Stop;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">b3743faa-9806-48bb-913f-46c6b48956ae</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure xmlns="">
+        <Folder Name="Home">
+          <Object Name="ST_HomeConfig" ObjectId="706d4593-a97f-42f3-bb93-21c16d78e3cd" />
+          <Object Name="HomeFB" ObjectId="b3743faa-9806-48bb-913f-46c6b48956ae" />
+          <Object Name="GantryHomeFB" ObjectId="5514e318-7fdd-42be-92a0-466bf8ebcebc" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

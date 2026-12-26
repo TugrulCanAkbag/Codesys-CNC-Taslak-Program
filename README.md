@@ -8,6 +8,7 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 - `plcopen/FB_Gantry_PLCopenXML.xml`: Gantry kuplaj ve güvenlik paketi (`E_GantryState`, `ST_GantryConfig`, `FB_Gantry`).
 - `plcopen/AxisControlFB_PLCopenXML.xml`: Tek eksen kontrol paketi (`ST_AxisConfig`, `AxisControlFB`).
 - `plcopen/ModeControlFB_PLCopenXML.xml`: Çalışma modu ve yardımcı mod yönetim bloğu (`ModeControlFB`).
+- `plcopen/HomeFB_PLCopenXML.xml`: Z öncelikli ana Home bloğu (`HomeFB`), ayrı Gantry Home bloğu (`GantryHomeFB`) ve ortak ayar yapısı (`ST_HomeConfig`).
 - `plcopen/Gantry_Trace.export`: DIADesigner-AX 2.2 için doğrudan `Project → Import...` ile eklenebilen hazır 4 diyagramlı Trace objesi (`Gantry_Trace`).
 
 ## Mevcut Modüller
@@ -33,5 +34,9 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 - **Yardımcı Çalışma Modları (`Auto`/`MDI` içinde aktif):** `MPG Sim` (`o_bMpgSim`) ve `SingleBlock` (`o_bSingleBlock`).
 - **Home ve Mod Değişim Kilitleri:** `i_bAllHomed = FALSE` iken yalnızca `JOG`, `INCJOG`, `MPG`, `HOME` açılabilir; `AUTO`/`MDI` seçimi `108` uyarısı ile engellenir ve `AUTO`/`MDI` içindeyken Home kaybolursa otomatik `JOG` moduna geçer. Eksen hareketliyken (`102`), `Auto` (`103`), `MDI` (`104`), `Home` (`105`) veya harici kilit (`106`) aktifken ya da birden fazla mod aynı anda tetiklendiğinde (`101`) mod geçişini, `Auto`/`MDI` çalışırken `MPG Sim` değişimini (`107`) engeller; tüm sebepleri `out_ErrorString` ile bildirir.
 
-### 4. `Gantry_Trace.export` (`plcopen/Gantry_Trace.export`)
+### 4. `HomeFB` ve `GantryHomeFB` (`plcopen/HomeFB_PLCopenXML.xml`)
+- **`HomeFB` (Z Öncelikli Ana Home Bloğu):** Yalnızca `HOME (5)` modunda çalışır. `i_bHomeAll` tetiklendiğinde her zaman önce `Axis_Z` (`SMC_Homing`), ardından `i_iGantryMode` (`0=Yok`, `1=X+Slave`, `2=Y+Slave`) seçimine göre diğer eksenler (ve Gantry varsa `o_bStartGantryHome` üzerinden `GantryHomeFB`) eşzamanlı Home alır. Tek eksen `i_bHomeX`/`i_bHomeY` komutları da `Z` Home olmadan engellenir (`102`).
+- **`GantryHomeFB` (Ayrı Gantry Home Bloğu):** `X+Slave` veya `Y+Slave` Gantry çiftini `FB_Gantry` kuplajını bozmadan `Axis_VirtualMaster` üzerinden senkron `SMC_Homing` ile Home'lar, ardından `Master` ve `Slave` pozisyonlarını aynı çevrimde `MC_SetPosition` ile eşitler. Tek sensör (`i_bMasterSensor`) veya çift sensör (`i_bUseDualSensor`) destekler; her iki blok da tüm hataları `out_ErrorString` ile bildirir.
+
+### 5. `Gantry_Trace.export` (`plcopen/Gantry_Trace.export`)
 - DIADesigner-AX 2.2 (`EtherCAT_Task`) için doğrudan `PLC_PRG` içindeki `fbGantry`, `fbAxisVirtual`, `fbAxisX` ve `fbAxisSlave` çıkışlarını 4 ayrı diyagramda (`Pozisyonlar`, `Hizlar`, `Sapma_Skew`, `Durum_ve_Hatalar`) kaydeden hazır Trace objesi.
