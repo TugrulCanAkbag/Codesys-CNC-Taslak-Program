@@ -339,6 +339,14 @@ END_TYPE</xhtml>
                 <BOOL />
               </type>
             </variable>
+            <variable name="_bJogLockout">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
             <variable name="_bReqJog">
               <type>
                 <BOOL />
@@ -480,6 +488,7 @@ END_TYPE</xhtml>
 //  102 : Eksen durgun (Standstill) degil - komut reddedildi
 //  103 : Gecersiz hiz veya ivme parametresi (&lt;= 0)
 //  104 : Eksen senkron (Gantry) modunda - bagimsiz hareket engellendi
+//  105 : Reset/Hata sonrasi Jog kilitli - Jog bitini FALSE yapin
 //  201 : Eksen / surucu hatasi (bError / errorstop)
 //  202 : Calisma aninda eksen enerjisi (Power) dustu
 //  301 : MC_Power fonksiyon blogu hatasi
@@ -503,13 +512,10 @@ _bAxisFault  := io_Axis.bError OR (io_Axis.nAxisState = SMC_AXIS_STATE.errorstop
 _bPowered    := _fbPower.Status AND (io_Axis.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
 _bStandstill := (io_Axis.nAxisState = SMC_AXIS_STATE.standstill);
 _bInSync     := (io_Axis.nAxisState = SMC_AXIS_STATE.synchronized_motion);
-
-_bReqJog     := i_bJogPos XOR i_bJogNeg;
-_bAnyMoveReq := _bReqJog OR _fbRtrigMoveAbs.Q OR _fbRtrigMoveRel.Q OR _fbRtrigSetPos.Q;
 _bDynamicsOk := (i_lrVelocity &gt; 0.0) AND (i_stConfig.lrAcc &gt; 0.0) AND (i_stConfig.lrDec &gt; 0.0);
 
 // ============================================================================
-// 2. ONCELIKLI GUVENLIK VE RESET YONLENDIRMESI
+// 2. ONCELIKLI GUVENLIK, RESET VE HAREKET BITI KILIDI
 // ============================================================================
 // Eksen/surucu hatasi olusursa (Reset veya Error adiminda degilse) hata adimina gec
 IF _bAxisFault AND (_iState &lt;&gt; 80) AND (_iState &lt;&gt; 90) THEN
@@ -538,6 +544,25 @@ IF _fbRtrigReset.Q THEN
         _iState := 0;
     END_IF;
 END_IF;
+
+// NcReset, Hata (90), Reset (80) veya Durus (70) aktifken tum Jog/hareket bitlerini FALSE yap
+// Harici degisken bagliysa Jog bitleri FALSE olana kadar (_bJogLockout) hareketi engelle
+IF i_bReset OR _bAxisFault OR (_iState = 70) OR (_iState = 80) OR (_iState = 90) THEN
+    i_bJogPos    := FALSE;
+    i_bJogNeg    := FALSE;
+    i_bMoveAbs   := FALSE;
+    i_bMoveRel   := FALSE;
+    i_bSetPos    := FALSE;
+    _bJogLockout := TRUE;
+ELSIF _bJogLockout AND (NOT i_bJogPos) AND (NOT i_bJogNeg) THEN
+    _bJogLockout := FALSE;
+    IF o_udiErrorID = 105 THEN
+        o_udiErrorID := 0;
+    END_IF;
+END_IF;
+
+_bReqJog     := (NOT _bJogLockout) AND (i_bJogPos XOR i_bJogNeg);
+_bAnyMoveReq := (NOT _bJogLockout) AND (_bReqJog OR _fbRtrigMoveAbs.Q OR _fbRtrigMoveRel.Q OR _fbRtrigSetPos.Q);
 
 // ============================================================================
 // 3. ADIM GIRIS TESPITI VE KOMUT BAYRAKLARINI SIFIRLAMA
@@ -609,6 +634,10 @@ CASE _iState OF
             _iCmdSelect := 4;
         ELSIF i_bStop THEN
             _iCmdSelect := 5;
+        ELSIF _bJogLockout THEN
+            IF i_bJogPos OR i_bJogNeg THEN
+                _iCmdSelect := 10;
+            END_IF;
         ELSIF _bReqJog THEN
             _iCmdSelect := 6;
         ELSIF _fbRtrigMoveAbs.Q THEN
@@ -689,6 +718,9 @@ CASE _iState OF
                     o_bDone      := FALSE;
                     _iState      := 60;
                 END_IF;
+
+            10: // Reset/Hata sonrasi Jog biti hala TRUE: birakilana kadar hareketi engelle
+                o_udiErrorID := 105;
         END_CASE;
 
     // ------------------------------------------------------------------------
@@ -921,6 +953,16 @@ CASE _iState OF
 
 END_CASE;
 
+// Bu cevrimde STOPPING (70), RESETTING (80) veya ERROR (90) adimina gecildiyse hareket bitlerini ayni cevrimde sifirla
+IF (_iState = 70) OR (_iState = 80) OR (_iState = 90) THEN
+    i_bJogPos    := FALSE;
+    i_bJogNeg    := FALSE;
+    i_bMoveAbs   := FALSE;
+    i_bMoveRel   := FALSE;
+    i_bSetPos    := FALSE;
+    _bJogLockout := TRUE;
+END_IF;
+
 // ============================================================================
 // 5. ZAMANLAYICI VE SOFTMOTION FB CAGRILARI (HER CEVRIM TEK NOKTADAN)
 // ============================================================================
@@ -991,7 +1033,7 @@ _fbSetPos(
 o_iState        := _iState;
 o_bPowered      := _bPowered;
 o_bInSync       := (_iState = 25) AND _bInSync;
-o_bReady        := (_iState = 20) AND _bPowered AND _bStandstill AND (NOT _bAxisFault);
+o_bReady        := (_iState = 20) AND _bPowered AND _bStandstill AND (NOT _bAxisFault) AND (NOT _bJogLockout);
 o_bError        := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0);
 o_bBusy         := (_iState = 10) OR (_iState = 30) OR (_iState = 40)
                 OR (_iState = 50) OR (_iState = 60) OR (_iState = 70)
@@ -1007,6 +1049,7 @@ CASE o_udiErrorID OF
     102: out_ErrorString := '102: Eksen durgun (Standstill) degil - komut reddedildi';
     103: out_ErrorString := '103: Gecersiz hiz veya ivme parametresi (&lt;= 0)';
     104: out_ErrorString := '104: Eksen senkron (Gantry) modunda - bagimsiz hareket engellendi';
+    105: out_ErrorString := '105: Reset/Hata sonrasi Jog kilitli - Jog bitini FALSE yapin';
     201: out_ErrorString := '201: Eksen / surucu hatasi (bError / errorstop)';
     202: out_ErrorString := '202: Calisma aninda eksen enerjisi (Power) dustu';
     301: out_ErrorString := '301: MC_Power fonksiyon blogu hatasi';
@@ -1027,7 +1070,7 @@ END_CASE;</xhtml>
               <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK AxisControlFB
 VAR_INPUT
     i_bPower         : BOOL;          // Servo Enerji (TRUE = Power ON, FALSE = Power OFF)
-    i_bReset         : BOOL;          // Hata Reset (Yukselen kenar)
+    i_bReset         : BOOL;          // Hata Reset (Yukselen kenar; aktifken Jog/hareket bitlerini sifirlar)
     i_bStop          : BOOL;          // Normal Durus (Aktif oldugu surece durdurur)
     i_bQuickStop     : BOOL;          // Acil Durus (QuickStop ivmesiyle durdurur)
     i_bJogPos        : BOOL;          // Ileri Jog (Basili tutuldugu surece)
@@ -1077,6 +1120,7 @@ VAR
     _bPowered         : BOOL;
     _bStandstill      : BOOL;
     _bInSync          : BOOL;
+    _bJogLockout      : BOOL  := FALSE; // Reset/Hata/Durus sonrasi Jog bitleri birakilana kadar kilit
     _bReqJog          : BOOL;
     _bAnyMoveReq      : BOOL;
     _bDynamicsOk      : BOOL;

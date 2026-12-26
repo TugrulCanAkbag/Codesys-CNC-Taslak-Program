@@ -23,7 +23,8 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 - **Amaç:** 5 eksenin her biri (`X`, `Y`, `Z`, `Slave`, `VirtualMaster`) için sade, düz `CASE` durum makinesiyle (`o_iState: 0..90`, ek `ENUM` yok) tek eksen yönetimi.
 - **Desteklenen Fonksiyonlar:** `MC_Power`, `MC_Reset`, `MC_Stop` (normal & QuickStop), `MC_Jog`, `MC_MoveAbsolute`, `MC_MoveRelative`, `MC_SetPosition`.
 - **Gantry Uyumu:** Eksen harici olarak `synchronized_motion` durumuna geçtiğinde otomatik `25 (IN_SYNC)` adımına geçer ve kazara verilen bağımsız hareket komutlarını `104` kodu + `out_ErrorString` ile engelleyerek Gantry kuplajını korur.
-- **Hata Takibi:** Tüm 15 hata/uyarı durumu `CASE o_udiErrorID OF` üzerinden `out_ErrorString` metnine ve `o_dwAxisErrorID` çıkışına aktarılır.
+- **Reset / Hata Jog Koruması:** `i_bReset` (`NcReset`) aktifken veya blok `ERROR (90)` / `RESETTING (80)` / `STOPPING (70)` adımlarındayken tüm Jog ve hareket bitleri (`i_bJogPos`, `i_bJogNeg`, `i_bMoveAbs`, `i_bMoveRel`, `i_bSetPos`) otomatik olarak `FALSE` yapılır. Harici bir değişken `TRUE` kalmışsa `_bJogLockout` kilidi devreye girer, bit bırakılana kadar yeniden hareket engellenir (`105` uyarısı).
+- **Hata Takibi:** Tüm 16 hata/uyarı durumu `CASE o_udiErrorID OF` üzerinden `out_ErrorString` metnine ve `o_dwAxisErrorID` çıkışına aktarılır.
 
 ### 3. `Gantry_Trace.export` (`plcopen/Gantry_Trace.export`)
 - DIADesigner-AX 2.2 (`EtherCAT_Task`) için doğrudan `PLC_PRG` içindeki `fbGantry`, `fbAxisVirtual`, `fbAxisX` ve `fbAxisSlave` çıkışlarını 4 ayrı diyagramda (`Pozisyonlar`, `Hizlar`, `Sapma_Skew`, `Durum_ve_Hatalar`) kaydeden hazır Trace objesi.
