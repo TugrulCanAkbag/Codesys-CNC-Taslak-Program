@@ -65,6 +65,11 @@
                 <BOOL />
               </type>
             </variable>
+            <variable name="i_bAllHomed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
             <variable name="i_bAxisMoving">
               <type>
                 <BOOL />
@@ -240,6 +245,7 @@
 //   105 : Home islemi aktifken mod degistirilemez
 //   106 : Harici kilit aktif - mod degistirilemez
 //   107 : Auto/MDI calisirken MPG Sim degistirilemez
+//   108 : Home alinmadan Auto/MDI moduna gecilemez
 // ============================================================================
 
 // ============================================================================
@@ -261,8 +267,14 @@ IF i_bSelHome   THEN _iSelCount := _iSelCount + 1; _iReqMode := 5; END_IF;
 IF i_bSelMDI    THEN _iSelCount := _iSelCount + 1; _iReqMode := 6; END_IF;
 
 // ============================================================================
-// 2. ANA MOD GECIS KONTROLU (CASE)
+// 2. HOME KAYBI KORUMASI VE ANA MOD GECIS KONTROLU (CASE)
 // ============================================================================
+// Auto (1) veya MDI (6) modundayken i_bAllHomed FALSE'a duserse otomatik JOG (2) moduna gec
+IF (NOT i_bAllHomed) AND ((_iActiveMode = 1) OR (_iActiveMode = 6)) THEN
+    _iActiveMode := 2;
+    o_udiErrorID := 108;
+END_IF;
+
 // Mod degisimini engelleyen oncelikli sebebi belirle
 _iBlockCode := 0;
 IF _iSelCount &gt; 1 THEN
@@ -278,6 +290,8 @@ ELSIF (_iSelCount = 1) AND (_iReqMode &lt;&gt; _iActiveMode) THEN
         _iBlockCode := 102;
     ELSIF i_bExtBlock THEN
         _iBlockCode := 106;
+    ELSIF (NOT i_bAllHomed) AND ((_iReqMode = 1) OR (_iReqMode = 6)) THEN
+        _iBlockCode := 108;
     END_IF;
 END_IF;
 
@@ -287,6 +301,8 @@ CASE _iBlockCode OF
             _iActiveMode := _iReqMode;
             o_udiErrorID := 0;
         ELSIF (o_udiErrorID = 101) AND (_iSelCount &lt;= 1) THEN
+            o_udiErrorID := 0;
+        ELSIF (o_udiErrorID = 108) AND i_bAllHomed THEN
             o_udiErrorID := 0;
         END_IF;
 
@@ -307,6 +323,9 @@ CASE _iBlockCode OF
 
     106: // Harici kilit aktif
         o_udiErrorID := 106;
+
+    108: // Home alinmadan Auto/MDI engellendi
+        o_udiErrorID := 108;
 END_CASE;
 
 // ============================================================================
@@ -369,6 +388,7 @@ CASE o_udiErrorID OF
     105: out_ErrorString := '105: Home islemi aktifken mod degistirilemez';
     106: out_ErrorString := '106: Harici kilit aktif - mod degistirilemez';
     107: out_ErrorString := '107: Auto/MDI calisirken MPG Sim degistirilemez';
+    108: out_ErrorString := '108: Home alinmadan Auto/MDI moduna gecilemez';
 ELSE
     out_ErrorString := 'Bilinmeyen mod hatasi';
 END_CASE;</xhtml>
@@ -380,18 +400,19 @@ END_CASE;</xhtml>
               <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK ModeControlFB
 VAR_INPUT
     // --- Ana Calisma Modu Secim Girisleri (1=Auto, 2=Jog, 3=IncJog, 4=MPG, 5=Home, 6=MDI) ---
-    i_bSelAuto         : BOOL; // Auto modu secimi
+    i_bSelAuto         : BOOL; // Auto modu secimi (i_bAllHomed = TRUE gerektirir)
     i_bSelJog          : BOOL; // Jog modu secimi
     i_bSelIncJog       : BOOL; // IncJog (Adimli Jog) modu secimi
     i_bSelMPG          : BOOL; // MPG (El Carki) modu secimi
     i_bSelHome         : BOOL; // Home (Referans) modu secimi
-    i_bSelMDI          : BOOL; // MDI (Manuel Veri Girisi) modu secimi
+    i_bSelMDI          : BOOL; // MDI (Manuel Veri Girisi) modu secimi (i_bAllHomed = TRUE gerektirir)
 
     // --- Yardimci Calisma Modlari ---
     i_bAuxMpgSim       : BOOL; // Yardimci mod: MPG Sim (Auto/MDI icinde el carki simulasyonu)
     i_bAuxSingleBlock  : BOOL; // Yardimci mod: SingleBlock (Auto/MDI icinde tek satir calisma)
 
     // --- Mod Degisim Engelleme (Interlock) Girisleri ---
+    i_bAllHomed        : BOOL; // Tum eksenler Home alindi (FALSE iken sadece Jog/IncJog/MPG/Home; Auto/MDI -> JOG)
     i_bAxisMoving      : BOOL; // Herhangi bir eksen hareketli / mesgul
     i_bAutoRunning     : BOOL; // Auto program calismasi aktif
     i_bMdiRunning      : BOOL; // MDI blok calismasi aktif
