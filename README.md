@@ -5,11 +5,12 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 ## Proje Yapısı
 
 - `docs/Gantry_Gereksinimler.txt`: Gantry sistemi için kullanıcı gereksinimleri ve mimari kararlar.
-- `plcopen/FB_Gantry_PLCopenXML.xml`: CODESYS V3.5'e doğrudan import edilebilen PLCopenXML paketi (`E_GantryState`, `ST_GantryConfig`, `FB_Gantry`).
+- `plcopen/FB_Gantry_PLCopenXML.xml`: Gantry kuplaj ve güvenlik paketi (`E_GantryState`, `ST_GantryConfig`, `FB_Gantry`).
+- `plcopen/AxisControlFB_PLCopenXML.xml`: Tek eksen kontrol paketi (`ST_AxisConfig`, `AxisControlFB`).
 
 ## Mevcut Modüller
 
-### `FB_Gantry` (`plcopen/FB_Gantry_PLCopenXML.xml`)
+### 1. `FB_Gantry` (`plcopen/FB_Gantry_PLCopenXML.xml`)
 - **Topoloji:** Sanal Master (`io_VirtualMaster`) üzerinden `io_Master` (`X` veya `Y`) ve `io_Slave` eksenlerinin `1:1` `MC_GearIn` kuplajı.
 - **Durum Makinesi:** `E_GantryState` (`CASE` tabanlı, minimum `ENUM` kullanımı), First-Out hata kilitleme (`o_udiErrorID`) ve okunabilir metin çıkışı (`out_ErrorString`).
 - **Home Davranışı:**
@@ -17,6 +18,8 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
   - `i_bHomed = FALSE`: Fiziksel hareket olmadan `VirtualMaster` ve `Slave` yazılımsal pozisyon eşitleme (`MC_SetPosition`).
 - **Güvenlik ve `NcReset`:** Sürekli Skew izleme, arıza anında akıllı senkron / bağımsız QuickStop (`GANTRY_FAULT_STOP`), tek tetikle otomatik retry'lı `MC_Reset` ve `i_bEnable` aktifse otomatik yeniden kuplaj.
 
-### Uygulanan SoftMotion Düzeltmeleri
-- `SMC_AXIS_STATE.disabled` → `SMC_AXIS_STATE.power_off` (`SM3_Basic` enum uyumluluğu).
-- Senkron duruşta 1 çevrim gecikmeyi önlemek için `_fbStopVirtual` çağrısı `_fbGearInMaster`/`_fbGearInSlave` öncesine alındı.
+### 2. `AxisControlFB` (`plcopen/AxisControlFB_PLCopenXML.xml`)
+- **Amaç:** 5 eksenin her biri (`X`, `Y`, `Z`, `Slave`, `VirtualMaster`) için sade, düz `CASE` durum makinesiyle (`o_iState: 0..90`, ek `ENUM` yok) tek eksen yönetimi.
+- **Desteklenen Fonksiyonlar:** `MC_Power`, `MC_Reset`, `MC_Stop` (normal & QuickStop), `MC_Jog`, `MC_MoveAbsolute`, `MC_MoveRelative`, `MC_SetPosition`.
+- **Gantry Uyumu:** Eksen harici olarak `synchronized_motion` durumuna geçtiğinde otomatik `25 (IN_SYNC)` adımına geçer ve kazara verilen bağımsız hareket komutlarını `104` kodu + `out_ErrorString` ile engelleyerek Gantry kuplajını korur.
+- **Hata Takibi:** Tüm 15 hata/uyarı durumu `CASE o_udiErrorID OF` üzerinden `out_ErrorString` metnine ve `o_dwAxisErrorID` çıkışına aktarılır.
