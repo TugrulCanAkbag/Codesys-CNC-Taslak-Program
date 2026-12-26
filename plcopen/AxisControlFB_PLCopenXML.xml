@@ -688,6 +688,8 @@ CASE _iState OF
             _iCmdSelect := 4;
         ELSIF i_bStop THEN
             _iCmdSelect := 5;
+        ELSIF (i_bJogPos OR i_bJogNeg) AND (i_iMode &lt;&gt; 2) AND (i_iMode &lt;&gt; 3) THEN
+            _iCmdSelect := 6;
         ELSIF _bJogLockout THEN
             IF i_bJogPos OR i_bJogNeg THEN
                 _iCmdSelect := 10;
@@ -758,8 +760,11 @@ CASE _iState OF
                         END_IF;
 
                 ELSE
-                    // Jog/IncJog disindaki modlarda Jog bitleri engellenir
+                    // Jog/IncJog disindaki modlarda Jog bitleri engellenir, sifirlanir ve kilitlenir
                     o_udiErrorID := 106;
+                    i_bJogPos    := FALSE;
+                    i_bJogNeg    := FALSE;
+                    _bJogLockout := TRUE;
                 END_CASE;
 
             7: // MoveAbs baslat
