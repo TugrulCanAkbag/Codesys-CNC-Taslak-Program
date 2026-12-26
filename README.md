@@ -7,6 +7,7 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 - `docs/Gantry_Gereksinimler.txt`: Gantry sistemi için kullanıcı gereksinimleri ve mimari kararlar.
 - `plcopen/FB_Gantry_PLCopenXML.xml`: Gantry kuplaj ve güvenlik paketi (`E_GantryState`, `ST_GantryConfig`, `FB_Gantry`).
 - `plcopen/AxisControlFB_PLCopenXML.xml`: Tek eksen kontrol paketi (`ST_AxisConfig`, `AxisControlFB`).
+- `plcopen/FB_GantryTraceTest_PLCopenXML.xml`: 5 senaryoyu tek tetikle (~11 sn) çalıştıran otomatik CODESYS Trace test bloğu (`FB_GantryTraceTest`).
 
 ## Mevcut Modüller
 
@@ -23,3 +24,11 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 - **Desteklenen Fonksiyonlar:** `MC_Power`, `MC_Reset`, `MC_Stop` (normal & QuickStop), `MC_Jog`, `MC_MoveAbsolute`, `MC_MoveRelative`, `MC_SetPosition`.
 - **Gantry Uyumu:** Eksen harici olarak `synchronized_motion` durumuna geçtiğinde otomatik `25 (IN_SYNC)` adımına geçer ve kazara verilen bağımsız hareket komutlarını `104` kodu + `out_ErrorString` ile engelleyerek Gantry kuplajını korur.
 - **Hata Takibi:** Tüm 15 hata/uyarı durumu `CASE o_udiErrorID OF` üzerinden `out_ErrorString` metnine ve `o_dwAxisErrorID` çıkışına aktarılır.
+
+### 3. `FB_GantryTraceTest` (`plcopen/FB_GantryTraceTest_PLCopenXML.xml`)
+- Tek bir `i_bStart` tetiğiyle sırasıyla şu 5 senaryoyu çalıştırır ve tüm Trace sinyallerini düz çıkışlarda sunar:
+  1. `i_bHomed = FALSE` yazılımsal eşitleme + 1:1 senkron hareket
+  2. `i_bHomed = TRUE` fiziksel `GANTRY_ALIGN_SLAVE` toplama + 1:1 senkron hareket
+  3. `205` Skew hatası + Akıllı Senkron QuickStop + tek `NcReset` ile otomatik kurulum
+  4. `204` Tek eksen enerji kaybı + Bağımsız QuickStop + tek `NcReset` ile otomatik toplama ve kurulum
+  5. `IN_SYNC (25)` koruma testi (`104`) + güvenli `GantryOFF`
