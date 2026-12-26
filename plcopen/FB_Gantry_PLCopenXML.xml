@@ -1,0 +1,1442 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-26T14:20:00" />
+  <contentHeader name="CodesysGantry" modificationDateTime="2026-12-26T14:20:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation xmlns="" />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name="E_GantryState">
+        <baseType>
+          <enum>
+            <values>
+              <value name="GANTRY_IDLE" value="0" />
+              <value name="GANTRY_CHECK_READY" value="10" />
+              <value name="GANTRY_ALIGN_SLAVE" value="15" />
+              <value name="GANTRY_SYNC_POS" value="20" />
+              <value name="GANTRY_ENGAGING" value="30" />
+              <value name="GANTRY_ACTIVE" value="40" />
+              <value name="GANTRY_DISENGAGING" value="50" />
+              <value name="GANTRY_RESET_STOP" value="80" />
+              <value name="GANTRY_RESET_AXES" value="85" />
+              <value name="GANTRY_FAULT_STOP" value="90" />
+              <value name="GANTRY_FAULT" value="100" />
+            </values>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes xmlns="">
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_GantryState :
+(
+    GANTRY_IDLE         := 0,    // Pasif, kuplaj yok
+    GANTRY_CHECK_READY  := 10,   // Eksenlerin enerjili, hatasiz ve Standstill olmasi bekleniyor
+    GANTRY_ALIGN_SLAVE  := 15,   // Home alinmissa: Slave fiziksel olarak Master pozisyonuna cekiliyor
+    GANTRY_SYNC_POS     := 20,   // VirtualMaster (Home yoksa Slave de) Master pozisyonuna esitleniyor
+    GANTRY_ENGAGING     := 30,   // Master ve Slave 1:1 oranla VirtualMaster'a baglaniyor
+    GANTRY_ACTIVE       := 40,   // Gantry senkron ve aktif (surekli guvenlik ve skew izlemesi)
+    GANTRY_DISENGAGING  := 50,   // GantryOFF: Guvenli durus ve kuplaj cozme
+    GANTRY_RESET_STOP   := 80,   // NcReset 1: Hareketli eksenleri durdurma ve kuplaj cozme
+    GANTRY_RESET_AXES   := 85,   // NcReset 2: Eksen alarmlarini otomatik tekrar denemeli temizleme
+    GANTRY_FAULT_STOP   := 90,   // Hata ani akilli senkron / bagimsiz QuickStop acil durusu
+    GANTRY_FAULT        := 100   // Hata kilitli, tek NcReset tetigi bekleniyor
+);
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">a1b2c3d4-1101-4e10-8a01-100000000001</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_GantryConfig">
+        <baseType>
+          <struct>
+            <variable name="bEnableSkewCheck">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="lrMaxSkew">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrPositionOffset">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrAlignTolerance">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.01" />
+              </initialValue>
+            </variable>
+            <variable name="lrMaxAlignDistance">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrAlignVel">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="10.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrAlignAcc">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="100.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrAlignDec">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="100.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrAlignJerk">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1000.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrQuickStopDec">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="5000.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrQuickStopJerk">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="50000.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrNormalStopDec">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="2000.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrNormalStopJerk">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="20000.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrGearAcc">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1000.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrGearDec">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1000.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrGearJerk">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="10000.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrZeroVelTolerance">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.1" />
+              </initialValue>
+            </variable>
+            <variable name="uiMaxResetRetries">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="3" />
+              </initialValue>
+            </variable>
+            <variable name="tResetRetryDelay">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="T#250MS" />
+              </initialValue>
+            </variable>
+            <variable name="tTimeout">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="T#5S" />
+              </initialValue>
+            </variable>
+            <variable name="tAlignTimeout">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="T#0S" />
+              </initialValue>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_GantryConfig :
+STRUCT
+    // --- Sapma (Skew) ve Pozisyon Parametreleri ---
+    bEnableSkewCheck   : BOOL  := TRUE;    // Aktif calismada Master-Slave pozisyon sapma izlemesi
+    lrMaxSkew          : LREAL := 1.0;     // Izin verilen maksimum sapma (kullanici birimi, orn. mm)
+    lrPositionOffset   : LREAL := 0.0;     // Beklenen mekanik offset (Master - Slave)
+    lrAlignTolerance   : LREAL := 0.01;    // Home sonrasi bu degerin altindaki farkta toplama hareketi yapilmaz
+    lrMaxAlignDistance : LREAL := 0.0;     // 0.0 = limitsiz toplama; &gt;0.0 = asilirsa mekanik koruma hatasi (102)
+
+    // --- Home Sonrasi Slave Toplama (Hizalama) Dinamikleri ---
+    lrAlignVel         : LREAL := 10.0;    // Slave toplama hizi (dusuk ve guvenli tutulmali)
+    lrAlignAcc         : LREAL := 100.0;   // Slave toplama ivmesi
+    lrAlignDec         : LREAL := 100.0;   // Slave toplama yavaslama ivmesi
+    lrAlignJerk        : LREAL := 1000.0;  // Slave toplama jerk degeri
+
+    // --- Acil (QuickStop) ve Normal Durus Dinamikleri ---
+    lrQuickStopDec     : LREAL := 5000.0;  // Hata durusu ivmesi (surucu QuickStop parametresi ile eslesmeli)
+    lrQuickStopJerk    : LREAL := 50000.0; // Hata durusu jerk degeri (0 = trapez profil)
+    lrNormalStopDec    : LREAL := 2000.0;  // GantryOFF ve NcReset durus ivmesi
+    lrNormalStopJerk   : LREAL := 20000.0; // GantryOFF ve NcReset durus jerk degeri
+
+    // --- MC_GearIn Dinamikleri ---
+    lrGearAcc          : LREAL := 1000.0;  // Kuplaj ivmesi
+    lrGearDec          : LREAL := 1000.0;  // Kuplaj yavaslama ivmesi
+    lrGearJerk         : LREAL := 10000.0; // Kuplaj jerk degeri
+
+    // --- Izleme, Reset ve Zaman Asimi Parametreleri ---
+    lrZeroVelTolerance : LREAL := 0.1;     // Arizali eksenin durdu sayilacagi hiz esigi
+    uiMaxResetRetries  : UINT  := 3;       // Tek NcReset basiminda dahili MC_Reset deneme sayisi
+    tResetRetryDelay   : TIME  := T#250MS; // Tekrar MC_Reset denemeleri arasi bekleme
+    tTimeout           : TIME  := T#5S;    // Genel gecis/durus/reset zaman asimi
+    tAlignTimeout      : TIME  := T#0S;    // Toplama hareketi zaman asimi (T#0S = zaman asimi yok)
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">a1b2c3d4-1102-4e10-8a02-100000000002</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
+    <pous>
+      <pou name="FB_Gantry" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bEnable">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bHomed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bNcReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_stConfig">
+              <type>
+                <derived name="ST_GantryConfig" />
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_bActive">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bBusy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_udiErrorID">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="o_eState">
+              <type>
+                <derived name="E_GantryState" />
+              </type>
+            </variable>
+            <variable name="o_lrCurrentSkew">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="o_lrMaxSkewSeen">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+          </outputVars>
+          <inOutVars>
+            <variable name="io_VirtualMaster">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+            <variable name="io_Master">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+            <variable name="io_Slave">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+          </inOutVars>
+          <localVars>
+            <variable name="_eState">
+              <type>
+                <derived name="E_GantryState" />
+              </type>
+              <initialValue>
+                <simpleValue value="E_GantryState.GANTRY_IDLE" />
+              </initialValue>
+            </variable>
+            <variable name="_ePrevState">
+              <type>
+                <derived name="E_GantryState" />
+              </type>
+              <initialValue>
+                <simpleValue value="E_GantryState.GANTRY_FAULT" />
+              </initialValue>
+            </variable>
+            <variable name="_iSubStep">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_bEntry">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bResetPending">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_uiResetTry">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_lrAlignTarget">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="_lrActiveStopDec">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="_lrActiveStopJerk">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="_bVirtualFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bMasterFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bSlaveFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bVirtualPowered">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bMasterPowered">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bSlavePowered">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAllPowered">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAllStandstill">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bMasterInGear">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bSlaveInGear">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCanSyncStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bSkewFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bGearLost">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bVirtualStopped">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bMasterStopped">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bSlaveStopped">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bSafetyGuardActive">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_udiDetectedErr">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="_bRunTimeout">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_tActiveTimeout">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="_bCmdAlignSlave">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdSetPosVirtual">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdSetPosSlave">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdGearIn">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdStopVirtual">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdStopMaster">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdStopSlave">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdResetVirtual">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdResetMaster">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdResetSlave">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bResetRetryTimer">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_fbRtrigNcReset">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbTonTimeout">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="_fbTonResetRetry">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="_fbAlignSlave">
+              <type>
+                <derived name="MC_MoveAbsolute" />
+              </type>
+            </variable>
+            <variable name="_fbSetPosVirtual">
+              <type>
+                <derived name="MC_SetPosition" />
+              </type>
+            </variable>
+            <variable name="_fbSetPosSlave">
+              <type>
+                <derived name="MC_SetPosition" />
+              </type>
+            </variable>
+            <variable name="_fbGearInMaster">
+              <type>
+                <derived name="MC_GearIn" />
+              </type>
+            </variable>
+            <variable name="_fbGearInSlave">
+              <type>
+                <derived name="MC_GearIn" />
+              </type>
+            </variable>
+            <variable name="_fbStopVirtual">
+              <type>
+                <derived name="MC_Stop" />
+              </type>
+            </variable>
+            <variable name="_fbStopMaster">
+              <type>
+                <derived name="MC_Stop" />
+              </type>
+            </variable>
+            <variable name="_fbStopSlave">
+              <type>
+                <derived name="MC_Stop" />
+              </type>
+            </variable>
+            <variable name="_fbResetVirtual">
+              <type>
+                <derived name="MC_Reset" />
+              </type>
+            </variable>
+            <variable name="_fbResetMaster">
+              <type>
+                <derived name="MC_Reset" />
+              </type>
+            </variable>
+            <variable name="_fbResetSlave">
+              <type>
+                <derived name="MC_Reset" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// HATA KODLARI (o_udiErrorID)
+//   0   : Hata yok
+//   100 : On kontrol - Eksen(ler) enerjili (Power On) degil
+//   101 : On kontrol - Eksen(ler) durgun (Standstill) degil
+//   102 : On kontrol - Toplama mesafesi lrMaxAlignDistance limitini asiyor
+//   201 : VirtualMaster eksen hatasi (bError / errorstop)
+//   202 : Master eksen hatasi (bError / errorstop)
+//   203 : Slave eksen hatasi (bError / errorstop)
+//   204 : Calisma aninda eksen enerjisi (Power) dustu
+//   205 : Master-Slave pozisyon sapma (Skew) limiti asildi
+//   206 : Kuplaj (InGear) koptu veya disaridan CommandAborted geldi
+//   301 : MC_SetPosition (pozisyon esitleme) hatasi
+//   302 : MC_GearIn (kuplaj) hatasi
+//   304 : MC_Reset basarisiz / eksen alarmi temizlenemedi
+//   305 : Islem zaman asimi (tTimeout / tAlignTimeout)
+//   306 : Slave toplama (Align) hatasi veya toplama sirasinda Master hareketi
+// ============================================================================
+
+// ============================================================================
+// 1. ANLIK DURUM VE GUVENLIK SINYALLERININ HESAPLANMASI
+// ============================================================================
+_fbRtrigNcReset(CLK := i_bNcReset);
+
+// Eksen ariza durumlari
+_bVirtualFault := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
+_bMasterFault  := io_Master.bError        OR (io_Master.nAxisState        = SMC_AXIS_STATE.errorstop);
+_bSlaveFault   := io_Slave.bError         OR (io_Slave.nAxisState         = SMC_AXIS_STATE.errorstop);
+
+// Eksen enerji durumlari
+_bVirtualPowered := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+_bMasterPowered  := io_Master.bRegulatorRealState AND io_Master.bDriveStartRealState AND (io_Master.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+_bSlavePowered   := io_Slave.bRegulatorRealState  AND io_Slave.bDriveStartRealState  AND (io_Slave.nAxisState  &lt;&gt; SMC_AXIS_STATE.power_off);
+_bAllPowered     := _bVirtualPowered AND _bMasterPowered AND _bSlavePowered;
+
+// Uc eksenin de durgun (Standstill) olma durumu
+_bAllStandstill  := (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill)
+                AND (io_Master.nAxisState        = SMC_AXIS_STATE.standstill)
+                AND (io_Slave.nAxisState         = SMC_AXIS_STATE.standstill);
+
+// Kuplaj ve senkron durus yeterliligi
+_bMasterInGear := _fbGearInMaster.InGear AND (io_Master.nAxisState = SMC_AXIS_STATE.synchronized_motion);
+_bSlaveInGear  := _fbGearInSlave.InGear  AND (io_Slave.nAxisState  = SMC_AXIS_STATE.synchronized_motion);
+_bCanSyncStop  := (NOT _bVirtualFault) AND (NOT _bMasterFault) AND (NOT _bSlaveFault)
+              AND _bAllPowered AND _bMasterInGear AND _bSlaveInGear;
+
+// Anlik pozisyon sapmasi (Skew)
+o_lrCurrentSkew := ABS((io_Master.fActPosition - io_Slave.fActPosition) - i_stConfig.lrPositionOffset);
+_bSkewFault     := i_stConfig.bEnableSkewCheck AND (o_lrCurrentSkew &gt; i_stConfig.lrMaxSkew);
+
+// Aktif durumda kuplaj kaybi kontrolu
+_bGearLost := (NOT _bMasterInGear) OR (NOT _bSlaveInGear)
+           OR _fbGearInMaster.CommandAborted OR _fbGearInSlave.CommandAborted
+           OR _fbGearInMaster.Error          OR _fbGearInSlave.Error;
+
+// ============================================================================
+// 2. MERKEZI GUVENLIK GOZETIMI VE NcReset YONLENDIRMESI
+// ============================================================================
+// Acil durus sirasinda NcReset basilirsa talebi sakla, durus bitince otomatik uygula
+IF _fbRtrigNcReset.Q THEN
+    IF _eState = E_GantryState.GANTRY_FAULT_STOP THEN
+        _bResetPending := TRUE;
+    ELSE
+        _bResetPending := FALSE;
+        _eState        := E_GantryState.GANTRY_RESET_STOP;
+    END_IF;
+END_IF;
+
+// Merkezi ariza gozetimi sadece aktif calisma/gecis durumlarinda devrededir
+_bSafetyGuardActive := (_eState = E_GantryState.GANTRY_CHECK_READY)
+                    OR (_eState = E_GantryState.GANTRY_ALIGN_SLAVE)
+                    OR (_eState = E_GantryState.GANTRY_SYNC_POS)
+                    OR (_eState = E_GantryState.GANTRY_ENGAGING)
+                    OR (_eState = E_GantryState.GANTRY_ACTIVE)
+                    OR (_eState = E_GantryState.GANTRY_DISENGAGING);
+
+// Oncelik sirasina gore kok hata tespiti (CHECK_READY'de enerji eksikligi timeout ile degerlendirilir)
+_udiDetectedErr := 0;
+IF _bSafetyGuardActive THEN
+    IF _bMasterFault THEN
+        _udiDetectedErr := 202;
+    ELSIF _bSlaveFault THEN
+        _udiDetectedErr := 203;
+    ELSIF _bVirtualFault THEN
+        _udiDetectedErr := 201;
+    ELSIF (_eState &lt;&gt; E_GantryState.GANTRY_CHECK_READY) AND (NOT _bAllPowered) THEN
+        _udiDetectedErr := 204;
+    ELSIF (_eState = E_GantryState.GANTRY_ACTIVE) AND _bGearLost THEN
+        _udiDetectedErr := 206;
+    ELSIF (_eState = E_GantryState.GANTRY_ACTIVE) AND _bSkewFault THEN
+        _udiDetectedErr := 205;
+    END_IF;
+
+    // Hata tespit edildiyse ilk hatayi kilitle ve ayni cevrimde acil durusa gec
+    IF _udiDetectedErr &lt;&gt; 0 THEN
+        IF o_udiErrorID = 0 THEN
+            o_udiErrorID := _udiDetectedErr;
+        END_IF;
+        _eState := E_GantryState.GANTRY_FAULT_STOP;
+    END_IF;
+END_IF;
+
+// ============================================================================
+// 3. STATE GIRIS TESPITI VE VARSAYILAN KOMUT SIFIRLAMA
+// ============================================================================
+_bEntry := (_eState &lt;&gt; _ePrevState);
+IF _bEntry THEN
+    _iSubStep   := 0;
+    _uiResetTry := 0;
+    _ePrevState := _eState;
+END_IF;
+
+// Her cevrim basinda gecici komut bayraklarini temizle (aktif state gerekeni TRUE yapar)
+_bCmdAlignSlave    := FALSE;
+_bCmdSetPosVirtual := FALSE;
+_bCmdSetPosSlave   := FALSE;
+_bCmdGearIn        := FALSE;
+_bCmdStopVirtual   := FALSE;
+_bCmdStopMaster    := FALSE;
+_bCmdStopSlave     := FALSE;
+_bCmdResetVirtual  := FALSE;
+_bCmdResetMaster   := FALSE;
+_bCmdResetSlave    := FALSE;
+_bResetRetryTimer  := FALSE;
+_bRunTimeout       := FALSE;
+_tActiveTimeout    := i_stConfig.tTimeout;
+
+// ============================================================================
+// 4. ANA DURUM MAKINESI (CASE)
+// ============================================================================
+CASE _eState OF
+
+    // ------------------------------------------------------------------------
+    // 0: PASIF DURUM (KUPLAJ YOK)
+    // ------------------------------------------------------------------------
+    E_GantryState.GANTRY_IDLE:
+        IF i_bEnable THEN
+            o_udiErrorID := 0;
+            _eState      := E_GantryState.GANTRY_CHECK_READY;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 10: ON KONTROL (POWER ON + STANDSTILL BEKLEME)
+    // ------------------------------------------------------------------------
+    E_GantryState.GANTRY_CHECK_READY:
+        _bRunTimeout := TRUE;
+
+        IF NOT i_bEnable THEN
+            _eState := E_GantryState.GANTRY_IDLE;
+
+        ELSIF _bAllPowered AND _bAllStandstill THEN
+            // Home alinmissa ve fark tolerans disindaysa fiziksel toplama adimina gec
+            IF i_bHomed AND (o_lrCurrentSkew &gt; i_stConfig.lrAlignTolerance) THEN
+                // Opsiyonel maksimum toplama mesafesi limiti tanimlandiysa kontrol et
+                IF (i_stConfig.lrMaxAlignDistance &gt; 0.0) AND (o_lrCurrentSkew &gt; i_stConfig.lrMaxAlignDistance) THEN
+                    o_udiErrorID := 102;
+                    _eState      := E_GantryState.GANTRY_FAULT;
+                ELSE
+                    _eState := E_GantryState.GANTRY_ALIGN_SLAVE;
+                END_IF;
+            ELSE
+                // Home alinmadiysa veya zaten tolerans icindeyse pozisyon esitlemeye gec
+                _eState := E_GantryState.GANTRY_SYNC_POS;
+            END_IF;
+
+        ELSIF _fbTonTimeout.Q THEN
+            IF NOT _bAllPowered THEN
+                o_udiErrorID := 100; // Eksenler enerjili degil
+            ELSE
+                o_udiErrorID := 101; // Eksenler durgun (Standstill) degil
+            END_IF;
+            _eState := E_GantryState.GANTRY_FAULT;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 15: SLAVE TOPLAMA (SADECE i_bHomed = TRUE IKEN)
+    // ------------------------------------------------------------------------
+    E_GantryState.GANTRY_ALIGN_SLAVE:
+        _bRunTimeout    := (i_stConfig.tAlignTimeout &gt; T#0S);
+        _tActiveTimeout := i_stConfig.tAlignTimeout;
+
+        // Ilk giriste hedef pozisyonu kilitle (Slave -&gt; Master - Offset)
+        IF _bEntry THEN
+            _lrAlignTarget := io_Master.fActPosition - i_stConfig.lrPositionOffset;
+        END_IF;
+
+        _bCmdAlignSlave := TRUE;
+
+        // Toplama sirasinda GantryOFF istenirse guvenli durusla cik
+        IF NOT i_bEnable THEN
+            _bCmdAlignSlave := FALSE;
+            _eState         := E_GantryState.GANTRY_DISENGAGING;
+
+        // Toplama sirasinda Master veya VirtualMaster hareket ederse veya FB hata verirse acil dur
+        ELSIF (io_Master.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill)
+           OR (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill)
+           OR ((NOT _bEntry) AND (_fbAlignSlave.Error OR _fbAlignSlave.CommandAborted)) THEN
+            _bCmdAlignSlave := FALSE;
+            o_udiErrorID    := 306;
+            _eState         := E_GantryState.GANTRY_FAULT_STOP;
+
+        ELSIF _fbTonTimeout.Q THEN
+            _bCmdAlignSlave := FALSE;
+            o_udiErrorID    := 305;
+            _eState         := E_GantryState.GANTRY_FAULT_STOP;
+
+        // Slave hedef pozisyona ulasti ve durdu
+        ELSIF (NOT _bEntry) AND _fbAlignSlave.Done AND (io_Slave.nAxisState = SMC_AXIS_STATE.standstill) THEN
+            _bCmdAlignSlave := FALSE;
+            _eState         := E_GantryState.GANTRY_SYNC_POS;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 20: POZISYON ESITLEME (MC_SetPosition)
+    // ------------------------------------------------------------------------
+    E_GantryState.GANTRY_SYNC_POS:
+        _bRunTimeout       := TRUE;
+        _bCmdSetPosVirtual := TRUE;
+        _bCmdSetPosSlave   := NOT i_bHomed; // Home yoksa hareket etmeden Slave'i Master'a esitle
+
+        IF NOT i_bEnable THEN
+            _bCmdSetPosVirtual := FALSE;
+            _bCmdSetPosSlave   := FALSE;
+            _eState            := E_GantryState.GANTRY_IDLE;
+
+        ELSIF (NOT _bEntry) AND (_fbSetPosVirtual.Error OR (_bCmdSetPosSlave AND _fbSetPosSlave.Error)) THEN
+            o_udiErrorID := 301;
+            _eState      := E_GantryState.GANTRY_FAULT_STOP;
+
+        ELSIF _fbTonTimeout.Q THEN
+            o_udiErrorID := 305;
+            _eState      := E_GantryState.GANTRY_FAULT_STOP;
+
+        ELSIF (NOT _bEntry) AND _fbSetPosVirtual.Done AND (i_bHomed OR _fbSetPosSlave.Done) THEN
+            _bCmdSetPosVirtual := FALSE;
+            _bCmdSetPosSlave   := FALSE;
+            _eState            := E_GantryState.GANTRY_ENGAGING;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 30: KUPLAJ KURMA (MC_GearIn 1:1)
+    // ------------------------------------------------------------------------
+    E_GantryState.GANTRY_ENGAGING:
+        _bRunTimeout := TRUE;
+        _bCmdGearIn  := TRUE;
+
+        IF NOT i_bEnable THEN
+            _bCmdGearIn := FALSE;
+            _eState     := E_GantryState.GANTRY_DISENGAGING;
+
+        ELSIF (NOT _bEntry) AND (_fbGearInMaster.Error OR _fbGearInSlave.Error
+                              OR _fbGearInMaster.CommandAborted OR _fbGearInSlave.CommandAborted) THEN
+            _bCmdGearIn  := FALSE;
+            o_udiErrorID := 302;
+            _eState      := E_GantryState.GANTRY_FAULT_STOP;
+
+        ELSIF _fbTonTimeout.Q THEN
+            _bCmdGearIn  := FALSE;
+            o_udiErrorID := 305;
+            _eState      := E_GantryState.GANTRY_FAULT_STOP;
+
+        ELSIF (NOT _bEntry) AND _bMasterInGear AND _bSlaveInGear THEN
+            _eState := E_GantryState.GANTRY_ACTIVE;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 40: GANTRY AKTIF (SENKRON CALISMA VE SUREKLI IZLEME)
+    // ------------------------------------------------------------------------
+    E_GantryState.GANTRY_ACTIVE:
+        _bCmdGearIn := TRUE; // InGear ve CommandAborted izlemesi icin TRUE tutulur
+
+        // Aktif calisma boyunca gorulen pik sapmayi teshis amacli kaydet
+        IF _bEntry THEN
+            o_lrMaxSkewSeen := o_lrCurrentSkew;
+        ELSIF o_lrCurrentSkew &gt; o_lrMaxSkewSeen THEN
+            o_lrMaxSkewSeen := o_lrCurrentSkew;
+        END_IF;
+
+        // GantryOFF talebi gelirse guvenli durus ve kuplaj cozme adimina gec
+        IF NOT i_bEnable THEN
+            _eState := E_GantryState.GANTRY_DISENGAGING;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 50: GUVENLI DEVREDEN CIKARMA (GantryOFF)
+    // ------------------------------------------------------------------------
+    E_GantryState.GANTRY_DISENGAGING:
+        _bRunTimeout      := TRUE;
+        _lrActiveStopDec  := i_stConfig.lrNormalStopDec;
+        _lrActiveStopJerk := i_stConfig.lrNormalStopJerk;
+
+        CASE _iSubStep OF
+            0: // Hareket varsa once durdur (kuple ise VirtualMaster ile senkron)
+                IF _bCanSyncStop THEN
+                    _bCmdGearIn := TRUE;
+                    IF io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill THEN
+                        _bCmdStopVirtual := TRUE;
+                    END_IF;
+
+                    IF (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill)
+                    OR ((NOT _bEntry) AND _fbStopVirtual.Done AND (ABS(io_Master.fActVelocity) &lt;= i_stConfig.lrZeroVelTolerance) AND (ABS(io_Slave.fActVelocity) &lt;= i_stConfig.lrZeroVelTolerance)) THEN
+                        _bCmdStopVirtual := FALSE;
+                        _iSubStep        := 10;
+                    END_IF;
+                ELSE
+                    // Kuple degilse (orn. Align veya Engage yarida kesildiyse) hareketli eksenleri durdur
+                    _bCmdStopVirtual := (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill);
+                    _bCmdStopMaster  := (io_Master.nAxisState        &lt;&gt; SMC_AXIS_STATE.standstill);
+                    _bCmdStopSlave   := (io_Slave.nAxisState         &lt;&gt; SMC_AXIS_STATE.standstill);
+
+                    IF ((NOT _bCmdStopVirtual) OR _fbStopVirtual.Done)
+                   AND ((NOT _bCmdStopMaster)  OR _fbStopMaster.Done)
+                   AND ((NOT _bCmdStopSlave)   OR _fbStopSlave.Done) THEN
+                        _iSubStep := 20;
+                    END_IF;
+                END_IF;
+
+            10: // Durgun haldeyken Master ve Slave'i MC_Stop ile SynchronizedMotion'dan Standstill'e cek
+                _bCmdStopMaster := (io_Master.nAxisState = SMC_AXIS_STATE.synchronized_motion)
+                                OR (io_Master.nAxisState = SMC_AXIS_STATE.continuous_motion)
+                                OR (io_Master.nAxisState = SMC_AXIS_STATE.stopping);
+                _bCmdStopSlave  := (io_Slave.nAxisState  = SMC_AXIS_STATE.synchronized_motion)
+                                OR (io_Slave.nAxisState  = SMC_AXIS_STATE.continuous_motion)
+                                OR (io_Slave.nAxisState  = SMC_AXIS_STATE.stopping);
+
+                IF ((NOT _bCmdStopMaster) OR _fbStopMaster.Done)
+               AND ((NOT _bCmdStopSlave)  OR _fbStopSlave.Done) THEN
+                    _iSubStep := 20;
+                END_IF;
+
+            20: // Tum MC_Stop komutlari FALSE; eksenler Stopping'den Standstill'e gecince IDLE'a don
+                IF (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.stopping)
+               AND (io_Master.nAxisState        &lt;&gt; SMC_AXIS_STATE.stopping)
+               AND (io_Slave.nAxisState         &lt;&gt; SMC_AXIS_STATE.stopping) THEN
+                    _eState := E_GantryState.GANTRY_IDLE;
+                END_IF;
+        END_CASE;
+
+        IF _fbTonTimeout.Q THEN
+            o_udiErrorID := 305;
+            _eState      := E_GantryState.GANTRY_FAULT_STOP;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 80: NcReset ADIM 1 - HAREKETLI EKSENLERI DURDUR VE KUPLAJI COZ
+    // ------------------------------------------------------------------------
+    E_GantryState.GANTRY_RESET_STOP:
+        _bRunTimeout      := TRUE;
+        _lrActiveStopDec  := i_stConfig.lrNormalStopDec;
+        _lrActiveStopJerk := i_stConfig.lrNormalStopJerk;
+
+        CASE _iSubStep OF
+            0: // Hareket eden eksenleri durdur
+                IF _bCanSyncStop THEN
+                    _bCmdGearIn := TRUE;
+                    IF io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill THEN
+                        _bCmdStopVirtual := TRUE;
+                    END_IF;
+
+                    IF (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill)
+                    OR ((NOT _bEntry) AND _fbStopVirtual.Done AND (ABS(io_Master.fActVelocity) &lt;= i_stConfig.lrZeroVelTolerance) AND (ABS(io_Slave.fActVelocity) &lt;= i_stConfig.lrZeroVelTolerance)) THEN
+                        _bCmdStopVirtual := FALSE;
+                        _iSubStep        := 10;
+                    END_IF;
+                ELSE
+                    // Saglam olup hareketli durumda bulunan tum eksenlere bagimsiz MC_Stop uygula
+                    _bCmdStopVirtual := (NOT _bVirtualFault) AND _bVirtualPowered AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill);
+                    _bCmdStopMaster  := (NOT _bMasterFault)  AND _bMasterPowered  AND (io_Master.nAxisState        &lt;&gt; SMC_AXIS_STATE.standstill);
+                    _bCmdStopSlave   := (NOT _bSlaveFault)   AND _bSlavePowered   AND (io_Slave.nAxisState         &lt;&gt; SMC_AXIS_STATE.standstill);
+
+                    _bVirtualStopped := (NOT _bCmdStopVirtual) OR _fbStopVirtual.Done;
+                    _bMasterStopped  := (NOT _bCmdStopMaster)  OR _fbStopMaster.Done;
+                    _bSlaveStopped   := (NOT _bCmdStopSlave)   OR _fbStopSlave.Done;
+
+                    // Arizali eksenlerin de hizinin sifira indigini teyit et
+                    IF _bVirtualStopped AND _bMasterStopped AND _bSlaveStopped
+                   AND (ABS(io_VirtualMaster.fActVelocity) &lt;= i_stConfig.lrZeroVelTolerance)
+                   AND (ABS(io_Master.fActVelocity)        &lt;= i_stConfig.lrZeroVelTolerance)
+                   AND (ABS(io_Slave.fActVelocity)         &lt;= i_stConfig.lrZeroVelTolerance) THEN
+                        _iSubStep := 20;
+                    END_IF;
+                END_IF;
+
+            10: // Kuplaji coz (SynchronizedMotion / ContinuousMotion -&gt; Standstill)
+                _bCmdStopMaster := (NOT _bMasterFault) AND _bMasterPowered
+                               AND ((io_Master.nAxisState = SMC_AXIS_STATE.synchronized_motion)
+                                 OR (io_Master.nAxisState = SMC_AXIS_STATE.continuous_motion)
+                                 OR (io_Master.nAxisState = SMC_AXIS_STATE.stopping));
+                _bCmdStopSlave  := (NOT _bSlaveFault) AND _bSlavePowered
+                               AND ((io_Slave.nAxisState = SMC_AXIS_STATE.synchronized_motion)
+                                 OR (io_Slave.nAxisState = SMC_AXIS_STATE.continuous_motion)
+                                 OR (io_Slave.nAxisState = SMC_AXIS_STATE.stopping));
+
+                IF ((NOT _bCmdStopMaster) OR _fbStopMaster.Done)
+               AND ((NOT _bCmdStopSlave)  OR _fbStopSlave.Done) THEN
+                    _iSubStep := 20;
+                END_IF;
+
+            20: // Stopping durumundan cikilmasini bekle ve eksen reset adimina gec
+                IF (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.stopping)
+               AND (io_Master.nAxisState        &lt;&gt; SMC_AXIS_STATE.stopping)
+               AND (io_Slave.nAxisState         &lt;&gt; SMC_AXIS_STATE.stopping) THEN
+                    _eState := E_GantryState.GANTRY_RESET_AXES;
+                END_IF;
+        END_CASE;
+
+        IF _fbTonTimeout.Q THEN
+            // Zaman asiminda yine de eksen reset adimini dene
+            _eState := E_GantryState.GANTRY_RESET_AXES;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 85: NcReset ADIM 2 - TEK TRIGGER ILE OTOMATIK RETRY'LI ALARM TEMIZLIGI
+    // ------------------------------------------------------------------------
+    E_GantryState.GANTRY_RESET_AXES:
+        _bRunTimeout := TRUE;
+
+        IF _bEntry THEN
+            o_udiErrorID := 0;
+        END_IF;
+
+        CASE _iSubStep OF
+            0: // Arizali eksenlere MC_Reset uygula (hata yoksa dogrudan bitise gec)
+                IF (NOT _bVirtualFault) AND (NOT _bMasterFault) AND (NOT _bSlaveFault) THEN
+                    _iSubStep := 30;
+                ELSE
+                    _bCmdResetVirtual := _bVirtualFault;
+                    _bCmdResetMaster  := _bMasterFault;
+                    _bCmdResetSlave   := _bSlaveFault;
+                    _iSubStep         := 10;
+                END_IF;
+
+            10: // Tetiklenen MC_Reset bloklarinin tamamlanmasini bekle
+                _bCmdResetVirtual := _bVirtualFault OR _fbResetVirtual.Busy;
+                _bCmdResetMaster  := _bMasterFault  OR _fbResetMaster.Busy;
+                _bCmdResetSlave   := _bSlaveFault   OR _fbResetSlave.Busy;
+
+                IF (NOT _fbResetVirtual.Busy) AND (NOT _fbResetMaster.Busy) AND (NOT _fbResetSlave.Busy) THEN
+                    _iSubStep := 20;
+                END_IF;
+
+            20: // Reset komutlari FALSE; alarmlar temizlendiyse cik, kaldiysa otomatik tekrar dene
+                IF (NOT _bVirtualFault) AND (NOT _bMasterFault) AND (NOT _bSlaveFault) THEN
+                    _iSubStep := 30;
+                ELSIF _uiResetTry &lt; i_stConfig.uiMaxResetRetries THEN
+                    _bResetRetryTimer := TRUE;
+                    IF _fbTonResetRetry.Q THEN
+                        _uiResetTry := _uiResetTry + 1;
+                        _iSubStep   := 0;
+                    END_IF;
+                ELSE
+                    o_udiErrorID := 304; // Tum denemelere ragmen eksen alarmi silinemedi
+                    _eState      := E_GantryState.GANTRY_FAULT;
+                END_IF;
+
+            30: // Tum alarmlar temizlendi: GantryON aktifse otomatik yeniden kur, degilse IDLE
+                IF i_bEnable THEN
+                    _eState := E_GantryState.GANTRY_CHECK_READY;
+                ELSE
+                    _eState := E_GantryState.GANTRY_IDLE;
+                END_IF;
+        END_CASE;
+
+        IF _fbTonTimeout.Q THEN
+            o_udiErrorID := 304;
+            _eState      := E_GantryState.GANTRY_FAULT;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 90: ACIL GUVENLIK DURUSU (AKILLI SENKRON QUICKSTOP)
+    // ------------------------------------------------------------------------
+    E_GantryState.GANTRY_FAULT_STOP:
+        _bRunTimeout      := TRUE;
+        _lrActiveStopDec  := i_stConfig.lrQuickStopDec;
+        _lrActiveStopJerk := i_stConfig.lrQuickStopJerk;
+
+        CASE _iSubStep OF
+            0: // Akilli Senkron QuickStop veya Saglam Eksenlere Eszamanli QuickStop
+                IF _bCanSyncStop THEN
+                    // Master, Slave ve VirtualMaster saglam ve InGear: Birbirinden koparmadan senkron durdur
+                    _bCmdGearIn      := TRUE;
+                    _bCmdStopVirtual := TRUE;
+
+                    IF (NOT _bEntry) AND _fbStopVirtual.Done
+                   AND (ABS(io_Master.fActVelocity) &lt;= i_stConfig.lrZeroVelTolerance)
+                   AND (ABS(io_Slave.fActVelocity)  &lt;= i_stConfig.lrZeroVelTolerance) THEN
+                        _bCmdStopVirtual := FALSE;
+                        _iSubStep        := 10;
+                    END_IF;
+                ELSE
+                    // Fiziksel eksenlerden biri veya VirtualMaster arizali/enerjisiz/kopuk:
+                    // Saglam kalan tum eksenlere ayni cevrimde eszamanli QuickStop uygula
+                    _bCmdStopVirtual := (NOT _bVirtualFault) AND _bVirtualPowered AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill);
+                    _bCmdStopMaster  := (NOT _bMasterFault)  AND _bMasterPowered  AND (io_Master.nAxisState        &lt;&gt; SMC_AXIS_STATE.standstill);
+                    _bCmdStopSlave   := (NOT _bSlaveFault)   AND _bSlavePowered   AND (io_Slave.nAxisState         &lt;&gt; SMC_AXIS_STATE.standstill);
+
+                    _bVirtualStopped := ((NOT _bCmdStopVirtual) OR _fbStopVirtual.Done) AND (ABS(io_VirtualMaster.fActVelocity) &lt;= i_stConfig.lrZeroVelTolerance);
+                    _bMasterStopped  := ((NOT _bCmdStopMaster)  OR _fbStopMaster.Done)  AND (ABS(io_Master.fActVelocity)        &lt;= i_stConfig.lrZeroVelTolerance);
+                    _bSlaveStopped   := ((NOT _bCmdStopSlave)   OR _fbStopSlave.Done)   AND (ABS(io_Slave.fActVelocity)         &lt;= i_stConfig.lrZeroVelTolerance);
+
+                    IF _bVirtualStopped AND _bMasterStopped AND _bSlaveStopped THEN
+                        _iSubStep := 10;
+                    END_IF;
+                END_IF;
+
+            10: // Eksenler durdu: Kuplajda kalan saglam eksen varsa Standstill'e cek
+                _bCmdStopMaster := (NOT _bMasterFault) AND _bMasterPowered
+                               AND ((io_Master.nAxisState = SMC_AXIS_STATE.synchronized_motion)
+                                 OR (io_Master.nAxisState = SMC_AXIS_STATE.continuous_motion)
+                                 OR (io_Master.nAxisState = SMC_AXIS_STATE.stopping));
+                _bCmdStopSlave  := (NOT _bSlaveFault) AND _bSlavePowered
+                               AND ((io_Slave.nAxisState = SMC_AXIS_STATE.synchronized_motion)
+                                 OR (io_Slave.nAxisState = SMC_AXIS_STATE.continuous_motion)
+                                 OR (io_Slave.nAxisState = SMC_AXIS_STATE.stopping));
+
+                IF ((NOT _bCmdStopMaster) OR _fbStopMaster.Done)
+               AND ((NOT _bCmdStopSlave)  OR _fbStopSlave.Done) THEN
+                    _iSubStep := 20;
+                END_IF;
+
+            20: // Stopping kilidini birak ve FAULT (veya bekleyen NcReset) durumuna gec
+                IF (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.stopping)
+               AND (io_Master.nAxisState        &lt;&gt; SMC_AXIS_STATE.stopping)
+               AND (io_Slave.nAxisState         &lt;&gt; SMC_AXIS_STATE.stopping) THEN
+                    IF _bResetPending THEN
+                        _bResetPending := FALSE;
+                        _eState        := E_GantryState.GANTRY_RESET_STOP;
+                    ELSE
+                        _eState := E_GantryState.GANTRY_FAULT;
+                    END_IF;
+                END_IF;
+        END_CASE;
+
+        // Acil durus zaman asimina ugrarsa kilitli kalma, FAULT durumuna gec
+        IF _fbTonTimeout.Q THEN
+            _eState := E_GantryState.GANTRY_FAULT;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 100: HATA KILITLI (NcReset BEKLENIYOR)
+    // ------------------------------------------------------------------------
+    E_GantryState.GANTRY_FAULT:
+        // NcReset yukselen kenari yukaridaki merkezi bolumden GANTRY_RESET_STOP'a yonlendirir
+        ;
+
+END_CASE;
+
+// ============================================================================
+// 5. ZAMANLAYICI VE SOFTMOTION FB CAGRILARI (HER CEVRIM TEK NOKTADAN)
+// ============================================================================
+_fbTonTimeout(
+    IN := _bRunTimeout AND (NOT _bEntry),
+    PT := _tActiveTimeout
+);
+
+_fbTonResetRetry(
+    IN := _bResetRetryTimer,
+    PT := i_stConfig.tResetRetryDelay
+);
+
+_fbAlignSlave(
+    Axis         := io_Slave,
+    Execute      := _bCmdAlignSlave,
+    Position     := _lrAlignTarget,
+    Velocity     := i_stConfig.lrAlignVel,
+    Acceleration := i_stConfig.lrAlignAcc,
+    Deceleration := i_stConfig.lrAlignDec,
+    Jerk         := i_stConfig.lrAlignJerk
+);
+
+_fbSetPosVirtual(
+    Axis     := io_VirtualMaster,
+    Execute  := _bCmdSetPosVirtual,
+    Position := io_Master.fActPosition,
+    Mode     := FALSE // Absolute pozisyon atamasi
+);
+
+_fbSetPosSlave(
+    Axis     := io_Slave,
+    Execute  := _bCmdSetPosSlave,
+    Position := io_Master.fActPosition - i_stConfig.lrPositionOffset,
+    Mode     := FALSE // Absolute pozisyon atamasi
+);
+
+// Senkron durusta 1 cevrimlik gecikmeyi onlemek icin VirtualMaster durusu MC_GearIn bloklarindan once cagrilir
+_fbStopVirtual(
+    Axis         := io_VirtualMaster,
+    Execute      := _bCmdStopVirtual,
+    Deceleration := _lrActiveStopDec,
+    Jerk         := _lrActiveStopJerk
+);
+
+_fbGearInMaster(
+    Master           := io_VirtualMaster,
+    Slave            := io_Master,
+    Execute          := _bCmdGearIn,
+    RatioNumerator   := 1,
+    RatioDenominator := 1,
+    Acceleration     := i_stConfig.lrGearAcc,
+    Deceleration     := i_stConfig.lrGearDec,
+    Jerk             := i_stConfig.lrGearJerk
+);
+
+_fbGearInSlave(
+    Master           := io_VirtualMaster,
+    Slave            := io_Slave,
+    Execute          := _bCmdGearIn,
+    RatioNumerator   := 1,
+    RatioDenominator := 1,
+    Acceleration     := i_stConfig.lrGearAcc,
+    Deceleration     := i_stConfig.lrGearDec,
+    Jerk             := i_stConfig.lrGearJerk
+);
+
+_fbStopMaster(
+    Axis         := io_Master,
+    Execute      := _bCmdStopMaster,
+    Deceleration := _lrActiveStopDec,
+    Jerk         := _lrActiveStopJerk
+);
+
+_fbStopSlave(
+    Axis         := io_Slave,
+    Execute      := _bCmdStopSlave,
+    Deceleration := _lrActiveStopDec,
+    Jerk         := _lrActiveStopJerk
+);
+
+_fbResetVirtual(
+    Axis    := io_VirtualMaster,
+    Execute := _bCmdResetVirtual
+);
+
+_fbResetMaster(
+    Axis    := io_Master,
+    Execute := _bCmdResetMaster
+);
+
+_fbResetSlave(
+    Axis    := io_Slave,
+    Execute := _bCmdResetSlave
+);
+
+// ============================================================================
+// 6. PLCOPEN CIKISLARININ GUNCELLENMESI
+// ============================================================================
+o_eState  := _eState;
+o_bActive := (_eState = E_GantryState.GANTRY_ACTIVE);
+o_bError  := (_eState = E_GantryState.GANTRY_FAULT) OR (_eState = E_GantryState.GANTRY_FAULT_STOP);
+o_bBusy   := (_eState &lt;&gt; E_GantryState.GANTRY_IDLE)
+         AND (_eState &lt;&gt; E_GantryState.GANTRY_ACTIVE)
+         AND (_eState &lt;&gt; E_GantryState.GANTRY_FAULT);</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Gantry
+VAR_INPUT
+    i_bEnable        : BOOL;            // GantryON (TRUE) / GantryOFF (FALSE)
+    i_bHomed         : BOOL;            // Sistem Home alindi bilgisi (TRUE: Fiziksel topla, FALSE: Pozisyon esitle)
+    i_bNcReset       : BOOL;            // NC Reset butonu (Yukselen kenar: Durdur, tum hatalari temizle, Enable ise yeniden kur)
+    i_stConfig       : ST_GantryConfig; // Gantry konfigurasyon parametreleri
+END_VAR
+
+VAR_OUTPUT
+    o_bActive        : BOOL;            // Gantry senkron ve aktif (VirtualMaster hareket komutlarina hazir)
+    o_bBusy          : BOOL;            // Gecis, toplama, durus veya reset islemi suruyor
+    o_bError         : BOOL;            // Hata aktif (3 eksen durduruldu, NcReset bekleniyor)
+    o_udiErrorID     : UDINT;           // Ilk olusan kok hata kodu (First-Out Latch, 0 = Hata yok)
+    o_eState         : E_GantryState;   // Anlik durum makinesi adimi (izleme icin)
+    o_lrCurrentSkew  : LREAL;           // Anlik sapma: ABS((Master - Slave) - Offset)
+    o_lrMaxSkewSeen  : LREAL;           // Aktif calisma boyunca gorulen en yuksek sapma
+END_VAR
+
+VAR_IN_OUT
+    io_VirtualMaster : AXIS_REF_SM3;    // Sanal Master ekseni
+    io_Master        : AXIS_REF_SM3;    // Fiziksel Master ekseni (Devreye almada X veya Y baglanir)
+    io_Slave         : AXIS_REF_SM3;    // Fiziksel Slave ekseni
+END_VAR
+
+VAR
+    // --- Durum Makinesi Degiskenleri ---
+    _eState             : E_GantryState := E_GantryState.GANTRY_IDLE;
+    _ePrevState         : E_GantryState := E_GantryState.GANTRY_FAULT; // Ilk cevrimde _bEntry olusmasi icin farkli baslatilir
+    _iSubStep           : INT  := 0;     // Aktif state icindeki alt adim
+    _bEntry             : BOOL := FALSE; // State'e ilk giris cevrimi bayragi
+    _bResetPending      : BOOL := FALSE; // Acil durus sirasinda basilan NcReset talebini hafizada tutar
+    _uiResetTry         : UINT := 0;     // Dahili MC_Reset deneme sayaci
+    _lrAlignTarget      : LREAL := 0.0;  // Toplama hareketinde Slave hedef pozisyonu
+    _lrActiveStopDec    : LREAL := 0.0;  // Aktif durus ivmesi
+    _lrActiveStopJerk   : LREAL := 0.0;  // Aktif durus jerk degeri
+
+    // --- Anlik Izleme ve Guvenlik Bayraklari ---
+    _bVirtualFault      : BOOL;
+    _bMasterFault       : BOOL;
+    _bSlaveFault        : BOOL;
+    _bVirtualPowered    : BOOL;
+    _bMasterPowered     : BOOL;
+    _bSlavePowered      : BOOL;
+    _bAllPowered        : BOOL;
+    _bAllStandstill     : BOOL;
+    _bMasterInGear      : BOOL;
+    _bSlaveInGear       : BOOL;
+    _bCanSyncStop       : BOOL;          // VirtualMaster uzerinden senkron durus yapilabilir mi?
+    _bSkewFault         : BOOL;
+    _bGearLost          : BOOL;
+    _bVirtualStopped    : BOOL;
+    _bMasterStopped     : BOOL;
+    _bSlaveStopped      : BOOL;
+    _bSafetyGuardActive : BOOL;          // Merkezi ariza izlemesinin aktif oldugu durumlar
+    _udiDetectedErr     : UDINT;         // Bu cevrimde tespit edilen oncelikli hata kodu
+    _bRunTimeout        : BOOL;
+    _tActiveTimeout     : TIME;
+
+    // --- SoftMotion Komut Bayraklari (Her cevrim CASE ile yonetilir) ---
+    _bCmdAlignSlave     : BOOL;
+    _bCmdSetPosVirtual  : BOOL;
+    _bCmdSetPosSlave    : BOOL;
+    _bCmdGearIn         : BOOL;
+    _bCmdStopVirtual    : BOOL;
+    _bCmdStopMaster     : BOOL;
+    _bCmdStopSlave      : BOOL;
+    _bCmdResetVirtual   : BOOL;
+    _bCmdResetMaster    : BOOL;
+    _bCmdResetSlave     : BOOL;
+    _bResetRetryTimer   : BOOL;
+
+    // --- Standart ve SoftMotion FB Ornekleri ---
+    _fbRtrigNcReset     : R_TRIG;
+    _fbTonTimeout       : TON;
+    _fbTonResetRetry    : TON;
+
+    _fbAlignSlave       : MC_MoveAbsolute;
+    _fbSetPosVirtual    : MC_SetPosition;
+    _fbSetPosSlave      : MC_SetPosition;
+    _fbGearInMaster     : MC_GearIn;
+    _fbGearInSlave      : MC_GearIn;
+    _fbStopVirtual      : MC_Stop;
+    _fbStopMaster       : MC_Stop;
+    _fbStopSlave        : MC_Stop;
+    _fbResetVirtual     : MC_Reset;
+    _fbResetMaster      : MC_Reset;
+    _fbResetSlave       : MC_Reset;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">a1b2c3d4-1103-4e10-8a03-100000000003</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure xmlns="">
+        <Folder Name="Gantry">
+          <Object Name="E_GantryState" ObjectId="a1b2c3d4-1101-4e10-8a01-100000000001" />
+          <Object Name="ST_GantryConfig" ObjectId="a1b2c3d4-1102-4e10-8a02-100000000002" />
+          <Object Name="FB_Gantry" ObjectId="a1b2c3d4-1103-4e10-8a03-100000000003" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

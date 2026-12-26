@@ -1,0 +1,85 @@
+================================================================================
+CODESYS SOFTMOTION GANTRY SISTEMI - KULLANICI GEREKSINIMLERI VE MIMARI KARARLAR
+================================================================================
+
+1. PROJE KAPSAMI VE YAKLASIM
+----------------------------
+- Platform: Standart CODESYS SoftMotion (SM3_Basic).
+- Sistem karmasik ve ileri seviye yapilar yerine adim adim, sade ve kolay
+  anlasilir sekilde gelistirilecek.
+- Ilk asamada yalnizca temel Gantry Function Block (FB_Gantry) kurulacak.
+- Home (referanslama) kismi kullanici tarafindan ayrica yazilacak.
+- Daha sonraki adimlarda FB_Gantry'nin giris ve cikislari kontrol edilerek
+  sisteme devam edilecek.
+
+
+2. EKSEN YAPISI VE KONFIGURASYON
+--------------------------------
+- Sistemde toplam 5 eksen bulunacak:
+  1) X
+  2) Y
+  3) Z
+  4) Slave
+  5) VirtualMaster
+- Gantry kuplaji VirtualMaster uzerinden kurulacak:
+  - Istenirse X + Slave eksenleri VirtualMaster'a baglanacak.
+  - Istenirse Y + Slave eksenleri VirtualMaster'a baglanacak.
+- X+Slave / Y+Slave secimi devreye alma (konfigurasyon) asamasinda bir kez
+  belirlenip sabit kalacak (calisma aninda degismeyecek).
+- Tum eksenlerde 1:1 disli orani (MC_GearIn) yeterli olacak.
+
+
+3. GUVENLIK, SKEW IZLEME VE ARIZA DURUSU
+----------------------------------------
+- Master, Slave veya VirtualMaster eksenlerinden herhangi birinde hata
+  olustugunda mekanik hasari onlemek icin Master, Slave ve VirtualMaster
+  eksenlerinin ucu de mutlaka duracak.
+- Master ile Slave arasinda pozisyon sapmasi (Skew) izlemesi olacak; sapma
+  limiti asildiginda 3 eksen birden duracak.
+- Ariza durus bicimi QuickStop olacak.
+- Akilli senkron durus uygulanacak:
+  - Eksenler saglam ve senkron (InGear) durumdaysa once VirtualMaster
+    uzerinden senkron QuickStop ile birbirinden kopmadan durdurulacak.
+  - Eksenlerden biri arizali, enerjisiz veya kuplajdan kopuksa saglam kalan
+    tum eksenlere eszamanli QuickStop uygulanacak.
+
+
+4. HOME DURUMUNA GORE GANTRY DEVREYE ALMA (TOPLAMA / ESITLEME)
+--------------------------------------------------------------
+- Home alinmissa (i_bHomed = TRUE):
+  - Gantry aktif edildiginde (veya ariza/reset sonrasi tekrar devreye
+    girerken) once Slave ekseni fiziksel olarak Master eksen pozisyonuna
+    cekilecek (toplama/hizalama), ardindan Gantry aktif olacak.
+  - Carpiklik (pozisyon farki) cok fazla olsa bile once toplama islemi
+    yapilip o sekilde Master'a senkron olacak.
+- Home alinmamissa (i_bHomed = FALSE):
+  - Herhangi bir fiziksel hareket yapilmadan Gantry aktif olacak.
+  - Slave pozisyonu (yazilimsal olarak) Master pozisyonuna esitlenecek.
+- Gantry devreye girmeden once pozisyon cakismasini onlemek icin VirtualMaster
+  pozisyonu Master eksen pozisyonuna gore guncellenecek.
+
+
+5. NcReset BUTONU DAVRANISI
+---------------------------
+- Sistemde bir NcReset butonu bulunacak.
+- Herhangi bir eksende hareket varsa onu da durduracak.
+- GantryON durumunu GantryOFF'a cekmeyecek (mevcut GantryON talebini koruyacak).
+- Hata varsa tum sistem hatalarini ve eksen alarmlarini temizleyecek.
+- Tum alarmlari temizlemek icin NcReset'e ust uste birden fazla kez tetik
+  (trigger) vermek gerekmeyecek (tek tetikle tum alarmlar temizlenecek).
+- Alarm durumu sonlandiginda, eger Gantry modu aktifse:
+  - Eksenlerin hazir (Power On / Standstill) olmasi beklenecek.
+  - Sistem otomatik olarak Gantry'yi tekrar aktif edecek.
+  - Home durumuna gore gerekiyorsa once Slave toplama/esitleme yapilacak ve
+    VirtualMaster pozisyonu Master eksene gore guncellenecek (pozisyon
+    cakismasi engellenecek).
+
+
+6. KODLAMA VE MIMARI STANDARTLARI
+---------------------------------
+- Olabildigince IF-ELSE mantigindan uzak durulacak.
+- Mumkun oldugunca CASE (durum makinesi) mantigiyla kurulacak.
+- Cok fazla ENUM olusturmaktan kacinilacak (minimum ENUM kullanimi).
+- Sistemin takip edilebilirligi en onemli oncelik olacak.
+- Tum proje bloklari tek bir export dosyasi (CODESYS PLCopenXML) olarak
+  hazirlanacak.
