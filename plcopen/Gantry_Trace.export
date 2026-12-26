@@ -12,7 +12,7 @@
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f7aa3620-8073-4c91-b6ec-86ed9eb60303</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339090000000000</Single>
+        <Single Name="Timestamp" Type="long">639339100000000000</Single>
       </Single>
       <Single Name="Object" Type="{f7aa3620-8073-4c91-b6ec-86ed9eb60303}" Method="IArchivable">
         <Dictionary Type="System.Collections.Hashtable" Name="TraceDataConfig" />
@@ -31,7 +31,7 @@
           <Single Name="VariableList" Type="{adcdd50b-433c-4999-986a-b4c67e7333be}" Method="IArchivable">
             <List Name="InnerList" Type="System.Collections.ArrayList">
               <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-                <Single Name="VariableName" Type="string">PLC_PRG.fbTest.o_lrPosVirtual</Single>
+                <Single Name="VariableName" Type="string">PLC_PRG.fbAxisVirtual.o_lrActPos</Single>
                 <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
                 <Single Name="GraphColor" Type="int">-16776961</Single>
                 <Single Name="GraphName" Type="string"></Single>
@@ -67,7 +67,7 @@
                 <Single Name="Enabled" Type="bool">True</Single>
               </Single>
               <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-                <Single Name="VariableName" Type="string">PLC_PRG.fbTest.o_lrPosMaster</Single>
+                <Single Name="VariableName" Type="string">PLC_PRG.fbAxisX.o_lrActPos</Single>
                 <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
                 <Single Name="GraphColor" Type="int">-16744448</Single>
                 <Single Name="GraphName" Type="string"></Single>
@@ -103,7 +103,7 @@
                 <Single Name="Enabled" Type="bool">True</Single>
               </Single>
               <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-                <Single Name="VariableName" Type="string">PLC_PRG.fbTest.o_lrPosSlave</Single>
+                <Single Name="VariableName" Type="string">PLC_PRG.fbAxisSlave.o_lrActPos</Single>
                 <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
                 <Single Name="GraphColor" Type="int">-65536</Single>
                 <Single Name="GraphName" Type="string"></Single>
@@ -139,9 +139,9 @@
                 <Single Name="Enabled" Type="bool">True</Single>
               </Single>
               <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-                <Single Name="VariableName" Type="string">PLC_PRG.fbTest.o_lrVelMaster</Single>
+                <Single Name="VariableName" Type="string">PLC_PRG.fbAxisVirtual.o_lrActVel</Single>
                 <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
-                <Single Name="GraphColor" Type="int">-16744320</Single>
+                <Single Name="GraphColor" Type="int">-16776961</Single>
                 <Single Name="GraphName" Type="string"></Single>
                 <Single Name="GraphType" Type="int">1</Single>
                 <Single Name="Visible" Type="bool">True</Single>
@@ -175,9 +175,9 @@
                 <Single Name="Enabled" Type="bool">True</Single>
               </Single>
               <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-                <Single Name="VariableName" Type="string">PLC_PRG.fbTest.o_lrVelSlave</Single>
+                <Single Name="VariableName" Type="string">PLC_PRG.fbAxisX.o_lrActVel</Single>
                 <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
-                <Single Name="GraphColor" Type="int">-23296</Single>
+                <Single Name="GraphColor" Type="int">-16744320</Single>
                 <Single Name="GraphName" Type="string"></Single>
                 <Single Name="GraphType" Type="int">1</Single>
                 <Single Name="Visible" Type="bool">True</Single>
@@ -211,9 +211,9 @@
                 <Single Name="Enabled" Type="bool">True</Single>
               </Single>
               <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-                <Single Name="VariableName" Type="string">PLC_PRG.fbTest.o_lrSkew</Single>
+                <Single Name="VariableName" Type="string">PLC_PRG.fbAxisSlave.o_lrActVel</Single>
                 <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
-                <Single Name="GraphColor" Type="int">-8388480</Single>
+                <Single Name="GraphColor" Type="int">-23296</Single>
                 <Single Name="GraphName" Type="string"></Single>
                 <Single Name="GraphType" Type="int">1</Single>
                 <Single Name="Visible" Type="bool">True</Single>
@@ -247,9 +247,9 @@
                 <Single Name="Enabled" Type="bool">True</Single>
               </Single>
               <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-                <Single Name="VariableName" Type="string">PLC_PRG.fbTest.o_iTestStep</Single>
+                <Single Name="VariableName" Type="string">PLC_PRG.fbGantry.o_lrCurrentSkew</Single>
                 <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
-                <Single Name="GraphColor" Type="int">-23296</Single>
+                <Single Name="GraphColor" Type="int">-8388480</Single>
                 <Single Name="GraphName" Type="string"></Single>
                 <Single Name="GraphType" Type="int">1</Single>
                 <Single Name="Visible" Type="bool">True</Single>
@@ -283,7 +283,7 @@
                 <Single Name="Enabled" Type="bool">True</Single>
               </Single>
               <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-                <Single Name="VariableName" Type="string">PLC_PRG.fbTest.o_iGantryState</Single>
+                <Single Name="VariableName" Type="string">PLC_PRG.fbGantry.o_eState</Single>
                 <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
                 <Single Name="GraphColor" Type="int">-16750900</Single>
                 <Single Name="GraphName" Type="string"></Single>
@@ -319,7 +319,7 @@
                 <Single Name="Enabled" Type="bool">True</Single>
               </Single>
               <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-                <Single Name="VariableName" Type="string">PLC_PRG.fbTest.o_udiGantryErr</Single>
+                <Single Name="VariableName" Type="string">PLC_PRG.fbGantry.o_udiErrorID</Single>
                 <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
                 <Single Name="GraphColor" Type="int">-2354116</Single>
                 <Single Name="GraphName" Type="string"></Single>
@@ -355,9 +355,9 @@
                 <Single Name="Enabled" Type="bool">True</Single>
               </Single>
               <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-                <Single Name="VariableName" Type="string">PLC_PRG.fbTest.o_udiSlaveAxisErr</Single>
+                <Single Name="VariableName" Type="string">PLC_PRG.fbAxisX.o_iState</Single>
                 <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
-                <Single Name="GraphColor" Type="int">-7650029</Single>
+                <Single Name="GraphColor" Type="int">-16744448</Single>
                 <Single Name="GraphName" Type="string"></Single>
                 <Single Name="GraphType" Type="int">1</Single>
                 <Single Name="Visible" Type="bool">True</Single>
@@ -390,6 +390,78 @@
                 </Single>
                 <Single Name="Enabled" Type="bool">True</Single>
               </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">PLC_PRG.fbAxisSlave.o_iState</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-23296</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">e4f5a6b7-420b-4e10-8d0b-40000000000b</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">PLC_PRG.fbAxisSlave.o_udiErrorID</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-7650029</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">e4f5a6b7-420c-4e10-8d0c-40000000000c</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
             </List>
           </Single>
           <Single Name="TriggerVariable" Type="string"></Single>
@@ -401,7 +473,7 @@
           <Single Name="BufferEntries" Type="uint">8000</Single>
           <Single Name="EveryNCycles" Type="uint">2</Single>
           <Single Name="guidPOU" Type="System.Guid">e4f5a6b7-4102-4e10-8d02-400000000002</Single>
-          <Single Name="Comment" Type="string">FB_Gantry + AxisControlFB 5-senaryo otomatik Trace kaydi</Single>
+          <Single Name="Comment" Type="string">PLC_PRG (fbGantry + AxisControlFB) dogrudan Trace kaydi</Single>
           <Single Name="Condition" Type="string"></Single>
           <Single Name="MicroSeconds" Type="bool">False</Single>
           <Single Name="Autostart" Type="bool">False</Single>
@@ -558,6 +630,10 @@
                       <Single Name="Visible" Type="bool">True</Single>
                       <Single Name="ReferencedVarGuid" Type="System.Guid">e4f5a6b7-4205-4e10-8d05-400000000005</Single>
                     </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">e4f5a6b7-4206-4e10-8d06-400000000006</Single>
+                    </Single>
                   </List2>
                 </Single>
                 <Single Name="Name" Type="string">Hizlar</Single>
@@ -593,7 +669,7 @@
                   <List2 Name="Variables">
                     <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
                       <Single Name="Visible" Type="bool">True</Single>
-                      <Single Name="ReferencedVarGuid" Type="System.Guid">e4f5a6b7-4206-4e10-8d06-400000000006</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">e4f5a6b7-4207-4e10-8d07-400000000007</Single>
                     </Single>
                   </List2>
                 </Single>
@@ -630,10 +706,6 @@
                   <List2 Name="Variables">
                     <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
                       <Single Name="Visible" Type="bool">True</Single>
-                      <Single Name="ReferencedVarGuid" Type="System.Guid">e4f5a6b7-4207-4e10-8d07-400000000007</Single>
-                    </Single>
-                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
-                      <Single Name="Visible" Type="bool">True</Single>
                       <Single Name="ReferencedVarGuid" Type="System.Guid">e4f5a6b7-4208-4e10-8d08-400000000008</Single>
                     </Single>
                     <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
@@ -643,6 +715,14 @@
                     <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
                       <Single Name="Visible" Type="bool">True</Single>
                       <Single Name="ReferencedVarGuid" Type="System.Guid">e4f5a6b7-420a-4e10-8d0a-40000000000a</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">e4f5a6b7-420b-4e10-8d0b-40000000000b</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">e4f5a6b7-420c-4e10-8d0c-40000000000c</Single>
                     </Single>
                   </List2>
                 </Single>
