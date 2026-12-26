@@ -7,6 +7,7 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 - `docs/Gantry_Gereksinimler.txt`: Gantry sistemi için kullanıcı gereksinimleri ve mimari kararlar.
 - `plcopen/FB_Gantry_PLCopenXML.xml`: Gantry kuplaj ve güvenlik paketi (`E_GantryState`, `ST_GantryConfig`, `FB_Gantry`).
 - `plcopen/AxisControlFB_PLCopenXML.xml`: Tek eksen kontrol paketi (`ST_AxisConfig`, `AxisControlFB`).
+- `plcopen/ModeControlFB_PLCopenXML.xml`: Çalışma modu ve yardımcı mod yönetim bloğu (`ModeControlFB`).
 - `plcopen/Gantry_Trace.export`: DIADesigner-AX 2.2 için doğrudan `Project → Import...` ile eklenebilen hazır 4 diyagramlı Trace objesi (`Gantry_Trace`).
 
 ## Mevcut Modüller
@@ -21,10 +22,16 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 
 ### 2. `AxisControlFB` (`plcopen/AxisControlFB_PLCopenXML.xml`)
 - **Amaç:** 5 eksenin her biri (`X`, `Y`, `Z`, `Slave`, `VirtualMaster`) için sade, düz `CASE` durum makinesiyle (`o_iState: 0..90`, ek `ENUM` yok) tek eksen yönetimi.
-- **Desteklenen Fonksiyonlar:** `MC_Power`, `MC_Reset`, `MC_Stop` (normal & QuickStop), `MC_Jog`, `MC_MoveAbsolute`, `MC_MoveRelative`, `MC_SetPosition`.
+- **Desteklenen Fonksiyonlar:** `MC_Power`, `MC_Reset`, `MC_Stop` (normal & QuickStop), `MC_Jog`, `SMC_Inch` (`IncJog`), `MC_MoveAbsolute`, `MC_MoveRelative`, `MC_SetPosition`.
+- **Mod Bazlı Jog / IncJog:** Aynı `i_bJogPos` / `i_bJogNeg` bitleri `i_iMode` girişine göre `2=Jog` modunda `MC_Jog` (`30`), `3=IncJog` modunda `SMC_Inch` (`35`, adım mesafesi `i_lrInchDist`) çalıştırır; diğer modlarda `106` uyarısı ile engellenir.
 - **Gantry Uyumu:** Eksen harici olarak `synchronized_motion` durumuna geçtiğinde otomatik `25 (IN_SYNC)` adımına geçer ve kazara verilen bağımsız hareket komutlarını `104` kodu + `out_ErrorString` ile engelleyerek Gantry kuplajını korur.
 - **Reset / Hata Jog Koruması:** `i_bReset` (`NcReset`) aktifken veya blok `ERROR (90)` / `RESETTING (80)` / `STOPPING (70)` adımlarındayken tüm Jog ve hareket bitleri (`i_bJogPos`, `i_bJogNeg`, `i_bMoveAbs`, `i_bMoveRel`, `i_bSetPos`) otomatik olarak `FALSE` yapılır. Harici bir değişken `TRUE` kalmışsa `_bJogLockout` kilidi devreye girer, bit bırakılana kadar yeniden hareket engellenir (`105` uyarısı).
-- **Hata Takibi:** Tüm 16 hata/uyarı durumu `CASE o_udiErrorID OF` üzerinden `out_ErrorString` metnine ve `o_dwAxisErrorID` çıkışına aktarılır.
+- **Hata Takibi:** Tüm 19 hata/uyarı durumu `CASE o_udiErrorID OF` üzerinden `out_ErrorString` metnine ve `o_dwAxisErrorID` çıkışına aktarılır.
 
-### 3. `Gantry_Trace.export` (`plcopen/Gantry_Trace.export`)
+### 3. `ModeControlFB` (`plcopen/ModeControlFB_PLCopenXML.xml`)
+- **Ana Çalışma Modları (`o_iActiveMode`):** `1=AUTO`, `2=JOG` *(varsayılan)*, `3=INCJOG`, `4=MPG`, `5=HOME`, `6=MDI`.
+- **Yardımcı Çalışma Modları (`Auto`/`MDI` içinde aktif):** `MPG Sim` (`o_bMpgSim`) ve `SingleBlock` (`o_bSingleBlock`).
+- **Mod Değişim Kilitleri:** Eksen hareketliyken (`102`), `Auto` (`103`), `MDI` (`104`), `Home` (`105`) veya harici kilit (`106`) aktifken ya da birden fazla mod aynı anda seçiliyken (`101`) mod geçişini engeller; `Auto`/`MDI` çalışırken `MPG Sim` değişimini engeller (`107`) ve tüm sebepleri `out_ErrorString` ile bildirir.
+
+### 4. `Gantry_Trace.export` (`plcopen/Gantry_Trace.export`)
 - DIADesigner-AX 2.2 (`EtherCAT_Task`) için doğrudan `PLC_PRG` içindeki `fbGantry`, `fbAxisVirtual`, `fbAxisX` ve `fbAxisSlave` çıkışlarını 4 ayrı diyagramda (`Pozisyonlar`, `Hizlar`, `Sapma_Skew`, `Durum_ve_Hatalar`) kaydeden hazır Trace objesi.

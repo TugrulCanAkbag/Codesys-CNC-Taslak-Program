@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-26T17:40:00" />
+  <contentHeader name="CodesysModeControl" modificationDateTime="2026-12-26T17:40:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation xmlns="" />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="ModeControlFB" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bSelAuto">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bSelJog">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bSelIncJog">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bSelMPG">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bSelHome">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bSelMDI">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bAuxMpgSim">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bAuxSingleBlock">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bAxisMoving">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bAutoRunning">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bMdiRunning">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bHomingActive">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bExtBlock">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_iActiveMode">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="o_sActiveMode">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="o_bAuto">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bJog">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bIncJog">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bMPG">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bHome">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bMDI">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bMpgSim">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bSingleBlock">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bChangeRejected">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_udiErrorID">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="out_ErrorString">
+              <type>
+                <string />
+              </type>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="_iActiveMode">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="2" />
+              </initialValue>
+            </variable>
+            <variable name="_iReqMode">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iSelCount">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iBlockCode">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_bMpgSimState">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_fbRtrigReset">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// ANA CALISMA MODLARI (o_iActiveMode)
+//   1 : AUTO    - Otomatik CNC program calisma modu
+//   2 : JOG     - Surekli manuel hareket (MC_Jog)
+//   3 : INCJOG  - Adimli manuel hareket (SMC_Inch)
+//   4 : MPG     - El carki (Handwheel) modu
+//   5 : HOME    - Eksen referans (Homing) modu
+//   6 : MDI     - Manuel veri girisi (tek/kisa komut) modu
+//
+// YARDIMCI CALISMA MODLARI (Auto veya MDI modunda etkin)
+//   o_bMpgSim      : El carki simulasyonu (Auto/MDI calisirken degistirilemez)
+//   o_bSingleBlock : Tek satir calisma
+//
+// HATA / ENGELLEME KODLARI (o_udiErrorID / out_ErrorString)
+//     0 : Hata yok
+//   101 : Birden fazla calisma modu ayni anda secili
+//   102 : Eksen hareket halindeyken mod degistirilemez
+//   103 : Otomatik (Auto) calisma aktifken mod degistirilemez
+//   104 : MDI calisma aktifken mod degistirilemez
+//   105 : Home islemi aktifken mod degistirilemez
+//   106 : Harici kilit aktif - mod degistirilemez
+//   107 : Auto/MDI calisirken MPG Sim degistirilemez
+// ============================================================================
+
+// ============================================================================
+// 1. RESET VE SECILEN MOD TALEBININ OKUNMASI
+// ============================================================================
+_fbRtrigReset(CLK := i_bReset);
+IF _fbRtrigReset.Q THEN
+    o_udiErrorID := 0;
+END_IF;
+
+_iSelCount := 0;
+_iReqMode  := 0;
+
+IF i_bSelAuto   THEN _iSelCount := _iSelCount + 1; _iReqMode := 1; END_IF;
+IF i_bSelJog    THEN _iSelCount := _iSelCount + 1; _iReqMode := 2; END_IF;
+IF i_bSelIncJog THEN _iSelCount := _iSelCount + 1; _iReqMode := 3; END_IF;
+IF i_bSelMPG    THEN _iSelCount := _iSelCount + 1; _iReqMode := 4; END_IF;
+IF i_bSelHome   THEN _iSelCount := _iSelCount + 1; _iReqMode := 5; END_IF;
+IF i_bSelMDI    THEN _iSelCount := _iSelCount + 1; _iReqMode := 6; END_IF;
+
+// ============================================================================
+// 2. ANA MOD GECIS KONTROLU (CASE)
+// ============================================================================
+// Mod degisimini engelleyen oncelikli sebebi belirle
+_iBlockCode := 0;
+IF _iSelCount &gt; 1 THEN
+    _iBlockCode := 101;
+ELSIF (_iSelCount = 1) AND (_iReqMode &lt;&gt; _iActiveMode) THEN
+    IF i_bAutoRunning THEN
+        _iBlockCode := 103;
+    ELSIF i_bMdiRunning THEN
+        _iBlockCode := 104;
+    ELSIF i_bHomingActive THEN
+        _iBlockCode := 105;
+    ELSIF i_bAxisMoving THEN
+        _iBlockCode := 102;
+    ELSIF i_bExtBlock THEN
+        _iBlockCode := 106;
+    END_IF;
+END_IF;
+
+CASE _iBlockCode OF
+    0: // Gecis serbest (veya mevcut mod korunuyor)
+        IF (_iSelCount = 1) AND (_iReqMode &lt;&gt; _iActiveMode) THEN
+            _iActiveMode := _iReqMode;
+            o_udiErrorID := 0;
+        ELSIF (o_udiErrorID = 101) AND (_iSelCount &lt;= 1) THEN
+            o_udiErrorID := 0;
+        END_IF;
+
+    101: // Birden fazla mod secili
+        o_udiErrorID := 101;
+
+    102: // Eksen hareketli
+        o_udiErrorID := 102;
+
+    103: // Auto aktif
+        o_udiErrorID := 103;
+
+    104: // MDI aktif
+        o_udiErrorID := 104;
+
+    105: // Home aktif
+        o_udiErrorID := 105;
+
+    106: // Harici kilit aktif
+        o_udiErrorID := 106;
+END_CASE;
+
+// ============================================================================
+// 3. YARDIMCI MODLAR (MPG Sim VE SingleBlock)
+// ============================================================================
+// MPG Sim sadece Auto veya MDI modunda ve program calismiyorken degistirilebilir
+IF (_iActiveMode = 1) OR (_iActiveMode = 6) THEN
+    IF i_bAuxMpgSim &lt;&gt; _bMpgSimState THEN
+        IF i_bAutoRunning OR i_bMdiRunning THEN
+            IF o_udiErrorID = 0 THEN
+                o_udiErrorID := 107;
+            END_IF;
+        ELSE
+            _bMpgSimState := i_bAuxMpgSim;
+            IF o_udiErrorID = 107 THEN
+                o_udiErrorID := 0;
+            END_IF;
+        END_IF;
+    END_IF;
+ELSE
+    _bMpgSimState := FALSE;
+    IF o_udiErrorID = 107 THEN
+        o_udiErrorID := 0;
+    END_IF;
+END_IF;
+
+// ============================================================================
+// 4. CIKISLARIN VE out_ErrorString METNININ GUNCELLENMESI (CASE)
+// ============================================================================
+o_iActiveMode  := _iActiveMode;
+o_bAuto        := FALSE;
+o_bJog         := FALSE;
+o_bIncJog      := FALSE;
+o_bMPG         := FALSE;
+o_bHome        := FALSE;
+o_bMDI         := FALSE;
+
+CASE _iActiveMode OF
+    1: o_bAuto   := TRUE; o_sActiveMode := 'AUTO';
+    2: o_bJog    := TRUE; o_sActiveMode := 'JOG';
+    3: o_bIncJog := TRUE; o_sActiveMode := 'INCJOG';
+    4: o_bMPG    := TRUE; o_sActiveMode := 'MPG';
+    5: o_bHome   := TRUE; o_sActiveMode := 'HOME';
+    6: o_bMDI    := TRUE; o_sActiveMode := 'MDI';
+ELSE
+    o_sActiveMode := 'NONE';
+END_CASE;
+
+o_bMpgSim         := _bMpgSimState AND (o_bAuto OR o_bMDI);
+o_bSingleBlock    := i_bAuxSingleBlock AND (o_bAuto OR o_bMDI);
+o_bChangeRejected := (o_udiErrorID &lt;&gt; 0);
+o_bError          := (o_udiErrorID &lt;&gt; 0);
+
+CASE o_udiErrorID OF
+    0:   out_ErrorString := 'Hata yok';
+    101: out_ErrorString := '101: Birden fazla calisma modu ayni anda secili';
+    102: out_ErrorString := '102: Eksen hareket halindeyken mod degistirilemez';
+    103: out_ErrorString := '103: Otomatik (Auto) calisma aktifken mod degistirilemez';
+    104: out_ErrorString := '104: MDI calisma aktifken mod degistirilemez';
+    105: out_ErrorString := '105: Home islemi aktifken mod degistirilemez';
+    106: out_ErrorString := '106: Harici kilit aktif - mod degistirilemez';
+    107: out_ErrorString := '107: Auto/MDI calisirken MPG Sim degistirilemez';
+ELSE
+    out_ErrorString := 'Bilinmeyen mod hatasi';
+END_CASE;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK ModeControlFB
+VAR_INPUT
+    // --- Ana Calisma Modu Secim Girisleri (1=Auto, 2=Jog, 3=IncJog, 4=MPG, 5=Home, 6=MDI) ---
+    i_bSelAuto         : BOOL; // Auto modu secimi
+    i_bSelJog          : BOOL; // Jog modu secimi
+    i_bSelIncJog       : BOOL; // IncJog (Adimli Jog) modu secimi
+    i_bSelMPG          : BOOL; // MPG (El Carki) modu secimi
+    i_bSelHome         : BOOL; // Home (Referans) modu secimi
+    i_bSelMDI          : BOOL; // MDI (Manuel Veri Girisi) modu secimi
+
+    // --- Yardimci Calisma Modlari ---
+    i_bAuxMpgSim       : BOOL; // Yardimci mod: MPG Sim (Auto/MDI icinde el carki simulasyonu)
+    i_bAuxSingleBlock  : BOOL; // Yardimci mod: SingleBlock (Auto/MDI icinde tek satir calisma)
+
+    // --- Mod Degisim Engelleme (Interlock) Girisleri ---
+    i_bAxisMoving      : BOOL; // Herhangi bir eksen hareketli / mesgul
+    i_bAutoRunning     : BOOL; // Auto program calismasi aktif
+    i_bMdiRunning      : BOOL; // MDI blok calismasi aktif
+    i_bHomingActive    : BOOL; // Home islemi aktif
+    i_bExtBlock        : BOOL; // Harici genel mod degisim kilidi
+
+    // --- Hata / Uyari Temizleme ---
+    i_bReset           : BOOL; // Reddedilen gecis uyarisini temizle (bNcReset baglanabilir)
+END_VAR
+
+VAR_OUTPUT
+    o_iActiveMode      : INT;    // Aktif ana mod kodu (1=Auto, 2=Jog, 3=IncJog, 4=MPG, 5=Home, 6=MDI)
+    o_sActiveMode      : STRING; // Aktif ana mod adi ('AUTO', 'JOG', 'INCJOG', 'MPG', 'HOME', 'MDI')
+    o_bAuto            : BOOL;   // Auto modu aktif
+    o_bJog             : BOOL;   // Jog modu aktif
+    o_bIncJog          : BOOL;   // IncJog modu aktif
+    o_bMPG             : BOOL;   // MPG modu aktif
+    o_bHome            : BOOL;   // Home modu aktif
+    o_bMDI             : BOOL;   // MDI modu aktif
+    o_bMpgSim          : BOOL;   // Yardimci mod: MPG Sim aktif (Auto/MDI)
+    o_bSingleBlock     : BOOL;   // Yardimci mod: SingleBlock aktif (Auto/MDI)
+    o_bChangeRejected  : BOOL;   // Son mod degisim talebi engellendi
+    o_bError           : BOOL;   // Hata / engelleme uyarisi aktif
+    o_udiErrorID       : UDINT;  // Hata / engelleme kodu (0 = Hata yok)
+    out_ErrorString    : STRING; // Hata / engelleme metin aciklamasi
+END_VAR
+
+VAR
+    _iActiveMode       : INT  := 2;     // Varsayilan baslangic modu: 2 = JOG
+    _iReqMode          : INT  := 0;     // Talep edilen mod kodu (0 = talep yok)
+    _iSelCount         : INT  := 0;     // Ayni anda TRUE olan mod secim biti sayisi
+    _iBlockCode        : INT  := 0;     // Mod gecisini engelleyen sebep kodu (CASE icin)
+    _bMpgSimState      : BOOL := FALSE; // MPG Sim kilitli yardimci durum
+    _fbRtrigReset      : R_TRIG;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">500c720b-b5a5-434c-b4b5-e096664a04a0</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure xmlns="">
+        <Folder Name="ModeControl">
+          <Object Name="ModeControlFB" ObjectId="500c720b-b5a5-434c-b4b5-e096664a04a0" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
