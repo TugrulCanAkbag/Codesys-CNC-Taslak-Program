@@ -152,6 +152,11 @@
                 <BOOL />
               </type>
             </variable>
+            <variable name="out_Test2ErrStr">
+              <type>
+                <string />
+              </type>
+            </variable>
             <variable name="out_Test3ErrStr">
               <type>
                 <string />
@@ -270,9 +275,9 @@
                 <LREAL />
               </type>
             </variable>
-            <variable name="_bSawAlignT2">
+            <variable name="_udiTest2ErrID">
               <type>
-                <BOOL />
+                <UDINT />
               </type>
             </variable>
             <variable name="_udiTest3ErrID">
@@ -358,11 +363,11 @@
         <body>
           <ST>
             <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
-// OTOMATIK GANTRY + AXISCONTROL TRACE TEST SENARYOSU (~11 sn)
+// OTOMATIK GANTRY + AXISCONTROL TRACE TEST SENARYOSU (~10 sn)
 //   Test 1 (20..30)  : Home=FALSE yazilimsal esitleme + 1:1 senkron hareket
-//   Test 2 (40..55)  : Home=TRUE fiziksel Slave toplama (ALIGN) + senkron hareket
+//   Test 2 (40..55)  : Home=TRUE + Skew&gt;Limit -&gt; 102 engel + manuel hizalama
 //   Test 3 (70..80)  : 205 Skew hatasi + Akilli Senkron QuickStop + tek NcReset
-//   Test 4 (90..100) : 204 Slave guc kaybi + Bagimsiz QuickStop + otomatik toplama
+//   Test 4 (90..100) : 204 Slave guc kaybi + Bagimsiz QuickStop + tek NcReset
 //   Test 5 (110..115): IN_SYNC (25) kilit testi (104) + guvenli GantryOFF
 // ============================================================================
 
@@ -387,7 +392,7 @@ IF _fbRtrigStart.Q AND (NOT i_bAbort) THEN
     _bPowerSlave    := TRUE;
     _bGantryEnable  := FALSE;
     _bHomed         := FALSE;
-    _bSawAlignT2    := FALSE;
+    _udiTest2ErrID  := 0;
     _udiTest3ErrID  := 0;
     _udiTest4ErrID  := 0;
     _udiTest5ErrID  := 0;
@@ -402,6 +407,7 @@ IF _fbRtrigStart.Q AND (NOT i_bAbort) THEN
     o_bTest3Pass    := FALSE;
     o_bTest4Pass    := FALSE;
     o_bTest5Pass    := FALSE;
+    out_Test2ErrStr := '';
     out_Test3ErrStr := '';
     out_Test4ErrStr := '';
     out_Test5ErrStr := '';
@@ -485,7 +491,7 @@ CASE _iStep OF
         END_IF;
 
     // ------------------------------------------------------------------------
-    // TEST 2: i_bHomed = TRUE (FIZIKSEL SLAVE TOPLAMA + SENKRON HAREKET)
+    // TEST 2: i_bHomed = TRUE (OTOMATIK HAREKET YOK -> 102 ENGEL + MANUEL HIZALAMA)
     // ------------------------------------------------------------------------
     40: // GantryOFF -> IDLE bekle
         _bGantryEnable := FALSE;
@@ -493,28 +499,55 @@ CASE _iStep OF
             _iStep := 45;
         END_IF;
 
-    45: // Slave'i +20 mm kaydir (Master=50, Slave=70)
+    45: // Slave'i +20 mm kaydir (Master=50, Slave=70, Skew=20 mm)
         _lrSlaveDist   := 20.0;
         _bSlaveMoveRel := _bEntry;
         IF (NOT _bEntry) AND _fbAxisSlave.o_bDone AND _fbAxisSlave.o_bReady THEN
             _iStep := 50;
         END_IF;
 
-    50: // Home=TRUE iken GantryON -> GANTRY_ALIGN_SLAVE (15) ile fiziksel toplama!
+    50: // Home=TRUE iken GantryON -> otomatik hareket OLMADAN 102 ile FAULT vermeli!
         _bHomed        := TRUE;
         _bGantryEnable := TRUE;
-        IF _fbGantry.o_eState = E_GantryState.GANTRY_ALIGN_SLAVE THEN
-            _bSawAlignT2 := TRUE;
+        IF _fbGantry.o_eState = E_GantryState.GANTRY_FAULT THEN
+            _udiTest2ErrID  := _fbGantry.o_udiErrorID;
+            out_Test2ErrStr := _fbGantry.out_ErrorString;
+            _iStep          := 51;
         END_IF;
+
+    51: // 102 hatasini Trace'te net gormek icin 200 ms bekle
+        _bRunStepTimer := TRUE;
+        _tStepDelay    := T#200MS;
+        IF _fbTonStep.Q THEN
+            _iStep := 52;
+        END_IF;
+
+    52: // GantryOFF + NcReset ile IDLE'a don
+        _bGantryEnable := FALSE;
+        _bNcReset      := _bEntry;
+        IF (NOT _bEntry) AND (_fbGantry.o_eState = E_GantryState.GANTRY_IDLE) AND _fbAxisSlave.o_bReady THEN
+            _iStep := 53;
+        END_IF;
+
+    53: // Slave'i manuel olarak -20 mm geri alip Master ile hizala (Skew = 0 mm)
+        _lrSlaveDist   := -20.0;
+        _bSlaveMoveRel := _bEntry;
+        IF (NOT _bEntry) AND _fbAxisSlave.o_bDone AND _fbAxisSlave.o_bReady THEN
+            _iStep := 54;
+        END_IF;
+
+    54: // Artik Skew limit icinde: Home=TRUE ile guvenle GANTRY_ACTIVE olmali
+        _bHomed        := TRUE;
+        _bGantryEnable := TRUE;
         IF _fbGantry.o_bActive THEN
             _iStep := 55;
         END_IF;
 
-    55: // Toplama sonrasi VirtualMaster'i +40 mm yurut (50 -> 90)
+    55: // VirtualMaster'i +40 mm yurut (50 -> 90)
         _lrVirtDist   := 40.0;
         _bVirtMoveRel := _bEntry;
         IF (NOT _bEntry) AND _fbAxisVirtual.o_bDone AND _fbAxisVirtual.o_bReady THEN
-            o_bTest2Pass := _bSawAlignT2 AND (_fbGantry.o_lrCurrentSkew &lt; 0.1) AND _fbGantry.o_bActive;
+            o_bTest2Pass := (_udiTest2ErrID = 102) AND (_fbGantry.o_lrCurrentSkew &lt; 0.1) AND _fbGantry.o_bActive;
             _iStep       := 70;
         END_IF;
 
@@ -554,7 +587,7 @@ CASE _iStep OF
         END_IF;
 
     // ------------------------------------------------------------------------
-    // TEST 4: TEK EKSEN GUC KAYBI (204) + BAGIMSIZ QUICKSTOP + OTO TOPLAMA
+    // TEST 4: TEK EKSEN GUC KAYBI (204) + BAGIMSIZ QUICKSTOP + TEK NcReset
     // ------------------------------------------------------------------------
     90: // VirtualMaster'i +100 mm baslat, 400 ms seyir bekle
         _lrVirtDist    := 100.0;
@@ -573,14 +606,14 @@ CASE _iStep OF
             _iStep          := 95;
         END_IF;
 
-    95: // Durus durumunu Trace'te gormek icin 300 ms bekle
+    95: // Durus durumunu Trace'te net gormek icin 300 ms bekle
         _bRunStepTimer := TRUE;
         _tStepDelay    := T#300MS;
         IF _fbTonStep.Q THEN
             _iStep := 100;
         END_IF;
 
-    100: // Slave enerjisini geri ver + tek tetik NcReset -> otomatik toplama + ACTIVE
+    100: // Slave enerjisini geri ver + tek tetik NcReset -> Skew limit icindeyse ACTIVE
         _bPowerSlave := TRUE;
         _bNcReset    := _bEntry;
         IF (NOT _bEntry) AND _fbGantry.o_bActive AND _fbAxisVirtual.o_bReady AND _fbAxisSlave.o_bInSync THEN
@@ -745,13 +778,14 @@ VAR_OUTPUT
 
     // --- Senaryo Sonuc Ozeti ---
     o_bTest1Pass      : BOOL;         // Test 1: Home=FALSE yazilimsal esitleme + senkron hareket
-    o_bTest2Pass      : BOOL;         // Test 2: Home=TRUE fiziksel toplama (ALIGN) + senkron hareket
+    o_bTest2Pass      : BOOL;         // Test 2: Home=TRUE + Skew&gt;Limit -&gt; 102 engel + manuel hizalama + senkron
     o_bTest3Pass      : BOOL;         // Test 3: 205 Skew + Senkron QuickStop + tek NcReset
-    o_bTest4Pass      : BOOL;         // Test 4: 204 Guc kaybi + Bagimsiz QuickStop + oto toplama
+    o_bTest4Pass      : BOOL;         // Test 4: 204 Guc kaybi + Bagimsiz QuickStop + tek NcReset
     o_bTest5Pass      : BOOL;         // Test 5: IN_SYNC (25) kilit testi (104) + GantryOFF
-    out_Test3ErrStr   : STRING;       // Test 3 sirasinda yakalanan out_ErrorString
-    out_Test4ErrStr   : STRING;       // Test 4 sirasinda yakalanan out_ErrorString
-    out_Test5ErrStr   : STRING;       // Test 5 sirasinda yakalanan out_ErrorString
+    out_Test2ErrStr   : STRING;       // Test 2 sirasinda yakalanan out_ErrorString (102)
+    out_Test3ErrStr   : STRING;       // Test 3 sirasinda yakalanan out_ErrorString (205)
+    out_Test4ErrStr   : STRING;       // Test 4 sirasinda yakalanan out_ErrorString (204)
+    out_Test5ErrStr   : STRING;       // Test 5 sirasinda yakalanan out_ErrorString (104)
 END_VAR
 
 VAR_IN_OUT
@@ -778,7 +812,7 @@ VAR
     _lrVirtDist       : LREAL;
     _lrSlaveDist      : LREAL;
 
-    _bSawAlignT2      : BOOL;
+    _udiTest2ErrID    : UDINT;
     _udiTest3ErrID    : UDINT;
     _udiTest4ErrID    : UDINT;
     _udiTest5ErrID    : UDINT;

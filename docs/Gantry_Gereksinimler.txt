@@ -44,14 +44,16 @@ CODESYS SOFTMOTION GANTRY SISTEMI - KULLANICI GEREKSINIMLERI VE MIMARI KARARLAR
     tum eksenlere eszamanli QuickStop uygulanacak.
 
 
-4. HOME DURUMUNA GORE GANTRY DEVREYE ALMA (TOPLAMA / ESITLEME)
---------------------------------------------------------------
+4. HOME DURUMUNA GORE GANTRY DEVREYE ALMA (GUVENLI KONTROL / ESITLEME)
+----------------------------------------------------------------------
 - Home alinmissa (i_bHomed = TRUE):
-  - Gantry aktif edildiginde (veya ariza/reset sonrasi tekrar devreye
-    girerken) once Slave ekseni fiziksel olarak Master eksen pozisyonuna
-    cekilecek (toplama/hizalama), ardindan Gantry aktif olacak.
-  - Carpiklik (pozisyon farki) cok fazla olsa bile once toplama islemi
-    yapilip o sekilde Master'a senkron olacak.
+  - FB_Gantry icinde guvenlik nedeniyle OTOMATIK fiziksel Slave toplama
+    hareketi yapilmayacak.
+  - Gantry aktif edilirken (veya ariza/reset sonrasi tekrar devreye girerken)
+    Master-Slave sapmasi (Skew) izin verilen lrMaxSkew limitini asiyorsa
+    kuplaj engellenecek ve hata 102 (GANTRY_FAULT) uretilecek.
+  - Sapma limit icindeyse Slave pozisyonu degistirilmeden VirtualMaster
+    pozisyonu Master'a esitlenip Gantry aktif olacak.
 - Home alinmamissa (i_bHomed = FALSE):
   - Herhangi bir fiziksel hareket yapilmadan Gantry aktif olacak.
   - Slave pozisyonu (yazilimsal olarak) Master pozisyonuna esitlenecek.
@@ -69,9 +71,9 @@ CODESYS SOFTMOTION GANTRY SISTEMI - KULLANICI GEREKSINIMLERI VE MIMARI KARARLAR
   (trigger) vermek gerekmeyecek (tek tetikle tum alarmlar temizlenecek).
 - Alarm durumu sonlandiginda, eger Gantry modu aktifse:
   - Eksenlerin hazir (Power On / Standstill) olmasi beklenecek.
-  - Sistem otomatik olarak Gantry'yi tekrar aktif edecek.
-  - Home durumuna gore gerekiyorsa once Slave toplama/esitleme yapilacak ve
-    VirtualMaster pozisyonu Master eksene gore guncellenecek (pozisyon
+  - Home alinmissa mevcut Skew limit icindeyse (otomatik hareket yapmadan)
+    Gantry tekrar aktif edilecek; limit disindaysa 102 ile engellenecek.
+  - VirtualMaster pozisyonu Master eksene gore guncellenecek (pozisyon
     cakismasi engellenecek).
 
 
