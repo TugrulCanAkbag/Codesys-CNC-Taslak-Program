@@ -29,9 +29,9 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 - **Hata Takibi:** Tüm 19 hata/uyarı durumu `CASE o_udiErrorID OF` üzerinden `out_ErrorString` metnine ve `o_dwAxisErrorID` çıkışına aktarılır.
 
 ### 3. `ModeControlFB` (`plcopen/ModeControlFB_PLCopenXML.xml`)
-- **Ana Çalışma Modları (`o_iActiveMode`):** `1=AUTO`, `2=JOG` *(varsayılan)*, `3=INCJOG`, `4=MPG`, `5=HOME`, `6=MDI`.
+- **Ana Çalışma Modları (`o_iActiveMode`):** `1=AUTO`, `2=JOG` *(varsayılan)*, `3=INCJOG`, `4=MPG`, `5=HOME`, `6=MDI`. Seçim bitleri (`i_bSelAuto..i_bSelMDI`) trigger (`R_TRIG`) mantığıyla çalışır; geçiş tamamlansa da alarm üretse de otomatik `FALSE`'a döner.
 - **Yardımcı Çalışma Modları (`Auto`/`MDI` içinde aktif):** `MPG Sim` (`o_bMpgSim`) ve `SingleBlock` (`o_bSingleBlock`).
-- **Home ve Mod Değişim Kilitleri:** `i_bAllHomed = FALSE` iken yalnızca `JOG`, `INCJOG`, `MPG`, `HOME` açılabilir; `AUTO`/`MDI` seçimi `108` uyarısı ile engellenir ve `AUTO`/`MDI` içindeyken Home kaybolursa otomatik `JOG` moduna geçer. Eksen hareketliyken (`102`), `Auto` (`103`), `MDI` (`104`), `Home` (`105`) veya harici kilit (`106`) aktifken ya da birden fazla mod aynı anda seçiliyken (`101`) mod geçişini, `Auto`/`MDI` çalışırken `MPG Sim` değişimini (`107`) engeller; tüm sebepleri `out_ErrorString` ile bildirir.
+- **Home ve Mod Değişim Kilitleri:** `i_bAllHomed = FALSE` iken yalnızca `JOG`, `INCJOG`, `MPG`, `HOME` açılabilir; `AUTO`/`MDI` seçimi `108` uyarısı ile engellenir ve `AUTO`/`MDI` içindeyken Home kaybolursa otomatik `JOG` moduna geçer. Eksen hareketliyken (`102`), `Auto` (`103`), `MDI` (`104`), `Home` (`105`) veya harici kilit (`106`) aktifken ya da birden fazla mod aynı anda tetiklendiğinde (`101`) mod geçişini, `Auto`/`MDI` çalışırken `MPG Sim` değişimini (`107`) engeller; tüm sebepleri `out_ErrorString` ile bildirir.
 
 ### 4. `Gantry_Trace.export` (`plcopen/Gantry_Trace.export`)
 - DIADesigner-AX 2.2 (`EtherCAT_Task`) için doğrudan `PLC_PRG` içindeki `fbGantry`, `fbAxisVirtual`, `fbAxisX` ve `fbAxisSlave` çıkışlarını 4 ayrı diyagramda (`Pozisyonlar`, `Hizlar`, `Sapma_Skew`, `Durum_ve_Hatalar`) kaydeden hazır Trace objesi.

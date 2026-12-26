@@ -219,6 +219,36 @@
                 <derived name="R_TRIG" />
               </type>
             </variable>
+            <variable name="_fbRtrigSelAuto">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigSelJog">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigSelIncJog">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigSelMPG">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigSelHome">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigSelMDI">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
           </localVars>
         </interface>
         <body>
@@ -249,9 +279,16 @@
 // ============================================================================
 
 // ============================================================================
-// 1. RESET VE SECILEN MOD TALEBININ OKUNMASI
+// 1. RESET VE SECILEN MOD TETIKLERININ OKUNMASI (YUKSELEN KENAR TRIGGER)
 // ============================================================================
-_fbRtrigReset(CLK := i_bReset);
+_fbRtrigReset(CLK     := i_bReset);
+_fbRtrigSelAuto(CLK   := i_bSelAuto);
+_fbRtrigSelJog(CLK    := i_bSelJog);
+_fbRtrigSelIncJog(CLK := i_bSelIncJog);
+_fbRtrigSelMPG(CLK    := i_bSelMPG);
+_fbRtrigSelHome(CLK   := i_bSelHome);
+_fbRtrigSelMDI(CLK    := i_bSelMDI);
+
 IF _fbRtrigReset.Q THEN
     o_udiErrorID := 0;
 END_IF;
@@ -259,12 +296,12 @@ END_IF;
 _iSelCount := 0;
 _iReqMode  := 0;
 
-IF i_bSelAuto   THEN _iSelCount := _iSelCount + 1; _iReqMode := 1; END_IF;
-IF i_bSelJog    THEN _iSelCount := _iSelCount + 1; _iReqMode := 2; END_IF;
-IF i_bSelIncJog THEN _iSelCount := _iSelCount + 1; _iReqMode := 3; END_IF;
-IF i_bSelMPG    THEN _iSelCount := _iSelCount + 1; _iReqMode := 4; END_IF;
-IF i_bSelHome   THEN _iSelCount := _iSelCount + 1; _iReqMode := 5; END_IF;
-IF i_bSelMDI    THEN _iSelCount := _iSelCount + 1; _iReqMode := 6; END_IF;
+IF _fbRtrigSelAuto.Q   THEN _iSelCount := _iSelCount + 1; _iReqMode := 1; END_IF;
+IF _fbRtrigSelJog.Q    THEN _iSelCount := _iSelCount + 1; _iReqMode := 2; END_IF;
+IF _fbRtrigSelIncJog.Q THEN _iSelCount := _iSelCount + 1; _iReqMode := 3; END_IF;
+IF _fbRtrigSelMPG.Q    THEN _iSelCount := _iSelCount + 1; _iReqMode := 4; END_IF;
+IF _fbRtrigSelHome.Q   THEN _iSelCount := _iSelCount + 1; _iReqMode := 5; END_IF;
+IF _fbRtrigSelMDI.Q    THEN _iSelCount := _iSelCount + 1; _iReqMode := 6; END_IF;
 
 // ============================================================================
 // 2. HOME KAYBI KORUMASI VE ANA MOD GECIS KONTROLU (CASE)
@@ -296,17 +333,15 @@ ELSIF (_iSelCount = 1) AND (_iReqMode &lt;&gt; _iActiveMode) THEN
 END_IF;
 
 CASE _iBlockCode OF
-    0: // Gecis serbest (veya mevcut mod korunuyor)
-        IF (_iSelCount = 1) AND (_iReqMode &lt;&gt; _iActiveMode) THEN
+    0: // Gecis serbest (veya yeni tetik yok, mevcut mod korunuyor)
+        IF _iSelCount = 1 THEN
             _iActiveMode := _iReqMode;
-            o_udiErrorID := 0;
-        ELSIF (o_udiErrorID = 101) AND (_iSelCount &lt;= 1) THEN
             o_udiErrorID := 0;
         ELSIF (o_udiErrorID = 108) AND i_bAllHomed THEN
             o_udiErrorID := 0;
         END_IF;
 
-    101: // Birden fazla mod secili
+    101: // Birden fazla mod ayni anda tetiklendi
         o_udiErrorID := 101;
 
     102: // Eksen hareketli
@@ -327,6 +362,14 @@ CASE _iBlockCode OF
     108: // Home alinmadan Auto/MDI engellendi
         o_udiErrorID := 108;
 END_CASE;
+
+// Trigger mantigi: mod gecisi tamamlansa da alarm uretse de secim bitlerini otomatik FALSE yap
+i_bSelAuto   := FALSE;
+i_bSelJog    := FALSE;
+i_bSelIncJog := FALSE;
+i_bSelMPG    := FALSE;
+i_bSelHome   := FALSE;
+i_bSelMDI    := FALSE;
 
 // ============================================================================
 // 3. YARDIMCI MODLAR (MPG Sim VE SingleBlock)
@@ -399,13 +442,13 @@ END_CASE;</xhtml>
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK ModeControlFB
 VAR_INPUT
-    // --- Ana Calisma Modu Secim Girisleri (1=Auto, 2=Jog, 3=IncJog, 4=MPG, 5=Home, 6=MDI) ---
-    i_bSelAuto         : BOOL; // Auto modu secimi (i_bAllHomed = TRUE gerektirir)
-    i_bSelJog          : BOOL; // Jog modu secimi
-    i_bSelIncJog       : BOOL; // IncJog (Adimli Jog) modu secimi
-    i_bSelMPG          : BOOL; // MPG (El Carki) modu secimi
-    i_bSelHome         : BOOL; // Home (Referans) modu secimi
-    i_bSelMDI          : BOOL; // MDI (Manuel Veri Girisi) modu secimi (i_bAllHomed = TRUE gerektirir)
+    // --- Ana Calisma Modu Secim Tetikleri (Trigger: islem sonrasi otomatik FALSE olur) ---
+    i_bSelAuto         : BOOL; // Auto modu secim tetigi (i_bAllHomed = TRUE gerektirir)
+    i_bSelJog          : BOOL; // Jog modu secim tetigi
+    i_bSelIncJog       : BOOL; // IncJog (Adimli Jog) modu secim tetigi
+    i_bSelMPG          : BOOL; // MPG (El Carki) modu secim tetigi
+    i_bSelHome         : BOOL; // Home (Referans) modu secim tetigi
+    i_bSelMDI          : BOOL; // MDI (Manuel Veri Girisi) modu secim tetigi (i_bAllHomed = TRUE gerektirir)
 
     // --- Yardimci Calisma Modlari ---
     i_bAuxMpgSim       : BOOL; // Yardimci mod: MPG Sim (Auto/MDI icinde el carki simulasyonu)
@@ -443,10 +486,16 @@ END_VAR
 VAR
     _iActiveMode       : INT  := 2;     // Varsayilan baslangic modu: 2 = JOG
     _iReqMode          : INT  := 0;     // Talep edilen mod kodu (0 = talep yok)
-    _iSelCount         : INT  := 0;     // Ayni anda TRUE olan mod secim biti sayisi
+    _iSelCount         : INT  := 0;     // Ayni cevrimde tetiklenen mod secim biti sayisi
     _iBlockCode        : INT  := 0;     // Mod gecisini engelleyen sebep kodu (CASE icin)
     _bMpgSimState      : BOOL := FALSE; // MPG Sim kilitli yardimci durum
     _fbRtrigReset      : R_TRIG;
+    _fbRtrigSelAuto    : R_TRIG;
+    _fbRtrigSelJog     : R_TRIG;
+    _fbRtrigSelIncJog  : R_TRIG;
+    _fbRtrigSelMPG     : R_TRIG;
+    _fbRtrigSelHome    : R_TRIG;
+    _fbRtrigSelMDI     : R_TRIG;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
