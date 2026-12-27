@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-27T02:20:00" />
-  <contentHeader name="CodesysMpgControl" modificationDateTime="2026-12-27T09:15:00">
+  <contentHeader name="CodesysMpgControl" modificationDateTime="2026-12-27T09:35:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -108,6 +108,300 @@ END_TYPE</xhtml>
       </dataType>
     </dataTypes>
     <pous>
+      <pou name="MpgRampFB" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bInit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bRampStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_lrInitPos">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="i_lrTarget">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="i_lrMaxVel">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="i_lrAcc">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="i_lrDec">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="i_lrStopDec">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="i_lrDt">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.004" />
+              </initialValue>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_lrPos">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="o_lrVel">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="o_bStopped">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bAtTarget">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="_lrPos">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="_lrVel">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+          </localVars>
+          <tempVars>
+            <variable name="_lrPrevVel">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrErr">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrSign">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrVSame">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrDRem">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrAd">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrVBrk">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrVStep">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrVDes">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrRate">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrDvMax">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+          </tempVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// MpgRampFB - Sifir-Asimli (Zero-Overshoot) Hiz ve Ivme Rampa Ureticisi
+// ============================================================================
+// MpgFB tarafindan her cevrimde cagrilir; hedef pozisyonu (i_lrTarget)
+// i_lrMaxVel, i_lrAcc, i_lrDec limitleriyle yumusak ve asimsiz takip eder.
+// ============================================================================
+
+IF i_bInit THEN
+    // Sicramasiz baslangic / bekleme: pozisyonu esitle, hizi sifirla
+    _lrPos := i_lrInitPos;
+    _lrVel := 0.0;
+
+ELSIF i_bRampStop THEN
+    // Deadman birakma / cikis: mevcut hizi i_lrStopDec ile yumusakca sifira indir
+    IF (i_lrDt &gt; 0.0) AND (i_lrStopDec &gt; 0.0) THEN
+        _lrPrevVel := _lrVel;
+        _lrDvMax   := i_lrStopDec * i_lrDt;
+        IF _lrVel &gt; _lrDvMax THEN
+            _lrVel := _lrVel - _lrDvMax;
+        ELSIF _lrVel &lt; -_lrDvMax THEN
+            _lrVel := _lrVel + _lrDvMax;
+        ELSE
+            _lrVel := 0.0;
+        END_IF;
+        _lrPos := _lrPos + 0.5 * (_lrPrevVel + _lrVel) * i_lrDt;
+    ELSE
+        _lrVel := 0.0;
+    END_IF;
+
+ELSIF (i_lrDt &gt; 0.0) AND (i_lrMaxVel &gt; 0.0) AND (i_lrAcc &gt; 0.0) AND (i_lrDec &gt; 0.0) THEN
+    // Hedef pozisyona sifir-asimli (zero-overshoot) trapez rampa takibi
+    _lrPrevVel := _lrVel;
+    _lrErr     := i_lrTarget - _lrPos;
+
+    IF (ABS(_lrErr) &lt;= 0.00005) AND (ABS(_lrVel) &lt;= (i_lrDec * i_lrDt)) THEN
+        _lrPos := i_lrTarget;
+        _lrVel := 0.0;
+    ELSE
+        IF _lrErr &gt;= 0.0 THEN
+            _lrSign := 1.0;
+        ELSE
+            _lrSign := -1.0;
+        END_IF;
+
+        _lrVSame := _lrVel * _lrSign;
+        IF _lrVSame &gt; 0.0 THEN
+            _lrDRem := ABS(_lrErr) - 0.5 * _lrVSame * i_lrDt;
+        ELSE
+            _lrDRem := ABS(_lrErr);
+        END_IF;
+
+        IF _lrDRem &lt;= 0.0 THEN
+            _lrVDes := 0.0;
+        ELSE
+            _lrAd    := i_lrDec * i_lrDt;
+            _lrVBrk  := -0.5 * _lrAd + SQRT(0.25 * _lrAd * _lrAd + 2.0 * i_lrDec * _lrDRem);
+            _lrVStep := (2.0 * _lrDRem) / i_lrDt;
+            _lrVDes  := MIN(i_lrMaxVel, MIN(_lrVBrk, _lrVStep)) * _lrSign;
+        END_IF;
+
+        IF ((_lrVel * _lrVDes) &gt;= 0.0) AND (ABS(_lrVDes) &gt; ABS(_lrVel)) THEN
+            _lrRate := i_lrAcc;
+        ELSE
+            _lrRate := i_lrDec;
+        END_IF;
+
+        _lrDvMax := _lrRate * i_lrDt;
+        IF _lrVDes &gt; (_lrVel + _lrDvMax) THEN
+            _lrVel := _lrVel + _lrDvMax;
+        ELSIF _lrVDes &lt; (_lrVel - _lrDvMax) THEN
+            _lrVel := _lrVel - _lrDvMax;
+        ELSE
+            _lrVel := _lrVDes;
+        END_IF;
+
+        _lrPos := _lrPos + 0.5 * (_lrPrevVel + _lrVel) * i_lrDt;
+
+        IF ((_lrSign &gt; 0.0) AND (_lrPos &gt; i_lrTarget) AND (_lrPrevVel &gt;= 0.0) AND (_lrVel &lt;= _lrDvMax))
+        OR ((_lrSign &lt; 0.0) AND (_lrPos &lt; i_lrTarget) AND (_lrPrevVel &lt;= 0.0) AND (-_lrVel &lt;= _lrDvMax)) THEN
+            _lrPos := i_lrTarget;
+            _lrVel := 0.0;
+        END_IF;
+    END_IF;
+
+ELSE
+    _lrVel := 0.0;
+END_IF;
+
+o_lrPos     := _lrPos;
+o_lrVel     := _lrVel;
+o_bStopped  := (ABS(_lrVel) &lt;= 0.0001);
+o_bAtTarget := (ABS(i_lrTarget - _lrPos) &lt;= 0.0005) AND (ABS(_lrVel) &lt;= 0.001);</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK MpgRampFB
+VAR_INPUT
+    i_bInit     : BOOL;         // TRUE = Pozisyonu i_lrInitPos'a esitle ve hizi sifirla
+    i_bRampStop : BOOL;         // TRUE = i_lrStopDec ile yumusakca sifir hiza in
+    i_lrInitPos : LREAL;        // Baslangic / sifirlama pozisyonu [u]
+    i_lrTarget  : LREAL;        // Hedef pozisyon [u]
+    i_lrMaxVel  : LREAL;        // Maksimum hiz [u/s]
+    i_lrAcc     : LREAL;        // Ivmelenme [u/s2]
+    i_lrDec     : LREAL;        // Yavaslama [u/s2]
+    i_lrStopDec : LREAL;        // Durus yavaslama ivmesi [u/s2]
+    i_lrDt      : LREAL := 0.004; // Cevrim suresi [s]
+END_VAR
+
+VAR_OUTPUT
+    o_lrPos     : LREAL; // Anlik yumusak komut pozisyonu [u]
+    o_lrVel     : LREAL; // Anlik yumusak komut hizi [u/s]
+    o_bStopped  : BOOL;  // TRUE = Komut hizi sifira indi
+    o_bAtTarget : BOOL;  // TRUE = Hedef pozisyona tam oturuldu
+END_VAR
+
+VAR
+    _lrPos      : LREAL := 0.0;
+    _lrVel      : LREAL := 0.0;
+END_VAR
+
+VAR_TEMP
+    _lrPrevVel  : LREAL;
+    _lrErr      : LREAL;
+    _lrSign     : LREAL;
+    _lrVSame    : LREAL;
+    _lrDRem     : LREAL;
+    _lrAd       : LREAL;
+    _lrVBrk     : LREAL;
+    _lrVStep    : LREAL;
+    _lrVDes     : LREAL;
+    _lrRate     : LREAL;
+    _lrDvMax    : LREAL;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">6a3f4b12-9d74-4e8b-a319-7c2d5e8f1042</ObjectId>
+          </data>
+        </addData>
+      </pou>
       <pou name="MpgFB" pouType="functionBlock">
         <interface>
           <inputVars>
@@ -275,22 +569,6 @@ END_TYPE</xhtml>
                 <simpleValue value="-1" />
               </initialValue>
             </variable>
-            <variable name="_bEntry">
-              <type>
-                <BOOL />
-              </type>
-              <initialValue>
-                <simpleValue value="FALSE" />
-              </initialValue>
-            </variable>
-            <variable name="_iResolvedAxis">
-              <type>
-                <INT />
-              </type>
-              <initialValue>
-                <simpleValue value="0" />
-              </initialValue>
-            </variable>
             <variable name="_iActiveTarget">
               <type>
                 <INT />
@@ -331,6 +609,74 @@ END_TYPE</xhtml>
                 <simpleValue value="0" />
               </initialValue>
             </variable>
+            <variable name="_diPrevEncPos">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_lrTargetPos">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="_fbRtrigReset">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbTonTimeout">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="_fbTonIdle">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="_fbRamp">
+              <type>
+                <derived name="MpgRampFB" />
+              </type>
+            </variable>
+            <variable name="_fbFollow">
+              <type>
+                <array>
+                  <dimension lower="1" upper="5" />
+                  <baseType>
+                    <derived name="SMC_FollowPositionVelocity" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_fbStop">
+              <type>
+                <array>
+                  <dimension lower="1" upper="5" />
+                  <baseType>
+                    <derived name="MC_Stop" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+          </localVars>
+          <tempVars>
+            <variable name="_bEntry">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_iResolvedAxis">
+              <type>
+                <INT />
+              </type>
+            </variable>
             <variable name="_bAxisInvalid">
               <type>
                 <BOOL />
@@ -360,116 +706,20 @@ END_TYPE</xhtml>
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="1000.0" />
-              </initialValue>
             </variable>
             <variable name="_tTimeoutEff">
               <type>
                 <TIME />
               </type>
-              <initialValue>
-                <simpleValue value="T#5S" />
-              </initialValue>
             </variable>
             <variable name="_lrDt">
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="0.004" />
-              </initialValue>
-            </variable>
-            <variable name="_diPrevEncPos">
-              <type>
-                <DINT />
-              </type>
             </variable>
             <variable name="_diDelta">
               <type>
                 <DINT />
-              </type>
-            </variable>
-            <variable name="_lrTargetPos">
-              <type>
-                <LREAL />
-              </type>
-              <initialValue>
-                <simpleValue value="0.0" />
-              </initialValue>
-            </variable>
-            <variable name="_lrCmdPos">
-              <type>
-                <LREAL />
-              </type>
-              <initialValue>
-                <simpleValue value="0.0" />
-              </initialValue>
-            </variable>
-            <variable name="_lrCmdVel">
-              <type>
-                <LREAL />
-              </type>
-              <initialValue>
-                <simpleValue value="0.0" />
-              </initialValue>
-            </variable>
-            <variable name="_lrPrevVel">
-              <type>
-                <LREAL />
-              </type>
-              <initialValue>
-                <simpleValue value="0.0" />
-              </initialValue>
-            </variable>
-            <variable name="_lrErr">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrSign">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrVSame">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrDRem">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrAd">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrVBrk">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrVStep">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrVDes">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrRate">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrDvMax">
-              <type>
-                <LREAL />
               </type>
             </variable>
             <variable name="_bSelPowered">
@@ -547,54 +797,19 @@ END_TYPE</xhtml>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bCmdFollowX">
+            <variable name="_bRampInit">
               <type>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bCmdFollowY">
+            <variable name="_bRampStop">
               <type>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bCmdFollowZ">
+            <variable name="_lrRampInitPos">
               <type>
-                <BOOL />
-              </type>
-            </variable>
-            <variable name="_bCmdFollowSlave">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
-            <variable name="_bCmdFollowVirtual">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
-            <variable name="_bCmdStopX">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
-            <variable name="_bCmdStopY">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
-            <variable name="_bCmdStopZ">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
-            <variable name="_bCmdStopSlave">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
-            <variable name="_bCmdStopVirtual">
-              <type>
-                <BOOL />
+                <LREAL />
               </type>
             </variable>
             <variable name="_bRunTimeout">
@@ -607,91 +822,41 @@ END_TYPE</xhtml>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_fbRtrigReset">
+            <variable name="_abCmdFollow">
               <type>
-                <derived name="R_TRIG" />
+                <array>
+                  <dimension lower="1" upper="5" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
               </type>
             </variable>
-            <variable name="_fbTonTimeout">
+            <variable name="_abCmdStop">
               <type>
-                <derived name="TON" />
+                <array>
+                  <dimension lower="1" upper="5" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
               </type>
             </variable>
-            <variable name="_fbTonIdle">
-              <type>
-                <derived name="TON" />
-              </type>
-            </variable>
-            <variable name="_fbFollowX">
-              <type>
-                <derived name="SMC_FollowPositionVelocity" />
-              </type>
-            </variable>
-            <variable name="_fbFollowY">
-              <type>
-                <derived name="SMC_FollowPositionVelocity" />
-              </type>
-            </variable>
-            <variable name="_fbFollowZ">
-              <type>
-                <derived name="SMC_FollowPositionVelocity" />
-              </type>
-            </variable>
-            <variable name="_fbFollowSlave">
-              <type>
-                <derived name="SMC_FollowPositionVelocity" />
-              </type>
-            </variable>
-            <variable name="_fbFollowVirtual">
-              <type>
-                <derived name="SMC_FollowPositionVelocity" />
-              </type>
-            </variable>
-            <variable name="_fbStopX">
-              <type>
-                <derived name="MC_Stop" />
-              </type>
-            </variable>
-            <variable name="_fbStopY">
-              <type>
-                <derived name="MC_Stop" />
-              </type>
-            </variable>
-            <variable name="_fbStopZ">
-              <type>
-                <derived name="MC_Stop" />
-              </type>
-            </variable>
-            <variable name="_fbStopSlave">
-              <type>
-                <derived name="MC_Stop" />
-              </type>
-            </variable>
-            <variable name="_fbStopVirtual">
-              <type>
-                <derived name="MC_Stop" />
-              </type>
-            </variable>
-          </localVars>
+          </tempVars>
         </interface>
         <body>
           <ST>
             <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
-// MpgFB - 5 Eksenli El Carki (MPG) Blogu (i_diEncoderPos + Yumusak Ivmeli Takip)
+// MpgFB - 5 Eksenli El Carki (MPG) Blogu (i_diEncoderPos + MpgRampFB)
 // ============================================================================
 // Mimari:
-//   - Ekstra SMC_FreeEncoder / SM_Drive_Logical / SM_Drive_Virtual ekseni GEREKMEZ.
 //   - Moduldaki sayisal enkoder verisi (i_diEncoderPos : DINT; 1 tik = 1 pulse)
-//     dogrudan okunur ve secili carpanla (1=x1: 0.01, 2=x10: 0.1, 3=x100: 1.0 mm)
-//     hedef pozisyona eklenir.
-//   - Dahili hiz/ivme sinirli sifir-asimli (zero-overshoot) rampa ureticisi
-//     (lrMaxVel, lrAcc, lrDec) her EtherCAT cevriminde yumusak fSetPosition ve
-//     fSetVelocity uretir; secili eksene SMC_FollowPositionVelocity ile uygulanir.
-//   - SMC_FollowPositionVelocity dahili rampa ureticisini cagirmadigi icin
-//     SM3_Basic 4.16.0.0 quadratic_smooth (SM-5203) hatasindan %100 bagimsizdir
-//     ve tum 5 eksende (X, Y, Z, Slave, VirtualMaster) ayni sekilde calisir.
-//   - Deadman birakildiginda veya eksen/mod degistiginde once lrStopDec ile
-//     yumusakca sifir hiza inilir, ardindan MC_Stop ile Standstill'e donulur.
+//     dogrudan okunur (ekstra SMC_FreeEncoder / SM_Drive_Logical gerekmez).
+//   - Secili carpanla (1=x1: 0.01, 2=x10: 0.1, 3=x100: 1.0 mm) hedef biriktirilir.
+//   - MpgRampFB yardimci blogu hiz/ivme sinirli sifir-asimli fSetPosition ve
+//     fSetVelocity uretir; SMC_FollowPositionVelocity ile secili eksene uygulanir.
+//   - Deadman birakildiginda once lrStopDec ile yumusakca sifir hiza inilir,
+//     ardindan MC_Stop ile Standstill'e donulur.
 //
 // Eksen secimi (i_iAxisSelect):
 //   0 = OFF, 1 = X, 2 = Y, 3 = Z, 4 = Slave, 5 = VirtualMaster
@@ -757,15 +922,15 @@ CASE i_iAxisSelect OF
         _iResolvedAxis := 0;
     1:
         IF i_bGantryActive AND (i_iGantryMode = 1) THEN
-            _iResolvedAxis := 5; // X+Slave Gantry aktif -> VirtualMaster uzerinden senkron
+            _iResolvedAxis := 5; // X+Slave Gantry aktif -> VirtualMaster
         ELSE
-            _iResolvedAxis := 1; // Bagimsiz Axis_X
+            _iResolvedAxis := 1;
         END_IF;
     2:
         IF i_bGantryActive AND (i_iGantryMode = 2) THEN
-            _iResolvedAxis := 5; // Y+Slave Gantry aktif -> VirtualMaster uzerinden senkron
+            _iResolvedAxis := 5; // Y+Slave Gantry aktif -> VirtualMaster
         ELSE
-            _iResolvedAxis := 2; // Bagimsiz Axis_Y
+            _iResolvedAxis := 2;
         END_IF;
     3:
         _iResolvedAxis := 3;
@@ -774,7 +939,7 @@ CASE i_iAxisSelect OF
             _bSlaveBlocked := TRUE; // Gantry aktifken Slave bagimsiz secilemez
             _iResolvedAxis := 0;
         ELSE
-            _iResolvedAxis := 4; // GantryOFF -> Bagimsiz Axis_Slave
+            _iResolvedAxis := 4;
         END_IF;
     5:
         _iResolvedAxis := 5;
@@ -786,12 +951,6 @@ END_CASE;
 // ============================================================================
 // 3. SECILEN VE AKTIF EKSEN DURUMLARININ OKUNMASI
 // ============================================================================
-_bSelPowered    := FALSE;
-_bSelFault      := FALSE;
-_bSelStandstill := FALSE;
-_bSelInSync     := FALSE;
-_lrSelSetPos    := 0.0;
-
 CASE _iResolvedAxis OF
     1:
         _bSelPowered    := io_AxisX.bRegulatorRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
@@ -825,76 +984,48 @@ CASE _iResolvedAxis OF
         _lrSelSetPos    := io_VirtualMaster.fSetPosition;
 END_CASE;
 
-_bActPowered       := FALSE;
-_bActFault         := FALSE;
-_bActStandstill    := FALSE;
-_lrActVel          := 0.0;
-_lrActTaskCycle    := 0.004;
-_bActFollowBusy    := FALSE;
-_bActFollowError   := FALSE;
-_bActFollowAborted := FALSE;
-_bActStopDone      := FALSE;
-_bActStopError     := FALSE;
-
+_lrActTaskCycle := 0.004;
 CASE _iActiveTarget OF
     1:
-        _bActPowered       := io_AxisX.bRegulatorRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-        _bActFault         := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
-        _bActStandstill    := (io_AxisX.nAxisState = SMC_AXIS_STATE.standstill);
-        _lrActVel          := io_AxisX.fSetVelocity;
-        _lrActTaskCycle    := io_AxisX.fTaskCycle;
-        _bActFollowBusy    := _fbFollowX.bBusy;
-        _bActFollowError   := _fbFollowX.bError;
-        _bActFollowAborted := _fbFollowX.bCommandAborted;
-        _bActStopDone      := _fbStopX.Done;
-        _bActStopError     := _fbStopX.Error;
+        _bActPowered    := io_AxisX.bRegulatorRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bActFault      := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bActStandstill := (io_AxisX.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrActVel       := io_AxisX.fSetVelocity;
+        _lrActTaskCycle := io_AxisX.fTaskCycle;
     2:
-        _bActPowered       := io_AxisY.bRegulatorRealState AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-        _bActFault         := io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
-        _bActStandstill    := (io_AxisY.nAxisState = SMC_AXIS_STATE.standstill);
-        _lrActVel          := io_AxisY.fSetVelocity;
-        _lrActTaskCycle    := io_AxisY.fTaskCycle;
-        _bActFollowBusy    := _fbFollowY.bBusy;
-        _bActFollowError   := _fbFollowY.bError;
-        _bActFollowAborted := _fbFollowY.bCommandAborted;
-        _bActStopDone      := _fbStopY.Done;
-        _bActStopError     := _fbStopY.Error;
+        _bActPowered    := io_AxisY.bRegulatorRealState AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bActFault      := io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bActStandstill := (io_AxisY.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrActVel       := io_AxisY.fSetVelocity;
+        _lrActTaskCycle := io_AxisY.fTaskCycle;
     3:
-        _bActPowered       := io_AxisZ.bRegulatorRealState AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-        _bActFault         := io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
-        _bActStandstill    := (io_AxisZ.nAxisState = SMC_AXIS_STATE.standstill);
-        _lrActVel          := io_AxisZ.fSetVelocity;
-        _lrActTaskCycle    := io_AxisZ.fTaskCycle;
-        _bActFollowBusy    := _fbFollowZ.bBusy;
-        _bActFollowError   := _fbFollowZ.bError;
-        _bActFollowAborted := _fbFollowZ.bCommandAborted;
-        _bActStopDone      := _fbStopZ.Done;
-        _bActStopError     := _fbStopZ.Error;
+        _bActPowered    := io_AxisZ.bRegulatorRealState AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bActFault      := io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bActStandstill := (io_AxisZ.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrActVel       := io_AxisZ.fSetVelocity;
+        _lrActTaskCycle := io_AxisZ.fTaskCycle;
     4:
-        _bActPowered       := io_AxisSlave.bRegulatorRealState AND (io_AxisSlave.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-        _bActFault         := io_AxisSlave.bError OR (io_AxisSlave.nAxisState = SMC_AXIS_STATE.errorstop);
-        _bActStandstill    := (io_AxisSlave.nAxisState = SMC_AXIS_STATE.standstill);
-        _lrActVel          := io_AxisSlave.fSetVelocity;
-        _lrActTaskCycle    := io_AxisSlave.fTaskCycle;
-        _bActFollowBusy    := _fbFollowSlave.bBusy;
-        _bActFollowError   := _fbFollowSlave.bError;
-        _bActFollowAborted := _fbFollowSlave.bCommandAborted;
-        _bActStopDone      := _fbStopSlave.Done;
-        _bActStopError     := _fbStopSlave.Error;
+        _bActPowered    := io_AxisSlave.bRegulatorRealState AND (io_AxisSlave.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bActFault      := io_AxisSlave.bError OR (io_AxisSlave.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bActStandstill := (io_AxisSlave.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrActVel       := io_AxisSlave.fSetVelocity;
+        _lrActTaskCycle := io_AxisSlave.fTaskCycle;
     5:
-        _bActPowered       := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-        _bActFault         := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
-        _bActStandstill    := (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
-        _lrActVel          := io_VirtualMaster.fSetVelocity;
-        _lrActTaskCycle    := io_VirtualMaster.fTaskCycle;
-        _bActFollowBusy    := _fbFollowVirtual.bBusy;
-        _bActFollowError   := _fbFollowVirtual.bError;
-        _bActFollowAborted := _fbFollowVirtual.bCommandAborted;
-        _bActStopDone      := _fbStopVirtual.Done;
-        _bActStopError     := _fbStopVirtual.Error;
+        _bActPowered    := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bActFault      := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bActStandstill := (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrActVel       := io_VirtualMaster.fSetVelocity;
+        _lrActTaskCycle := io_VirtualMaster.fTaskCycle;
 END_CASE;
 
-// Aktif eksenin gorev cevrim suresi [s] (EtherCAT_Task; varsayilan 4ms)
+IF (_iActiveTarget &gt;= 1) AND (_iActiveTarget &lt;= 5) THEN
+    _bActFollowBusy    := _fbFollow[_iActiveTarget].bBusy;
+    _bActFollowError   := _fbFollow[_iActiveTarget].bError;
+    _bActFollowAborted := _fbFollow[_iActiveTarget].bCommandAborted;
+    _bActStopDone      := _fbStop[_iActiveTarget].Done;
+    _bActStopError     := _fbStop[_iActiveTarget].Error;
+END_IF;
+
 IF (_lrActTaskCycle &gt;= 0.0001) AND (_lrActTaskCycle &lt;= 0.1) THEN
     _lrDt := _lrActTaskCycle;
 ELSE
@@ -907,31 +1038,19 @@ END_IF;
 _bEntry     := (_iState &lt;&gt; _iPrevState);
 _iPrevState := _iState;
 
-_bCmdFollowX       := FALSE;
-_bCmdFollowY       := FALSE;
-_bCmdFollowZ       := FALSE;
-_bCmdFollowSlave   := FALSE;
-_bCmdFollowVirtual := FALSE;
-_bCmdStopX         := FALSE;
-_bCmdStopY         := FALSE;
-_bCmdStopZ         := FALSE;
-_bCmdStopSlave     := FALSE;
-_bCmdStopVirtual   := FALSE;
-_bRunTimeout       := FALSE;
-_bRunIdleCancel    := FALSE;
-
 CASE _iState OF
 
     // ------------------------------------------------------------------------
-    // 0: IDLE - Bekleme ve on kontroller (beklerken gelen pulse'lar yutulur)
+    // 0: IDLE - Bekleme ve on kontroller
     // ------------------------------------------------------------------------
     0:
         _iActiveTarget   := 0;
         _iLatchedSelect  := 0;
         _bGantryRouted   := FALSE;
         _udiPendingError := 0;
-        _lrCmdVel        := 0.0;
-        _diPrevEncPos    := i_diEncoderPos; // Beklerken sicrama olmasin
+        _diPrevEncPos    := i_diEncoderPos;
+        _bRampInit       := TRUE;
+        _lrRampInitPos   := _lrTargetPos;
 
         IF _fbRtrigReset.Q THEN
             o_udiErrorID := 0;
@@ -967,47 +1086,52 @@ CASE _iState OF
             _bGantryRouted  := i_bGantryActive
                            AND (((i_iGantryMode = 1) AND (i_iAxisSelect = 1))
                              OR ((i_iGantryMode = 2) AND (i_iAxisSelect = 2)));
-            _lrCmdPos       := _lrSelSetPos;
             _lrTargetPos    := _lrSelSetPos;
-            _lrCmdVel       := 0.0;
+            _lrRampInitPos  := _lrSelSetPos;
+            _bRampInit      := TRUE;
             _diPrevEncPos   := i_diEncoderPos;
             _iState         := 20;
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 20: ACTIVE - i_diEncoderPos canli okuma + hiz/ivme sinirli yumusak takip
+    // 20: ACTIVE - i_diEncoderPos okuma + MpgRampFB ile yumusak takip
     // ------------------------------------------------------------------------
     20:
         IF i_bReset THEN
             _udiPendingError := 0;
+            _bRampStop       := TRUE;
             _iState          := 70;
         ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
-            // Gantry kendi durusunu VirtualMaster'a uygular; cakisma olmadan hata kilitle
-            _lrCmdVel    := 0.0;
-            _lrTargetPos := _lrCmdPos;
-            o_udiErrorID := 204;
-            _iState      := 90;
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            o_udiErrorID   := 204;
+            _iState        := 90;
         ELSIF _bActFault OR (NOT _bActPowered) THEN
-            _lrCmdVel    := 0.0;
-            _lrTargetPos := _lrCmdPos;
-            o_udiErrorID := 202;
-            _iState      := 90;
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            o_udiErrorID   := 202;
+            _iState        := 90;
         ELSIF (NOT _bEntry) AND _bActFollowError THEN
-            _lrCmdVel    := 0.0;
-            _lrTargetPos := _lrCmdPos;
-            o_udiErrorID := 201;
-            _iState      := 90;
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            o_udiErrorID   := 201;
+            _iState        := 90;
         ELSIF (NOT _bEntry) AND (_bActFollowAborted OR (NOT _bActFollowBusy)) THEN
-            _lrCmdVel    := 0.0;
-            _lrTargetPos := _lrCmdPos;
-            o_udiErrorID := 203;
-            _iState      := 90;
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            o_udiErrorID   := 203;
+            _iState        := 90;
         ELSIF (NOT i_bEnable) OR (i_iMode &lt;&gt; 4) OR (i_iAxisSelect &lt;&gt; _iLatchedSelect) THEN
-            // Deadman birakildi, eksen degisti veya MPG modundan cikildi -> yumusak dur + Stop
             _udiPendingError := 0;
+            _bRampStop       := TRUE;
             _iState          := 70;
         ELSIF NOT _bDynamicsOk THEN
             _udiPendingError := 108;
+            _bRampStop       := TRUE;
             _iState          := 70;
         ELSE
             // 32-bit DINT farki (wrap-around guvenli; 1 tik = 1 pulse)
@@ -1026,83 +1150,21 @@ CASE _iState OF
                     _lrTargetPos := _lrTargetPos + DINT_TO_LREAL(_diDelta) * _lrActiveStep;
                 END_IF;
             ELSE
-                // Carpan anahtari gecersiz konumda -> uyari ver, yeni pulse ekleme
                 o_udiErrorID := 103;
             END_IF;
 
-            // Varsayilan bCancelOnStop=FALSE: tum pulse'lar tam hedefe tamamlanir
             // bCancelOnStop=TRUE ise 150ms pulse gelmeyince ileri frenleme mesafesinde yumusak durur
             _bRunIdleCancel := i_stConfig.bCancelOnStop
                            AND (_diDelta = 0)
-                           AND ((ABS(_lrTargetPos - _lrCmdPos) &gt; 0.0005) OR (ABS(_lrCmdVel) &gt; 0.001));
+                           AND (NOT _fbRamp.o_bAtTarget);
             IF _fbTonIdle.Q THEN
-                _lrTargetPos := _lrCmdPos + (_lrCmdVel * ABS(_lrCmdVel)) / (2.0 * i_stConfig.lrDec);
-            END_IF;
-
-            // Hiz/ivme sinirli sifir-asimli (zero-overshoot) rampa uretici
-            _lrPrevVel := _lrCmdVel;
-            _lrErr     := _lrTargetPos - _lrCmdPos;
-
-            IF (ABS(_lrErr) &lt;= 0.00005) AND (ABS(_lrCmdVel) &lt;= (i_stConfig.lrDec * _lrDt)) THEN
-                _lrCmdPos := _lrTargetPos;
-                _lrCmdVel := 0.0;
-            ELSE
-                IF _lrErr &gt;= 0.0 THEN
-                    _lrSign := 1.0;
-                ELSE
-                    _lrSign := -1.0;
-                END_IF;
-
-                _lrVSame := _lrCmdVel * _lrSign;
-                IF _lrVSame &gt; 0.0 THEN
-                    _lrDRem := ABS(_lrErr) - 0.5 * _lrVSame * _lrDt;
-                ELSE
-                    _lrDRem := ABS(_lrErr);
-                END_IF;
-
-                IF _lrDRem &lt;= 0.0 THEN
-                    _lrVDes := 0.0;
-                ELSE
-                    _lrAd    := i_stConfig.lrDec * _lrDt;
-                    _lrVBrk  := -0.5 * _lrAd + SQRT(0.25 * _lrAd * _lrAd + 2.0 * i_stConfig.lrDec * _lrDRem);
-                    _lrVStep := (2.0 * _lrDRem) / _lrDt;
-                    _lrVDes  := MIN(i_stConfig.lrMaxVel, MIN(_lrVBrk, _lrVStep)) * _lrSign;
-                END_IF;
-
-                IF ((_lrCmdVel * _lrVDes) &gt;= 0.0) AND (ABS(_lrVDes) &gt; ABS(_lrCmdVel)) THEN
-                    _lrRate := i_stConfig.lrAcc;
-                ELSE
-                    _lrRate := i_stConfig.lrDec;
-                END_IF;
-
-                _lrDvMax := _lrRate * _lrDt;
-                IF _lrVDes &gt; (_lrCmdVel + _lrDvMax) THEN
-                    _lrCmdVel := _lrCmdVel + _lrDvMax;
-                ELSIF _lrVDes &lt; (_lrCmdVel - _lrDvMax) THEN
-                    _lrCmdVel := _lrCmdVel - _lrDvMax;
-                ELSE
-                    _lrCmdVel := _lrVDes;
-                END_IF;
-
-                _lrCmdPos := _lrCmdPos + 0.5 * (_lrPrevVel + _lrCmdVel) * _lrDt;
-
-                IF ((_lrSign &gt; 0.0) AND (_lrCmdPos &gt; _lrTargetPos) AND (_lrPrevVel &gt;= 0.0) AND (_lrCmdVel &lt;= _lrDvMax))
-                OR ((_lrSign &lt; 0.0) AND (_lrCmdPos &lt; _lrTargetPos) AND (_lrPrevVel &lt;= 0.0) AND (-_lrCmdVel &lt;= _lrDvMax)) THEN
-                    _lrCmdPos := _lrTargetPos;
-                    _lrCmdVel := 0.0;
-                END_IF;
+                _lrTargetPos := _fbRamp.o_lrPos + (_fbRamp.o_lrVel * ABS(_fbRamp.o_lrVel)) / (2.0 * i_stConfig.lrDec);
             END_IF;
         END_IF;
 
         // 20 (ACTIVE) ve 20 -> 70 gecisinde bExecute kesintisiz TRUE tutulur
-        IF (_iState = 20) OR (_iState = 70) THEN
-            CASE _iActiveTarget OF
-                1: _bCmdFollowX       := TRUE;
-                2: _bCmdFollowY       := TRUE;
-                3: _bCmdFollowZ       := TRUE;
-                4: _bCmdFollowSlave   := TRUE;
-                5: _bCmdFollowVirtual := TRUE;
-            END_CASE;
+        IF ((_iState = 20) OR (_iState = 70)) AND (_iActiveTarget &gt;= 1) AND (_iActiveTarget &lt;= 5) THEN
+            _abCmdFollow[_iActiveTarget] := TRUE;
         END_IF;
 
     // ------------------------------------------------------------------------
@@ -1113,51 +1175,37 @@ CASE _iState OF
         _diPrevEncPos := i_diEncoderPos;
 
         IF _bGantryRouted AND (NOT i_bGantryActive) THEN
-            _lrCmdVel    := 0.0;
-            _lrTargetPos := _lrCmdPos;
-            o_udiErrorID := 204;
-            _iState      := 90;
-        ELSIF (NOT _bActPowered) OR _bActFault THEN
-            _lrCmdVel    := 0.0;
-            _lrTargetPos := _lrCmdPos;
-            _iState      := 78;
-        ELSIF _bActStandstill THEN
-            _lrCmdVel    := 0.0;
-            _lrTargetPos := _lrCmdPos;
-            _iState      := 78;
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            o_udiErrorID   := 204;
+            _iState        := 90;
+        ELSIF (NOT _bActPowered) OR _bActFault OR _bActStandstill THEN
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            _iState        := 78;
         ELSIF NOT _bActFollowBusy THEN
-            _lrCmdVel    := 0.0;
-            _lrTargetPos := _lrCmdPos;
-            _iState      := 75;
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            _iState        := 75;
+        ELSIF _fbRamp.o_bStopped AND (ABS(_lrActVel) &lt;= 0.1) THEN
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            _iState        := 75;
+        ELSIF _fbTonTimeout.Q THEN
+            _bRampInit       := TRUE;
+            _lrRampInitPos   := _fbRamp.o_lrPos;
+            _lrTargetPos     := _fbRamp.o_lrPos;
+            _udiPendingError := 205;
+            _iState          := 75;
         ELSE
-            _lrPrevVel := _lrCmdVel;
-            _lrDvMax   := _lrStopDecSafe * _lrDt;
-            IF _lrCmdVel &gt; _lrDvMax THEN
-                _lrCmdVel := _lrCmdVel - _lrDvMax;
-            ELSIF _lrCmdVel &lt; -_lrDvMax THEN
-                _lrCmdVel := _lrCmdVel + _lrDvMax;
-            ELSE
-                _lrCmdVel := 0.0;
-            END_IF;
-
-            _lrCmdPos    := _lrCmdPos + 0.5 * (_lrPrevVel + _lrCmdVel) * _lrDt;
-            _lrTargetPos := _lrCmdPos;
-
-            IF (ABS(_lrCmdVel) &lt;= 0.0001) AND (ABS(_lrActVel) &lt;= 0.1) THEN
-                _lrCmdVel := 0.0;
-                _iState   := 75;
-            ELSIF _fbTonTimeout.Q THEN
-                _lrCmdVel        := 0.0;
-                _udiPendingError := 205;
-                _iState          := 75;
-            ELSE
-                CASE _iActiveTarget OF
-                    1: _bCmdFollowX       := TRUE;
-                    2: _bCmdFollowY       := TRUE;
-                    3: _bCmdFollowZ       := TRUE;
-                    4: _bCmdFollowSlave   := TRUE;
-                    5: _bCmdFollowVirtual := TRUE;
-                END_CASE;
+            _bRampStop   := TRUE;
+            _lrTargetPos := _fbRamp.o_lrPos;
+            IF (_iActiveTarget &gt;= 1) AND (_iActiveTarget &lt;= 5) THEN
+                _abCmdFollow[_iActiveTarget] := TRUE;
             END_IF;
         END_IF;
 
@@ -1165,10 +1213,11 @@ CASE _iState OF
     // 75: STOP_AXIS - MC_Stop ile SMC_FollowPositionVelocity'yi temizce bitir
     // ------------------------------------------------------------------------
     75:
-        _bRunTimeout  := TRUE;
-        _lrCmdVel     := 0.0;
-        _lrTargetPos  := _lrCmdPos;
-        _diPrevEncPos := i_diEncoderPos;
+        _bRunTimeout   := TRUE;
+        _bRampInit     := TRUE;
+        _lrRampInitPos := _fbRamp.o_lrPos;
+        _lrTargetPos   := _fbRamp.o_lrPos;
+        _diPrevEncPos  := i_diEncoderPos;
 
         IF _bGantryRouted AND (NOT i_bGantryActive) THEN
             o_udiErrorID := 204;
@@ -1183,24 +1232,19 @@ CASE _iState OF
         ELSIF _fbTonTimeout.Q THEN
             o_udiErrorID := 205;
             _iState      := 90;
-        ELSE
-            CASE _iActiveTarget OF
-                1: _bCmdStopX       := TRUE;
-                2: _bCmdStopY       := TRUE;
-                3: _bCmdStopZ       := TRUE;
-                4: _bCmdStopSlave   := TRUE;
-                5: _bCmdStopVirtual := TRUE;
-            END_CASE;
+        ELSIF (_iActiveTarget &gt;= 1) AND (_iActiveTarget &lt;= 5) THEN
+            _abCmdStop[_iActiveTarget] := TRUE;
         END_IF;
 
     // ------------------------------------------------------------------------
     // 78: RELEASE_STOP - MC_Stop birakilir, Standstill teyit edilip IDLE'a donulur
     // ------------------------------------------------------------------------
     78:
-        _bRunTimeout  := TRUE;
-        _lrCmdVel     := 0.0;
-        _lrTargetPos  := _lrCmdPos;
-        _diPrevEncPos := i_diEncoderPos;
+        _bRunTimeout   := TRUE;
+        _bRampInit     := TRUE;
+        _lrRampInitPos := _fbRamp.o_lrPos;
+        _lrTargetPos   := _fbRamp.o_lrPos;
+        _diPrevEncPos  := i_diEncoderPos;
 
         IF _bGantryRouted AND (NOT i_bGantryActive) THEN
             o_udiErrorID := 204;
@@ -1225,9 +1269,10 @@ CASE _iState OF
     // 90: ERROR - Hata kilitli, i_bReset (bNcReset) beklenir
     // ------------------------------------------------------------------------
     90:
-        _lrCmdVel     := 0.0;
-        _lrTargetPos  := _lrCmdPos;
-        _diPrevEncPos := i_diEncoderPos;
+        _bRampInit     := TRUE;
+        _lrRampInitPos := _fbRamp.o_lrPos;
+        _lrTargetPos   := _fbRamp.o_lrPos;
+        _diPrevEncPos  := i_diEncoderPos;
 
         IF _fbRtrigReset.Q THEN
             o_udiErrorID     := 0;
@@ -1244,69 +1289,50 @@ ELSE
 END_CASE;
 
 // ============================================================================
-// 5. ZAMANLAYICILAR, SMC_FollowPositionVelocity VE MC_Stop (KOSULSUZ)
+// 5. ZAMANLAYICILAR, MpgRampFB, SMC_FollowPositionVelocity VE MC_Stop
 // ============================================================================
 _fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
 _fbTonIdle   (IN := _bRunIdleCancel,                PT := T#150MS);
 
-// 5.1 SMC_FollowPositionVelocity (Yumusak ivmeli fSetPosition + fSetVelocity)
-_fbFollowX(
-    Axis         := io_AxisX,
-    bExecute     := _bCmdFollowX,
-    fSetPosition := _lrCmdPos,
-    fSetVelocity := _lrCmdVel
+// 5.1 Rampa hesaplayici (SMC_FollowPositionVelocity'den ONCE cagrilir)
+_fbRamp(
+    i_bInit     := _bRampInit,
+    i_bRampStop := _bRampStop,
+    i_lrInitPos := _lrRampInitPos,
+    i_lrTarget  := _lrTargetPos,
+    i_lrMaxVel  := i_stConfig.lrMaxVel,
+    i_lrAcc     := i_stConfig.lrAcc,
+    i_lrDec     := i_stConfig.lrDec,
+    i_lrStopDec := _lrStopDecSafe,
+    i_lrDt      := _lrDt
 );
 
-_fbFollowY(
-    Axis         := io_AxisY,
-    bExecute     := _bCmdFollowY,
-    fSetPosition := _lrCmdPos,
-    fSetVelocity := _lrCmdVel
-);
+// 5.2 SMC_FollowPositionVelocity (5 eksen dizisi)
+_fbFollow[1](Axis := io_AxisX,         bExecute := _abCmdFollow[1], fSetPosition := _fbRamp.o_lrPos, fSetVelocity := _fbRamp.o_lrVel);
+_fbFollow[2](Axis := io_AxisY,         bExecute := _abCmdFollow[2], fSetPosition := _fbRamp.o_lrPos, fSetVelocity := _fbRamp.o_lrVel);
+_fbFollow[3](Axis := io_AxisZ,         bExecute := _abCmdFollow[3], fSetPosition := _fbRamp.o_lrPos, fSetVelocity := _fbRamp.o_lrVel);
+_fbFollow[4](Axis := io_AxisSlave,     bExecute := _abCmdFollow[4], fSetPosition := _fbRamp.o_lrPos, fSetVelocity := _fbRamp.o_lrVel);
+_fbFollow[5](Axis := io_VirtualMaster, bExecute := _abCmdFollow[5], fSetPosition := _fbRamp.o_lrPos, fSetVelocity := _fbRamp.o_lrVel);
 
-_fbFollowZ(
-    Axis         := io_AxisZ,
-    bExecute     := _bCmdFollowZ,
-    fSetPosition := _lrCmdPos,
-    fSetVelocity := _lrCmdVel
-);
-
-_fbFollowSlave(
-    Axis         := io_AxisSlave,
-    bExecute     := _bCmdFollowSlave,
-    fSetPosition := _lrCmdPos,
-    fSetVelocity := _lrCmdVel
-);
-
-_fbFollowVirtual(
-    Axis         := io_VirtualMaster,
-    bExecute     := _bCmdFollowVirtual,
-    fSetPosition := _lrCmdPos,
-    fSetVelocity := _lrCmdVel
-);
-
-// 5.2 MC_Stop (Cikista Standstill'e cekme)
-_fbStopX      (Axis := io_AxisX,         Execute := _bCmdStopX,       Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
-_fbStopY      (Axis := io_AxisY,         Execute := _bCmdStopY,       Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
-_fbStopZ      (Axis := io_AxisZ,         Execute := _bCmdStopZ,       Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
-_fbStopSlave  (Axis := io_AxisSlave,     Execute := _bCmdStopSlave,   Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
-_fbStopVirtual(Axis := io_VirtualMaster, Execute := _bCmdStopVirtual, Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
+// 5.3 MC_Stop (5 eksen dizisi - cikista Standstill'e cekme)
+_fbStop[1](Axis := io_AxisX,         Execute := _abCmdStop[1], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
+_fbStop[2](Axis := io_AxisY,         Execute := _abCmdStop[2], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
+_fbStop[3](Axis := io_AxisZ,         Execute := _abCmdStop[3], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
+_fbStop[4](Axis := io_AxisSlave,     Execute := _abCmdStop[4], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
+_fbStop[5](Axis := io_VirtualMaster, Execute := _abCmdStop[5], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
 
 // ============================================================================
 // 6. CIKISLARIN VE out_ErrorString METNININ GUNCELLENMESI
 // ============================================================================
 o_iState      := _iState;
 o_bActive     := (_iState = 20);
-o_bMoving     := ((_iState = 20)
-                  AND ((ABS(_lrTargetPos - _lrCmdPos) &gt; 0.0005)
-                    OR (ABS(_lrCmdVel) &gt; 0.001)
-                    OR (ABS(_lrActVel) &gt; 0.1)))
+o_bMoving     := ((_iState = 20) AND ((NOT _fbRamp.o_bAtTarget) OR (ABS(_lrActVel) &gt; 0.1)))
               OR (_iState = 70);
 o_bBusy       := (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 90);
 o_iActiveAxis := _iActiveTarget;
 o_lrTargetPos := _lrTargetPos;
-o_lrCmdPos    := _lrCmdPos;
-o_lrCmdVel    := _lrCmdVel;
+o_lrCmdPos    := _fbRamp.o_lrPos;
+o_lrCmdVel    := _fbRamp.o_lrVel;
 o_lrActStep   := _lrActiveStep;
 o_bError      := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0);
 
@@ -1373,41 +1399,38 @@ VAR_OUTPUT
 END_VAR
 
 VAR
-    _iState            : INT   := 0;
-    _iPrevState        : INT   := -1;
-    _bEntry            : BOOL  := FALSE;
-    _iResolvedAxis     : INT   := 0;
-    _iActiveTarget     : INT   := 0;
-    _iLatchedSelect    : INT   := 0;
-    _bGantryRouted     : BOOL  := FALSE;
-    _bEnableLockout    : BOOL  := FALSE;
-    _udiPendingError   : UDINT := 0;
+    _iState          : INT   := 0;
+    _iPrevState      : INT   := -1;
+    _iActiveTarget   : INT   := 0;
+    _iLatchedSelect  : INT   := 0;
+    _bGantryRouted   : BOOL  := FALSE;
+    _bEnableLockout  : BOOL  := FALSE;
+    _udiPendingError : UDINT := 0;
 
+    _diPrevEncPos    : DINT  := 0;
+    _lrTargetPos     : LREAL := 0.0;
+
+    _fbRtrigReset    : R_TRIG;
+    _fbTonTimeout    : TON;
+    _fbTonIdle       : TON;
+    _fbRamp          : MpgRampFB;
+
+    _fbFollow        : ARRAY[1..5] OF SMC_FollowPositionVelocity;
+    _fbStop          : ARRAY[1..5] OF MC_Stop;
+END_VAR
+
+VAR_TEMP
+    _bEntry            : BOOL;
+    _iResolvedAxis     : INT;
     _bAxisInvalid      : BOOL;
     _bSlaveBlocked     : BOOL;
     _bMultValid        : BOOL;
     _bDynamicsOk       : BOOL;
     _lrActiveStep      : LREAL;
-    _lrStopDecSafe     : LREAL := 1000.0;
-    _tTimeoutEff       : TIME  := T#5S;
-    _lrDt              : LREAL := 0.004;
-
-    _diPrevEncPos      : DINT;
+    _lrStopDecSafe     : LREAL;
+    _tTimeoutEff       : TIME;
+    _lrDt              : LREAL;
     _diDelta           : DINT;
-    _lrTargetPos       : LREAL := 0.0;
-    _lrCmdPos          : LREAL := 0.0;
-    _lrCmdVel          : LREAL := 0.0;
-    _lrPrevVel         : LREAL := 0.0;
-    _lrErr             : LREAL;
-    _lrSign            : LREAL;
-    _lrVSame           : LREAL;
-    _lrDRem            : LREAL;
-    _lrAd              : LREAL;
-    _lrVBrk            : LREAL;
-    _lrVStep           : LREAL;
-    _lrVDes            : LREAL;
-    _lrRate            : LREAL;
-    _lrDvMax           : LREAL;
 
     _bSelPowered       : BOOL;
     _bSelFault         : BOOL;
@@ -1426,34 +1449,13 @@ VAR
     _bActStopDone      : BOOL;
     _bActStopError     : BOOL;
 
-    _bCmdFollowX       : BOOL;
-    _bCmdFollowY       : BOOL;
-    _bCmdFollowZ       : BOOL;
-    _bCmdFollowSlave   : BOOL;
-    _bCmdFollowVirtual : BOOL;
-    _bCmdStopX         : BOOL;
-    _bCmdStopY         : BOOL;
-    _bCmdStopZ         : BOOL;
-    _bCmdStopSlave     : BOOL;
-    _bCmdStopVirtual   : BOOL;
+    _bRampInit         : BOOL;
+    _bRampStop         : BOOL;
+    _lrRampInitPos     : LREAL;
     _bRunTimeout       : BOOL;
     _bRunIdleCancel    : BOOL;
-
-    _fbRtrigReset      : R_TRIG;
-    _fbTonTimeout      : TON;
-    _fbTonIdle         : TON;
-
-    _fbFollowX         : SMC_FollowPositionVelocity;
-    _fbFollowY         : SMC_FollowPositionVelocity;
-    _fbFollowZ         : SMC_FollowPositionVelocity;
-    _fbFollowSlave     : SMC_FollowPositionVelocity;
-    _fbFollowVirtual   : SMC_FollowPositionVelocity;
-
-    _fbStopX           : MC_Stop;
-    _fbStopY           : MC_Stop;
-    _fbStopZ           : MC_Stop;
-    _fbStopSlave       : MC_Stop;
-    _fbStopVirtual     : MC_Stop;
+    _abCmdFollow       : ARRAY[1..5] OF BOOL;
+    _abCmdStop         : ARRAY[1..5] OF BOOL;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
@@ -1472,6 +1474,7 @@ END_VAR</xhtml>
       <ProjectStructure xmlns="">
         <Folder Name="MpgControl">
           <Object Name="ST_MpgConfig" ObjectId="28ee0dce-2826-42a3-90de-8f3ac81dcafa" />
+          <Object Name="MpgRampFB" ObjectId="6a3f4b12-9d74-4e8b-a319-7c2d5e8f1042" />
           <Object Name="MpgFB" ObjectId="1eeddb49-5674-4303-86a7-24e85ba99ac1" />
         </Folder>
       </ProjectStructure>
