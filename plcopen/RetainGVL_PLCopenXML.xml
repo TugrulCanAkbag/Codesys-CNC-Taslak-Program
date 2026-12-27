@@ -268,13 +268,13 @@
           <initialValue>
             <structValue>
               <value member="lrRatioX1">
-                <simpleValue value="1.0" />
+                <simpleValue value="0.01" />
               </value>
               <value member="lrRatioX10">
-                <simpleValue value="10.0" />
+                <simpleValue value="0.1" />
               </value>
               <value member="lrRatioX100">
-                <simpleValue value="100.0" />
+                <simpleValue value="1.0" />
               </value>
               <value member="lrAcc">
                 <simpleValue value="500.0" />
@@ -390,9 +390,9 @@ VAR_GLOBAL PERSISTENT RETAIN
 
     // --- El Carki (MPG) Ayarlari (ST_MpgConfig) ---
     stMpgCfg : ST_MpgConfig := (
-        lrRatioX1   := 1.0,    // Carpan 1 (x1) MC_GearIn disli orani (1:1; gerekirse 0.01)
-        lrRatioX10  := 10.0,   // Carpan 2 (x10) MC_GearIn disli orani (10:1; gerekirse 0.1)
-        lrRatioX100 := 100.0,  // Carpan 3 (x100) MC_GearIn disli orani (100:1; gerekirse 1.0)
+        lrRatioX1   := 0.01,   // Carpan 1 (x1)   -> 1:100 (Axis_Handwheel 1 [u] = 0.01 mm)
+        lrRatioX10  := 0.1,    // Carpan 2 (x10)  -> 1:10  (Axis_Handwheel 1 [u] = 0.10 mm)
+        lrRatioX100 := 1.0,    // Carpan 3 (x100) -> 1:1   (Axis_Handwheel 1 [u] = 1.00 mm)
         lrAcc       := 500.0,  // MC_GearIn kuplaj ivmelenme [u/s2]
         lrDec       := 500.0,  // MC_GearIn kuplaj yavaslama [u/s2]
         lrJerk      := 5000.0, // MC_GearIn / MC_Stop jerk degeri [u/s3]

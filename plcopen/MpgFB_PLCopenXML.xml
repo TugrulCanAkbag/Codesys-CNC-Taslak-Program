@@ -76,9 +76,9 @@
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_MpgConfig :
 STRUCT
-    lrRatioX1   : LREAL; // Carpan 1 (x1) MC_GearIn disli orani (orn. 1.0 veya 0.01)
-    lrRatioX10  : LREAL; // Carpan 2 (x10) MC_GearIn disli orani (orn. 10.0 veya 0.1)
-    lrRatioX100 : LREAL; // Carpan 3 (x100) MC_GearIn disli orani (orn. 100.0 veya 1.0)
+    lrRatioX1   : LREAL; // Carpan 1 (x1) MC_GearIn disli orani (0.01 -> 1:100)
+    lrRatioX10  : LREAL; // Carpan 2 (x10) MC_GearIn disli orani (0.1 -> 1:10)
+    lrRatioX100 : LREAL; // Carpan 3 (x100) MC_GearIn disli orani (1.0 -> 1:1)
     lrAcc       : LREAL; // MC_GearIn kuplaj ivmelenme [u/s2]
     lrDec       : LREAL; // MC_GearIn kuplaj yavaslama [u/s2]
     lrJerk      : LREAL; // MC_GearIn / MC_Stop jerk degeri [u/s3]
