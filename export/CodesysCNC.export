@@ -131018,7 +131018,7 @@
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639339750625866475</Single>
+        <Single Name="Timestamp" Type="long">639340021660382643</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -131063,10 +131063,9 @@ VAR
 	
 	
 	// MPG (El Carki) girisleri ve blogu
-    bMpgEnable     : BOOL;         // Deadman / Enable butonu
-    iMpgAxisSel    : INT  := 0;    // 0=OFF, 1=X, 2=Y, 3=Z, 4=Slave, 5=VirtualMaster
-    iMpgMultSel    : INT  := 1;    // 1=x1, 2=x10, 3=x100
-    diMpgEncoder   : DINT := 0;    // Ham enkoder sayici (testte Watch'tan degistirin)
+    bMpgEnable     : BOOL ;         // Deadman / Enable butonu
+    iMpgAxisSel    : INT  ;    // 0=OFF, 1=X, 2=Y, 3=Z, 4=Slave, 5=VirtualMaster
+    iMpgMultSel    : INT  ;    // 1=x1, 2=x10, 3=x100
     fbMpg          : MpgFB;
 	
 	
@@ -131080,7 +131079,7 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">ddcb1b88-2495-403e-9f31-21f33997b195_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">452</Single>
+        <Single Name="UniqueIdGenerator" Type="string">462</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
