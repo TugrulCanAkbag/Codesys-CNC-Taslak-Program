@@ -2938,7 +2938,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338995624472048</Single>
+        <Single Name="Timestamp" Type="long">639339980601945962</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
         <Single Name="UniqueIdGenerator" Type="string">4234</Single>
@@ -3288,7 +3288,7 @@
                           <Single Name="Default" Type="string">MasterCycleTime</Single>
                         </Single>
                         <Single Name="Identifier" Type="string">805326848</Single>
-                        <Single Name="Value" Type="string">4000</Single>
+                        <Single Name="Value" Type="string">6000</Single>
                         <Single Name="Type" Type="string">DWORD</Single>
                         <Single Name="Default" Type="string">4000</Single>
                       </Single>
@@ -6814,7 +6814,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">e9159722-55bc-49e5-8034-fbd278ef718f</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339023148589599</Single>
+        <Single Name="Timestamp" Type="long">639339789749573985</Single>
       </Single>
       <Single Name="Object" Type="{e9159722-55bc-49e5-8034-fbd278ef718f}" Method="IArchivable">
         <Single Name="VisibleInterfaceName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
@@ -6832,6 +6832,7 @@
             <Single Type="{3f828f0b-c67b-430a-8c93-1e9bc324df64}" Method="IArchivable">
               <List Name="Modules" Type="System.Collections.ArrayList">
                 <Single Type="System.Guid">3318d852-9164-4539-840f-e656443ac942</Single>
+                <Single Type="System.Guid">7e730c4c-e300-4f41-832e-ec6769011425</Single>
               </List>
               <Single Name="MaxDevices" Type="int">2147483647</Single>
             </Single>
@@ -7040,7 +7041,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338852036920495</Single>
+        <Single Name="Timestamp" Type="long">639339980600805960</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
         <Single Name="UniqueIdGenerator" Type="string">4184</Single>
@@ -7817,7 +7818,7 @@
                         <Single Name="Default" Type="string">DC sync0 cycletime</Single>
                       </Single>
                       <Single Name="Identifier" Type="string">1610633216</Single>
-                      <Single Name="Value" Type="string">4000</Single>
+                      <Single Name="Value" Type="string">6000</Single>
                       <Single Name="Type" Type="string">DWORD</Single>
                       <Single Name="Default" Type="string">0</Single>
                     </Single>
@@ -7913,7 +7914,7 @@
                         <Single Name="Default" Type="string">DC sync1 cycletime</Single>
                       </Single>
                       <Single Name="Identifier" Type="string">1610764288</Single>
-                      <Single Name="Value" Type="string">4000</Single>
+                      <Single Name="Value" Type="string">6000</Single>
                       <Single Name="Type" Type="string">DWORD</Single>
                       <Single Name="Default" Type="string">0</Single>
                     </Single>
@@ -8361,10 +8362,10 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338995525155551</Single>
+        <Single Name="Timestamp" Type="long">639339980601325984</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
-        <Single Name="UniqueIdGenerator" Type="string">6656</Single>
+        <Single Name="UniqueIdGenerator" Type="string">6658</Single>
         <Null Name="TypeList" />
         <Single Name="NeedsBusCycle" Type="bool">False</Single>
         <Single Name="Id" Type="{05ee0b98-6639-4276-bc32-b75578b819ef}" Method="IArchivable">
@@ -20246,7 +20247,7 @@
                         <Single Name="Default" Type="string">DC sync0 cycletime</Single>
                       </Single>
                       <Single Name="Identifier" Type="string">1610633216</Single>
-                      <Single Name="Value" Type="string">4000</Single>
+                      <Single Name="Value" Type="string">6000</Single>
                       <Single Name="Type" Type="string">DWORD</Single>
                       <Single Name="Default" Type="string">0</Single>
                     </Single>
@@ -20342,7 +20343,7 @@
                         <Single Name="Default" Type="string">DC sync1 cycletime</Single>
                       </Single>
                       <Single Name="Identifier" Type="string">1610764288</Single>
-                      <Single Name="Value" Type="string">4000</Single>
+                      <Single Name="Value" Type="string">6000</Single>
                       <Single Name="Type" Type="string">DWORD</Single>
                       <Single Name="Default" Type="string">0</Single>
                     </Single>
@@ -20402,14 +20403,11 @@
                   </Single>
                   <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
                     <Single Name="Id" Type="uint">1627389952</Single>
-                    <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                    <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
                     <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
-                      <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
-                      <Single Name="PositionId" Type="long">6655</Single>
-                      <Single Name="EditorPositionId" Type="long">6656</Single>
-                      <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                        <Single Name="Default" Type="string">Number of SDO</Single>
-                      </Single>
+                      <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                      <Single Name="PositionId" Type="long">6657</Single>
+                      <Single Name="EditorPositionId" Type="long">6658</Single>
                       <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                         <Single Name="Default" Type="string">Number of SDO</Single>
                       </Single>
@@ -20733,7 +20731,7 @@
                               <Single Name="Default" Type="string">Value</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">Value</Single>
-                            <Single Name="Value" Type="string">4</Single>
+                            <Single Name="Value" Type="string">6</Single>
                             <Single Name="Type" Type="string">UDINT</Single>
                             <Single Name="Default" Type="string">1</Single>
                           </Single>
@@ -21235,9 +21233,7 @@
                             <Single Name="PositionId" Type="long">6479</Single>
                             <Single Name="EditorPositionId" Type="long">6480</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">SINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -21408,7 +21404,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -21470,9 +21466,7 @@
                             <Single Name="PositionId" Type="long">6499</Single>
                             <Single Name="EditorPositionId" Type="long">6500</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -21643,7 +21637,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -21705,9 +21699,7 @@
                             <Single Name="PositionId" Type="long">6519</Single>
                             <Single Name="EditorPositionId" Type="long">6520</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -21878,7 +21870,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -21940,9 +21932,7 @@
                             <Single Name="PositionId" Type="long">6539</Single>
                             <Single Name="EditorPositionId" Type="long">6540</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -22113,7 +22103,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -22175,9 +22165,7 @@
                             <Single Name="PositionId" Type="long">6559</Single>
                             <Single Name="EditorPositionId" Type="long">6560</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -22348,7 +22336,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -22410,9 +22398,7 @@
                             <Single Name="PositionId" Type="long">6579</Single>
                             <Single Name="EditorPositionId" Type="long">6580</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -22583,7 +22569,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -22645,9 +22631,7 @@
                             <Single Name="PositionId" Type="long">6599</Single>
                             <Single Name="EditorPositionId" Type="long">6600</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -22818,7 +22802,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -22880,9 +22864,7 @@
                             <Single Name="PositionId" Type="long">6621</Single>
                             <Single Name="EditorPositionId" Type="long">6622</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -23053,7 +23035,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -23115,9 +23097,7 @@
                             <Single Name="PositionId" Type="long">6641</Single>
                             <Single Name="EditorPositionId" Type="long">6642</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -23288,7 +23268,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -38443,10 +38423,10 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338995562522999</Single>
+        <Single Name="Timestamp" Type="long">639339980601465960</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
-        <Single Name="UniqueIdGenerator" Type="string">6656</Single>
+        <Single Name="UniqueIdGenerator" Type="string">6658</Single>
         <Null Name="TypeList" />
         <Single Name="NeedsBusCycle" Type="bool">False</Single>
         <Single Name="Id" Type="{05ee0b98-6639-4276-bc32-b75578b819ef}" Method="IArchivable">
@@ -50328,7 +50308,7 @@
                         <Single Name="Default" Type="string">DC sync0 cycletime</Single>
                       </Single>
                       <Single Name="Identifier" Type="string">1610633216</Single>
-                      <Single Name="Value" Type="string">4000</Single>
+                      <Single Name="Value" Type="string">6000</Single>
                       <Single Name="Type" Type="string">DWORD</Single>
                       <Single Name="Default" Type="string">0</Single>
                     </Single>
@@ -50424,7 +50404,7 @@
                         <Single Name="Default" Type="string">DC sync1 cycletime</Single>
                       </Single>
                       <Single Name="Identifier" Type="string">1610764288</Single>
-                      <Single Name="Value" Type="string">4000</Single>
+                      <Single Name="Value" Type="string">6000</Single>
                       <Single Name="Type" Type="string">DWORD</Single>
                       <Single Name="Default" Type="string">0</Single>
                     </Single>
@@ -50484,14 +50464,11 @@
                   </Single>
                   <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
                     <Single Name="Id" Type="uint">1627389952</Single>
-                    <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                    <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
                     <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
-                      <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
-                      <Single Name="PositionId" Type="long">6655</Single>
-                      <Single Name="EditorPositionId" Type="long">6656</Single>
-                      <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                        <Single Name="Default" Type="string">Number of SDO</Single>
-                      </Single>
+                      <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                      <Single Name="PositionId" Type="long">6657</Single>
+                      <Single Name="EditorPositionId" Type="long">6658</Single>
                       <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                         <Single Name="Default" Type="string">Number of SDO</Single>
                       </Single>
@@ -50815,7 +50792,7 @@
                               <Single Name="Default" Type="string">Value</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">Value</Single>
-                            <Single Name="Value" Type="string">4</Single>
+                            <Single Name="Value" Type="string">6</Single>
                             <Single Name="Type" Type="string">UDINT</Single>
                             <Single Name="Default" Type="string">1</Single>
                           </Single>
@@ -51317,9 +51294,7 @@
                             <Single Name="PositionId" Type="long">6479</Single>
                             <Single Name="EditorPositionId" Type="long">6480</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">SINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -51490,7 +51465,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -51552,9 +51527,7 @@
                             <Single Name="PositionId" Type="long">6499</Single>
                             <Single Name="EditorPositionId" Type="long">6500</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -51725,7 +51698,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -51787,9 +51760,7 @@
                             <Single Name="PositionId" Type="long">6519</Single>
                             <Single Name="EditorPositionId" Type="long">6520</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -51960,7 +51931,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -52022,9 +51993,7 @@
                             <Single Name="PositionId" Type="long">6539</Single>
                             <Single Name="EditorPositionId" Type="long">6540</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -52195,7 +52164,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -52257,9 +52226,7 @@
                             <Single Name="PositionId" Type="long">6559</Single>
                             <Single Name="EditorPositionId" Type="long">6560</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -52430,7 +52397,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -52492,9 +52459,7 @@
                             <Single Name="PositionId" Type="long">6579</Single>
                             <Single Name="EditorPositionId" Type="long">6580</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -52665,7 +52630,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -52727,9 +52692,7 @@
                             <Single Name="PositionId" Type="long">6599</Single>
                             <Single Name="EditorPositionId" Type="long">6600</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -52900,7 +52863,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -52962,9 +52925,7 @@
                             <Single Name="PositionId" Type="long">6621</Single>
                             <Single Name="EditorPositionId" Type="long">6622</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -53135,7 +53096,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -53197,9 +53158,7 @@
                             <Single Name="PositionId" Type="long">6641</Single>
                             <Single Name="EditorPositionId" Type="long">6642</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -53370,7 +53329,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -68525,10 +68484,10 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338995589645119</Single>
+        <Single Name="Timestamp" Type="long">639339980601595965</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
-        <Single Name="UniqueIdGenerator" Type="string">6656</Single>
+        <Single Name="UniqueIdGenerator" Type="string">6658</Single>
         <Null Name="TypeList" />
         <Single Name="NeedsBusCycle" Type="bool">False</Single>
         <Single Name="Id" Type="{05ee0b98-6639-4276-bc32-b75578b819ef}" Method="IArchivable">
@@ -80410,7 +80369,7 @@
                         <Single Name="Default" Type="string">DC sync0 cycletime</Single>
                       </Single>
                       <Single Name="Identifier" Type="string">1610633216</Single>
-                      <Single Name="Value" Type="string">4000</Single>
+                      <Single Name="Value" Type="string">6000</Single>
                       <Single Name="Type" Type="string">DWORD</Single>
                       <Single Name="Default" Type="string">0</Single>
                     </Single>
@@ -80506,7 +80465,7 @@
                         <Single Name="Default" Type="string">DC sync1 cycletime</Single>
                       </Single>
                       <Single Name="Identifier" Type="string">1610764288</Single>
-                      <Single Name="Value" Type="string">4000</Single>
+                      <Single Name="Value" Type="string">6000</Single>
                       <Single Name="Type" Type="string">DWORD</Single>
                       <Single Name="Default" Type="string">0</Single>
                     </Single>
@@ -80566,14 +80525,11 @@
                   </Single>
                   <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
                     <Single Name="Id" Type="uint">1627389952</Single>
-                    <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                    <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
                     <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
-                      <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
-                      <Single Name="PositionId" Type="long">6655</Single>
-                      <Single Name="EditorPositionId" Type="long">6656</Single>
-                      <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                        <Single Name="Default" Type="string">Number of SDO</Single>
-                      </Single>
+                      <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                      <Single Name="PositionId" Type="long">6657</Single>
+                      <Single Name="EditorPositionId" Type="long">6658</Single>
                       <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                         <Single Name="Default" Type="string">Number of SDO</Single>
                       </Single>
@@ -80897,7 +80853,7 @@
                               <Single Name="Default" Type="string">Value</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">Value</Single>
-                            <Single Name="Value" Type="string">4</Single>
+                            <Single Name="Value" Type="string">6</Single>
                             <Single Name="Type" Type="string">UDINT</Single>
                             <Single Name="Default" Type="string">1</Single>
                           </Single>
@@ -81399,9 +81355,7 @@
                             <Single Name="PositionId" Type="long">6479</Single>
                             <Single Name="EditorPositionId" Type="long">6480</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">SINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -81572,7 +81526,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -81634,9 +81588,7 @@
                             <Single Name="PositionId" Type="long">6499</Single>
                             <Single Name="EditorPositionId" Type="long">6500</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -81807,7 +81759,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -81869,9 +81821,7 @@
                             <Single Name="PositionId" Type="long">6519</Single>
                             <Single Name="EditorPositionId" Type="long">6520</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -82042,7 +81992,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -82104,9 +82054,7 @@
                             <Single Name="PositionId" Type="long">6539</Single>
                             <Single Name="EditorPositionId" Type="long">6540</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -82277,7 +82225,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -82339,9 +82287,7 @@
                             <Single Name="PositionId" Type="long">6559</Single>
                             <Single Name="EditorPositionId" Type="long">6560</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -82512,7 +82458,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -82574,9 +82520,7 @@
                             <Single Name="PositionId" Type="long">6579</Single>
                             <Single Name="EditorPositionId" Type="long">6580</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -82747,7 +82691,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -82809,9 +82753,7 @@
                             <Single Name="PositionId" Type="long">6599</Single>
                             <Single Name="EditorPositionId" Type="long">6600</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -82982,7 +82924,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -83044,9 +82986,7 @@
                             <Single Name="PositionId" Type="long">6621</Single>
                             <Single Name="EditorPositionId" Type="long">6622</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -83217,7 +83157,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -83279,9 +83219,7 @@
                             <Single Name="PositionId" Type="long">6641</Single>
                             <Single Name="EditorPositionId" Type="long">6642</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -83452,7 +83390,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -98607,10 +98545,10 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338995624682039</Single>
+        <Single Name="Timestamp" Type="long">639339980601765976</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
-        <Single Name="UniqueIdGenerator" Type="string">6656</Single>
+        <Single Name="UniqueIdGenerator" Type="string">6658</Single>
         <Null Name="TypeList" />
         <Single Name="NeedsBusCycle" Type="bool">False</Single>
         <Single Name="Id" Type="{05ee0b98-6639-4276-bc32-b75578b819ef}" Method="IArchivable">
@@ -110492,7 +110430,7 @@
                         <Single Name="Default" Type="string">DC sync0 cycletime</Single>
                       </Single>
                       <Single Name="Identifier" Type="string">1610633216</Single>
-                      <Single Name="Value" Type="string">4000</Single>
+                      <Single Name="Value" Type="string">6000</Single>
                       <Single Name="Type" Type="string">DWORD</Single>
                       <Single Name="Default" Type="string">0</Single>
                     </Single>
@@ -110588,7 +110526,7 @@
                         <Single Name="Default" Type="string">DC sync1 cycletime</Single>
                       </Single>
                       <Single Name="Identifier" Type="string">1610764288</Single>
-                      <Single Name="Value" Type="string">4000</Single>
+                      <Single Name="Value" Type="string">6000</Single>
                       <Single Name="Type" Type="string">DWORD</Single>
                       <Single Name="Default" Type="string">0</Single>
                     </Single>
@@ -110648,14 +110586,11 @@
                   </Single>
                   <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
                     <Single Name="Id" Type="uint">1627389952</Single>
-                    <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                    <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
                     <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
-                      <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
-                      <Single Name="PositionId" Type="long">6655</Single>
-                      <Single Name="EditorPositionId" Type="long">6656</Single>
-                      <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                        <Single Name="Default" Type="string">Number of SDO</Single>
-                      </Single>
+                      <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                      <Single Name="PositionId" Type="long">6657</Single>
+                      <Single Name="EditorPositionId" Type="long">6658</Single>
                       <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                         <Single Name="Default" Type="string">Number of SDO</Single>
                       </Single>
@@ -110979,7 +110914,7 @@
                               <Single Name="Default" Type="string">Value</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">Value</Single>
-                            <Single Name="Value" Type="string">4</Single>
+                            <Single Name="Value" Type="string">6</Single>
                             <Single Name="Type" Type="string">UDINT</Single>
                             <Single Name="Default" Type="string">1</Single>
                           </Single>
@@ -111481,9 +111416,7 @@
                             <Single Name="PositionId" Type="long">6479</Single>
                             <Single Name="EditorPositionId" Type="long">6480</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">SINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -111654,7 +111587,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -111716,9 +111649,7 @@
                             <Single Name="PositionId" Type="long">6499</Single>
                             <Single Name="EditorPositionId" Type="long">6500</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -111889,7 +111820,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -111951,9 +111882,7 @@
                             <Single Name="PositionId" Type="long">6519</Single>
                             <Single Name="EditorPositionId" Type="long">6520</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -112124,7 +112053,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -112186,9 +112115,7 @@
                             <Single Name="PositionId" Type="long">6539</Single>
                             <Single Name="EditorPositionId" Type="long">6540</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -112359,7 +112286,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -112421,9 +112348,7 @@
                             <Single Name="PositionId" Type="long">6559</Single>
                             <Single Name="EditorPositionId" Type="long">6560</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -112594,7 +112519,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -112656,9 +112581,7 @@
                             <Single Name="PositionId" Type="long">6579</Single>
                             <Single Name="EditorPositionId" Type="long">6580</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UDINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -112829,7 +112752,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -112891,9 +112814,7 @@
                             <Single Name="PositionId" Type="long">6599</Single>
                             <Single Name="EditorPositionId" Type="long">6600</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -113064,7 +112985,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -113126,9 +113047,7 @@
                             <Single Name="PositionId" Type="long">6621</Single>
                             <Single Name="EditorPositionId" Type="long">6622</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -113299,7 +113218,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -113361,9 +113280,7 @@
                             <Single Name="PositionId" Type="long">6641</Single>
                             <Single Name="EditorPositionId" Type="long">6642</Single>
                             <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
-                              <Single Name="Namespace" Type="string">local</Single>
-                              <Single Name="Identifier" Type="string">Value</Single>
-                              <Single Name="Default" Type="string">Value</Single>
+                              <Single Name="Default" Type="string">UINT</Single>
                             </Single>
                             <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
                               <Single Name="Namespace" Type="string">local</Single>
@@ -113534,7 +113451,7 @@
                               <Single Name="Default" Type="string">CompleteAccess</Single>
                             </Single>
                             <Single Name="Identifier" Type="string">CompleteAccess</Single>
-                            <Single Name="Value" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">False</Single>
                             <Single Name="Type" Type="string">BOOL</Single>
                           </Single>
                         </List2>
@@ -128689,10 +128606,10 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339070536572120</Single>
+        <Single Name="Timestamp" Type="long">639339762678110737</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
-        <Single Name="UniqueIdGenerator" Type="string">4152</Single>
+        <Single Name="UniqueIdGenerator" Type="string">4154</Single>
         <Null Name="TypeList" />
         <Single Name="NeedsBusCycle" Type="bool">False</Single>
         <Single Name="Id" Type="{05ee0b98-6639-4276-bc32-b75578b819ef}" Method="IArchivable">
@@ -128846,7 +128763,7 @@
                         <Single Name="Default" Type="string">iRatioTechUnitsNum</Single>
                       </Single>
                       <Single Name="Identifier" Type="string">1052</Single>
-                      <Single Name="Value" Type="string">1</Single>
+                      <Single Name="Value" Type="string">10</Single>
                       <Single Name="Type" Type="string">DINT</Single>
                       <Single Name="Default" Type="string">1</Single>
                     </Single>
@@ -128909,7 +128826,7 @@
                         <Single Name="Default" Type="string">eRampType</Single>
                       </Single>
                       <Single Name="Identifier" Type="string">1062</Single>
-                      <Single Name="Value" Type="string">0</Single>
+                      <Single Name="Value" Type="string">3</Single>
                       <Single Name="Type" Type="string">INT</Single>
                       <Single Name="Default" Type="string">0</Single>
                     </Single>
@@ -129235,6 +129152,22 @@
                     </Single>
                     <Single Name="ParamType" Type="string">std:BOOL</Single>
                   </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">2147483660</Single>
+                    <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                      <Single Name="PositionId" Type="long">4153</Single>
+                      <Single Name="EditorPositionId" Type="long">4154</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Default" Type="string">FloatingScalingUnits</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">2147483660</Single>
+                      <Single Name="Value" Type="string">10</Single>
+                      <Single Name="Type" Type="string">LREAL</Single>
+                    </Single>
+                    <Single Name="ParamType" Type="string">std:LREAL</Single>
+                  </Single>
                 </List2>
                 <Single Name="LmGuid" Type="System.Guid">3ede5a98-81cd-570b-9a4f-9fb5db9640e6</Single>
                 <List2 Name="Sections">
@@ -129552,6 +129485,754 @@
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">7e730c4c-e300-4f41-832e-ec6769011425</Single>
+        <Single Name="ParentGuid" Type="System.Guid">7aaca2ad-3665-4f79-a964-b001474cfb95</Single>
+        <Single Name="Name" Type="string">Axis_Handwheel</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">cdadfc2b-8598-4621-ad56-5b1df7db910f</Single>
+            </Key>
+            <Value>
+              <Single Type="{cdadfc2b-8598-4621-ad56-5b1df7db910f}" Method="IArchivable">
+                <Single Name="DeviceIdentification" Type="{05ee0b98-6639-4276-bc32-b75578b819ef}" Method="IArchivable">
+                  <Single Name="Type" Type="int">1152</Single>
+                  <Single Name="Id" Type="string">FFFF 0001</Single>
+                  <Single Name="Version" Type="string">4.14.0.0</Single>
+                  <Null Name="BaseName" />
+                </Single>
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639339985177842570</Single>
+      </Single>
+      <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
+        <Single Name="UniqueIdGenerator" Type="string">4134</Single>
+        <Null Name="TypeList" />
+        <Single Name="NeedsBusCycle" Type="bool">False</Single>
+        <Single Name="Id" Type="{05ee0b98-6639-4276-bc32-b75578b819ef}" Method="IArchivable">
+          <Single Name="Type" Type="int">1152</Single>
+          <Single Name="Id" Type="string">FFFF 0001</Single>
+          <Single Name="Version" Type="string">4.14.0.0</Single>
+          <Null Name="BaseName" />
+        </Single>
+        <Single Name="DefaultDeviceInfo" Type="{59a90934-c888-40db-a9df-306fcf36d75c}" Method="IArchivable">
+          <Single Name="Name" Type="string">SMC_FreeEncoder</Single>
+          <Single Name="Description" Type="string">SoftMotion free Encoder</Single>
+          <Single Name="Vendor" Type="string">CODESYS</Single>
+          <Single Name="OrderNumber" Type="string">1805</Single>
+          <Array Name="Categories" Type="int">gAQAAA==</Array>
+          <Array Name="Families" Type="string" />
+          <Single Name="Custom" Type="string"></Single>
+          <Null Name="DefaultInstanceName" />
+        </Single>
+        <Single Name="DeviceParameterSet" Type="{abc12bfe-e34e-4b2c-a058-42c6e7e03a13}" Method="IArchivable">
+          <List2 Name="Params" />
+          <Single Name="LmGuid" Type="System.Guid">996c18c5-2088-59d5-8554-d909f6ee6d2e</Single>
+          <Null Name="Sections" />
+          <Single Name="InitOnOnlineChange" Type="bool">False</Single>
+          <Single Name="AlwaysMapping" Type="bool">False</Single>
+          <Null Name="EditorName" />
+          <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+          <Single Name="CreateBitChannels" Type="bool">False</Single>
+        </Single>
+        <Single Name="Disable" Type="bool">False</Single>
+        <Single Name="Exclude" Type="bool">False</Single>
+        <List Name="Connectors" Type="System.Collections.ArrayList" />
+        <Single Name="ConnectorList" Type="{52a6325f-063a-4748-86b6-ec8aa02d3232}" Method="IArchivable">
+          <List Name="InnerList" Type="System.Collections.ArrayList">
+            <Single Type="{850f737d-2abf-45f4-89c1-63ed6b29593d}" Method="IArchivable">
+              <Single Name="VisibleInterfaceName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">localStrings</Single>
+                <Single Name="Identifier" Type="string">InterfaceName</Single>
+                <Single Name="Default" Type="string">SMC_FreeEncoder:</Single>
+              </Single>
+              <Single Name="ConnectorObjectGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+              <Single Name="IsExplicit" Type="bool">False</Single>
+              <Single Name="ModuleType" Type="ushort">1152</Single>
+              <Single Name="Interface" Type="string">Common.SoftMotion.General</Single>
+              <Single Name="Role" Type="{6827a808-5967-49c4-a827-10f6c446e075}">Child</Single>
+              <Single Name="ConnectorId" Type="int">0</Single>
+              <Single Name="Hostpath" Type="int">-1</Single>
+              <Single Name="Adapters" Type="{1da2f14a-1c63-4268-9171-3b6869b8ccd6}" Method="IArchivable">
+                <List Name="Adapters" Type="System.Collections.ArrayList">
+                  <Single Type="{6d49a564-d0d1-4914-86ee-4465387ab144}" Method="IArchivable">
+                    <Single Name="AllowEmptySlot" Type="bool">False</Single>
+                    <Null Name="DefaultModules" />
+                    <Array Name="Modules" Type="System.Guid">
+                      <Single Type="System.Guid">7aaca2ad-3665-4f79-a964-b001474cfb95</Single>
+                    </Array>
+                    <Single Name="IncludeSlotNumber" Type="bool">False</Single>
+                    <Single Name="StartSlotNumber" Type="uint">0</Single>
+                    <Null Name="SlotNames" />
+                    <Single Name="HiddenSlot" Type="bool">False</Single>
+                  </Single>
+                </List>
+              </Single>
+              <Single Name="HostParameterSet" Type="{abc12bfe-e34e-4b2c-a058-42c6e7e03a13}" Method="IArchivable">
+                <List2 Name="Params">
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">1021</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4104</Single>
+                      <Single Name="EditorPositionId" Type="long">4105</Single>
+                      <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">AXIS_REF.wDriveID.Desc</Single>
+                        <Single Name="Default" Type="string">ID of drive</Single>
+                      </Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">AXIS_REF.wDriveID</Single>
+                        <Single Name="Default" Type="string">wDriveID</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">1021</Single>
+                      <Single Name="Value" Type="string">5</Single>
+                      <Single Name="Type" Type="string">WORD</Single>
+                      <Single Name="Default" Type="string">1</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">0</Single>
+                    <Single Name="ParamType" Type="string">std:WORD</Single>
+                    <Single Name="IndexInDevDesc" Type="long">0</Single>
+                  </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">1051</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4106</Single>
+                      <Single Name="EditorPositionId" Type="long">4107</Single>
+                      <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">AXIS_REF.dwRatioTechUnitsDenom.Desc</Single>
+                        <Single Name="Default" Type="string">conversion inc./tech.units denominator</Single>
+                      </Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">AXIS_REF.dwRatioTechUnitsDenom</Single>
+                        <Single Name="Default" Type="string">dwRatioTechUnitsDenom</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">1051</Single>
+                      <Single Name="Value" Type="string">1</Single>
+                      <Single Name="Type" Type="string">DWORD</Single>
+                      <Single Name="Default" Type="string">1</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">0</Single>
+                    <Single Name="ParamType" Type="string">std:DWORD</Single>
+                    <Single Name="IndexInDevDesc" Type="long">1</Single>
+                  </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">1052</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4108</Single>
+                      <Single Name="EditorPositionId" Type="long">4109</Single>
+                      <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">AXIS_REF.iRatioTechUnitsNum.Desc</Single>
+                        <Single Name="Default" Type="string">conversion inc./tech.units numerator</Single>
+                      </Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">AXIS_REF.iRatioTechUnitsNum</Single>
+                        <Single Name="Default" Type="string">iRatioTechUnitsNum</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">1052</Single>
+                      <Single Name="Value" Type="string">1</Single>
+                      <Single Name="Type" Type="string">DINT</Single>
+                      <Single Name="Default" Type="string">1</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">0</Single>
+                    <Single Name="ParamType" Type="string">std:DINT</Single>
+                    <Single Name="IndexInDevDesc" Type="long">2</Single>
+                  </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">1060</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4110</Single>
+                      <Single Name="EditorPositionId" Type="long">4111</Single>
+                      <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">AXIS_REF.iMovementType.Desc</Single>
+                        <Single Name="Default" Type="string">movement type: 0: rotary/modulo, 1: linear</Single>
+                      </Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">AXIS_REF.iMovementType</Single>
+                        <Single Name="Default" Type="string">iMovementType</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">1060</Single>
+                      <Single Name="Value" Type="string">1</Single>
+                      <Single Name="Type" Type="string">INT</Single>
+                      <Single Name="Default" Type="string">1</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">0</Single>
+                    <Single Name="ParamType" Type="string">std:INT</Single>
+                    <Single Name="IndexInDevDesc" Type="long">3</Single>
+                  </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">1061</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4112</Single>
+                      <Single Name="EditorPositionId" Type="long">4113</Single>
+                      <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">AXIS_REF.fPositionPeriod.Desc</Single>
+                        <Single Name="Default" Type="string">modulo value for rotary drives</Single>
+                      </Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">AXIS_REF.fPositionPeriod</Single>
+                        <Single Name="Default" Type="string">fPositionPeriod</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">1061</Single>
+                      <Single Name="Value" Type="string">360.0</Single>
+                      <Single Name="Type" Type="string">LREAL</Single>
+                      <Single Name="Default" Type="string">360.0</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">0</Single>
+                    <Single Name="ParamType" Type="string">std:LREAL</Single>
+                    <Single Name="IndexInDevDesc" Type="long">4</Single>
+                  </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">5000</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4114</Single>
+                      <Single Name="EditorPositionId" Type="long">4115</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">ScalingIncs</Single>
+                        <Single Name="Default" Type="string">ScalingIncs</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">5000</Single>
+                      <Single Name="Value" Type="string">1</Single>
+                      <Single Name="Type" Type="string">DINT</Single>
+                      <Single Name="Default" Type="string">16#20000</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">1</Single>
+                    <Single Name="ParamType" Type="string">std:DINT</Single>
+                    <Single Name="IndexInDevDesc" Type="long">5</Single>
+                  </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">5001</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4116</Single>
+                      <Single Name="EditorPositionId" Type="long">4117</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">ScalingMotorTurns1</Single>
+                        <Single Name="Default" Type="string">ScalingEncoderTurns1</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">5001</Single>
+                      <Single Name="Value" Type="string">1</Single>
+                      <Single Name="Type" Type="string">DINT</Single>
+                      <Single Name="Default" Type="string">1</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">1</Single>
+                    <Single Name="ParamType" Type="string">std:DINT</Single>
+                    <Single Name="IndexInDevDesc" Type="long">6</Single>
+                  </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">5002</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4118</Single>
+                      <Single Name="EditorPositionId" Type="long">4119</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">ScalingMotorTurns2</Single>
+                        <Single Name="Default" Type="string">ScalingEncoderTurns2</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">5002</Single>
+                      <Single Name="Value" Type="string">1</Single>
+                      <Single Name="Type" Type="string">DINT</Single>
+                      <Single Name="Default" Type="string">1</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">1</Single>
+                    <Single Name="ParamType" Type="string">std:DINT</Single>
+                    <Single Name="IndexInDevDesc" Type="long">7</Single>
+                  </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">5005</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4120</Single>
+                      <Single Name="EditorPositionId" Type="long">4121</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">ScalingUnits</Single>
+                        <Single Name="Default" Type="string">ScalingUnits</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">5005</Single>
+                      <Single Name="Value" Type="string">1</Single>
+                      <Single Name="Type" Type="string">DINT</Single>
+                      <Single Name="Default" Type="string">1</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">1</Single>
+                    <Single Name="ParamType" Type="string">std:DINT</Single>
+                    <Single Name="IndexInDevDesc" Type="long">8</Single>
+                  </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">5006</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4122</Single>
+                      <Single Name="EditorPositionId" Type="long">4123</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">InvertDirection</Single>
+                        <Single Name="Default" Type="string">InvertDirection</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">5006</Single>
+                      <Single Name="Value" Type="string">FALSE</Single>
+                      <Single Name="Type" Type="string">BOOL</Single>
+                      <Single Name="Default" Type="string">FALSE</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">1</Single>
+                    <Single Name="ParamType" Type="string">std:BOOL</Single>
+                    <Single Name="IndexInDevDesc" Type="long">9</Single>
+                  </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">8000</Single>
+                    <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                    <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                      <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                      <Single Name="PositionId" Type="long">4124</Single>
+                      <Single Name="EditorPositionId" Type="long">4125</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">NumberOfMappingParams</Single>
+                        <Single Name="Default" Type="string">NumberOfOutputMappingParams</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">8000</Single>
+                      <Single Name="Value" Type="string">0</Single>
+                      <Single Name="Type" Type="string">INT</Single>
+                      <Single Name="Default" Type="string">0</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">3</Single>
+                    <Single Name="ParamType" Type="string">std:INT</Single>
+                    <Single Name="IndexInDevDesc" Type="long">11</Single>
+                  </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">8500</Single>
+                    <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                    <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                      <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                      <Single Name="PositionId" Type="long">4126</Single>
+                      <Single Name="EditorPositionId" Type="long">4127</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">NumberOfMappingParams</Single>
+                        <Single Name="Default" Type="string">NumberOfInputMappingParams</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">8500</Single>
+                      <Single Name="Value" Type="string">0</Single>
+                      <Single Name="Type" Type="string">INT</Single>
+                      <Single Name="Default" Type="string">0</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">3</Single>
+                    <Single Name="ParamType" Type="string">std:INT</Single>
+                    <Single Name="IndexInDevDesc" Type="long">12</Single>
+                  </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">8999</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4128</Single>
+                      <Single Name="EditorPositionId" Type="long">4129</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">AutomaticMapping</Single>
+                        <Single Name="Default" Type="string">Automatic Mapping</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">8999</Single>
+                      <Single Name="Value" Type="string">FALSE</Single>
+                      <Single Name="Type" Type="string">BOOL</Single>
+                      <Single Name="Default" Type="string">FALSE</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">3</Single>
+                    <Single Name="ParamType" Type="string">std:BOOL</Single>
+                    <Single Name="IndexInDevDesc" Type="long">13</Single>
+                  </Single>
+                  <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+                    <Single Name="Id" Type="uint">10000</Single>
+                    <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4130</Single>
+                      <Single Name="EditorPositionId" Type="long">4131</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">localStrings</Single>
+                        <Single Name="Identifier" Type="string">EncoderBitWidth</Single>
+                        <Single Name="Default" Type="string">EncoderBitWidth</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">10000</Single>
+                      <Single Name="Value" Type="string">32</Single>
+                      <Single Name="Type" Type="string">BYTE</Single>
+                      <Single Name="Default" Type="string">32</Single>
+                    </Single>
+                    <Single Name="SectionId" Type="int">2</Single>
+                    <Single Name="ParamType" Type="string">std:BYTE</Single>
+                    <Single Name="IndexInDevDesc" Type="long">10</Single>
+                  </Single>
+                </List2>
+                <Single Name="LmGuid" Type="System.Guid">36145e88-9d77-519f-b28b-12ea10a2af1b</Single>
+                <List2 Name="Sections">
+                  <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">local</Single>
+                      <Single Name="Identifier" Type="string">AXIS_REF</Single>
+                      <Single Name="Default" Type="string">AXIS_REF: Standard</Single>
+                    </Single>
+                    <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+                    <Single Name="ParentId" Type="int">-1</Single>
+                    <Single Name="SectionId" Type="int">0</Single>
+                    <Null Name="SubSections" />
+                    <Null Name="CustomItems" />
+                  </Single>
+                  <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">local</Single>
+                      <Single Name="Identifier" Type="string">AXIS_REF</Single>
+                      <Single Name="Default" Type="string">AXIS_REF: Scalings</Single>
+                    </Single>
+                    <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+                    <Single Name="ParentId" Type="int">-1</Single>
+                    <Single Name="SectionId" Type="int">1</Single>
+                    <Null Name="SubSections" />
+                    <Null Name="CustomItems" />
+                  </Single>
+                  <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">local</Single>
+                      <Single Name="Identifier" Type="string">AXIS_REF</Single>
+                      <Single Name="Default" Type="string">ENCODER_REF: Input</Single>
+                    </Single>
+                    <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+                    <Single Name="ParentId" Type="int">-1</Single>
+                    <Single Name="SectionId" Type="int">2</Single>
+                    <Null Name="SubSections" />
+                    <Null Name="CustomItems" />
+                  </Single>
+                  <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">local</Single>
+                      <Single Name="Identifier" Type="string">DriverInOutputs</Single>
+                      <Single Name="Default" Type="string">possible cyclic driver in-/outputs</Single>
+                    </Single>
+                    <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+                    <Single Name="ParentId" Type="int">-1</Single>
+                    <Single Name="SectionId" Type="int">3</Single>
+                    <Null Name="SubSections" />
+                    <Null Name="CustomItems" />
+                  </Single>
+                </List2>
+                <Single Name="InitOnOnlineChange" Type="bool">False</Single>
+                <Single Name="AlwaysMapping" Type="bool">False</Single>
+                <Null Name="EditorName" />
+                <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+                <Single Name="CreateBitChannels" Type="bool">False</Single>
+              </Single>
+              <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+              <Single Name="DriverInfo" Type="{4f958885-8d0a-4b58-83b6-29cfd1c9cfca}" Method="IArchivable">
+                <List Name="RequiredLibs" Type="System.Collections.ArrayList">
+                  <Single Type="{94d8f601-f8e4-4aaa-8f48-f3c3ec33bec1}" Method="IArchivable">
+                    <Single Name="LibName" Type="string">SM3_Basic</Single>
+                    <Single Name="Vendor" Type="string">3S - Smart Software Solutions GmbH</Single>
+                    <Single Name="Version" Type="string">*</Single>
+                    <Single Name="Identifier" Type="string">deviceLib</Single>
+                    <List Name="FbInstances" Type="System.Collections.ArrayList">
+                      <Single Type="{1a6d9caa-30e2-4c6c-aa84-7bcee3627153}" Method="IArchivable">
+                        <Single Name="FbName" Type="string">FREE_ENCODER_REF</Single>
+                        <Single Name="BaseName" Type="string">$(DeviceName)</Single>
+                        <Single Name="Instance" Type="{47edf8ea-3f84-452c-b998-e18f878578d3}" Method="IArchivable">
+                          <Single Name="CreateVariable" Type="bool">True</Single>
+                          <Single Name="Variable" Type="string">Axis_Handwheel</Single>
+                        </Single>
+                        <Single Name="InitMethod" Type="string">Initialize</Single>
+                        <List Name="CyclicCalls" Type="System.Collections.ArrayList">
+                          <Single Type="{58ff2753-3af6-4814-bcc4-9ed585515754}" Method="IArchivable">
+                            <Single Name="MethodName" Type="string">BeforeReadInputs</Single>
+                            <Single Name="WhenToCall" Type="string">beforeReadInputs</Single>
+                            <Single Name="Task" Type="string">#buscycletask</Single>
+                          </Single>
+                          <Single Type="{58ff2753-3af6-4814-bcc4-9ed585515754}" Method="IArchivable">
+                            <Single Name="MethodName" Type="string">AfterReadInputs</Single>
+                            <Single Name="WhenToCall" Type="string">afterReadInputs</Single>
+                            <Single Name="Task" Type="string">#buscycletask</Single>
+                          </Single>
+                          <Single Type="{58ff2753-3af6-4814-bcc4-9ed585515754}" Method="IArchivable">
+                            <Single Name="MethodName" Type="string">BeforeWriteOutputs</Single>
+                            <Single Name="WhenToCall" Type="string">beforeWriteOutputs</Single>
+                            <Single Name="Task" Type="string">#buscycletask</Single>
+                          </Single>
+                          <Single Type="{58ff2753-3af6-4814-bcc4-9ed585515754}" Method="IArchivable">
+                            <Single Name="MethodName" Type="string">AfterWriteOutputs</Single>
+                            <Single Name="WhenToCall" Type="string">afterWriteOutputs</Single>
+                            <Single Name="Task" Type="string">#buscycletask</Single>
+                          </Single>
+                        </List>
+                        <Single Name="Location" Type="{4da2c5bd-5291-436b-b8b0-6a4480112db7}">GVL</Single>
+                        <Single Name="FbNameDiag" Type="string">FREE_ENCODER_REF</Single>
+                        <Single Name="PositionId" Type="long">4103</Single>
+                      </Single>
+                    </List>
+                    <Single Name="PlaceHolderLib" Type="string">SM3_Basic</Single>
+                    <Single Name="loadAsSystemLibrary" Type="bool">True</Single>
+                    <Single Name="IsDiagnosisLib" Type="bool">False</Single>
+                    <Single Name="AddedByAP" Type="bool">False</Single>
+                    <Single Name="Client" Type="string"></Single>
+                  </Single>
+                </List>
+                <Null Name="RequiredTasks" />
+                <Single Name="NeedsBusCycle" Type="bool">False</Single>
+                <Single Name="BusCycleTask" Type="string"></Single>
+                <Single Name="IoApp" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+                <Single Name="IoAppSet" Type="bool">False</Single>
+                <Array Name="PositionIds" Type="long">BBAAAAAAAAAFEAAAAAAAAAYQAAAAAAAA</Array>
+                <Single Name="UseSlowestTask" Type="bool">False</Single>
+                <Single Name="NeedsBusCycleBeforeRead" Type="bool">False</Single>
+                <Single Name="GenerateForceVariables" Type="bool">False</Single>
+                <Single Name="EnableDiagnosis" Type="bool">False</Single>
+                <Single Name="AdditionalParameterSetting" Type="uint">0</Single>
+                <Single Name="ShowWarningsAsErrors" Type="bool">False</Single>
+                <Single Name="DiagnosisCheckboxMode" Type="{96a7290c-b036-44e1-a965-c279cddf134b}">Enabled</Single>
+                <Single Name="SkipOverlapCheck" Type="bool">False</Single>
+                <Single Name="SymbolicAccessMode" Type="{866ccdec-84a7-4590-aeab-383c7bd79437}">Disabled</Single>
+                <Single Name="DeviceScanSupported" Type="bool">False</Single>
+                <Single Name="DeviceNominateSupported" Type="bool">False</Single>
+                <Single Name="DeviceIdentifySupported" Type="bool">False</Single>
+                <Single Name="DeviceUploadDescriptionSupported" Type="bool">False</Single>
+                <Single Name="UpdateIOsInStop" Type="bool">False</Single>
+                <Single Name="StopResetBehaviourSetting" Type="{f333ad6d-dc68-4baa-a3a3-20be74eb2e18}">KeepCurrentValues</Single>
+                <Single Name="StopResetBehaviourUserProgram" Type="string"></Single>
+                <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+                <Single Name="PlcAlwaysMapping" Type="bool">False</Single>
+                <Single Name="PlCAlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+              </Single>
+              <List Name="CustomItems" Type="{7d23305a-7bb9-46e6-b58b-01ea5694add1}" />
+              <Single Name="ModuleId" Type="int">-1</Single>
+              <Null Name="IoUpdateTask" />
+              <List Name="AdditionalInterfaces" Type="System.Collections.ArrayList" />
+              <List Name="Constraints" Type="System.Collections.ArrayList" />
+              <Single Name="hideInStatusPage" Type="bool">False</Single>
+              <Single Name="updateAllowed" Type="bool">True</Single>
+              <Single Name="fixedInputAddress" Type="string"></Single>
+              <Single Name="fixedOutputAddress" Type="string"></Single>
+              <Single Name="DownloadParamsDevDescOrder" Type="bool">False</Single>
+              <List Name="AllowOnlyDevices" Type="System.Collections.ArrayList" />
+              <Single Name="InitialStatusFlag" Type="uint">1</Single>
+              <Single Name="UseBlobInitConst" Type="bool">False</Single>
+              <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+              <Single Name="ConnectorGroup" Type="uint">0</Single>
+              <Array Name="AllowedPages" Type="string" />
+              <Single Name="AlwaysMapping" Type="bool">False</Single>
+              <Single Name="Client" Type="string"></Single>
+              <Single Name="MaxInputSize" Type="uint">0</Single>
+              <Single Name="MaxOutputSize" Type="uint">0</Single>
+              <Single Name="MaxInOutputSize" Type="uint">0</Single>
+              <Single Name="ClientTypeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+              <Single Name="ClientConnectorInterface" Type="string"></Single>
+              <Single Name="ClientConnectorId" Type="int">-1</Single>
+              <Single Name="AlwaysMappingDisabled" Type="bool">False</Single>
+            </Single>
+            <Single Type="{850f737d-2abf-45f4-89c1-63ed6b29593d}" Method="IArchivable">
+              <Single Name="VisibleInterfaceName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">local</Single>
+                <Single Name="Identifier" Type="string">InterfaceName</Single>
+                <Single Name="Default" Type="string">SM_Drive_Logical:</Single>
+              </Single>
+              <Single Name="ConnectorObjectGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+              <Single Name="IsExplicit" Type="bool">False</Single>
+              <Single Name="ModuleType" Type="ushort">1248</Single>
+              <Single Name="Interface" Type="string">Common.SoftMotion.Logical</Single>
+              <Single Name="Role" Type="{6827a808-5967-49c4-a827-10f6c446e075}">Parent</Single>
+              <Single Name="ConnectorId" Type="int">1</Single>
+              <Single Name="Hostpath" Type="int">0</Single>
+              <Single Name="Adapters" Type="{1da2f14a-1c63-4268-9171-3b6869b8ccd6}" Method="IArchivable">
+                <List Name="Adapters" Type="System.Collections.ArrayList">
+                  <Single Type="{3f828f0b-c67b-430a-8c93-1e9bc324df64}" Method="IArchivable">
+                    <List Name="Modules" Type="System.Collections.ArrayList" />
+                    <Single Name="MaxDevices" Type="int">2147483647</Single>
+                  </Single>
+                </List>
+              </Single>
+              <Single Name="HostParameterSet" Type="{abc12bfe-e34e-4b2c-a058-42c6e7e03a13}" Method="IArchivable">
+                <List2 Name="Params" />
+                <Single Name="LmGuid" Type="System.Guid">216a2ebd-5335-58b6-b59c-912095b6f435</Single>
+                <Null Name="Sections" />
+                <Single Name="InitOnOnlineChange" Type="bool">False</Single>
+                <Single Name="AlwaysMapping" Type="bool">False</Single>
+                <Null Name="EditorName" />
+                <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+                <Single Name="CreateBitChannels" Type="bool">False</Single>
+              </Single>
+              <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+              <Single Name="DriverInfo" Type="{4f958885-8d0a-4b58-83b6-29cfd1c9cfca}" Method="IArchivable">
+                <List Name="RequiredLibs" Type="System.Collections.ArrayList" />
+                <Null Name="RequiredTasks" />
+                <Single Name="NeedsBusCycle" Type="bool">False</Single>
+                <Single Name="BusCycleTask" Type="string"></Single>
+                <Single Name="IoApp" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+                <Single Name="IoAppSet" Type="bool">False</Single>
+                <Array Name="PositionIds" Type="long">JBAAAAAAAAAlEAAAAAAAACYQAAAAAAAA</Array>
+                <Single Name="UseSlowestTask" Type="bool">False</Single>
+                <Single Name="NeedsBusCycleBeforeRead" Type="bool">False</Single>
+                <Single Name="GenerateForceVariables" Type="bool">False</Single>
+                <Single Name="EnableDiagnosis" Type="bool">False</Single>
+                <Single Name="AdditionalParameterSetting" Type="uint">0</Single>
+                <Single Name="ShowWarningsAsErrors" Type="bool">False</Single>
+                <Single Name="DiagnosisCheckboxMode" Type="{96a7290c-b036-44e1-a965-c279cddf134b}">Enabled</Single>
+                <Single Name="SkipOverlapCheck" Type="bool">False</Single>
+                <Single Name="SymbolicAccessMode" Type="{866ccdec-84a7-4590-aeab-383c7bd79437}">Disabled</Single>
+                <Single Name="DeviceScanSupported" Type="bool">False</Single>
+                <Single Name="DeviceNominateSupported" Type="bool">False</Single>
+                <Single Name="DeviceIdentifySupported" Type="bool">False</Single>
+                <Single Name="DeviceUploadDescriptionSupported" Type="bool">False</Single>
+                <Single Name="UpdateIOsInStop" Type="bool">False</Single>
+                <Single Name="StopResetBehaviourSetting" Type="{f333ad6d-dc68-4baa-a3a3-20be74eb2e18}">KeepCurrentValues</Single>
+                <Single Name="StopResetBehaviourUserProgram" Type="string"></Single>
+                <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+                <Single Name="PlcAlwaysMapping" Type="bool">False</Single>
+                <Single Name="PlCAlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+              </Single>
+              <List Name="CustomItems" Type="{7d23305a-7bb9-46e6-b58b-01ea5694add1}" />
+              <Single Name="ModuleId" Type="int">-1</Single>
+              <Null Name="IoUpdateTask" />
+              <List Name="AdditionalInterfaces" Type="System.Collections.ArrayList" />
+              <List Name="Constraints" Type="System.Collections.ArrayList" />
+              <Single Name="hideInStatusPage" Type="bool">False</Single>
+              <Single Name="updateAllowed" Type="bool">True</Single>
+              <Single Name="fixedInputAddress" Type="string"></Single>
+              <Single Name="fixedOutputAddress" Type="string"></Single>
+              <Single Name="DownloadParamsDevDescOrder" Type="bool">False</Single>
+              <List Name="AllowOnlyDevices" Type="System.Collections.ArrayList" />
+              <Single Name="InitialStatusFlag" Type="uint">241</Single>
+              <Single Name="UseBlobInitConst" Type="bool">False</Single>
+              <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+              <Single Name="ConnectorGroup" Type="uint">0</Single>
+              <Array Name="AllowedPages" Type="string" />
+              <Single Name="AlwaysMapping" Type="bool">False</Single>
+              <Single Name="Client" Type="string"></Single>
+              <Single Name="MaxInputSize" Type="uint">0</Single>
+              <Single Name="MaxOutputSize" Type="uint">0</Single>
+              <Single Name="MaxInOutputSize" Type="uint">0</Single>
+              <Single Name="ClientTypeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+              <Single Name="ClientConnectorInterface" Type="string"></Single>
+              <Single Name="ClientConnectorId" Type="int">-1</Single>
+              <Single Name="AlwaysMappingDisabled" Type="bool">False</Single>
+            </Single>
+          </List>
+        </Single>
+        <Single Name="Attributes" Type="{1fdbedd8-b518-4ebd-99df-805f2f77c071}" Method="IArchivable">
+          <Dictionary Type="System.Collections.Hashtable" Name="Attributes" />
+        </Single>
+        <Single Name="CommunicationSettings" Type="{58f2b04d-505d-4589-9fcf-0ec83491f9b2}" Method="IArchivable">
+          <Single Name="SaveLocally" Type="bool">False</Single>
+          <Single Name="CommunicationSettingFilter" Type="int">1</Single>
+          <Single Name="CommunicationSettingSorting" Type="int">0</Single>
+          <Single Name="TrackingMode" Type="int">5</Single>
+          <Single Name="GatewayGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+          <Null Name="Address" />
+          <Single Name="PromptAtLogin" Type="bool">False</Single>
+          <Single Name="SimulationMode" Type="bool">False</Single>
+          <Single Name="SecureOnlineMode" Type="bool">False</Single>
+          <Single Name="SecureOnlineModeExplicitelySet" Type="bool">False</Single>
+          <Single Name="Name" Type="string"></Single>
+          <Single Name="MonitoringIntervalMsec" Type="int">200</Single>
+          <Null Name="ScanInformation" />
+          <Single Name="IsCommunicationEncrypted" Type="bool">False</Single>
+          <Single Name="IsDefaultNameTrackingFromScanActive" Type="bool">False</Single>
+        </Single>
+        <Single Name="IoProviderBase" Type="{848f25ec-eecf-4290-8329-7f6500fd2e0f}" Method="IArchivable">
+          <Array Name="UserBaseAddress" Type="string">
+            <Null />
+            <Null />
+            <Null />
+          </Array>
+        </Single>
+        <Single Name="GuidBusCycleTask" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="DriverInfo" Type="{4f958885-8d0a-4b58-83b6-29cfd1c9cfca}" Method="IArchivable">
+          <List Name="RequiredLibs" Type="System.Collections.ArrayList" />
+          <Null Name="RequiredTasks" />
+          <Single Name="NeedsBusCycle" Type="bool">False</Single>
+          <Single Name="BusCycleTask" Type="string"></Single>
+          <Single Name="IoApp" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+          <Single Name="IoAppSet" Type="bool">False</Single>
+          <Array Name="PositionIds" Type="long">ARAAAAAAAAACEAAAAAAAAAMQAAAAAAAA</Array>
+          <Single Name="UseSlowestTask" Type="bool">False</Single>
+          <Single Name="NeedsBusCycleBeforeRead" Type="bool">False</Single>
+          <Single Name="GenerateForceVariables" Type="bool">False</Single>
+          <Single Name="EnableDiagnosis" Type="bool">False</Single>
+          <Single Name="AdditionalParameterSetting" Type="uint">0</Single>
+          <Single Name="ShowWarningsAsErrors" Type="bool">False</Single>
+          <Single Name="DiagnosisCheckboxMode" Type="{96a7290c-b036-44e1-a965-c279cddf134b}">Enabled</Single>
+          <Single Name="SkipOverlapCheck" Type="bool">False</Single>
+          <Single Name="SymbolicAccessMode" Type="{866ccdec-84a7-4590-aeab-383c7bd79437}">Disabled</Single>
+          <Single Name="DeviceScanSupported" Type="bool">False</Single>
+          <Single Name="DeviceNominateSupported" Type="bool">False</Single>
+          <Single Name="DeviceIdentifySupported" Type="bool">False</Single>
+          <Single Name="DeviceUploadDescriptionSupported" Type="bool">False</Single>
+          <Single Name="UpdateIOsInStop" Type="bool">False</Single>
+          <Single Name="StopResetBehaviourSetting" Type="{f333ad6d-dc68-4baa-a3a3-20be74eb2e18}">KeepCurrentValues</Single>
+          <Single Name="StopResetBehaviourUserProgram" Type="string"></Single>
+          <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+          <Single Name="PlcAlwaysMapping" Type="bool">False</Single>
+          <Single Name="PlCAlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+        </Single>
+        <List Name="CustomItems" Type="{7d23305a-7bb9-46e6-b58b-01ea5694add1}" />
+        <Single Name="IoConfigGlobalsGuid" Type="System.Guid">7bf5496f-dceb-5d8c-9fd0-4edffa3451e1</Single>
+        <Single Name="IoConfigGlobalsMappingGuid" Type="System.Guid">1e27e82b-a47b-525e-b760-9ae56a256d8e</Single>
+        <Single Name="IoConfigVarConfigGuid" Type="System.Guid">6203930c-3f02-52c7-8f33-f68b293e8b4d</Single>
+        <Single Name="IoConfigErrorPouGuid" Type="System.Guid">9046e342-531b-5266-ace7-b04ec10ea12c</Single>
+        <Single Name="ModuleId" Type="int">-1</Single>
+        <Null Name="IoUpdateTask" />
+        <Array Name="FunctionalChildren" Type="System.Guid" />
+        <Null Name="UserManagement" />
+        <Null Name="RightsManagement" />
+        <Single Name="showParamsInDevDescOrder" Type="bool">False</Single>
+        <Single Name="fixedInputAddress" Type="string"></Single>
+        <Single Name="fixedOutputAddress" Type="string"></Single>
+        <Single Name="HostObjectGuid" Type="System.Guid">4b4b7618-a4c5-4dc9-8135-04c085dad59a</Single>
+        <Single Name="DownloadParamsDevDescOrder" Type="bool">False</Single>
+        <Single Name="CreateBitChannels" Type="bool">False</Single>
+        <Null Name="AdditionalStringTable" />
+        <Null Name="OnlineHelpUrl" />
+        <Single Name="InteractiveLoginMode" Type="int">-1</Single>
+        <Single Name="UseDeviceApplicationStructure" Type="bool">False</Single>
+        <Single Name="AllowSymbolicVarAccessInSyncWithIecCycle" Type="bool">False</Single>
+        <Single Name="LogicalDeviceList" Type="{ec1f8a3a-98c6-404c-883e-ce9e54b42542}" Method="IArchivable">
+          <List Name="InnerList" Type="System.Collections.ArrayList" />
+        </Single>
+        <Single Name="LogicalLanguageModelPositionId" Type="long">-1</Single>
+        <List Name="SupportedLogicalBusSystems" Type="System.Collections.ArrayList" />
+        <Single Name="MappingPossible" Type="bool">False</Single>
+        <Single Name="HidePropertiesDialog" Type="bool">False</Single>
+        <Null Name="PlaceholderResolution" />
+        <Null Name="RedirectedPlaceholderResolution" />
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">7aaca2ad-3665-4f79-a964-b001474cfb95</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">SoftMotion General Axis Pool</Single>
+      </Array>
+      <Single Name="Index" Type="int">1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">2df714ee-2f84-448e-93bb-372d95d95503</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">AxisControl</Single>
@@ -129705,6 +130386,48 @@
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
         <Single Name="Timestamp" Type="long">639339685054796249</Single>
+      </Single>
+      <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
+        <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="Name" Type="string">MpgControl</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">829a18f2-c514-4f6e-9634-1df173429203</Single>
+            </Key>
+            <Value>
+              <Single Type="{829a18f2-c514-4f6e-9634-1df173429203}" Method="IArchivable">
+                <Dictionary Type="{fa2ee218-a39b-4b6d-b249-49dbddbd168a}" Name="ParentObjects">
+                  <Entry>
+                    <Key>
+                      <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+                    </Key>
+                    <Value>
+                      <Single Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
+                    </Value>
+                  </Entry>
+                </Dictionary>
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639340010299286260</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -130295,7 +131018,7 @@
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639339727154255221</Single>
+        <Single Name="Timestamp" Type="long">639339750625866475</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -130304,7 +131027,8 @@
             <Single Name="TextBlobForSerialisation" Type="string">P1_ModeSelection();
 P2_AxisControl();
 P3_Gantry();
-P4_Home();</Single>
+P4_Home();
+P5_Mpg();</Single>
             <Single Name="LineInfoPersistence" Type="string">ddcb1b88-2495-403e-9f31-21f33997b195_Impl_LineIds</Single>
           </Single>
         </Single>
@@ -130335,11 +131059,28 @@ VAR
     fbHome         : HomeFB;
     fbGantryHome   : GantryHomeFB;
     fbGantry       : FB_Gantry;
+	
+	
+	
+	// MPG (El Carki) girisleri ve blogu
+    bMpgEnable     : BOOL;         // Deadman / Enable butonu
+    iMpgAxisSel    : INT  := 0;    // 0=OFF, 1=X, 2=Y, 3=Z, 4=Slave, 5=VirtualMaster
+    iMpgMultSel    : INT  := 1;    // 1=x1, 2=x10, 3=x100
+    diMpgEncoder   : DINT := 0;    // Ham enkoder sayici (testte Watch'tan degistirin)
+    fbMpg          : MpgFB;
+	
+	
+	
+	
+	
+	
+	
+	
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">ddcb1b88-2495-403e-9f31-21f33997b195_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">434</Single>
+        <Single Name="UniqueIdGenerator" Type="string">452</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
@@ -130457,12 +131198,29 @@ END_VAR</Single>
         <Single Name="Guid" Type="System.Guid">8048f93b-6ba2-426c-9442-7e6363a82335</Single>
         <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">RetainGVL</Single>
-        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">24568a24-c491-472c-a21f-ee5d33859fab</Single>
+            </Key>
+            <Value>
+              <Single Type="{24568a24-c491-472c-a21f-ee5d33859fab}" Method="IArchivable">
+                <Single Name="MemoryReserveForOnlineChange" Type="int">0</Single>
+                <Single Name="ExcludeFromBuild" Type="bool">False</Single>
+                <Single Name="External" Type="bool">False</Single>
+                <Single Name="EnableSystemCall" Type="bool">False</Single>
+                <Single Name="CompilerDefines" Type="string"></Single>
+                <Single Name="LinkAlways" Type="bool">False</Single>
+                <Array Name="Undefines" Type="string" />
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">261bd6e6-249c-4232-bb6f-84c2fbeef430</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639339686889799960</Single>
+        <Single Name="Timestamp" Type="long">639339993646331795</Single>
       </Single>
       <Single Name="Object" Type="{261bd6e6-249c-4232-bb6f-84c2fbeef430}" Method="IArchivable">
         <Null Name="persvarlist" />
@@ -130550,6 +131308,21 @@ VAR_GLOBAL PERSISTENT RETAIN
         bReturnToZero := FALSE,                             // TRUE = Home sonrasi 0.0 pozisyonuna git
         tTimeout      := T#30S                              // Sensor arama maksimum suresi
     );
+
+    // --- El Carki (MPG) Ayarlari (ST_MpgConfig) ---
+    stMpgCfg : ST_MpgConfig := (
+        lrStepX1      := 0.01,   // Carpan 1 (x1)   -&gt; 1 pulse = 0.01 mm
+        lrStepX10     := 0.1,    // Carpan 2 (x10)  -&gt; 1 pulse = 0.10 mm
+        lrStepX100    := 1.0,    // Carpan 3 (x100) -&gt; 1 pulse = 1.00 mm
+        lrMaxVel      := 50.0,   // MPG maksimum takip hizi [u/s]
+        lrAcc         := 200.0,  // MPG ivmelenme [u/s2]
+        lrDec         := 200.0,  // MPG yavaslama [u/s2]
+        lrStopDec     := 1000.0, // Deadman birakma / cikis durus ivmesi [u/s2]
+        lrJerk        := 5000.0, // MC_Stop jerk degeri [u/s3]
+        bInvertDir    := FALSE,  // TRUE = Enkoder sayim yonunu ters cevir
+        bCancelOnStop := FALSE,  // FALSE = Tum pulse'lari tam hedefe tamamla
+        tTimeout      := T#5S    // Durus / cikis zaman asimi
+    );
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">8048f93b-6ba2-426c-9442-7e6363a82335_Decl_LineIds</Single>
           </Single>
@@ -130558,12 +131331,12 @@ END_VAR</Single>
         <Null Name="NewModeInterface" />
         <Null Name="FBInterface" />
         <Single Name="NewModeFlag" Type="bool">False</Single>
-        <Single Name="guidinit" Type="System.Guid">e3ad85d5-a339-4bd4-8e83-ed684ff4a99f</Single>
-        <Single Name="guidcyclic" Type="System.Guid">5a42e0c4-3ecd-497a-bf12-33d9eccb1d1c</Single>
+        <Single Name="guidinit" Type="System.Guid">f9632cb0-f34d-4cbc-8b55-fe6bb680dcde</Single>
+        <Single Name="guidcyclic" Type="System.Guid">ef04682d-d1f4-4b16-9aba-0c0b63e4eeda</Single>
         <Single Name="dymmattributecount" Type="int">0</Single>
-        <Single Name="GuidGvl" Type="System.Guid">00139271-5a79-4708-a040-726d4bffff4e</Single>
-        <Single Name="GuidNewModeGvl" Type="System.Guid">84b078ce-888e-4ea6-a570-0af902966e9c</Single>
-        <Single Name="GuidCopyDataFunction" Type="System.Guid">be0f6224-4079-4a27-be5a-0edb0a8f9aa7</Single>
+        <Single Name="GuidGvl" Type="System.Guid">5fe61e92-0a2b-413b-acda-9c947d9c7959</Single>
+        <Single Name="GuidNewModeGvl" Type="System.Guid">3fb6d4e4-de28-4b61-88d7-151ecc368a71</Single>
+        <Single Name="GuidCopyDataFunction" Type="System.Guid">93c16a6e-b240-4f0e-9e3d-15ee025aea47</Single>
         <Single Name="VarsCrc" Type="uint">0</Single>
         <List2 Name="CopyDataFunctionContent" />
       </Single>
@@ -155188,6 +155961,975 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">28ee0dce-2826-42a3-90de-8f3ac81dcafa</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
+        <Single Name="Name" Type="string">ST_MpgConfig</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">24568a24-c491-472c-a21f-ee5d33859fab</Single>
+            </Key>
+            <Value>
+              <Single Type="{24568a24-c491-472c-a21f-ee5d33859fab}" Method="IArchivable">
+                <Single Name="MemoryReserveForOnlineChange" Type="int">0</Single>
+                <Single Name="ExcludeFromBuild" Type="bool">False</Single>
+                <Single Name="External" Type="bool">False</Single>
+                <Single Name="EnableSystemCall" Type="bool">False</Single>
+                <Single Name="CompilerDefines" Type="string"></Single>
+                <Single Name="LinkAlways" Type="bool">False</Single>
+                <Array Name="Undefines" Type="string" />
+              </Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">829a18f2-c514-4f6e-9634-1df173429203</Single>
+            </Key>
+            <Value>
+              <Single Type="{829a18f2-c514-4f6e-9634-1df173429203}" Method="IArchivable">
+                <Dictionary Type="{fa2ee218-a39b-4b6d-b249-49dbddbd168a}" Name="ParentObjects">
+                  <Entry>
+                    <Key>
+                      <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+                    </Key>
+                    <Value>
+                      <Single Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+                    </Value>
+                  </Entry>
+                </Dictionary>
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639340010299486646</Single>
+      </Single>
+      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">TYPE ST_MpgConfig :
+STRUCT
+    lrStepX1      : LREAL; // Carpan 1 (x1) adim mesafesi [u/pulse] (0.01 mm)
+    lrStepX10     : LREAL; // Carpan 2 (x10) adim mesafesi [u/pulse] (0.10 mm)
+    lrStepX100    : LREAL; // Carpan 3 (x100) adim mesafesi [u/pulse] (1.00 mm)
+    lrMaxVel      : LREAL; // MPG maksimum takip hizi [u/s]
+    lrAcc         : LREAL; // MPG ivmelenme [u/s2]
+    lrDec         : LREAL; // MPG yavaslama [u/s2]
+    lrStopDec     : LREAL; // Deadman birakma / cikis durus ivmesi [u/s2]
+    lrJerk        : LREAL; // MC_Stop jerk degeri [u/s3]
+    bInvertDir    : BOOL;  // TRUE = Enkoder sayim yonunu ters cevir
+    bCancelOnStop : BOOL;  // FALSE = Tum pulse'lari tam hedefe tamamla, TRUE = 150ms durunca kuyrugu kes
+    tTimeout      : TIME;  // Durus / cikis zaman asimi
+END_STRUCT
+END_TYPE</Single>
+            <Single Name="LineInfoPersistence" Type="string">28ee0dce-2826-42a3-90de-8f3ac81dcafa_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">15</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">MpgControl</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">1eeddb49-5674-4303-86a7-24e85ba99ac1</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
+        <Single Name="Name" Type="string">MpgFB</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">24568a24-c491-472c-a21f-ee5d33859fab</Single>
+            </Key>
+            <Value>
+              <Single Type="{24568a24-c491-472c-a21f-ee5d33859fab}" Method="IArchivable">
+                <Single Name="MemoryReserveForOnlineChange" Type="int">0</Single>
+                <Single Name="ExcludeFromBuild" Type="bool">False</Single>
+                <Single Name="External" Type="bool">False</Single>
+                <Single Name="EnableSystemCall" Type="bool">False</Single>
+                <Single Name="CompilerDefines" Type="string"></Single>
+                <Single Name="LinkAlways" Type="bool">False</Single>
+                <Array Name="Undefines" Type="string" />
+              </Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">829a18f2-c514-4f6e-9634-1df173429203</Single>
+            </Key>
+            <Value>
+              <Single Type="{829a18f2-c514-4f6e-9634-1df173429203}" Method="IArchivable">
+                <Dictionary Type="{fa2ee218-a39b-4b6d-b249-49dbddbd168a}" Name="ParentObjects">
+                  <Entry>
+                    <Key>
+                      <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+                    </Key>
+                    <Value>
+                      <Single Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+                    </Value>
+                  </Entry>
+                </Dictionary>
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">6f9dac99-8de1-4efc-8465-68ac443b7d08</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+          <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639340010299371494</Single>
+      </Single>
+      <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
+        <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
+        <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">// ============================================================================
+// MpgFB - 5 Eksenli El Carki (MPG) Blogu (i_diEncoderPos + MpgRampFB)
+// ============================================================================
+// Mimari:
+//   - Moduldaki sayisal enkoder verisi (i_diEncoderPos : DINT; 1 tik = 1 pulse)
+//     dogrudan okunur (ekstra SMC_FreeEncoder / SM_Drive_Logical gerekmez).
+//   - Secili carpanla (1=x1: 0.01, 2=x10: 0.1, 3=x100: 1.0 mm) hedef biriktirilir.
+//   - MpgRampFB yardimci blogu hiz/ivme sinirli sifir-asimli fSetPosition ve
+//     fSetVelocity uretir; SMC_FollowPositionVelocity ile secili eksene uygulanir.
+//   - Deadman birakildiginda once lrStopDec ile yumusakca sifir hiza inilir,
+//     ardindan MC_Stop ile Standstill'e donulur.
+//
+// Eksen secimi (i_iAxisSelect):
+//   0 = OFF, 1 = X, 2 = Y, 3 = Z, 4 = Slave, 5 = VirtualMaster
+//   - Gantry aktifken (i_bGantryActive = TRUE):
+//       i_iGantryMode = 1 (X+Slave): 1 (X) -&gt; VirtualMaster; 4 (Slave) engelli (106)
+//       i_iGantryMode = 2 (Y+Slave): 2 (Y) -&gt; VirtualMaster; 4 (Slave) engelli (106)
+//   - Gantry pasifken (GantryOFF / i_iGantryMode = 0):
+//       Tum 5 eksen (X, Y, Z, Slave, VirtualMaster) ayri ayri test edilebilir.
+// Durumlar (o_iState):
+//   0 = IDLE, 20 = ACTIVE, 70 = RAMP_STOP, 75 = STOP_AXIS, 78 = RELEASE_STOP, 90 = ERROR
+// ============================================================================
+
+// ============================================================================
+// 1. RESET KENARI, DEADMAN KILIDI VE PARAMETRE KONTROLU
+// ============================================================================
+_fbRtrigReset(CLK := i_bReset);
+
+IF NOT i_bEnable THEN
+    _bEnableLockout := FALSE;
+END_IF;
+
+_bMultValid   := TRUE;
+_lrActiveStep := 0.0;
+CASE i_iMultSelect OF
+    1: _lrActiveStep := i_stConfig.lrStepX1;
+    2: _lrActiveStep := i_stConfig.lrStepX10;
+    3: _lrActiveStep := i_stConfig.lrStepX100;
+ELSE
+    _bMultValid := FALSE;
+END_CASE;
+
+IF _lrActiveStep &lt;= 0.0 THEN
+    _bMultValid := FALSE;
+END_IF;
+
+_bDynamicsOk := (i_stConfig.lrMaxVel &gt; 0.0)
+            AND (i_stConfig.lrAcc &gt; 0.0)
+            AND (i_stConfig.lrDec &gt; 0.0)
+            AND (i_stConfig.lrStopDec &gt; 0.0)
+            AND (i_stConfig.lrJerk &gt;= 0.0);
+
+IF i_stConfig.lrStopDec &gt; 0.0 THEN
+    _lrStopDecSafe := i_stConfig.lrStopDec;
+ELSE
+    _lrStopDecSafe := 1000.0;
+END_IF;
+
+IF i_stConfig.tTimeout &gt; T#0MS THEN
+    _tTimeoutEff := i_stConfig.tTimeout;
+ELSE
+    _tTimeoutEff := T#5S;
+END_IF;
+
+// ============================================================================
+// 2. HEDEF EKSEN COZUMLEME (GANTRY YONLENDIRME + SLAVE KORUMASI)
+// ============================================================================
+_iResolvedAxis := 0;
+_bSlaveBlocked := FALSE;
+_bAxisInvalid  := FALSE;
+
+CASE i_iAxisSelect OF
+    0:
+        _iResolvedAxis := 0;
+    1:
+        IF i_bGantryActive AND (i_iGantryMode = 1) THEN
+            _iResolvedAxis := 5; // X+Slave Gantry aktif -&gt; VirtualMaster
+        ELSE
+            _iResolvedAxis := 1;
+        END_IF;
+    2:
+        IF i_bGantryActive AND (i_iGantryMode = 2) THEN
+            _iResolvedAxis := 5; // Y+Slave Gantry aktif -&gt; VirtualMaster
+        ELSE
+            _iResolvedAxis := 2;
+        END_IF;
+    3:
+        _iResolvedAxis := 3;
+    4:
+        IF i_bGantryActive AND ((i_iGantryMode = 1) OR (i_iGantryMode = 2)) THEN
+            _bSlaveBlocked := TRUE; // Gantry aktifken Slave bagimsiz secilemez
+            _iResolvedAxis := 0;
+        ELSE
+            _iResolvedAxis := 4;
+        END_IF;
+    5:
+        _iResolvedAxis := 5;
+ELSE
+    _bAxisInvalid  := TRUE;
+    _iResolvedAxis := 0;
+END_CASE;
+
+// ============================================================================
+// 3. SECILEN VE AKTIF EKSEN DURUMLARININ OKUNMASI
+// ============================================================================
+CASE _iResolvedAxis OF
+    1:
+        _bSelPowered    := io_AxisX.bRegulatorRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bSelFault      := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bSelStandstill := (io_AxisX.nAxisState = SMC_AXIS_STATE.standstill);
+        _bSelInSync     := (io_AxisX.nAxisState = SMC_AXIS_STATE.synchronized_motion);
+        _lrSelSetPos    := io_AxisX.fSetPosition;
+    2:
+        _bSelPowered    := io_AxisY.bRegulatorRealState AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bSelFault      := io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bSelStandstill := (io_AxisY.nAxisState = SMC_AXIS_STATE.standstill);
+        _bSelInSync     := (io_AxisY.nAxisState = SMC_AXIS_STATE.synchronized_motion);
+        _lrSelSetPos    := io_AxisY.fSetPosition;
+    3:
+        _bSelPowered    := io_AxisZ.bRegulatorRealState AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bSelFault      := io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bSelStandstill := (io_AxisZ.nAxisState = SMC_AXIS_STATE.standstill);
+        _bSelInSync     := (io_AxisZ.nAxisState = SMC_AXIS_STATE.synchronized_motion);
+        _lrSelSetPos    := io_AxisZ.fSetPosition;
+    4:
+        _bSelPowered    := io_AxisSlave.bRegulatorRealState AND (io_AxisSlave.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bSelFault      := io_AxisSlave.bError OR (io_AxisSlave.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bSelStandstill := (io_AxisSlave.nAxisState = SMC_AXIS_STATE.standstill);
+        _bSelInSync     := (io_AxisSlave.nAxisState = SMC_AXIS_STATE.synchronized_motion);
+        _lrSelSetPos    := io_AxisSlave.fSetPosition;
+    5:
+        _bSelPowered    := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bSelFault      := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bSelStandstill := (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
+        _bSelInSync     := (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.synchronized_motion);
+        _lrSelSetPos    := io_VirtualMaster.fSetPosition;
+END_CASE;
+
+_lrActTaskCycle := 0.004;
+CASE _iActiveTarget OF
+    1:
+        _bActPowered    := io_AxisX.bRegulatorRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bActFault      := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bActStandstill := (io_AxisX.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrActVel       := io_AxisX.fSetVelocity;
+        _lrActTaskCycle := io_AxisX.fTaskCycle;
+    2:
+        _bActPowered    := io_AxisY.bRegulatorRealState AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bActFault      := io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bActStandstill := (io_AxisY.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrActVel       := io_AxisY.fSetVelocity;
+        _lrActTaskCycle := io_AxisY.fTaskCycle;
+    3:
+        _bActPowered    := io_AxisZ.bRegulatorRealState AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bActFault      := io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bActStandstill := (io_AxisZ.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrActVel       := io_AxisZ.fSetVelocity;
+        _lrActTaskCycle := io_AxisZ.fTaskCycle;
+    4:
+        _bActPowered    := io_AxisSlave.bRegulatorRealState AND (io_AxisSlave.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bActFault      := io_AxisSlave.bError OR (io_AxisSlave.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bActStandstill := (io_AxisSlave.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrActVel       := io_AxisSlave.fSetVelocity;
+        _lrActTaskCycle := io_AxisSlave.fTaskCycle;
+    5:
+        _bActPowered    := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bActFault      := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bActStandstill := (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrActVel       := io_VirtualMaster.fSetVelocity;
+        _lrActTaskCycle := io_VirtualMaster.fTaskCycle;
+END_CASE;
+
+IF (_iActiveTarget &gt;= 1) AND (_iActiveTarget &lt;= 5) THEN
+    _bActFollowBusy    := _fbFollow[_iActiveTarget].bBusy;
+    _bActFollowError   := _fbFollow[_iActiveTarget].bError;
+    _bActFollowAborted := _fbFollow[_iActiveTarget].bCommandAborted;
+    _bActStopDone      := _fbStop[_iActiveTarget].Done;
+    _bActStopError     := _fbStop[_iActiveTarget].Error;
+END_IF;
+
+IF (_lrActTaskCycle &gt;= 0.0001) AND (_lrActTaskCycle &lt;= 0.1) THEN
+    _lrDt := _lrActTaskCycle;
+ELSE
+    _lrDt := 0.004;
+END_IF;
+
+// ============================================================================
+// 4. DURUM MAKINESI (CASE)
+// ============================================================================
+_bEntry     := (_iState &lt;&gt; _iPrevState);
+_iPrevState := _iState;
+
+CASE _iState OF
+
+    // ------------------------------------------------------------------------
+    // 0: IDLE - Bekleme ve on kontroller
+    // ------------------------------------------------------------------------
+    0:
+        _iActiveTarget   := 0;
+        _iLatchedSelect  := 0;
+        _bGantryRouted   := FALSE;
+        _udiPendingError := 0;
+        _diPrevEncPos    := i_diEncoderPos;
+        _bRampInit       := TRUE;
+        _lrRampInitPos   := _lrTargetPos;
+
+        IF _fbRtrigReset.Q THEN
+            o_udiErrorID := 0;
+        END_IF;
+
+        IF (NOT i_bEnable) OR (i_iAxisSelect = 0) THEN
+            o_udiErrorID := 0;
+        ELSIF _bEnableLockout THEN
+            o_udiErrorID := 109;
+        ELSIF i_iMode &lt;&gt; 4 THEN
+            o_udiErrorID := 101;
+        ELSIF _bAxisInvalid THEN
+            o_udiErrorID := 102;
+        ELSIF _bSlaveBlocked THEN
+            o_udiErrorID := 106;
+        ELSIF NOT _bMultValid THEN
+            o_udiErrorID := 103;
+        ELSIF NOT _bDynamicsOk THEN
+            o_udiErrorID := 108;
+        ELSIF _bSelFault THEN
+            o_udiErrorID := 105;
+        ELSIF NOT _bSelPowered THEN
+            o_udiErrorID := 104;
+        ELSIF _bSelInSync THEN
+            o_udiErrorID := 110;
+        ELSIF NOT _bSelStandstill THEN
+            o_udiErrorID := 107;
+        ELSE
+            // Tum kontroller gecti: sicramasiz (bumpless) ivmeli takip baslat
+            o_udiErrorID    := 0;
+            _iActiveTarget  := _iResolvedAxis;
+            _iLatchedSelect := i_iAxisSelect;
+            _bGantryRouted  := i_bGantryActive
+                           AND (((i_iGantryMode = 1) AND (i_iAxisSelect = 1))
+                             OR ((i_iGantryMode = 2) AND (i_iAxisSelect = 2)));
+            _lrTargetPos    := _lrSelSetPos;
+            _lrRampInitPos  := _lrSelSetPos;
+            _bRampInit      := TRUE;
+            _diPrevEncPos   := i_diEncoderPos;
+            _iState         := 20;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 20: ACTIVE - i_diEncoderPos okuma + MpgRampFB ile yumusak takip
+    // ------------------------------------------------------------------------
+    20:
+        IF i_bReset THEN
+            _udiPendingError := 0;
+            _bRampStop       := TRUE;
+            _iState          := 70;
+        ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            o_udiErrorID   := 204;
+            _iState        := 90;
+        ELSIF _bActFault OR (NOT _bActPowered) THEN
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            o_udiErrorID   := 202;
+            _iState        := 90;
+        ELSIF (NOT _bEntry) AND _bActFollowError THEN
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            o_udiErrorID   := 201;
+            _iState        := 90;
+        ELSIF (NOT _bEntry) AND (_bActFollowAborted OR (NOT _bActFollowBusy)) THEN
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            o_udiErrorID   := 203;
+            _iState        := 90;
+        ELSIF (NOT i_bEnable) OR (i_iMode &lt;&gt; 4) OR (i_iAxisSelect &lt;&gt; _iLatchedSelect) THEN
+            _udiPendingError := 0;
+            _bRampStop       := TRUE;
+            _iState          := 70;
+        ELSIF NOT _bDynamicsOk THEN
+            _udiPendingError := 108;
+            _bRampStop       := TRUE;
+            _iState          := 70;
+        ELSE
+            // 32-bit DINT farki (wrap-around guvenli; 1 tik = 1 pulse)
+            _diDelta      := i_diEncoderPos - _diPrevEncPos;
+            _diPrevEncPos := i_diEncoderPos;
+
+            IF i_stConfig.bInvertDir THEN
+                _diDelta := -_diDelta;
+            END_IF;
+
+            IF _bMultValid THEN
+                IF o_udiErrorID = 103 THEN
+                    o_udiErrorID := 0;
+                END_IF;
+                IF _diDelta &lt;&gt; 0 THEN
+                    _lrTargetPos := _lrTargetPos + DINT_TO_LREAL(_diDelta) * _lrActiveStep;
+                END_IF;
+            ELSE
+                o_udiErrorID := 103;
+            END_IF;
+
+            // bCancelOnStop=TRUE ise 150ms pulse gelmeyince ileri frenleme mesafesinde yumusak durur
+            _bRunIdleCancel := i_stConfig.bCancelOnStop
+                           AND (_diDelta = 0)
+                           AND (NOT _fbRamp.o_bAtTarget);
+            IF _fbTonIdle.Q THEN
+                _lrTargetPos := _fbRamp.o_lrPos + (_fbRamp.o_lrVel * ABS(_fbRamp.o_lrVel)) / (2.0 * i_stConfig.lrDec);
+            END_IF;
+        END_IF;
+
+        // 20 (ACTIVE) ve 20 -&gt; 70 gecisinde bExecute kesintisiz TRUE tutulur
+        IF ((_iState = 20) OR (_iState = 70)) AND (_iActiveTarget &gt;= 1) AND (_iActiveTarget &lt;= 5) THEN
+            _abCmdFollow[_iActiveTarget] := TRUE;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 70: RAMP_STOP - Eksen hizini lrStopDec ile yumusakca sifira indir
+    // ------------------------------------------------------------------------
+    70:
+        _bRunTimeout  := TRUE;
+        _diPrevEncPos := i_diEncoderPos;
+
+        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            o_udiErrorID   := 204;
+            _iState        := 90;
+        ELSIF (NOT _bActPowered) OR _bActFault OR _bActStandstill THEN
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            _iState        := 78;
+        ELSIF NOT _bActFollowBusy THEN
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            _iState        := 75;
+        ELSIF _fbRamp.o_bStopped AND (ABS(_lrActVel) &lt;= 0.1) THEN
+            _bRampInit     := TRUE;
+            _lrRampInitPos := _fbRamp.o_lrPos;
+            _lrTargetPos   := _fbRamp.o_lrPos;
+            _iState        := 75;
+        ELSIF _fbTonTimeout.Q THEN
+            _bRampInit       := TRUE;
+            _lrRampInitPos   := _fbRamp.o_lrPos;
+            _lrTargetPos     := _fbRamp.o_lrPos;
+            _udiPendingError := 205;
+            _iState          := 75;
+        ELSE
+            _bRampStop   := TRUE;
+            _lrTargetPos := _fbRamp.o_lrPos;
+            IF (_iActiveTarget &gt;= 1) AND (_iActiveTarget &lt;= 5) THEN
+                _abCmdFollow[_iActiveTarget] := TRUE;
+            END_IF;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 75: STOP_AXIS - MC_Stop ile SMC_FollowPositionVelocity'yi temizce bitir
+    // ------------------------------------------------------------------------
+    75:
+        _bRunTimeout   := TRUE;
+        _bRampInit     := TRUE;
+        _lrRampInitPos := _fbRamp.o_lrPos;
+        _lrTargetPos   := _fbRamp.o_lrPos;
+        _diPrevEncPos  := i_diEncoderPos;
+
+        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            o_udiErrorID := 204;
+            _iState      := 90;
+        ELSIF (NOT _bActPowered) OR _bActFault OR _bActStandstill THEN
+            _iState := 78;
+        ELSIF (NOT _bEntry) AND _bActStopError THEN
+            o_udiErrorID := 206;
+            _iState      := 90;
+        ELSIF (NOT _bEntry) AND _bActStopDone THEN
+            _iState := 78;
+        ELSIF _fbTonTimeout.Q THEN
+            o_udiErrorID := 205;
+            _iState      := 90;
+        ELSIF (_iActiveTarget &gt;= 1) AND (_iActiveTarget &lt;= 5) THEN
+            _abCmdStop[_iActiveTarget] := TRUE;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 78: RELEASE_STOP - MC_Stop birakilir, Standstill teyit edilip IDLE'a donulur
+    // ------------------------------------------------------------------------
+    78:
+        _bRunTimeout   := TRUE;
+        _bRampInit     := TRUE;
+        _lrRampInitPos := _fbRamp.o_lrPos;
+        _lrTargetPos   := _fbRamp.o_lrPos;
+        _diPrevEncPos  := i_diEncoderPos;
+
+        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            o_udiErrorID := 204;
+            _iState      := 90;
+        ELSIF (NOT _bEntry) AND (_bActStandstill OR _bActFault OR (NOT _bActPowered)) THEN
+            IF _udiPendingError &lt;&gt; 0 THEN
+                o_udiErrorID     := _udiPendingError;
+                _udiPendingError := 0;
+                _iState          := 90;
+            ELSE
+                _iActiveTarget  := 0;
+                _iLatchedSelect := 0;
+                _bGantryRouted  := FALSE;
+                _iState         := 0;
+            END_IF;
+        ELSIF _fbTonTimeout.Q THEN
+            o_udiErrorID := 205;
+            _iState      := 90;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 90: ERROR - Hata kilitli, i_bReset (bNcReset) beklenir
+    // ------------------------------------------------------------------------
+    90:
+        _bRampInit     := TRUE;
+        _lrRampInitPos := _fbRamp.o_lrPos;
+        _lrTargetPos   := _fbRamp.o_lrPos;
+        _diPrevEncPos  := i_diEncoderPos;
+
+        IF _fbRtrigReset.Q THEN
+            o_udiErrorID     := 0;
+            _udiPendingError := 0;
+            _iActiveTarget   := 0;
+            _iLatchedSelect  := 0;
+            _bGantryRouted   := FALSE;
+            _bEnableLockout  := i_bEnable;
+            _iState          := 0;
+        END_IF;
+
+ELSE
+    _iState := 0;
+END_CASE;
+
+// ============================================================================
+// 5. ZAMANLAYICILAR, MpgRampFB, SMC_FollowPositionVelocity VE MC_Stop
+// ============================================================================
+_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
+_fbTonIdle   (IN := _bRunIdleCancel,                PT := T#150MS);
+
+// 5.1 Rampa hesaplayici (SMC_FollowPositionVelocity'den ONCE cagrilir)
+_fbRamp(
+    i_bInit     := _bRampInit,
+    i_bRampStop := _bRampStop,
+    i_lrInitPos := _lrRampInitPos,
+    i_lrTarget  := _lrTargetPos,
+    i_lrMaxVel  := i_stConfig.lrMaxVel,
+    i_lrAcc     := i_stConfig.lrAcc,
+    i_lrDec     := i_stConfig.lrDec,
+    i_lrStopDec := _lrStopDecSafe,
+    i_lrDt      := _lrDt
+);
+
+// 5.2 SMC_FollowPositionVelocity (5 eksen dizisi)
+_fbFollow[1](Axis := io_AxisX,         bExecute := _abCmdFollow[1], fSetPosition := _fbRamp.o_lrPos, fSetVelocity := _fbRamp.o_lrVel);
+_fbFollow[2](Axis := io_AxisY,         bExecute := _abCmdFollow[2], fSetPosition := _fbRamp.o_lrPos, fSetVelocity := _fbRamp.o_lrVel);
+_fbFollow[3](Axis := io_AxisZ,         bExecute := _abCmdFollow[3], fSetPosition := _fbRamp.o_lrPos, fSetVelocity := _fbRamp.o_lrVel);
+_fbFollow[4](Axis := io_AxisSlave,     bExecute := _abCmdFollow[4], fSetPosition := _fbRamp.o_lrPos, fSetVelocity := _fbRamp.o_lrVel);
+_fbFollow[5](Axis := io_VirtualMaster, bExecute := _abCmdFollow[5], fSetPosition := _fbRamp.o_lrPos, fSetVelocity := _fbRamp.o_lrVel);
+
+// 5.3 MC_Stop (5 eksen dizisi - cikista Standstill'e cekme)
+_fbStop[1](Axis := io_AxisX,         Execute := _abCmdStop[1], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
+_fbStop[2](Axis := io_AxisY,         Execute := _abCmdStop[2], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
+_fbStop[3](Axis := io_AxisZ,         Execute := _abCmdStop[3], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
+_fbStop[4](Axis := io_AxisSlave,     Execute := _abCmdStop[4], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
+_fbStop[5](Axis := io_VirtualMaster, Execute := _abCmdStop[5], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
+
+// ============================================================================
+// 6. CIKISLARIN VE out_ErrorString METNININ GUNCELLENMESI
+// ============================================================================
+o_iState      := _iState;
+o_bActive     := (_iState = 20);
+o_bMoving     := ((_iState = 20) AND ((NOT _fbRamp.o_bAtTarget) OR (ABS(_lrActVel) &gt; 0.1)))
+              OR (_iState = 70);
+o_bBusy       := (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 90);
+o_iActiveAxis := _iActiveTarget;
+o_lrTargetPos := _lrTargetPos;
+o_lrCmdPos    := _fbRamp.o_lrPos;
+o_lrCmdVel    := _fbRamp.o_lrVel;
+o_lrActStep   := _lrActiveStep;
+o_bError      := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0);
+
+CASE o_udiErrorID OF
+    0:   out_ErrorString := 'Hata yok';
+    101: out_ErrorString := '101: MPG modu (4) aktif degil - el carki engellendi';
+    102: out_ErrorString := '102: Gecersiz eksen secimi (0=OFF, 1=X, 2=Y, 3=Z, 4=Slave, 5=Virtual)';
+    103: out_ErrorString := '103: Gecersiz MPG carpan secimi (1=x1, 2=x10, 3=x100) veya adim &lt;= 0';
+    104: out_ErrorString := '104: Secili eksen enerjili degil (Power OFF)';
+    105: out_ErrorString := '105: Secili eksende aktif surucu hatasi var';
+    106: out_ErrorString := '106: Gantry aktifken Slave ekseni bagimsiz secilemez';
+    107: out_ErrorString := '107: Secili eksen durgun (Standstill) degil';
+    108: out_ErrorString := '108: Gecersiz MPG hiz, ivme, jerk veya durus ivmesi ayari (&lt;= 0)';
+    109: out_ErrorString := '109: Hata/Reset sonrasi devam etmek icin Enable (Deadman) birakin';
+    110: out_ErrorString := '110: Secili eksen harici senkron (IN_SYNC) modda';
+    201: out_ErrorString := '201: MPG takip blogu (SMC_FollowPositionVelocity) hatasi olustu';
+    202: out_ErrorString := '202: MPG hareketi sirasinda eksen hatasi veya enerji kesintisi';
+    203: out_ErrorString := '203: MPG takibi harici bir hareket komutu tarafindan kesildi';
+    204: out_ErrorString := '204: MPG sirasinda Gantry kuplaji bozuldu - hareket durduruldu';
+    205: out_ErrorString := '205: MPG durus veya cikis zaman asimi (tTimeout)';
+    206: out_ErrorString := '206: MPG durdurma (MC_Stop) hatasi olustu';
+ELSE
+    out_ErrorString := 'Bilinmeyen MPG hatasi';
+END_CASE;</Single>
+            <Single Name="LineInfoPersistence" Type="string">1eeddb49-5674-4303-86a7-24e85ba99ac1_Impl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">FUNCTION_BLOCK MpgFB
+VAR_IN_OUT
+    io_AxisX         : AXIS_REF_SM3; // Eksen 1: X ekseni
+    io_AxisY         : AXIS_REF_SM3; // Eksen 2: Y ekseni
+    io_AxisZ         : AXIS_REF_SM3; // Eksen 3: Z ekseni
+    io_AxisSlave     : AXIS_REF_SM3; // Eksen 4: Slave ekseni (GantryOFF iken bagimsiz test)
+    io_VirtualMaster : AXIS_REF_SM3; // Eksen 5: Sanal Master (veya Gantry aktifken X/Y)
+END_VAR
+
+VAR_INPUT
+    i_bEnable        : BOOL;         // Deadman / Enable butonu (zorunlu; birakilinca yumusak durur)
+    i_iMode          : INT   := 4;   // Aktif calisma modu (ModeControlFB.o_iActiveMode; 4 = MPG)
+    i_iAxisSelect    : INT   := 0;   // 0=OFF, 1=X, 2=Y, 3=Z, 4=Slave, 5=VirtualMaster
+    i_iMultSelect    : INT   := 1;   // 1=x1 (0.01), 2=x10 (0.1), 3=x100 (1.0)
+    i_diEncoderPos   : DINT;         // Modulden gelen ham sayisal enkoder verisi (1 tik = 1 pulse)
+    i_iGantryMode    : INT   := 0;   // RetainGVL.iGantryMode (0=Yok, 1=X+Slave, 2=Y+Slave)
+    i_bGantryActive  : BOOL;         // fbGantry.o_bActive
+    i_bReset         : BOOL;         // Hata / uyari temizleme (bNcReset)
+    i_stConfig       : ST_MpgConfig; // RetainGVL.stMpgCfg
+END_VAR
+
+VAR_OUTPUT
+    o_bActive        : BOOL;         // MPG aktif takip durumunda (o_iState = 20)
+    o_bMoving        : BOOL;         // Eksen hedefe dogru hareket halinde
+    o_bBusy          : BOOL;         // MPG ekseni tutuyor veya duruyor (bAnyAxisBusy'ye baglanir)
+    o_iActiveAxis    : INT;          // Surulen gercek hedef eksen (0=Yok, 1=X, 2=Y, 3=Z, 4=Slave, 5=Virtual)
+    o_lrTargetPos    : LREAL;        // Pulse'larin biriktirdigi hedef pozisyon [u]
+    o_lrCmdPos       : LREAL;        // Eksene gonderilen anlik ivmeli pozisyon [u]
+    o_lrCmdVel       : LREAL;        // Eksene gonderilen anlik hiz [u/s]
+    o_lrActStep      : LREAL;        // Aktif carpan adim mesafesi [u/pulse]
+    o_bError         : BOOL;         // Hata veya uyari aktif
+    o_udiErrorID     : UDINT;        // Hata/uyari kodu (0 = Hata yok)
+    out_ErrorString  : STRING;       // Hata/uyari kodunun okunabilir metin aciklamasi
+    o_iState         : INT;          // Durum makinesi adimi (0..90)
+END_VAR
+
+VAR
+    _iState          : INT   := 0;
+    _iPrevState      : INT   := -1;
+    _iActiveTarget   : INT   := 0;
+    _iLatchedSelect  : INT   := 0;
+    _bGantryRouted   : BOOL  := FALSE;
+    _bEnableLockout  : BOOL  := FALSE;
+    _udiPendingError : UDINT := 0;
+
+    _diPrevEncPos    : DINT  := 0;
+    _lrTargetPos     : LREAL := 0.0;
+
+    _fbRtrigReset    : R_TRIG;
+    _fbTonTimeout    : TON;
+    _fbTonIdle       : TON;
+    _fbRamp          : MpgRampFB;
+
+    _fbFollow        : ARRAY[1..5] OF SMC_FollowPositionVelocity;
+    _fbStop          : ARRAY[1..5] OF MC_Stop;
+END_VAR
+
+VAR_TEMP
+    _bEntry            : BOOL;
+    _iResolvedAxis     : INT;
+    _bAxisInvalid      : BOOL;
+    _bSlaveBlocked     : BOOL;
+    _bMultValid        : BOOL;
+    _bDynamicsOk       : BOOL;
+    _lrActiveStep      : LREAL;
+    _lrStopDecSafe     : LREAL;
+    _tTimeoutEff       : TIME;
+    _lrDt              : LREAL;
+    _diDelta           : DINT;
+
+    _bSelPowered       : BOOL;
+    _bSelFault         : BOOL;
+    _bSelStandstill    : BOOL;
+    _bSelInSync        : BOOL;
+    _lrSelSetPos       : LREAL;
+
+    _bActPowered       : BOOL;
+    _bActFault         : BOOL;
+    _bActStandstill    : BOOL;
+    _lrActVel          : LREAL;
+    _lrActTaskCycle    : LREAL;
+    _bActFollowBusy    : BOOL;
+    _bActFollowError   : BOOL;
+    _bActFollowAborted : BOOL;
+    _bActStopDone      : BOOL;
+    _bActStopError     : BOOL;
+
+    _bRampInit         : BOOL;
+    _bRampStop         : BOOL;
+    _lrRampInitPos     : LREAL;
+    _bRunTimeout       : BOOL;
+    _bRunIdleCancel    : BOOL;
+    _abCmdFollow       : ARRAY[1..5] OF BOOL;
+    _abCmdStop         : ARRAY[1..5] OF BOOL;
+END_VAR</Single>
+            <Single Name="LineInfoPersistence" Type="string">1eeddb49-5674-4303-86a7-24e85ba99ac1_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">606</Single>
+        <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
+        <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
+        <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">MpgControl</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">6a3f4b12-9d74-4e8b-a319-7c2d5e8f1042</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
+        <Single Name="Name" Type="string">MpgRampFB</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">24568a24-c491-472c-a21f-ee5d33859fab</Single>
+            </Key>
+            <Value>
+              <Single Type="{24568a24-c491-472c-a21f-ee5d33859fab}" Method="IArchivable">
+                <Single Name="MemoryReserveForOnlineChange" Type="int">0</Single>
+                <Single Name="ExcludeFromBuild" Type="bool">False</Single>
+                <Single Name="External" Type="bool">False</Single>
+                <Single Name="EnableSystemCall" Type="bool">False</Single>
+                <Single Name="CompilerDefines" Type="string"></Single>
+                <Single Name="LinkAlways" Type="bool">False</Single>
+                <Array Name="Undefines" Type="string" />
+              </Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">829a18f2-c514-4f6e-9634-1df173429203</Single>
+            </Key>
+            <Value>
+              <Single Type="{829a18f2-c514-4f6e-9634-1df173429203}" Method="IArchivable">
+                <Dictionary Type="{fa2ee218-a39b-4b6d-b249-49dbddbd168a}" Name="ParentObjects">
+                  <Entry>
+                    <Key>
+                      <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+                    </Key>
+                    <Value>
+                      <Single Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+                    </Value>
+                  </Entry>
+                </Dictionary>
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">6f9dac99-8de1-4efc-8465-68ac443b7d08</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+          <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639340010299446641</Single>
+      </Single>
+      <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
+        <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
+        <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">// ============================================================================
+// MpgRampFB - Sifir-Asimli (Zero-Overshoot) Hiz ve Ivme Rampa Ureticisi
+// ============================================================================
+// MpgFB tarafindan her cevrimde cagrilir; hedef pozisyonu (i_lrTarget)
+// i_lrMaxVel, i_lrAcc, i_lrDec limitleriyle yumusak ve asimsiz takip eder.
+// ============================================================================
+
+IF i_bInit THEN
+    // Sicramasiz baslangic / bekleme: pozisyonu esitle, hizi sifirla
+    _lrPos := i_lrInitPos;
+    _lrVel := 0.0;
+
+ELSIF i_bRampStop THEN
+    // Deadman birakma / cikis: mevcut hizi i_lrStopDec ile yumusakca sifira indir
+    IF (i_lrDt &gt; 0.0) AND (i_lrStopDec &gt; 0.0) THEN
+        _lrPrevVel := _lrVel;
+        _lrDvMax   := i_lrStopDec * i_lrDt;
+        IF _lrVel &gt; _lrDvMax THEN
+            _lrVel := _lrVel - _lrDvMax;
+        ELSIF _lrVel &lt; -_lrDvMax THEN
+            _lrVel := _lrVel + _lrDvMax;
+        ELSE
+            _lrVel := 0.0;
+        END_IF;
+        _lrPos := _lrPos + 0.5 * (_lrPrevVel + _lrVel) * i_lrDt;
+    ELSE
+        _lrVel := 0.0;
+    END_IF;
+
+ELSIF (i_lrDt &gt; 0.0) AND (i_lrMaxVel &gt; 0.0) AND (i_lrAcc &gt; 0.0) AND (i_lrDec &gt; 0.0) THEN
+    // Hedef pozisyona sifir-asimli (zero-overshoot) trapez rampa takibi
+    _lrPrevVel := _lrVel;
+    _lrErr     := i_lrTarget - _lrPos;
+
+    IF (ABS(_lrErr) &lt;= 0.00005) AND (ABS(_lrVel) &lt;= (i_lrDec * i_lrDt)) THEN
+        _lrPos := i_lrTarget;
+        _lrVel := 0.0;
+    ELSE
+        IF _lrErr &gt;= 0.0 THEN
+            _lrSign := 1.0;
+        ELSE
+            _lrSign := -1.0;
+        END_IF;
+
+        _lrVSame := _lrVel * _lrSign;
+        IF _lrVSame &gt; 0.0 THEN
+            _lrDRem := ABS(_lrErr) - 0.5 * _lrVSame * i_lrDt;
+        ELSE
+            _lrDRem := ABS(_lrErr);
+        END_IF;
+
+        IF _lrDRem &lt;= 0.0 THEN
+            _lrVDes := 0.0;
+        ELSE
+            _lrAd    := i_lrDec * i_lrDt;
+            _lrVBrk  := -0.5 * _lrAd + SQRT(0.25 * _lrAd * _lrAd + 2.0 * i_lrDec * _lrDRem);
+            _lrVStep := (2.0 * _lrDRem) / i_lrDt;
+            _lrVDes  := MIN(i_lrMaxVel, MIN(_lrVBrk, _lrVStep)) * _lrSign;
+        END_IF;
+
+        IF ((_lrVel * _lrVDes) &gt;= 0.0) AND (ABS(_lrVDes) &gt; ABS(_lrVel)) THEN
+            _lrRate := i_lrAcc;
+        ELSE
+            _lrRate := i_lrDec;
+        END_IF;
+
+        _lrDvMax := _lrRate * i_lrDt;
+        IF _lrVDes &gt; (_lrVel + _lrDvMax) THEN
+            _lrVel := _lrVel + _lrDvMax;
+        ELSIF _lrVDes &lt; (_lrVel - _lrDvMax) THEN
+            _lrVel := _lrVel - _lrDvMax;
+        ELSE
+            _lrVel := _lrVDes;
+        END_IF;
+
+        _lrPos := _lrPos + 0.5 * (_lrPrevVel + _lrVel) * i_lrDt;
+
+        IF ((_lrSign &gt; 0.0) AND (_lrPos &gt; i_lrTarget) AND (_lrPrevVel &gt;= 0.0) AND (_lrVel &lt;= _lrDvMax))
+        OR ((_lrSign &lt; 0.0) AND (_lrPos &lt; i_lrTarget) AND (_lrPrevVel &lt;= 0.0) AND (-_lrVel &lt;= _lrDvMax)) THEN
+            _lrPos := i_lrTarget;
+            _lrVel := 0.0;
+        END_IF;
+    END_IF;
+
+ELSE
+    _lrVel := 0.0;
+END_IF;
+
+o_lrPos     := _lrPos;
+o_lrVel     := _lrVel;
+o_bStopped  := (ABS(_lrVel) &lt;= 0.0001);
+o_bAtTarget := (ABS(i_lrTarget - _lrPos) &lt;= 0.0005) AND (ABS(_lrVel) &lt;= 0.001);</Single>
+            <Single Name="LineInfoPersistence" Type="string">6a3f4b12-9d74-4e8b-a319-7c2d5e8f1042_Impl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">FUNCTION_BLOCK MpgRampFB
+VAR_INPUT
+    i_bInit     : BOOL;         // TRUE = Pozisyonu i_lrInitPos'a esitle ve hizi sifirla
+    i_bRampStop : BOOL;         // TRUE = i_lrStopDec ile yumusakca sifir hiza in
+    i_lrInitPos : LREAL;        // Baslangic / sifirlama pozisyonu [u]
+    i_lrTarget  : LREAL;        // Hedef pozisyon [u]
+    i_lrMaxVel  : LREAL;        // Maksimum hiz [u/s]
+    i_lrAcc     : LREAL;        // Ivmelenme [u/s2]
+    i_lrDec     : LREAL;        // Yavaslama [u/s2]
+    i_lrStopDec : LREAL;        // Durus yavaslama ivmesi [u/s2]
+    i_lrDt      : LREAL := 0.004; // Cevrim suresi [s]
+END_VAR
+
+VAR_OUTPUT
+    o_lrPos     : LREAL; // Anlik yumusak komut pozisyonu [u]
+    o_lrVel     : LREAL; // Anlik yumusak komut hizi [u/s]
+    o_bStopped  : BOOL;  // TRUE = Komut hizi sifira indi
+    o_bAtTarget : BOOL;  // TRUE = Hedef pozisyona tam oturuldu
+END_VAR
+
+VAR
+    _lrPos      : LREAL := 0.0;
+    _lrVel      : LREAL := 0.0;
+END_VAR
+
+VAR_TEMP
+    _lrPrevVel  : LREAL;
+    _lrErr      : LREAL;
+    _lrSign     : LREAL;
+    _lrVSame    : LREAL;
+    _lrDRem     : LREAL;
+    _lrAd       : LREAL;
+    _lrVBrk     : LREAL;
+    _lrVStep    : LREAL;
+    _lrVDes     : LREAL;
+    _lrRate     : LREAL;
+    _lrDvMax    : LREAL;
+END_VAR</Single>
+            <Single Name="LineInfoPersistence" Type="string">6a3f4b12-9d74-4e8b-a319-7c2d5e8f1042_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">130</Single>
+        <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
+        <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
+        <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">MpgControl</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">91300b34-8aa0-4a4b-b617-a50a239ea79b</Single>
         <Single Name="ParentGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
         <Single Name="Name" Type="string">P1_ModeSelection</Single>
@@ -155196,7 +156938,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639339727215500796</Single>
+        <Single Name="Timestamp" Type="long">639339750755896275</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -155204,7 +156946,8 @@ END_VAR</Single>
             <Single Name="TextBlobForSerialisation" Type="string">// Calisma Modu Yonetimi (eksen, Gantry veya Home aktifken mod degisimini engeller)
 bAllHomed    := fbHome.o_bAllHomed;
 bAnyAxisBusy := fbAxisVirtual.o_bBusy OR fbAxisX.o_bBusy OR fbAxisY.o_bBusy
-             OR fbAxisZ.o_bBusy OR fbAxisSlave.o_bBusy OR fbGantry.o_bBusy;
+             OR fbAxisZ.o_bBusy OR fbAxisSlave.o_bBusy OR fbGantry.o_bBusy
+             OR fbMpg.o_bBusy;
 
 fbMode(
     i_bAllHomed     := bAllHomed,
@@ -155215,7 +156958,7 @@ fbMode(
             <Single Name="LineInfoPersistence" Type="string">91300b34-8aa0-4a4b-b617-a50a239ea79b_Impl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">21</Single>
+        <Single Name="UniqueIdGenerator" Type="string">23</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
       <Array Name="Path" Type="string">
@@ -155412,13 +157155,60 @@ fbHome(
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">fa661f21-2fd4-4ed2-a518-61da5a9cce5f</Single>
+        <Single Name="ParentGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
+        <Single Name="Name" Type="string">P5_Mpg</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">8ac092e5-3128-4e26-9e7e-11016c6684f2</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639339994246464229</Single>
+      </Single>
+      <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
+        <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">// El Carki (MPG) Blogu (VirtualMaster'i surebilecegi icin P3_Gantry'den ONCE cagrilir)
+fbMpg(
+    io_AxisX         := Axis_X,
+    io_AxisY         := Axis_Y,
+    io_AxisZ         := Axis_Z,
+    io_AxisSlave     := Axis_Slave,
+    io_VirtualMaster := Axis_VirtualMaster,
+    i_bEnable        := bMpgEnable,
+    i_iMode          := fbMode.o_iActiveMode,
+    i_iAxisSelect    := iMpgAxisSel,
+    i_iMultSelect    := iMpgMultSel,
+    i_diEncoderPos   := Axis_Handwheel.diActPosition , // Moduldaki sayisal enkoder verisi (1 tik = 1 pulse)
+    i_iGantryMode    := RetainGVL.iGantryMode,
+    i_bGantryActive  := fbGantry.o_bActive,
+    i_bReset         := bNcReset,
+    i_stConfig       := RetainGVL.stMpgCfg
+);</Single>
+            <Single Name="LineInfoPersistence" Type="string">fa661f21-2fd4-4ed2-a518-61da5a9cce5f_Impl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">237</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">Motion_PRG</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">71e861eb-88e3-4bd6-a44c-11b87bf61931</Single>
         <Single Name="ParentGuid" Type="System.Guid">0c8b59fe-95be-4232-be31-62bcf8483dc0</Single>
         <Single Name="Name" Type="string">EtherCAT_Task</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">98a2708a-9b18-4f31-82ed-a1465b24fa2d</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338993956946164</Single>
+        <Single Name="Timestamp" Type="long">639339980601865960</Single>
       </Single>
       <Single Name="Object" Type="{98a2708a-9b18-4f31-82ed-a1465b24fa2d}" Method="IArchivable">
         <Single Name="AllowEmpty" Type="bool">True</Single>
@@ -155438,8 +157228,8 @@ fbHome(
           <Single Name="Sensitivity" Type="string"></Single>
         </Single>
         <Single Name="Interval" Type="{68e48988-4399-454b-ae43-e500b779c242}" Method="IArchivable">
-          <Single Name="Time" Type="string">4</Single>
-          <Single Name="Unit" Type="string">ms</Single>
+          <Single Name="Time" Type="string">6000</Single>
+          <Single Name="Unit" Type="string">µs</Single>
         </Single>
         <Single Name="Event" Type="string"></Single>
         <Single Name="ExternalEvent" Type="string"></Single>
