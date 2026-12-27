@@ -202,7 +202,7 @@ END_TYPE</xhtml>
           <inOutVars>
             <variable name="io_Handwheel">
               <type>
-                <derived name="FREE_ENCODER_REF" />
+                <derived name="AXIS_REF_SM3" />
               </type>
             </variable>
             <variable name="io_AxisX">
@@ -627,16 +627,17 @@ END_TYPE</xhtml>
         <body>
           <ST>
             <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
-// MpgFB - 5 Eksenli El Carki (MPG) Blogu (Dogrudan SMC_FreeEncoder + MC_GearIn)
+// MpgFB - 5 Eksenli El Carki (MPG) Blogu (SMC_FreeEncoder / SM_Drive_Logical + MC_GearIn)
 // ============================================================================
 // Mimari:
-//   - SoftMotion General Axis Pool altindaki SMC_FreeEncoder (orn. Axis_Handwheel)
-//     io_Handwheel (FREE_ENCODER_REF) uzerinden dogrudan Master olarak baglanir.
+//   - SoftMotion General Axis Pool altindaki SMC_FreeEncoder (Axis_Handwheel) veya
+//     altina eklenen PT1 filtreli SM_Drive_Logical (Axis_Handwheel_Filt) dogrudan
+//     io_Handwheel (AXIS_REF_SM3) uzerinden Master olarak baglanir.
 //   - MpgFB el carki pozisyonuna HIC yazmaz; yalnizca io_Handwheel ile secili
 //     eksen arasinda MC_GearIn / MC_GearOut + MC_Stop yonetir.
 //   - Carpan (1=x1, 2=x10, 3=x100) dogrudan MC_GearIn disli orani
 //     (RatioNumerator / RatioDenominator) ile uygulanir ve aktifken degistirilebilir.
-//   - Not: Axis_Handwheel icin MC_Power / AxisControlFB CAGIRMAYIN (SM3_Basic 4.16).
+//   - Not: Axis_Handwheel ve Axis_Handwheel_Filt icin MC_Power / AxisControlFB CAGIRMAYIN.
 //
 // Eksen secimi (i_iAxisSelect):
 //   0 = OFF, 1 = X, 2 = Y, 3 = Z, 4 = Slave, 5 = VirtualMaster
@@ -1296,12 +1297,12 @@ END_CASE;</xhtml>
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK MpgFB
 VAR_IN_OUT
-    io_Handwheel     : FREE_ENCODER_REF; // SoftMotion General Axis Pool altindaki el carki (orn. Axis_Handwheel)
-    io_AxisX         : AXIS_REF_SM3;     // Eksen 1: X ekseni
-    io_AxisY         : AXIS_REF_SM3;     // Eksen 2: Y ekseni
-    io_AxisZ         : AXIS_REF_SM3;     // Eksen 3: Z ekseni
-    io_AxisSlave     : AXIS_REF_SM3;     // Eksen 4: Slave ekseni (GantryOFF iken bagimsiz test)
-    io_VirtualMaster : AXIS_REF_SM3;     // Eksen 5: Sanal Master (veya Gantry aktifken X/Y)
+    io_Handwheel     : AXIS_REF_SM3; // El carki (SMC_FreeEncoder: Axis_Handwheel veya SM_Drive_Logical: Axis_Handwheel_Filt)
+    io_AxisX         : AXIS_REF_SM3; // Eksen 1: X ekseni
+    io_AxisY         : AXIS_REF_SM3; // Eksen 2: Y ekseni
+    io_AxisZ         : AXIS_REF_SM3; // Eksen 3: Z ekseni
+    io_AxisSlave     : AXIS_REF_SM3; // Eksen 4: Slave ekseni (GantryOFF iken bagimsiz test)
+    io_VirtualMaster : AXIS_REF_SM3; // Eksen 5: Sanal Master (veya Gantry aktifken X/Y)
 END_VAR
 
 VAR_INPUT
