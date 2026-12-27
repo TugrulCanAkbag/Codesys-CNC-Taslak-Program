@@ -267,28 +267,34 @@
           </type>
           <initialValue>
             <structValue>
-              <value member="lrRatioX1">
+              <value member="lrStepX1">
                 <simpleValue value="0.01" />
               </value>
-              <value member="lrRatioX10">
+              <value member="lrStepX10">
                 <simpleValue value="0.1" />
               </value>
-              <value member="lrRatioX100">
+              <value member="lrStepX100">
                 <simpleValue value="1.0" />
               </value>
+              <value member="lrMaxVel">
+                <simpleValue value="50.0" />
+              </value>
               <value member="lrAcc">
-                <simpleValue value="500.0" />
+                <simpleValue value="200.0" />
               </value>
               <value member="lrDec">
-                <simpleValue value="500.0" />
+                <simpleValue value="200.0" />
+              </value>
+              <value member="lrStopDec">
+                <simpleValue value="1000.0" />
               </value>
               <value member="lrJerk">
                 <simpleValue value="5000.0" />
               </value>
-              <value member="lrStopDec">
-                <simpleValue value="2000.0" />
-              </value>
               <value member="bInvertDir">
+                <simpleValue value="FALSE" />
+              </value>
+              <value member="bCancelOnStop">
                 <simpleValue value="FALSE" />
               </value>
               <value member="tTimeout">
@@ -390,15 +396,17 @@ VAR_GLOBAL PERSISTENT RETAIN
 
     // --- El Carki (MPG) Ayarlari (ST_MpgConfig) ---
     stMpgCfg : ST_MpgConfig := (
-        lrRatioX1   := 0.01,   // Carpan 1 (x1)   -> 1:100 (Axis_Handwheel 1 [u] = 0.01 mm)
-        lrRatioX10  := 0.1,    // Carpan 2 (x10)  -> 1:10  (Axis_Handwheel 1 [u] = 0.10 mm)
-        lrRatioX100 := 1.0,    // Carpan 3 (x100) -> 1:1   (Axis_Handwheel 1 [u] = 1.00 mm)
-        lrAcc       := 500.0,  // MC_GearIn kuplaj ivmelenme [u/s2]
-        lrDec       := 500.0,  // MC_GearIn kuplaj yavaslama [u/s2]
-        lrJerk      := 5000.0, // MC_GearIn / MC_Stop jerk degeri [u/s3]
-        lrStopDec   := 2000.0, // Deadman birakma / cikis MC_Stop yavaslama ivmesi [u/s2]
-        bInvertDir  := FALSE,  // TRUE = El carki yonunu ters cevir (negatif RatioNumerator)
-        tTimeout    := T#5S    // Kuplaj / GearOut / Stop zaman asimi
+        lrStepX1      := 0.01,   // Carpan 1 (x1)   -> 1 pulse = 0.01 mm
+        lrStepX10     := 0.1,    // Carpan 2 (x10)  -> 1 pulse = 0.10 mm
+        lrStepX100    := 1.0,    // Carpan 3 (x100) -> 1 pulse = 1.00 mm
+        lrMaxVel      := 50.0,   // MPG maksimum takip hizi [u/s]
+        lrAcc         := 200.0,  // MPG ivmelenme [u/s2]
+        lrDec         := 200.0,  // MPG yavaslama [u/s2]
+        lrStopDec     := 1000.0, // Deadman birakma / cikis durus ivmesi [u/s2]
+        lrJerk        := 5000.0, // MC_Stop jerk degeri [u/s3]
+        bInvertDir    := FALSE,  // TRUE = Enkoder sayim yonunu ters cevir
+        bCancelOnStop := FALSE,  // FALSE = Tum pulse'lari tam hedefe tamamla
+        tTimeout      := T#5S    // Durus / cikis zaman asimi
     );
 END_VAR</xhtml>
             </InterfaceAsPlainText>
