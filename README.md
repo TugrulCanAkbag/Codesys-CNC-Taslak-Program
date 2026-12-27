@@ -9,13 +9,13 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 - `plcopen/AxisControlFB_PLCopenXML.xml`: Tek eksen kontrol paketi (`ST_AxisConfig`, `AxisControlFB`).
 - `plcopen/ModeControlFB_PLCopenXML.xml`: Çalışma modu ve yardımcı mod yönetim bloğu (`ModeControlFB`).
 - `plcopen/HomeFB_PLCopenXML.xml`: Z öncelikli ana Home bloğu (`HomeFB`), ayrı Gantry Home bloğu (`GantryHomeFB`) ve ortak ayar yapısı (`ST_HomeConfig`).
-- `plcopen/RetainGVL_PLCopenXML.xml`: Tüm kalıcı makine, eksen, Gantry ve Home ayarlarını tek merkezde toplayan `VAR_GLOBAL RETAIN` listesi (`RetainGVL`).
+- `plcopen/RetainGVL_PLCopenXML.xml`: Tüm kalıcı makine, eksen, Gantry ve Home ayarlarını tek merkezde toplayan `VAR_GLOBAL PERSISTENT RETAIN` listesi (`RetainGVL`).
 - `plcopen/Gantry_Trace.export`: DIADesigner-AX 2.2 için doğrudan `Project → Import...` ile eklenebilen hazır 4 diyagramlı Trace objesi (`Gantry_Trace`).
 
 ## Mevcut Modüller
 
 ### 1. `RetainGVL` (`plcopen/RetainGVL_PLCopenXML.xml`)
-- **Merkezi Kalıcı Parametreler (`VAR_GLOBAL RETAIN`):** `ST_AxisConfig`, `ST_GantryConfig` ve `ST_HomeConfig` struct tipleri sabit değer gömülü olmayan saf şablonlar olarak tanımlıdır; tüm değiştirilebilir ilk/kalıcı değerler `RetainGVL` içinde tutulur (`{attribute 'qualified_only'}`).
+- **Merkezi Kalıcı Parametreler (`VAR_GLOBAL PERSISTENT RETAIN`):** `ST_AxisConfig`, `ST_GantryConfig` ve `ST_HomeConfig` struct tipleri sabit değer gömülü olmayan saf şablonlar olarak tanımlıdır; tüm değiştirilebilir ilk/kalıcı değerler `RetainGVL` içinde tutulur (`{attribute 'qualified_only'}`).
 - **İçerik:** `RetainGVL.iGantryMode`, `RetainGVL.lrInchDist`, `RetainGVL.stAxisCfg`, `RetainGVL.stGantryCfg`, `RetainGVL.stHomeCfgZ`, `RetainGVL.stHomeCfgX`, `RetainGVL.stHomeCfgY`.
 
 ### 2. `FB_Gantry` (`plcopen/FB_Gantry_PLCopenXML.xml`)

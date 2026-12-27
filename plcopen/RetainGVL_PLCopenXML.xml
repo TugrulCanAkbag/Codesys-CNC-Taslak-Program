@@ -28,7 +28,7 @@
   </instances>
   <addData>
     <data name="http://www.3s-software.com/plcopenxml/globalvars" handleUnknown="implementation">
-      <globalVars name="RetainGVL" retain="true">
+      <globalVars name="RetainGVL" retain="true" persistent="true">
         <variable name="iGantryMode">
           <type>
             <INT />
@@ -270,7 +270,7 @@
           <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
-VAR_GLOBAL RETAIN
+VAR_GLOBAL PERSISTENT RETAIN
     // --- Genel Makine ve Calisma Parametreleri ---
     iGantryMode : INT   := 1;   // 0 = Gantry Yok, 1 = X+Slave, 2 = Y+Slave
     lrInchDist  : LREAL := 1.0; // IncJog adim mesafesi (0.01 / 0.1 / 1.0 / 10.0)
@@ -355,14 +355,14 @@ END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
           <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
-            <ObjectId xmlns="">94954ef4-4115-44ea-9ed9-18ebf1d93eab</ObjectId>
+            <ObjectId xmlns="">8048f93b-6ba2-426c-9442-7e6363a82335</ObjectId>
           </data>
         </addData>
       </globalVars>
     </data>
     <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
       <ProjectStructure xmlns="">
-        <Object Name="RetainGVL" ObjectId="94954ef4-4115-44ea-9ed9-18ebf1d93eab" />
+        <Object Name="RetainGVL" ObjectId="8048f93b-6ba2-426c-9442-7e6363a82335" />
       </ProjectStructure>
     </data>
   </addData>

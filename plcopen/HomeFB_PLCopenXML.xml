@@ -789,11 +789,6 @@ END_VAR</xhtml>
       <pou name="HomeFB" pouType="functionBlock">
         <interface>
           <inputVars>
-            <variable name="i_bHomeAll">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
             <variable name="i_bHomeZ">
               <type>
                 <BOOL />
@@ -944,6 +939,11 @@ END_VAR</xhtml>
             </variable>
           </outputVars>
           <inOutVars>
+            <variable name="i_bHomeAll">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
             <variable name="io_AxisZ">
               <type>
                 <derived name="AXIS_REF_SM3" />
@@ -1965,9 +1965,15 @@ END_CASE;</xhtml>
           <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK HomeFB
+VAR_IN_OUT
+    i_bHomeAll         : BOOL;          // Tam Home sirasini baslat (Once Z, sonra X &amp; Y / Gantry; otomatik FALSE olur)
+    io_AxisZ           : AXIS_REF_SM3;  // Z ekseni
+    io_AxisX           : AXIS_REF_SM3;  // X ekseni
+    io_AxisY           : AXIS_REF_SM3;  // Y ekseni
+END_VAR
+
 VAR_INPUT
     // --- Home Baslatma Tetikleri (Trigger: islem sonrasi otomatik FALSE olur) ---
-    i_bHomeAll         : BOOL;          // Tam Home sirasini baslat (Once Z, sonra X &amp; Y / Gantry)
     i_bHomeZ           : BOOL;          // Sadece Z ekseni Home baslat
     i_bHomeX           : BOOL;          // Sadece X ekseni Home baslat (Z Home zorunlu)
     i_bHomeY           : BOOL;          // Sadece Y ekseni Home baslat (Z Home zorunlu)
@@ -2007,12 +2013,6 @@ VAR_OUTPUT
     o_udiErrorID       : UDINT;         // Hata kodu (0 = Hata yok)
     out_ErrorString    : STRING;        // Hata kodunun okunabilir metin aciklamasi
     o_iState           : INT;           // Durum makinesi adimi (0..90)
-END_VAR
-
-VAR_IN_OUT
-    io_AxisZ           : AXIS_REF_SM3;  // Z ekseni
-    io_AxisX           : AXIS_REF_SM3;  // X ekseni
-    io_AxisY           : AXIS_REF_SM3;  // Y ekseni
 END_VAR
 
 VAR
