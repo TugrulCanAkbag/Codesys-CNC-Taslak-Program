@@ -130295,7 +130295,7 @@
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639339300596773196</Single>
+        <Single Name="Timestamp" Type="long">639339727154255221</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -130304,16 +130304,7 @@
             <Single Name="TextBlobForSerialisation" Type="string">P1_ModeSelection();
 P2_AxisControl();
 P3_Gantry();
-P4_Home();
-
-
-
-
-
-
-
-
-</Single>
+P4_Home();</Single>
             <Single Name="LineInfoPersistence" Type="string">ddcb1b88-2495-403e-9f31-21f33997b195_Impl_LineIds</Single>
           </Single>
         </Single>
@@ -130321,45 +130312,34 @@ P4_Home();
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
             <Single Name="TextBlobForSerialisation" Type="string">PROGRAM Motion_PRG
 VAR
-    bPowerAll     : BOOL;
-    bAllHomed     : BOOL;
-    bNcReset      : BOOL;
-    bAnyAxisBusy  : BOOL;
-    lrInchDist    : LREAL := 1.0; // IncJog adim mesafesi (0.01 / 0.1 / 1.0 / 10.0)
+    bPowerAll      : BOOL;
+    bAllHomed      : BOOL;
+    bNcReset       : BOOL;
+    bAnyAxisBusy   : BOOL;
 
     // Home sensor girisleri (NO: TRUE = sensor gordu; testte Watch'tan acip kapatabilirsiniz)
-    bSensorZ      : BOOL;
-    bSensorX      : BOOL;
-    bSensorY      : BOOL;
-    bSensorSlave  : BOOL;
+    bSensorZ       : BOOL;
+    bSensorX       : BOOL;
+    bSensorY       : BOOL;
+    bSensorSlave   : BOOL;
 
-    stAxisCfg     : ST_AxisConfig;
-    stGantryCfg   : ST_GantryConfig;
+    fbMode         : ModeControlFB;
 
-    // Eksen bazli Home ayarlari (Z pozitif yone +, X ve Y negatif yone - gider)
-    stHomeCfgZ    : ST_HomeConfig := (bDirPositive := TRUE);
-    stHomeCfgX    : ST_HomeConfig;
-    stHomeCfgY    : ST_HomeConfig;
+    fbAxisVirtual  : AxisControlFB;
+    fbAxisX        : AxisControlFB;
+    fbAxisY        : AxisControlFB;
+    fbAxisZ        : AxisControlFB;
+    fbAxisSlave    : AxisControlFB;
 
-    fbMode        : ModeControlFB;
-
-    fbAxisVirtual : AxisControlFB;
-    fbAxisX       : AxisControlFB;
-    fbAxisY       : AxisControlFB;
-    fbAxisZ       : AxisControlFB;
-    fbAxisSlave   : AxisControlFB;
-
-	HomeAllExecute: BOOL ;
-    fbHome        : HomeFB;
-    fbGantryHome  : GantryHomeFB;
-    fbGantry      : FB_Gantry;
-
-    GantryMode    : INT; // 0--&gt; GantryNone  1--&gt; X+Slave  2--&gt; Y+Slave
+    HomeAllExecute : BOOL;
+    fbHome         : HomeFB;
+    fbGantryHome   : GantryHomeFB;
+    fbGantry       : FB_Gantry;
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">ddcb1b88-2495-403e-9f31-21f33997b195_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">391</Single>
+        <Single Name="UniqueIdGenerator" Type="string">434</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
@@ -155216,7 +155196,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639339300465806048</Single>
+        <Single Name="Timestamp" Type="long">639339727215500796</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -155235,7 +155215,7 @@ fbMode(
             <Single Name="LineInfoPersistence" Type="string">91300b34-8aa0-4a4b-b617-a50a239ea79b_Impl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">11</Single>
+        <Single Name="UniqueIdGenerator" Type="string">21</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
       <Array Name="Path" Type="string">
@@ -155257,7 +155237,7 @@ fbMode(
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639339300440070632</Single>
+        <Single Name="Timestamp" Type="long">639339727364138913</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -155267,20 +155247,20 @@ fbAxisVirtual(
     i_bPower     := bPowerAll,
     i_bReset     := bNcReset,
     i_iMode      := fbMode.o_iActiveMode,
-    i_lrInchDist := lrInchDist,
-    i_stConfig   := stAxisCfg,
+    i_lrInchDist := RetainGVL.lrInchDist,
+    i_stConfig   := RetainGVL.stAxisCfg,
     io_Axis      := Axis_VirtualMaster
 );
 
 // Fiziksel eksenler (Gantry aktifken Master ve Slave otomatik o_iState = 25 IN_SYNC olur)
-fbAxisX    (i_bPower := bPowerAll, i_bReset := bNcReset, i_iMode := fbMode.o_iActiveMode, i_lrInchDist := lrInchDist, i_stConfig := stAxisCfg, io_Axis := Axis_X);
-fbAxisY    (i_bPower := bPowerAll, i_bReset := bNcReset, i_iMode := fbMode.o_iActiveMode, i_lrInchDist := lrInchDist, i_stConfig := stAxisCfg, io_Axis := Axis_Y);
-fbAxisZ    (i_bPower := bPowerAll, i_bReset := bNcReset, i_iMode := fbMode.o_iActiveMode, i_lrInchDist := lrInchDist, i_stConfig := stAxisCfg, io_Axis := Axis_Z);
-fbAxisSlave(i_bPower := bPowerAll, i_bReset := bNcReset, i_iMode := fbMode.o_iActiveMode, i_lrInchDist := lrInchDist, i_stConfig := stAxisCfg, io_Axis := Axis_Slave);</Single>
+fbAxisX    (i_bPower := bPowerAll, i_bReset := bNcReset, i_iMode := fbMode.o_iActiveMode, i_lrInchDist := RetainGVL.lrInchDist, i_stConfig := RetainGVL.stAxisCfg, io_Axis := Axis_X);
+fbAxisY    (i_bPower := bPowerAll, i_bReset := bNcReset, i_iMode := fbMode.o_iActiveMode, i_lrInchDist := RetainGVL.lrInchDist, i_stConfig := RetainGVL.stAxisCfg, io_Axis := Axis_Y);
+fbAxisZ    (i_bPower := bPowerAll, i_bReset := bNcReset, i_iMode := fbMode.o_iActiveMode, i_lrInchDist := RetainGVL.lrInchDist, i_stConfig := RetainGVL.stAxisCfg, io_Axis := Axis_Z);
+fbAxisSlave(i_bPower := bPowerAll, i_bReset := bNcReset, i_iMode := fbMode.o_iActiveMode, i_lrInchDist := RetainGVL.lrInchDist, i_stConfig := RetainGVL.stAxisCfg, io_Axis := Axis_Slave);</Single>
             <Single Name="LineInfoPersistence" Type="string">a910dec8-e0ef-4512-8a2e-c7dad11fa108_Impl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">15</Single>
+        <Single Name="UniqueIdGenerator" Type="string">53</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
       <Array Name="Path" Type="string">
@@ -155302,71 +155282,74 @@ fbAxisSlave(i_bPower := bPowerAll, i_bReset := bNcReset, i_iMode := fbMode.o_iAc
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639339300390146601</Single>
+        <Single Name="Timestamp" Type="long">639339727424260910</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
             <Single Name="TextBlobForSerialisation" Type="string">// Ayri Gantry Home Blogu (VirtualMaster'i surdugu icin FB_Gantry'den ONCE cagrilir)
-IF GantryMode = 1 THEN
-    fbGantryHome(
-        i_bStart           := fbHome.o_bStartGantryHome,
-        i_bStop            := fbHome.o_bStopGantryHome,
-        i_bReset           := bNcReset,
-        i_iMode            := fbMode.o_iActiveMode,
-        i_bGantryActive    := fbGantry.o_bActive,
-        i_bMasterSensor    := bSensorX,
-        i_bSlaveSensor     := bSensorSlave,
-        i_lrPositionOffset := stGantryCfg.lrPositionOffset,
-        i_stConfig         := stHomeCfgX,
-        io_VirtualMaster   := Axis_VirtualMaster,
-        io_Master          := Axis_X,
-        io_Slave           := Axis_Slave
-    );
-ELSIF GantryMode = 2 THEN
-    fbGantryHome(
-        i_bStart           := fbHome.o_bStartGantryHome,
-        i_bStop            := fbHome.o_bStopGantryHome,
-        i_bReset           := bNcReset,
-        i_iMode            := fbMode.o_iActiveMode,
-        i_bGantryActive    := fbGantry.o_bActive,
-        i_bMasterSensor    := bSensorY,
-        i_bSlaveSensor     := bSensorSlave,
-        i_lrPositionOffset := stGantryCfg.lrPositionOffset,
-        i_stConfig         := stHomeCfgY,
-        io_VirtualMaster   := Axis_VirtualMaster,
-        io_Master          := Axis_Y,
-        io_Slave           := Axis_Slave
-    );
-END_IF;
+CASE RetainGVL.iGantryMode OF
+    1: // X + Slave Gantry
+        fbGantryHome(
+            i_bStart           := fbHome.o_bStartGantryHome,
+            i_bStop            := fbHome.o_bStopGantryHome,
+            i_bReset           := bNcReset,
+            i_iMode            := fbMode.o_iActiveMode,
+            i_bGantryActive    := fbGantry.o_bActive,
+            i_bMasterSensor    := bSensorX,
+            i_bSlaveSensor     := bSensorSlave,
+            i_lrPositionOffset := RetainGVL.stGantryCfg.lrPositionOffset,
+            i_stConfig         := RetainGVL.stHomeCfgX,
+            io_VirtualMaster   := Axis_VirtualMaster,
+            io_Master          := Axis_X,
+            io_Slave           := Axis_Slave
+        );
+
+    2: // Y + Slave Gantry
+        fbGantryHome(
+            i_bStart           := fbHome.o_bStartGantryHome,
+            i_bStop            := fbHome.o_bStopGantryHome,
+            i_bReset           := bNcReset,
+            i_iMode            := fbMode.o_iActiveMode,
+            i_bGantryActive    := fbGantry.o_bActive,
+            i_bMasterSensor    := bSensorY,
+            i_bSlaveSensor     := bSensorSlave,
+            i_lrPositionOffset := RetainGVL.stGantryCfg.lrPositionOffset,
+            i_stConfig         := RetainGVL.stHomeCfgY,
+            io_VirtualMaster   := Axis_VirtualMaster,
+            io_Master          := Axis_Y,
+            io_Slave           := Axis_Slave
+        );
+END_CASE;
 
 // Gantry Blogu (VirtualMaster hareket bloklarindan SONRA cagrilir)
-IF GantryMode = 1 THEN
-    fbGantry(
-        i_bEnable        := fbAxisX.o_bPowered AND fbAxisY.o_bPowered AND fbAxisZ.o_bPowered AND fbAxisSlave.o_bPowered AND fbAxisVirtual.o_bPowered,
-        i_bHomed         := bAllHomed,
-        i_bNcReset       := bNcReset,
-        i_stConfig       := stGantryCfg,
-        io_VirtualMaster := Axis_VirtualMaster,
-        io_Master        := Axis_X,
-        io_Slave         := Axis_Slave
-    );
-ELSIF GantryMode = 2 THEN
-    fbGantry(
-        i_bEnable        := fbAxisX.o_bPowered AND fbAxisY.o_bPowered AND fbAxisZ.o_bPowered AND fbAxisSlave.o_bPowered AND fbAxisVirtual.o_bPowered,
-        i_bHomed         := bAllHomed,
-        i_bNcReset       := bNcReset,
-        i_stConfig       := stGantryCfg,
-        io_VirtualMaster := Axis_VirtualMaster,
-        io_Master        := Axis_Y,
-        io_Slave         := Axis_Slave
-    );
-END_IF;
-</Single>
+CASE RetainGVL.iGantryMode OF
+    1: // X + Slave Gantry
+        fbGantry(
+            i_bEnable        := fbAxisX.o_bPowered AND fbAxisY.o_bPowered AND fbAxisZ.o_bPowered AND fbAxisSlave.o_bPowered AND fbAxisVirtual.o_bPowered,
+            i_bHomed         := bAllHomed,
+            i_bNcReset       := bNcReset,
+            i_stConfig       := RetainGVL.stGantryCfg,
+            io_VirtualMaster := Axis_VirtualMaster,
+            io_Master        := Axis_X,
+            io_Slave         := Axis_Slave
+        );
+
+    2: // Y + Slave Gantry
+        fbGantry(
+            i_bEnable        := fbAxisX.o_bPowered AND fbAxisY.o_bPowered AND fbAxisZ.o_bPowered AND fbAxisSlave.o_bPowered AND fbAxisVirtual.o_bPowered,
+            i_bHomed         := bAllHomed,
+            i_bNcReset       := bNcReset,
+            i_stConfig       := RetainGVL.stGantryCfg,
+            io_VirtualMaster := Axis_VirtualMaster,
+            io_Master        := Axis_Y,
+            io_Slave         := Axis_Slave
+        );
+END_CASE;</Single>
             <Single Name="LineInfoPersistence" Type="string">2f099fd3-5e94-416b-93d8-c244b9cfbf98_Impl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">90</Single>
+        <Single Name="UniqueIdGenerator" Type="string">148</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
       <Array Name="Path" Type="string">
@@ -155388,26 +155371,26 @@ END_IF;
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639339300320169513</Single>
+        <Single Name="Timestamp" Type="long">639339727604383312</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">// Ana Home Blogu (Oncelik: Z -&gt; sonra GantryMode'a gore X &amp; Y / GantryHomeFB)
+            <Single Name="TextBlobForSerialisation" Type="string">// Ana Home Blogu (Oncelik: Z -&gt; sonra RetainGVL.iGantryMode'a gore X &amp; Y / GantryHomeFB)
 fbHome(
-	i_bHomeAll		   := HomeAllExecute,
+    i_bHomeAll         := HomeAllExecute,
     i_bReset           := bNcReset,
     i_iMode            := fbMode.o_iActiveMode,
-    i_iGantryMode      := GantryMode,
+    i_iGantryMode      := RetainGVL.iGantryMode,
     i_bSensorZ         := bSensorZ,
     i_bSensorX         := bSensorX,
     i_bSensorY         := bSensorY,
     i_bGantryHomeBusy  := fbGantryHome.o_bBusy,
     i_bGantryHomed     := fbGantryHome.o_bHomed,
     i_bGantryHomeError := fbGantryHome.o_bError,
-    i_stCfgZ           := stHomeCfgZ,
-    i_stCfgX           := stHomeCfgX,
-    i_stCfgY           := stHomeCfgY,
+    i_stCfgZ           := RetainGVL.stHomeCfgZ,
+    i_stCfgX           := RetainGVL.stHomeCfgX,
+    i_stCfgY           := RetainGVL.stHomeCfgY,
     io_AxisZ           := Axis_Z,
     io_AxisX           := Axis_X,
     io_AxisY           := Axis_Y
@@ -155415,7 +155398,7 @@ fbHome(
             <Single Name="LineInfoPersistence" Type="string">d5a83d29-dd23-49af-9766-2f2e85676bc5_Impl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">20</Single>
+        <Single Name="UniqueIdGenerator" Type="string">38</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
       <Array Name="Path" Type="string">
