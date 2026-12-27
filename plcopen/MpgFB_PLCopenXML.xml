@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-27T02:20:00" />
-  <contentHeader name="CodesysMpgControl" modificationDateTime="2026-12-27T02:20:00">
+  <contentHeader name="CodesysMpgControl" modificationDateTime="2026-12-27T02:55:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -327,6 +327,46 @@ END_TYPE</xhtml>
                 <simpleValue value="0" />
               </initialValue>
             </variable>
+            <variable name="_bActiveSlotB">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="_bMoveRunning">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bMovePending">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bNextSlotB">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bNextSlotBusy">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
             <variable name="_bAxisInvalid">
               <type>
                 <BOOL />
@@ -423,27 +463,62 @@ END_TYPE</xhtml>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_lrActSetPos">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_bActTrackBusy">
+            <variable name="_bActMoveABusy">
               <type>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bActTrackInSync">
+            <variable name="_bActMoveADone">
               <type>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bActTrackError">
+            <variable name="_bActMoveAError">
               <type>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bActTrackAborted">
+            <variable name="_bActMoveAAborted">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bActMoveBBusy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bActMoveBDone">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bActMoveBError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bActMoveBAborted">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCurMoveBusy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCurMoveDone">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCurMoveError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCurMoveAborted">
               <type>
                 <BOOL />
               </type>
@@ -458,27 +533,52 @@ END_TYPE</xhtml>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bCmdTrackX">
+            <variable name="_bCmdMoveAX">
               <type>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bCmdTrackY">
+            <variable name="_bCmdMoveBX">
               <type>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bCmdTrackZ">
+            <variable name="_bCmdMoveAY">
               <type>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bCmdTrackSlave">
+            <variable name="_bCmdMoveBY">
               <type>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bCmdTrackVirtual">
+            <variable name="_bCmdMoveAZ">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdMoveBZ">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdMoveASlave">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdMoveBSlave">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdMoveAVirtual">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCmdMoveBVirtual">
               <type>
                 <BOOL />
               </type>
@@ -533,29 +633,54 @@ END_TYPE</xhtml>
                 <derived name="TON" />
               </type>
             </variable>
-            <variable name="_fbTrackX">
+            <variable name="_fbMoveAX">
               <type>
-                <derived name="SMC_TrackSetValues" />
+                <derived name="MC_MoveAbsolute" />
               </type>
             </variable>
-            <variable name="_fbTrackY">
+            <variable name="_fbMoveBX">
               <type>
-                <derived name="SMC_TrackSetValues" />
+                <derived name="MC_MoveAbsolute" />
               </type>
             </variable>
-            <variable name="_fbTrackZ">
+            <variable name="_fbMoveAY">
               <type>
-                <derived name="SMC_TrackSetValues" />
+                <derived name="MC_MoveAbsolute" />
               </type>
             </variable>
-            <variable name="_fbTrackSlave">
+            <variable name="_fbMoveBY">
               <type>
-                <derived name="SMC_TrackSetValues" />
+                <derived name="MC_MoveAbsolute" />
               </type>
             </variable>
-            <variable name="_fbTrackVirtual">
+            <variable name="_fbMoveAZ">
               <type>
-                <derived name="SMC_TrackSetValues" />
+                <derived name="MC_MoveAbsolute" />
+              </type>
+            </variable>
+            <variable name="_fbMoveBZ">
+              <type>
+                <derived name="MC_MoveAbsolute" />
+              </type>
+            </variable>
+            <variable name="_fbMoveASlave">
+              <type>
+                <derived name="MC_MoveAbsolute" />
+              </type>
+            </variable>
+            <variable name="_fbMoveBSlave">
+              <type>
+                <derived name="MC_MoveAbsolute" />
+              </type>
+            </variable>
+            <variable name="_fbMoveAVirtual">
+              <type>
+                <derived name="MC_MoveAbsolute" />
+              </type>
+            </variable>
+            <variable name="_fbMoveBVirtual">
+              <type>
+                <derived name="MC_MoveAbsolute" />
               </type>
             </variable>
             <variable name="_fbStopX">
@@ -588,8 +713,13 @@ END_TYPE</xhtml>
         <body>
           <ST>
             <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
-// MpgFB - 5 Eksenli El Carki (MPG) Kontrol Blogu (SM3_Basic: SMC_TrackSetValues)
+// MpgFB - 5 Eksenli El Carki (MPG) Kontrol Blogu (Ping-Pong MC_MoveAbsolute)
 // ============================================================================
+// Not: SM3_Basic 4.16.0.0 surumunde SMC_TrackSetValues, RampType=quadratic_smooth
+//      olan eksenlerde AccessViolation (CODESYS SM-5203) urettigi icin
+//      her eksende cift ping-pong MC_MoveAbsolute (varsayilan Aborting) kullanilir.
+//      Tum rampa tiplerinde (trapezoid / sin2 / quadratic / quadratic_smooth) guvenlidir.
+//
 // Eksen secimi (i_iAxisSelect):
 //   0 = OFF, 1 = X, 2 = Y, 3 = Z, 4 = Slave, 5 = VirtualMaster
 //   - Gantry aktifken (i_bGantryActive = TRUE):
@@ -599,7 +729,7 @@ END_TYPE</xhtml>
 //       Tum 5 eksen (X, Y, Z, Slave, VirtualMaster) ayri ayri test edilebilir.
 // Carpan secimi (i_iMultSelect): 1 = x1, 2 = x10, 3 = x100
 // Durumlar (o_iState):
-//   0 = IDLE, 10 = ENGAGING, 20 = ACTIVE, 70 = STOPPING, 75 = RELEASE_STOP, 90 = ERROR
+//   0 = IDLE, 20 = ACTIVE, 70 = STOPPING, 75 = RELEASE_STOP, 90 = ERROR
 // ============================================================================
 
 // ============================================================================
@@ -727,11 +857,14 @@ END_CASE;
 _bActPowered      := FALSE;
 _bActFault        := FALSE;
 _bActStandstill   := FALSE;
-_lrActSetPos      := 0.0;
-_bActTrackBusy    := FALSE;
-_bActTrackInSync  := FALSE;
-_bActTrackError   := FALSE;
-_bActTrackAborted := FALSE;
+_bActMoveABusy    := FALSE;
+_bActMoveADone    := FALSE;
+_bActMoveAError   := FALSE;
+_bActMoveAAborted := FALSE;
+_bActMoveBBusy    := FALSE;
+_bActMoveBDone    := FALSE;
+_bActMoveBError   := FALSE;
+_bActMoveBAborted := FALSE;
 _bActStopDone     := FALSE;
 _bActStopError    := FALSE;
 
@@ -740,58 +873,86 @@ CASE _iActiveTarget OF
         _bActPowered      := io_AxisX.bRegulatorRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
         _bActFault        := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
         _bActStandstill   := (io_AxisX.nAxisState = SMC_AXIS_STATE.standstill);
-        _lrActSetPos      := io_AxisX.fSetPosition;
-        _bActTrackBusy    := _fbTrackX.bBusy;
-        _bActTrackInSync  := _fbTrackX.bInSync;
-        _bActTrackError   := _fbTrackX.bError;
-        _bActTrackAborted := _fbTrackX.bCommandAborted;
+        _bActMoveABusy    := _fbMoveAX.Busy;
+        _bActMoveADone    := _fbMoveAX.Done;
+        _bActMoveAError   := _fbMoveAX.Error;
+        _bActMoveAAborted := _fbMoveAX.CommandAborted;
+        _bActMoveBBusy    := _fbMoveBX.Busy;
+        _bActMoveBDone    := _fbMoveBX.Done;
+        _bActMoveBError   := _fbMoveBX.Error;
+        _bActMoveBAborted := _fbMoveBX.CommandAborted;
         _bActStopDone     := _fbStopX.Done;
         _bActStopError    := _fbStopX.Error;
     2:
         _bActPowered      := io_AxisY.bRegulatorRealState AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
         _bActFault        := io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
         _bActStandstill   := (io_AxisY.nAxisState = SMC_AXIS_STATE.standstill);
-        _lrActSetPos      := io_AxisY.fSetPosition;
-        _bActTrackBusy    := _fbTrackY.bBusy;
-        _bActTrackInSync  := _fbTrackY.bInSync;
-        _bActTrackError   := _fbTrackY.bError;
-        _bActTrackAborted := _fbTrackY.bCommandAborted;
+        _bActMoveABusy    := _fbMoveAY.Busy;
+        _bActMoveADone    := _fbMoveAY.Done;
+        _bActMoveAError   := _fbMoveAY.Error;
+        _bActMoveAAborted := _fbMoveAY.CommandAborted;
+        _bActMoveBBusy    := _fbMoveBY.Busy;
+        _bActMoveBDone    := _fbMoveBY.Done;
+        _bActMoveBError   := _fbMoveBY.Error;
+        _bActMoveBAborted := _fbMoveBY.CommandAborted;
         _bActStopDone     := _fbStopY.Done;
         _bActStopError    := _fbStopY.Error;
     3:
         _bActPowered      := io_AxisZ.bRegulatorRealState AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
         _bActFault        := io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
         _bActStandstill   := (io_AxisZ.nAxisState = SMC_AXIS_STATE.standstill);
-        _lrActSetPos      := io_AxisZ.fSetPosition;
-        _bActTrackBusy    := _fbTrackZ.bBusy;
-        _bActTrackInSync  := _fbTrackZ.bInSync;
-        _bActTrackError   := _fbTrackZ.bError;
-        _bActTrackAborted := _fbTrackZ.bCommandAborted;
+        _bActMoveABusy    := _fbMoveAZ.Busy;
+        _bActMoveADone    := _fbMoveAZ.Done;
+        _bActMoveAError   := _fbMoveAZ.Error;
+        _bActMoveAAborted := _fbMoveAZ.CommandAborted;
+        _bActMoveBBusy    := _fbMoveBZ.Busy;
+        _bActMoveBDone    := _fbMoveBZ.Done;
+        _bActMoveBError   := _fbMoveBZ.Error;
+        _bActMoveBAborted := _fbMoveBZ.CommandAborted;
         _bActStopDone     := _fbStopZ.Done;
         _bActStopError    := _fbStopZ.Error;
     4:
         _bActPowered      := io_AxisSlave.bRegulatorRealState AND (io_AxisSlave.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
         _bActFault        := io_AxisSlave.bError OR (io_AxisSlave.nAxisState = SMC_AXIS_STATE.errorstop);
         _bActStandstill   := (io_AxisSlave.nAxisState = SMC_AXIS_STATE.standstill);
-        _lrActSetPos      := io_AxisSlave.fSetPosition;
-        _bActTrackBusy    := _fbTrackSlave.bBusy;
-        _bActTrackInSync  := _fbTrackSlave.bInSync;
-        _bActTrackError   := _fbTrackSlave.bError;
-        _bActTrackAborted := _fbTrackSlave.bCommandAborted;
+        _bActMoveABusy    := _fbMoveASlave.Busy;
+        _bActMoveADone    := _fbMoveASlave.Done;
+        _bActMoveAError   := _fbMoveASlave.Error;
+        _bActMoveAAborted := _fbMoveASlave.CommandAborted;
+        _bActMoveBBusy    := _fbMoveBSlave.Busy;
+        _bActMoveBDone    := _fbMoveBSlave.Done;
+        _bActMoveBError   := _fbMoveBSlave.Error;
+        _bActMoveBAborted := _fbMoveBSlave.CommandAborted;
         _bActStopDone     := _fbStopSlave.Done;
         _bActStopError    := _fbStopSlave.Error;
     5:
         _bActPowered      := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
         _bActFault        := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
         _bActStandstill   := (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
-        _lrActSetPos      := io_VirtualMaster.fSetPosition;
-        _bActTrackBusy    := _fbTrackVirtual.bBusy;
-        _bActTrackInSync  := _fbTrackVirtual.bInSync;
-        _bActTrackError   := _fbTrackVirtual.bError;
-        _bActTrackAborted := _fbTrackVirtual.bCommandAborted;
+        _bActMoveABusy    := _fbMoveAVirtual.Busy;
+        _bActMoveADone    := _fbMoveAVirtual.Done;
+        _bActMoveAError   := _fbMoveAVirtual.Error;
+        _bActMoveAAborted := _fbMoveAVirtual.CommandAborted;
+        _bActMoveBBusy    := _fbMoveBVirtual.Busy;
+        _bActMoveBDone    := _fbMoveBVirtual.Done;
+        _bActMoveBError   := _fbMoveBVirtual.Error;
+        _bActMoveBAborted := _fbMoveBVirtual.CommandAborted;
         _bActStopDone     := _fbStopVirtual.Done;
         _bActStopError    := _fbStopVirtual.Error;
 END_CASE;
+
+// Aktif ping-pong slotunun (A veya B) durumunu sec
+IF _bActiveSlotB THEN
+    _bCurMoveBusy    := _bActMoveBBusy;
+    _bCurMoveDone    := _bActMoveBDone;
+    _bCurMoveError   := _bActMoveBError;
+    _bCurMoveAborted := _bActMoveBAborted;
+ELSE
+    _bCurMoveBusy    := _bActMoveABusy;
+    _bCurMoveDone    := _bActMoveADone;
+    _bCurMoveError   := _bActMoveAError;
+    _bCurMoveAborted := _bActMoveAAborted;
+END_IF;
 
 // ============================================================================
 // 4. DURUM MAKINESI (CASE)
@@ -799,12 +960,17 @@ END_CASE;
 _bEntry     := (_iState &lt;&gt; _iPrevState);
 _iPrevState := _iState;
 
-// Varsayilan komut cikislari (sadece ilgili adimda TRUE yapilir)
-_bCmdTrackX       := FALSE;
-_bCmdTrackY       := FALSE;
-_bCmdTrackZ       := FALSE;
-_bCmdTrackSlave   := FALSE;
-_bCmdTrackVirtual := FALSE;
+// Varsayilan komut cikislari (Execute kenar tetigi icin her cevrim sifirlanir)
+_bCmdMoveAX       := FALSE;
+_bCmdMoveBX       := FALSE;
+_bCmdMoveAY       := FALSE;
+_bCmdMoveBY       := FALSE;
+_bCmdMoveAZ       := FALSE;
+_bCmdMoveBZ       := FALSE;
+_bCmdMoveASlave   := FALSE;
+_bCmdMoveBSlave   := FALSE;
+_bCmdMoveAVirtual := FALSE;
+_bCmdMoveBVirtual := FALSE;
 _bCmdStopX        := FALSE;
 _bCmdStopY        := FALSE;
 _bCmdStopZ        := FALSE;
@@ -823,6 +989,9 @@ CASE _iState OF
         _iLatchedSelect  := 0;
         _bGantryRouted   := FALSE;
         _udiPendingError := 0;
+        _bMoveRunning    := FALSE;
+        _bMovePending    := FALSE;
+        _bActiveSlotB    := TRUE;
         _diPrevCount     := i_diEncoderCount; // Beklerken gelen tiklar yutulur (sicrama yok)
 
         IF _fbRtrigReset.Q THEN
@@ -855,7 +1024,7 @@ CASE _iState OF
         ELSIF NOT _bSelStandstill THEN
             o_udiErrorID := 107;
         ELSE
-            // Tum kontroller gecti: sicramasiz (bumpless) baslat
+            // Tum kontroller gecti: sicramasiz (bumpless) MPG aktif et
             o_udiErrorID    := 0;
             _iActiveTarget  := _iResolvedAxis;
             _iLatchedSelect := i_iAxisSelect;
@@ -864,123 +1033,140 @@ CASE _iState OF
                              OR ((i_iGantryMode = 2) AND (i_iAxisSelect = 2)));
             _diPrevCount    := i_diEncoderCount;
             _lrTargetPos    := _lrSelSetPos;
-            _iState         := 10;
+            _bMoveRunning    := FALSE;
+            _bMovePending    := FALSE;
+            _bActiveSlotB    := TRUE; // Ilk tik Slot A'yi tetikler
+            _bActStandstill  := _bSelStandstill;
+            _iState          := 20;
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 10: ENGAGING - SMC_TrackSetValues baslatiliyor
-    // ------------------------------------------------------------------------
-    10:
-        _bRunTimeout := TRUE;
-        _diPrevCount := i_diEncoderCount; // Baglanti kurulurken sicrama olmasin
-
-        IF i_bReset OR (NOT i_bEnable) OR (i_iMode &lt;&gt; 4) OR (i_iAxisSelect &lt;&gt; _iLatchedSelect) THEN
-            _udiPendingError := 0;
-            _iState          := 70;
-        ELSIF _bActFault OR (NOT _bActPowered) THEN
-            o_udiErrorID := 202;
-            _iState      := 90;
-        ELSIF _bActTrackError THEN
-            o_udiErrorID := 201;
-            _iState      := 90;
-        ELSIF _fbTonTimeout.Q THEN
-            _udiPendingError := 205;
-            _iState          := 70;
-        ELSE
-            CASE _iActiveTarget OF
-                1: _bCmdTrackX       := TRUE;
-                2: _bCmdTrackY       := TRUE;
-                3: _bCmdTrackZ       := TRUE;
-                4: _bCmdTrackSlave   := TRUE;
-                5: _bCmdTrackVirtual := TRUE;
-            END_CASE;
-
-            IF (NOT _bEntry) AND _bActTrackBusy THEN
-                _iState := 20;
-            END_IF;
-        END_IF;
-
-    // ------------------------------------------------------------------------
-    // 20: ACTIVE - El carki canli takipte
+    // 20: ACTIVE - El carki canli takipte (Ping-Pong MC_MoveAbsolute)
     // ------------------------------------------------------------------------
     20:
-        IF i_bReset THEN
-            _udiPendingError := 0;
-            _iState          := 70;
-        ELSIF _bActFault OR (NOT _bActPowered) THEN
-            o_udiErrorID := 202;
-            _iState      := 90;
-        ELSIF _bActTrackError THEN
-            o_udiErrorID := 201;
-            _iState      := 90;
-        ELSIF _bActTrackAborted THEN
-            o_udiErrorID := 203;
-            _iState      := 90;
-        ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
-            _udiPendingError := 204;
-            _iState          := 70;
-        ELSIF NOT _bDynamicsOk THEN
-            _udiPendingError := 108;
-            _iState          := 70;
-        ELSIF (NOT i_bEnable) OR (i_iMode &lt;&gt; 4) OR (i_iAxisSelect &lt;&gt; _iLatchedSelect) THEN
-            // Deadman birakildi, eksen degisti veya MPG modundan cikildi -> guvenli durus
-            _udiPendingError := 0;
-            _iState          := 70;
-        ELSE
-            // 32-bit DINT farki (wrap-around guvenli)
-            _diDelta     := i_diEncoderCount - _diPrevCount;
-            _diPrevCount := i_diEncoderCount;
-
-            IF i_stConfig.bInvertDir THEN
-                _diDelta := -_diDelta;
+        // Once aktif slotun bir onceki cevrim sonucunu kontrol et
+        IF _bMoveRunning AND (NOT _bEntry) THEN
+            IF _bCurMoveError THEN
+                _bMoveRunning := FALSE;
+                _bMovePending := FALSE;
+                o_udiErrorID  := 201;
+                _iState       := 90;
+            ELSIF _bCurMoveAborted THEN
+                _bMoveRunning := FALSE;
+                _bMovePending := FALSE;
+                o_udiErrorID  := 203;
+                _iState       := 90;
+            ELSIF _bCurMoveDone OR (NOT _bCurMoveBusy) THEN
+                _bMoveRunning := FALSE;
             END_IF;
+        END_IF;
 
-            IF _bMultValid THEN
-                IF o_udiErrorID = 103 THEN
-                    o_udiErrorID := 0;
-                END_IF;
-                IF _diDelta &lt;&gt; 0 THEN
-                    _lrTargetPos := _lrTargetPos
-                                  + (DINT_TO_LREAL(_diDelta) / i_stConfig.lrCountsPerClick) * _lrActiveStep;
-                END_IF;
+        IF _iState = 20 THEN
+            IF i_bReset THEN
+                _udiPendingError := 0;
+                _iState          := 70;
+            ELSIF _bActFault OR (NOT _bActPowered) THEN
+                _bMoveRunning := FALSE;
+                _bMovePending := FALSE;
+                o_udiErrorID  := 202;
+                _iState       := 90;
+            ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
+                _udiPendingError := 204;
+                _iState          := 70;
+            ELSIF NOT _bDynamicsOk THEN
+                _udiPendingError := 108;
+                _iState          := 70;
+            ELSIF (NOT i_bEnable) OR (i_iMode &lt;&gt; 4) OR (i_iAxisSelect &lt;&gt; _iLatchedSelect) THEN
+                // Deadman birakildi, eksen degisti veya MPG modundan cikildi -> guvenli durus
+                _udiPendingError := 0;
+                _iState          := 70;
             ELSE
-                // Carpan anahtari gecersiz konumda -> uyari ver, yeni tik ekleme
-                o_udiErrorID := 103;
-            END_IF;
+                // 32-bit DINT farki (wrap-around guvenli)
+                _diDelta     := i_diEncoderCount - _diPrevCount;
+                _diPrevCount := i_diEncoderCount;
 
-            // Varsayilan bCancelOnStop=FALSE: tum tiklar tam hedefe tamamlanir
-            // bCancelOnStop=TRUE yapilirsa cark 150ms durunca kalan kuyruk iptal edilir
-            _bRunIdleCancel := i_stConfig.bCancelOnStop AND (_diDelta = 0) AND (NOT _bActTrackInSync);
-            IF _fbTonIdle.Q THEN
-                _lrTargetPos := _lrActSetPos;
-            END_IF;
+                IF i_stConfig.bInvertDir THEN
+                    _diDelta := -_diDelta;
+                END_IF;
 
-            CASE _iActiveTarget OF
-                1: _bCmdTrackX       := TRUE;
-                2: _bCmdTrackY       := TRUE;
-                3: _bCmdTrackZ       := TRUE;
-                4: _bCmdTrackSlave   := TRUE;
-                5: _bCmdTrackVirtual := TRUE;
-            END_CASE;
+                IF _bMultValid THEN
+                    IF o_udiErrorID = 103 THEN
+                        o_udiErrorID := 0;
+                    END_IF;
+                    IF _diDelta &lt;&gt; 0 THEN
+                        _lrTargetPos  := _lrTargetPos
+                                       + (DINT_TO_LREAL(_diDelta) / i_stConfig.lrCountsPerClick) * _lrActiveStep;
+                        _bMovePending := TRUE;
+                    END_IF;
+                ELSE
+                    // Carpan anahtari gecersiz konumda -> uyari ver, yeni tik ekleme
+                    o_udiErrorID := 103;
+                END_IF;
+
+                // Varsayilan bCancelOnStop=FALSE: tum tiklar tam hedefe tamamlanir
+                // bCancelOnStop=TRUE yapilirsa cark 150ms durunca kalan kuyruk MC_Stop ile iptal edilir
+                _bRunIdleCancel := i_stConfig.bCancelOnStop AND (_diDelta = 0) AND _bMoveRunning AND (NOT _bMovePending);
+                IF _fbTonIdle.Q THEN
+                    _udiPendingError := 0;
+                    _bMovePending    := FALSE;
+                    _iState          := 70;
+                ELSIF _bMovePending THEN
+                    // Siradaki bosta olan ping-pong slotunu (A &lt;-&gt; B) tetikle
+                    _bNextSlotB := NOT _bActiveSlotB;
+                    IF _bNextSlotB THEN
+                        _bNextSlotBusy := _bActMoveBBusy;
+                    ELSE
+                        _bNextSlotBusy := _bActMoveABusy;
+                    END_IF;
+
+                    IF NOT _bNextSlotBusy THEN
+                        CASE _iActiveTarget OF
+                            1:
+                                IF _bNextSlotB THEN _bCmdMoveBX := TRUE; ELSE _bCmdMoveAX := TRUE; END_IF;
+                            2:
+                                IF _bNextSlotB THEN _bCmdMoveBY := TRUE; ELSE _bCmdMoveAY := TRUE; END_IF;
+                            3:
+                                IF _bNextSlotB THEN _bCmdMoveBZ := TRUE; ELSE _bCmdMoveAZ := TRUE; END_IF;
+                            4:
+                                IF _bNextSlotB THEN _bCmdMoveBSlave := TRUE; ELSE _bCmdMoveASlave := TRUE; END_IF;
+                            5:
+                                IF _bNextSlotB THEN _bCmdMoveBVirtual := TRUE; ELSE _bCmdMoveAVirtual := TRUE; END_IF;
+                        END_CASE;
+
+                        _bActiveSlotB := _bNextSlotB;
+                        _bMoveRunning := TRUE;
+                        _bMovePending := FALSE;
+                    END_IF;
+                END_IF;
+            END_IF;
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 70: STOPPING - MC_Stop ile ekseni durdur ve takibi birak
+    // 70: STOPPING - MC_Stop ile ekseni durdur ve aktif hareketi kes
     // ------------------------------------------------------------------------
     70:
-        _bRunTimeout := TRUE;
-        _diPrevCount := i_diEncoderCount;
+        _bRunTimeout  := TRUE;
+        _bMovePending := FALSE;
+        _diPrevCount  := i_diEncoderCount;
 
-        IF (NOT _bActPowered) OR _bActFault OR _bActStandstill THEN
-            _iState := 75;
+        IF (NOT _bActPowered) OR _bActFault THEN
+            _bMoveRunning := FALSE;
+            _iState       := 75;
+        ELSIF _bEntry AND _bActStandstill AND (NOT _bActMoveABusy) AND (NOT _bActMoveBBusy) THEN
+            // Hareket zaten yok ve eksen durgun: MC_Stop tetiklemeden cik
+            _bMoveRunning := FALSE;
+            _iState       := 75;
         ELSIF (NOT _bEntry) AND _bActStopError THEN
-            o_udiErrorID := 206;
-            _iState      := 90;
+            _bMoveRunning := FALSE;
+            o_udiErrorID  := 206;
+            _iState       := 90;
         ELSIF (NOT _bEntry) AND _bActStopDone THEN
-            _iState := 75;
+            _bMoveRunning := FALSE;
+            _iState       := 75;
         ELSIF _fbTonTimeout.Q THEN
-            o_udiErrorID := 205;
-            _iState      := 90;
+            _bMoveRunning := FALSE;
+            o_udiErrorID  := 205;
+            _iState       := 90;
         ELSE
             CASE _iActiveTarget OF
                 1: _bCmdStopX       := TRUE;
@@ -995,10 +1181,16 @@ CASE _iState OF
     // 75: RELEASE_STOP - MC_Stop birakilir, eksenin Standstill olmasi beklenir
     // ------------------------------------------------------------------------
     75:
-        _bRunTimeout := TRUE;
-        _diPrevCount := i_diEncoderCount;
+        _bRunTimeout  := TRUE;
+        _bMoveRunning := FALSE;
+        _bMovePending := FALSE;
+        _diPrevCount  := i_diEncoderCount;
 
-        IF (NOT _bEntry) AND (_bActStandstill OR _bActFault OR (NOT _bActPowered)) THEN
+        IF (NOT _bEntry)
+           AND ((_bActStandstill AND (NOT _bActMoveABusy) AND (NOT _bActMoveBBusy))
+                OR _bActFault
+                OR (NOT _bActPowered))
+        THEN
             IF _udiPendingError &lt;&gt; 0 THEN
                 o_udiErrorID     := _udiPendingError;
                 _udiPendingError := 0;
@@ -1007,6 +1199,7 @@ CASE _iState OF
                 _iActiveTarget  := 0;
                 _iLatchedSelect := 0;
                 _bGantryRouted  := FALSE;
+                _bActiveSlotB   := TRUE;
                 _iState         := 0;
             END_IF;
         ELSIF _fbTonTimeout.Q THEN
@@ -1018,7 +1211,9 @@ CASE _iState OF
     // 90: ERROR - Hata kilitli, i_bReset (bNcReset) beklenir
     // ------------------------------------------------------------------------
     90:
-        _diPrevCount := i_diEncoderCount;
+        _bMoveRunning := FALSE;
+        _bMovePending := FALSE;
+        _diPrevCount  := i_diEncoderCount;
 
         IF _fbRtrigReset.Q THEN
             o_udiErrorID     := 0;
@@ -1026,6 +1221,7 @@ CASE _iState OF
             _iActiveTarget   := 0;
             _iLatchedSelect  := 0;
             _bGantryRouted   := FALSE;
+            _bActiveSlotB    := TRUE;
             _bEnableLockout  := i_bEnable; // Reset aninda Enable basiliysa birakilmasini iste
             _iState          := 0;
         END_IF;
@@ -1037,74 +1233,110 @@ END_CASE;
 // ============================================================================
 // 5. ZAMANLAYICILAR VE SOFTMOTION BLOK CAGRISI (HER CEVRIMDE KOSULSUZ)
 // ============================================================================
-_fbTonTimeout(IN := _bRunTimeout,    PT := _tTimeoutEff);
-_fbTonIdle   (IN := _bRunIdleCancel, PT := T#150MS);
+_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
+_fbTonIdle   (IN := _bRunIdleCancel,                PT := T#150MS);
 
-_fbTrackX(
-    Axis             := io_AxisX,
-    bExecute         := _bCmdTrackX,
-    fSetPosition     := _lrTargetPos,
-    fSetVelocity     := 0.0,
-    fSetAcceleration := 0.0,
-    fSetJerk         := 0.0,
-    Velocity         := i_stConfig.lrMaxVel,
-    Acceleration     := i_stConfig.lrAcc,
-    Deceleration     := i_stConfig.lrDec,
-    Jerk             := i_stConfig.lrJerk
+// X Ekseni (Ping-Pong A / B - varsayilan BufferMode = Aborting)
+_fbMoveAX(
+    Axis         := io_AxisX,
+    Execute      := _bCmdMoveAX,
+    Position     := _lrTargetPos,
+    Velocity     := i_stConfig.lrMaxVel,
+    Acceleration := i_stConfig.lrAcc,
+    Deceleration := i_stConfig.lrDec,
+    Jerk         := i_stConfig.lrJerk
+);
+_fbMoveBX(
+    Axis         := io_AxisX,
+    Execute      := _bCmdMoveBX,
+    Position     := _lrTargetPos,
+    Velocity     := i_stConfig.lrMaxVel,
+    Acceleration := i_stConfig.lrAcc,
+    Deceleration := i_stConfig.lrDec,
+    Jerk         := i_stConfig.lrJerk
 );
 
-_fbTrackY(
-    Axis             := io_AxisY,
-    bExecute         := _bCmdTrackY,
-    fSetPosition     := _lrTargetPos,
-    fSetVelocity     := 0.0,
-    fSetAcceleration := 0.0,
-    fSetJerk         := 0.0,
-    Velocity         := i_stConfig.lrMaxVel,
-    Acceleration     := i_stConfig.lrAcc,
-    Deceleration     := i_stConfig.lrDec,
-    Jerk             := i_stConfig.lrJerk
+// Y Ekseni (Ping-Pong A / B)
+_fbMoveAY(
+    Axis         := io_AxisY,
+    Execute      := _bCmdMoveAY,
+    Position     := _lrTargetPos,
+    Velocity     := i_stConfig.lrMaxVel,
+    Acceleration := i_stConfig.lrAcc,
+    Deceleration := i_stConfig.lrDec,
+    Jerk         := i_stConfig.lrJerk
+);
+_fbMoveBY(
+    Axis         := io_AxisY,
+    Execute      := _bCmdMoveBY,
+    Position     := _lrTargetPos,
+    Velocity     := i_stConfig.lrMaxVel,
+    Acceleration := i_stConfig.lrAcc,
+    Deceleration := i_stConfig.lrDec,
+    Jerk         := i_stConfig.lrJerk
 );
 
-_fbTrackZ(
-    Axis             := io_AxisZ,
-    bExecute         := _bCmdTrackZ,
-    fSetPosition     := _lrTargetPos,
-    fSetVelocity     := 0.0,
-    fSetAcceleration := 0.0,
-    fSetJerk         := 0.0,
-    Velocity         := i_stConfig.lrMaxVel,
-    Acceleration     := i_stConfig.lrAcc,
-    Deceleration     := i_stConfig.lrDec,
-    Jerk             := i_stConfig.lrJerk
+// Z Ekseni (Ping-Pong A / B)
+_fbMoveAZ(
+    Axis         := io_AxisZ,
+    Execute      := _bCmdMoveAZ,
+    Position     := _lrTargetPos,
+    Velocity     := i_stConfig.lrMaxVel,
+    Acceleration := i_stConfig.lrAcc,
+    Deceleration := i_stConfig.lrDec,
+    Jerk         := i_stConfig.lrJerk
+);
+_fbMoveBZ(
+    Axis         := io_AxisZ,
+    Execute      := _bCmdMoveBZ,
+    Position     := _lrTargetPos,
+    Velocity     := i_stConfig.lrMaxVel,
+    Acceleration := i_stConfig.lrAcc,
+    Deceleration := i_stConfig.lrDec,
+    Jerk         := i_stConfig.lrJerk
 );
 
-_fbTrackSlave(
-    Axis             := io_AxisSlave,
-    bExecute         := _bCmdTrackSlave,
-    fSetPosition     := _lrTargetPos,
-    fSetVelocity     := 0.0,
-    fSetAcceleration := 0.0,
-    fSetJerk         := 0.0,
-    Velocity         := i_stConfig.lrMaxVel,
-    Acceleration     := i_stConfig.lrAcc,
-    Deceleration     := i_stConfig.lrDec,
-    Jerk             := i_stConfig.lrJerk
+// Slave Ekseni (Ping-Pong A / B)
+_fbMoveASlave(
+    Axis         := io_AxisSlave,
+    Execute      := _bCmdMoveASlave,
+    Position     := _lrTargetPos,
+    Velocity     := i_stConfig.lrMaxVel,
+    Acceleration := i_stConfig.lrAcc,
+    Deceleration := i_stConfig.lrDec,
+    Jerk         := i_stConfig.lrJerk
+);
+_fbMoveBSlave(
+    Axis         := io_AxisSlave,
+    Execute      := _bCmdMoveBSlave,
+    Position     := _lrTargetPos,
+    Velocity     := i_stConfig.lrMaxVel,
+    Acceleration := i_stConfig.lrAcc,
+    Deceleration := i_stConfig.lrDec,
+    Jerk         := i_stConfig.lrJerk
 );
 
-_fbTrackVirtual(
-    Axis             := io_VirtualMaster,
-    bExecute         := _bCmdTrackVirtual,
-    fSetPosition     := _lrTargetPos,
-    fSetVelocity     := 0.0,
-    fSetAcceleration := 0.0,
-    fSetJerk         := 0.0,
-    Velocity         := i_stConfig.lrMaxVel,
-    Acceleration     := i_stConfig.lrAcc,
-    Deceleration     := i_stConfig.lrDec,
-    Jerk             := i_stConfig.lrJerk
+// VirtualMaster Ekseni (Ping-Pong A / B)
+_fbMoveAVirtual(
+    Axis         := io_VirtualMaster,
+    Execute      := _bCmdMoveAVirtual,
+    Position     := _lrTargetPos,
+    Velocity     := i_stConfig.lrMaxVel,
+    Acceleration := i_stConfig.lrAcc,
+    Deceleration := i_stConfig.lrDec,
+    Jerk         := i_stConfig.lrJerk
+);
+_fbMoveBVirtual(
+    Axis         := io_VirtualMaster,
+    Execute      := _bCmdMoveBVirtual,
+    Position     := _lrTargetPos,
+    Velocity     := i_stConfig.lrMaxVel,
+    Acceleration := i_stConfig.lrAcc,
+    Deceleration := i_stConfig.lrDec,
+    Jerk         := i_stConfig.lrJerk
 );
 
+// Guvenli Durus (MC_Stop)
 _fbStopX      (Axis := io_AxisX,         Execute := _bCmdStopX,       Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
 _fbStopY      (Axis := io_AxisY,         Execute := _bCmdStopY,       Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
 _fbStopZ      (Axis := io_AxisZ,         Execute := _bCmdStopZ,       Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
@@ -1116,7 +1348,9 @@ _fbStopVirtual(Axis := io_VirtualMaster, Execute := _bCmdStopVirtual, Decelerati
 // ============================================================================
 o_iState      := _iState;
 o_bActive     := (_iState = 20);
-o_bMoving     := (_iState = 10) OR ((_iState = 20) AND (NOT _bActTrackInSync)) OR (_iState = 70);
+o_bMoving     := ((_iState = 20)
+                  AND (_bMoveRunning OR _bMovePending OR _bActMoveABusy OR _bActMoveBBusy OR (NOT _bActStandstill)))
+              OR (_iState = 70);
 o_bBusy       := (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 90);
 o_iActiveAxis := _iActiveTarget;
 o_lrTargetPos := _lrTargetPos;
@@ -1135,7 +1369,7 @@ CASE o_udiErrorID OF
     108: out_ErrorString := '108: Gecersiz MPG hiz, ivme veya enkoder ayari (&lt;= 0)';
     109: out_ErrorString := '109: Hata/Reset sonrasi devam etmek icin Enable (Deadman) birakin';
     110: out_ErrorString := '110: Secili eksen harici senkron (IN_SYNC) modda';
-    201: out_ErrorString := '201: SMC_TrackSetValues takip hatasi olustu';
+    201: out_ErrorString := '201: MPG hareket (MC_MoveAbsolute) hatasi olustu';
     202: out_ErrorString := '202: MPG hareketi sirasinda eksen hatasi veya enerji kesintisi';
     203: out_ErrorString := '203: MPG hareketi harici komut tarafindan kesildi';
     204: out_ErrorString := '204: MPG sirasinda Gantry kuplaji bozuldu - hareket durduruldu';
@@ -1171,7 +1405,7 @@ VAR_INPUT
 END_VAR
 
 VAR_OUTPUT
-    o_bActive        : BOOL;         // MPG aktif ve eksen takipte (o_iState = 20)
+    o_bActive        : BOOL;         // MPG aktif ve hazir (o_iState = 20)
     o_bMoving        : BOOL;         // Eksen hedefine dogru aktif hareket halinde
     o_bBusy          : BOOL;         // MPG ekseni tutuyor veya duruyor (bAnyAxisBusy'ye baglanir)
     o_iActiveAxis    : INT;          // Surulen gercek hedef eksen (0=Yok, 1=X, 2=Y, 3=Z, 4=Slave, 5=Virtual)
@@ -1194,6 +1428,12 @@ VAR
     _bEnableLockout   : BOOL  := FALSE;
     _udiPendingError  : UDINT := 0;
 
+    _bActiveSlotB     : BOOL  := TRUE;
+    _bMoveRunning     : BOOL  := FALSE;
+    _bMovePending     : BOOL  := FALSE;
+    _bNextSlotB       : BOOL  := FALSE;
+    _bNextSlotBusy    : BOOL  := FALSE;
+
     _bAxisInvalid     : BOOL;
     _bSlaveBlocked    : BOOL;
     _bMultValid       : BOOL;
@@ -1214,19 +1454,31 @@ VAR
     _bActPowered      : BOOL;
     _bActFault        : BOOL;
     _bActStandstill   : BOOL;
-    _lrActSetPos      : LREAL;
-    _bActTrackBusy    : BOOL;
-    _bActTrackInSync  : BOOL;
-    _bActTrackError   : BOOL;
-    _bActTrackAborted : BOOL;
+    _bActMoveABusy    : BOOL;
+    _bActMoveADone    : BOOL;
+    _bActMoveAError   : BOOL;
+    _bActMoveAAborted : BOOL;
+    _bActMoveBBusy    : BOOL;
+    _bActMoveBDone    : BOOL;
+    _bActMoveBError   : BOOL;
+    _bActMoveBAborted : BOOL;
+    _bCurMoveBusy     : BOOL;
+    _bCurMoveDone     : BOOL;
+    _bCurMoveError    : BOOL;
+    _bCurMoveAborted  : BOOL;
     _bActStopDone     : BOOL;
     _bActStopError    : BOOL;
 
-    _bCmdTrackX       : BOOL;
-    _bCmdTrackY       : BOOL;
-    _bCmdTrackZ       : BOOL;
-    _bCmdTrackSlave   : BOOL;
-    _bCmdTrackVirtual : BOOL;
+    _bCmdMoveAX       : BOOL;
+    _bCmdMoveBX       : BOOL;
+    _bCmdMoveAY       : BOOL;
+    _bCmdMoveBY       : BOOL;
+    _bCmdMoveAZ       : BOOL;
+    _bCmdMoveBZ       : BOOL;
+    _bCmdMoveASlave   : BOOL;
+    _bCmdMoveBSlave   : BOOL;
+    _bCmdMoveAVirtual : BOOL;
+    _bCmdMoveBVirtual : BOOL;
     _bCmdStopX        : BOOL;
     _bCmdStopY        : BOOL;
     _bCmdStopZ        : BOOL;
@@ -1239,11 +1491,16 @@ VAR
     _fbTonTimeout     : TON;
     _fbTonIdle        : TON;
 
-    _fbTrackX         : SMC_TrackSetValues;
-    _fbTrackY         : SMC_TrackSetValues;
-    _fbTrackZ         : SMC_TrackSetValues;
-    _fbTrackSlave     : SMC_TrackSetValues;
-    _fbTrackVirtual   : SMC_TrackSetValues;
+    _fbMoveAX         : MC_MoveAbsolute;
+    _fbMoveBX         : MC_MoveAbsolute;
+    _fbMoveAY         : MC_MoveAbsolute;
+    _fbMoveBY         : MC_MoveAbsolute;
+    _fbMoveAZ         : MC_MoveAbsolute;
+    _fbMoveBZ         : MC_MoveAbsolute;
+    _fbMoveASlave     : MC_MoveAbsolute;
+    _fbMoveBSlave     : MC_MoveAbsolute;
+    _fbMoveAVirtual   : MC_MoveAbsolute;
+    _fbMoveBVirtual   : MC_MoveAbsolute;
 
     _fbStopX          : MC_Stop;
     _fbStopY          : MC_Stop;
