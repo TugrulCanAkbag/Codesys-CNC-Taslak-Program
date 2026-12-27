@@ -261,6 +261,51 @@
             </structValue>
           </initialValue>
         </variable>
+        <variable name="stMpgCfg">
+          <type>
+            <derived name="ST_MpgConfig" />
+          </type>
+          <initialValue>
+            <structValue>
+              <value member="lrStepX1">
+                <simpleValue value="0.01" />
+              </value>
+              <value member="lrStepX10">
+                <simpleValue value="0.1" />
+              </value>
+              <value member="lrStepX100">
+                <simpleValue value="1.0" />
+              </value>
+              <value member="lrCountsPerClick">
+                <simpleValue value="1.0" />
+              </value>
+              <value member="lrMaxVel">
+                <simpleValue value="100.0" />
+              </value>
+              <value member="lrAcc">
+                <simpleValue value="500.0" />
+              </value>
+              <value member="lrDec">
+                <simpleValue value="500.0" />
+              </value>
+              <value member="lrJerk">
+                <simpleValue value="5000.0" />
+              </value>
+              <value member="lrStopDec">
+                <simpleValue value="2000.0" />
+              </value>
+              <value member="bInvertDir">
+                <simpleValue value="FALSE" />
+              </value>
+              <value member="bCancelOnStop">
+                <simpleValue value="FALSE" />
+              </value>
+              <value member="tTimeout">
+                <simpleValue value="T#5S" />
+              </value>
+            </structValue>
+          </initialValue>
+        </variable>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
             <Attributes xmlns="">
@@ -350,6 +395,22 @@ VAR_GLOBAL PERSISTENT RETAIN
         eHomingMode   := SMC_HOMING_MODE.FAST_BSLOW_STOP_S, // SMC_Homing arama sekansi
         bReturnToZero := FALSE,                             // TRUE = Home sonrasi 0.0 pozisyonuna git
         tTimeout      := T#30S                              // Sensor arama maksimum suresi
+    );
+
+    // --- El Carki (MPG) Ayarlari (ST_MpgConfig) ---
+    stMpgCfg : ST_MpgConfig := (
+        lrStepX1         := 0.01,   // Carpan 1 (x1) adim mesafesi [u/tik]
+        lrStepX10        := 0.1,    // Carpan 2 (x10) adim mesafesi [u/tik]
+        lrStepX100       := 1.0,    // Carpan 3 (x100) adim mesafesi [u/tik]
+        lrCountsPerClick := 1.0,    // 1 tik = ham enkoder sayisi (Watch testi=1.0, 4x HSC=4.0)
+        lrMaxVel         := 100.0,  // MPG maksimum takip hizi [u/s]
+        lrAcc            := 500.0,  // MPG ivmelenme [u/s2]
+        lrDec            := 500.0,  // MPG yavaslama [u/s2]
+        lrJerk           := 5000.0, // MPG jerk degeri [u/s3]
+        lrStopDec        := 2000.0, // Deadman birakma / cikis durus ivmesi [u/s2]
+        bInvertDir       := FALSE,  // TRUE = El carki yonunu ters cevir
+        bCancelOnStop    := FALSE,  // FALSE = Tum tiklari tam hedefe tamamla
+        tTimeout         := T#5S    // Gecis / durus zaman asimi
     );
 END_VAR</xhtml>
             </InterfaceAsPlainText>

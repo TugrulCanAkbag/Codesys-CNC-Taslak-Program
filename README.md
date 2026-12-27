@@ -9,14 +9,15 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 - `plcopen/AxisControlFB_PLCopenXML.xml`: Tek eksen kontrol paketi (`ST_AxisConfig`, `AxisControlFB`).
 - `plcopen/ModeControlFB_PLCopenXML.xml`: Çalışma modu ve yardımcı mod yönetim bloğu (`ModeControlFB`).
 - `plcopen/HomeFB_PLCopenXML.xml`: Z öncelikli ana Home bloğu (`HomeFB`), ayrı Gantry Home bloğu (`GantryHomeFB`) ve ortak ayar yapısı (`ST_HomeConfig`).
-- `plcopen/RetainGVL_PLCopenXML.xml`: Tüm kalıcı makine, eksen, Gantry ve Home ayarlarını tek merkezde toplayan `VAR_GLOBAL PERSISTENT RETAIN` listesi (`RetainGVL`).
+- `plcopen/MpgFB_PLCopenXML.xml`: 5 eksen destekli El Çarkı (MPG) kontrol bloğu (`MpgFB`, `SMC_TrackSetValues` tabanlı) ve ayar yapısı (`ST_MpgConfig`).
+- `plcopen/RetainGVL_PLCopenXML.xml`: Tüm kalıcı makine, eksen, Gantry, Home ve MPG ayarlarını tek merkezde toplayan `VAR_GLOBAL PERSISTENT RETAIN` listesi (`RetainGVL`).
 - `plcopen/Gantry_Trace.export`: DIADesigner-AX 2.2 için doğrudan `Project → Import...` ile eklenebilen hazır 4 diyagramlı Trace objesi (`Gantry_Trace`).
 
 ## Mevcut Modüller
 
 ### 1. `RetainGVL` (`plcopen/RetainGVL_PLCopenXML.xml`)
-- **Merkezi Kalıcı Parametreler (`VAR_GLOBAL PERSISTENT RETAIN`):** `ST_AxisConfig`, `ST_GantryConfig` ve `ST_HomeConfig` struct tipleri sabit değer gömülü olmayan saf şablonlar olarak tanımlıdır; tüm değiştirilebilir ilk/kalıcı değerler `RetainGVL` içinde tutulur (`{attribute 'qualified_only'}`).
-- **İçerik:** `RetainGVL.iGantryMode`, `RetainGVL.lrInchDist`, `RetainGVL.stAxisCfg`, `RetainGVL.stGantryCfg`, `RetainGVL.stHomeCfgZ`, `RetainGVL.stHomeCfgX`, `RetainGVL.stHomeCfgY`.
+- **Merkezi Kalıcı Parametreler (`VAR_GLOBAL PERSISTENT RETAIN`):** `ST_AxisConfig`, `ST_GantryConfig`, `ST_HomeConfig` ve `ST_MpgConfig` struct tipleri sabit değer gömülü olmayan saf şablonlar olarak tanımlıdır; tüm değiştirilebilir ilk/kalıcı değerler `RetainGVL` içinde tutulur (`{attribute 'qualified_only'}`).
+- **İçerik:** `RetainGVL.iGantryMode`, `RetainGVL.lrInchDist`, `RetainGVL.stAxisCfg`, `RetainGVL.stGantryCfg`, `RetainGVL.stHomeCfgZ`, `RetainGVL.stHomeCfgX`, `RetainGVL.stHomeCfgY`, `RetainGVL.stMpgCfg`.
 
 ### 2. `FB_Gantry` (`plcopen/FB_Gantry_PLCopenXML.xml`)
 - **Topoloji:** Sanal Master (`io_VirtualMaster`) üzerinden `io_Master` (`X` veya `Y`) ve `io_Slave` eksenlerinin `1:1` `MC_GearIn` kuplajı.
@@ -40,8 +41,13 @@ CODESYS V3.5 SoftMotion (`SM3_Basic`) tabanlı 5 eksenli (`X`, `Y`, `Z`, `Slave`
 - **Home ve Mod Değişim Kilitleri:** `i_bAllHomed = FALSE` iken yalnızca `JOG`, `INCJOG`, `MPG`, `HOME` açılabilir; `AUTO`/`MDI` seçimi `108` uyarısı ile engellenir ve `AUTO`/`MDI` içindeyken Home kaybolursa otomatik `JOG` moduna geçer. Eksen hareketliyken (`102`), `Auto` (`103`), `MDI` (`104`), `Home` (`105`) veya harici kilit (`106`) aktifken ya da birden fazla mod aynı anda tetiklendiğinde (`101`) mod geçişini, `Auto`/`MDI` çalışırken `MPG Sim` değişimini (`107`) engeller; tüm sebepleri `out_ErrorString` ile bildirir.
 
 ### 5. `HomeFB` ve `GantryHomeFB` (`plcopen/HomeFB_PLCopenXML.xml`)
-- **`HomeFB` (Z Öncelikli Ana Home Bloğu):** Yalnızca `HOME (5)` modunda çalışır. `i_bHomeAll` tetiklendiğinde her zaman önce `Axis_Z` (`SMC_Homing`), ardından `i_iGantryMode` (`0=Yok`, `1=X+Slave`, `2=Y+Slave`) seçimine göre diğer eksenler (ve Gantry varsa `o_bStartGantryHome` üzerinden `GantryHomeFB`) eşzamanlı Home alır. Tek eksen `i_bHomeX`/`i_bHomeY` komutları da `Z` Home olmadan engellenir (`102`).
+- **`HomeFB` (Z Öncelikli Ana Home Bloğu):** Yalnızca `HOME (5)` modunda çalışır. `i_bHomeAll` (`VAR_IN_OUT`) tetiklendiğinde her zaman önce `Axis_Z` (`SMC_Homing`), ardından `i_iGantryMode` (`0=Yok`, `1=X+Slave`, `2=Y+Slave`) seçimine göre diğer eksenler (ve Gantry varsa `o_bStartGantryHome` üzerinden `GantryHomeFB`) eşzamanlı Home alır. Tek eksen `i_bHomeX`/`i_bHomeY` komutları da `Z` Home olmadan engellenir (`102`).
 - **`GantryHomeFB` (Ayrı Gantry Home Bloğu):** `X+Slave` veya `Y+Slave` Gantry çiftini `FB_Gantry` kuplajını bozmadan `Axis_VirtualMaster` üzerinden senkron `SMC_Homing` ile Home'lar, ardından `Master` ve `Slave` pozisyonlarını aynı çevrimde `MC_SetPosition` ile eşitler. Tek sensör (`i_bMasterSensor`) veya çift sensör (`i_bUseDualSensor`) destekler; her iki blok da tüm hataları `out_ErrorString` ile bildirir.
 
-### 6. `Gantry_Trace.export` (`plcopen/Gantry_Trace.export`)
+### 6. `MpgFB` (`plcopen/MpgFB_PLCopenXML.xml`)
+- **5 Eksen Seçimi ve Çarpan (`INT`):** `i_iAxisSelect` (`0=OFF, 1=X, 2=Y, 3=Z, 4=Slave, 5=VirtualMaster`) ve `i_iMultSelect` (`1=x1, 2=x10, 3=x100`). Yalnızca `MPG (4)` modunda ve zorunlu Deadman (`i_bEnable = TRUE`) basılıyken çalışır.
+- **Gantry Uyumu ve Test Esnekliği:** Gantry aktifken (`i_bGantryActive = TRUE`) Master eksen seçildiğinde (`iGantryMode=1` için `X`, `iGantryMode=2` için `Y`) hareket otomatik `Axis_VirtualMaster` üzerinden senkron sürülür ve bağımsız `Slave (4)` seçimi `106` uyarısıyla engellenir. Gantry pasifken (`GantryOFF`) tüm 5 eksen ayrı ayrı test edilebilir.
+- **Yumuşak Takip ve Güvenlik:** `SMC_TrackSetValues` ile hız/ivme/jerk limitli takip; sıçramasız (bumpless) başlangıç; varsayılan `bCancelOnStop = FALSE` ile tüm tıklar hedefe tamamlanır; Deadman bırakıldığında veya eksen değiştirildiğinde `MC_Stop` ile güvenle `standstill`'e dönülür; tüm 16 hata/uyarı kodu `out_ErrorString` üzerinden bildirilir.
+
+### 7. `Gantry_Trace.export` (`plcopen/Gantry_Trace.export`)
 - DIADesigner-AX 2.2 (`EtherCAT_Task`) için doğrudan `PLC_PRG` içindeki `fbGantry`, `fbAxisVirtual`, `fbAxisX` ve `fbAxisSlave` çıkışlarını 4 ayrı diyagramda (`Pozisyonlar`, `Hizlar`, `Sapma_Skew`, `Durum_ve_Hatalar`) kaydeden hazır Trace objesi.
