@@ -303,6 +303,69 @@
             </structValue>
           </initialValue>
         </variable>
+        <variable name="stAutoCfg">
+          <type>
+            <derived name="ST_AutoConfig" />
+          </type>
+          <initialValue>
+            <structValue>
+              <value member="sProgramDir">
+                <simpleValue value="''" />
+              </value>
+              <value member="lrDefaultVelG1">
+                <simpleValue value="50.0" />
+              </value>
+              <value member="lrDefaultAccG1">
+                <simpleValue value="500.0" />
+              </value>
+              <value member="lrDefaultDecG1">
+                <simpleValue value="500.0" />
+              </value>
+              <value member="lrDefaultVelG0">
+                <simpleValue value="100.0" />
+              </value>
+              <value member="lrDefaultAccG0">
+                <simpleValue value="500.0" />
+              </value>
+              <value member="lrDefaultDecG0">
+                <simpleValue value="500.0" />
+              </value>
+              <value member="lrMaxPathVel">
+                <simpleValue value="150.0" />
+              </value>
+              <value member="lrMaxPathAccDec">
+                <simpleValue value="1000.0" />
+              </value>
+              <value member="lrSmoothTol">
+                <simpleValue value="0.05" />
+              </value>
+              <value member="lrEdgeDistance">
+                <simpleValue value="1.0" />
+              </value>
+              <value member="lrAngleTol">
+                <simpleValue value="1.0" />
+              </value>
+              <value member="lrMinCurvRadius">
+                <simpleValue value="0.2" />
+              </value>
+              <value member="lrStopDec">
+                <simpleValue value="2000.0" />
+              </value>
+              <value member="lrStopJerk">
+                <simpleValue value="20000.0" />
+              </value>
+              <value member="uiPathMaxIter">
+                <simpleValue value="30" />
+              </value>
+              <value member="tPathBudget">
+                <simpleValue value="T#5MS" />
+              </value>
+              <value member="tTimeout">
+                <simpleValue value="T#5S" />
+              </value>
+            </structValue>
+          </initialValue>
+        </variable>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
             <Attributes xmlns="">
@@ -407,6 +470,28 @@ VAR_GLOBAL PERSISTENT RETAIN
         bInvertDir    := FALSE,  // TRUE = Enkoder sayim yonunu ters cevir
         bCancelOnStop := FALSE,  // FALSE = Tum pulse'lari tam hedefe tamamla
         tTimeout      := T#5S    // Durus / cikis zaman asimi
+    );
+
+    // --- Otomatik Calisma (AUTO / G-Code) Ayarlari (ST_AutoConfig) ---
+    stAutoCfg : ST_AutoConfig := (
+        sProgramDir     := '',      // G-Code program klasoru (orn. '/PlcLogic/cnc/' veya bos)
+        lrDefaultVelG1  := 50.0,    // G1 varsayilan ilerleme hizi [u/s]
+        lrDefaultAccG1  := 500.0,   // G1 varsayilan ivmelenme [u/s2]
+        lrDefaultDecG1  := 500.0,   // G1 varsayilan yavaslama [u/s2]
+        lrDefaultVelG0  := 100.0,   // G0 hizli konumlama hizi [u/s]
+        lrDefaultAccG0  := 500.0,   // G0 ivmelenme [u/s2]
+        lrDefaultDecG0  := 500.0,   // G0 yavaslama [u/s2]
+        lrMaxPathVel    := 150.0,   // X/Y/Z eksen maksimum yol hizi limiti [u/s]
+        lrMaxPathAccDec := 1000.0,  // X/Y/Z eksen maksimum yol ivme limiti [u/s2]
+        lrSmoothTol     := 0.05,    // SMC_SmoothMerge maksimum sapma toleransi [u]
+        lrEdgeDistance  := 1.0,     // SMC_SmoothPath kose yumusatma kesme mesafesi [u]
+        lrAngleTol      := 1.0,     // SMC_SmoothPath minimum kose aci toleransi [deg]
+        lrMinCurvRadius := 0.2,     // Minimum egrilik yaricapi [u]
+        lrStopDec       := 2000.0,  // Cycle Stop / hizli durus yavaslama ivmesi [u/s2]
+        lrStopJerk      := 20000.0, // Interpolator ve durus jerk limiti [u/s3]
+        uiPathMaxIter   := 30,      // FileReadTask tarama basina max dongu sayisi
+        tPathBudget     := T#5MS,   // FileReadTask tarama basina max sure butcesi
+        tTimeout        := T#5S     // Baslatma / durus / reset zaman asimi
     );
 END_VAR</xhtml>
             </InterfaceAsPlainText>

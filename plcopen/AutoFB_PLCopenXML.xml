@@ -1,0 +1,2291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-27T21:40:00" />
+  <contentHeader name="CodesysAutoControl" modificationDateTime="2026-12-27T21:40:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation xmlns="" />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name="ST_AutoConfig">
+        <baseType>
+          <struct>
+            <variable name="sProgramDir">
+              <type>
+                <string length="120" />
+              </type>
+            </variable>
+            <variable name="lrDefaultVelG1">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="lrDefaultAccG1">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="lrDefaultDecG1">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="lrDefaultVelG0">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="lrDefaultAccG0">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="lrDefaultDecG0">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="lrMaxPathVel">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="lrMaxPathAccDec">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="lrSmoothTol">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="lrEdgeDistance">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="lrAngleTol">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="lrMinCurvRadius">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="lrStopDec">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="lrStopJerk">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="uiPathMaxIter">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="tPathBudget">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="tTimeout">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_AutoConfig :
+STRUCT
+    sProgramDir     : STRING(120); // G-Code program klasoru (orn. '/PlcLogic/cnc/' veya bos)
+    lrDefaultVelG1  : LREAL;       // G1 varsayilan ilerleme hizi [u/s] (F belirtilmezse)
+    lrDefaultAccG1  : LREAL;       // G1 varsayilan ivmelenme [u/s2]
+    lrDefaultDecG1  : LREAL;       // G1 varsayilan yavaslama [u/s2]
+    lrDefaultVelG0  : LREAL;       // G0 hizli konumlama hizi [u/s]
+    lrDefaultAccG0  : LREAL;       // G0 ivmelenme [u/s2]
+    lrDefaultDecG0  : LREAL;       // G0 yavaslama [u/s2]
+    lrMaxPathVel    : LREAL;       // X/Y/Z eksen maksimum yol hizi limiti [u/s]
+    lrMaxPathAccDec : LREAL;       // X/Y/Z eksen maksimum yol ivme limiti [u/s2]
+    lrSmoothTol     : LREAL;       // SMC_SmoothMerge maksimum yol sapma toleransi [u]
+    lrEdgeDistance  : LREAL;       // SMC_SmoothPath kose yumusatma kesme mesafesi [u]
+    lrAngleTol      : LREAL;       // SMC_SmoothPath minimum kose aci toleransi [deg]
+    lrMinCurvRadius : LREAL;       // Minimum egrilik yaricapi [u]
+    lrStopDec       : LREAL;       // Cycle Stop / hizli durus yavaslama ivmesi [u/s2]
+    lrStopJerk      : LREAL;       // Interpolator ve durus jerk limiti [u/s3]
+    uiPathMaxIter   : UINT;        // FileReadTask tarama basina max dongu sayisi
+    tPathBudget     : TIME;        // FileReadTask tarama basina max sure butcesi
+    tTimeout        : TIME;        // Baslatma / durus / reset zaman asimi
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">a3c7e901-4b28-4d62-9f11-8c3e5a7b2001</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
+    <pous>
+      <pou name="AutoPathFB" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bExecute">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sFileName">
+              <type>
+                <string length="120" />
+              </type>
+            </variable>
+            <variable name="i_piStartPos">
+              <type>
+                <derived name="SMC_POSINFO" />
+              </type>
+            </variable>
+            <variable name="i_bReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_stConfig">
+              <type>
+                <derived name="ST_AutoConfig" />
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_bReady">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="o_bActive">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bEndOfList">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_poqDataOut">
+              <type>
+                <pointer>
+                  <baseType>
+                    <derived name="SMC_OutQueue" />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="o_diDecodedLine">
+              <type>
+                <DINT />
+              </type>
+            </variable>
+            <variable name="o_bError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_udiErrorID">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="o_wSmcErrorID">
+              <type>
+                <derived name="SMC_ERROR" />
+              </type>
+            </variable>
+            <variable name="o_diErrorLine">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="-1" />
+              </initialValue>
+            </variable>
+            <variable name="out_ErrorString">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="o_iState">
+              <type>
+                <INT />
+              </type>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="_iState">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iPrevState">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="-1" />
+              </initialValue>
+            </variable>
+            <variable name="_sFullPath">
+              <type>
+                <string length="255" />
+              </type>
+            </variable>
+            <variable name="_piStartLatched">
+              <type>
+                <derived name="SMC_POSINFO" />
+              </type>
+            </variable>
+            <variable name="_piMaxDiff">
+              <type>
+                <derived name="SMC_POSINFO" />
+              </type>
+            </variable>
+            <variable name="_bFirstInterp">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="_fbRtrigExec">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigReset">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbTonTimeout">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="_fbReadFile">
+              <type>
+                <derived name="SMC_ReadNcFile2" />
+              </type>
+            </variable>
+            <variable name="_fbInterpreter">
+              <type>
+                <derived name="SMC_NcInterpreter" />
+              </type>
+            </variable>
+            <variable name="_fbSmoothMerge">
+              <type>
+                <derived name="SMC_SmoothMerge" />
+              </type>
+            </variable>
+            <variable name="_fbSmoothPath">
+              <type>
+                <derived name="SMC_SmoothPath" />
+              </type>
+            </variable>
+            <variable name="_fbLimitDyn">
+              <type>
+                <derived name="SMC_LimitDynamics" />
+              </type>
+            </variable>
+            <variable name="_fbCheckVel">
+              <type>
+                <derived name="SMC_CheckVelocities" />
+              </type>
+            </variable>
+            <variable name="_aBufInterp">
+              <type>
+                <array>
+                  <dimension lower="0" upper="130" />
+                  <baseType>
+                    <derived name="SMC_GeoInfo" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_aBufMerge">
+              <type>
+                <array>
+                  <dimension lower="0" upper="49" />
+                  <baseType>
+                    <derived name="SMC_GeoInfo" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_aBufSmooth">
+              <type>
+                <array>
+                  <dimension lower="0" upper="49" />
+                  <baseType>
+                    <derived name="SMC_GeoInfo" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_aBufLimit">
+              <type>
+                <array>
+                  <dimension lower="0" upper="99" />
+                  <baseType>
+                    <derived name="SMC_GeoInfo" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+          </localVars>
+          <tempVars>
+            <variable name="_bExec">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bEntry">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bCfgOk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bRunTimeout">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bPipeBusy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bPipeErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bSetObjOk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_tTimeoutEff">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="_tBudgetEff">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="_tLoopStart">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="_uiMaxIterEff">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="_uiIter">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="_uiBefore">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="_uiCount">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="_uiIdx">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="_poqInterpBefore">
+              <type>
+                <pointer>
+                  <baseType>
+                    <derived name="SMC_OutQueue" />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="_pGeo">
+              <type>
+                <pointer>
+                  <baseType>
+                    <derived name="SMC_GeoInfo" />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="_stGeo">
+              <type>
+                <derived name="SMC_GeoInfo" />
+              </type>
+            </variable>
+            <variable name="_sDirLast">
+              <type>
+                <string length="1" />
+              </type>
+            </variable>
+            <variable name="_sFirstChar">
+              <type>
+                <string length="1" />
+              </type>
+            </variable>
+          </tempVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// AutoPathFB - G-Code Okuma ve Kesintisiz Yol Hazirlama Blogu (FileReadTask)
+// ============================================================================
+// Yalnizca dusuk oncelikli FileReadTask (orn. 15 ms, Oncelik 5) icinde cagrilir.
+// Zincir:
+//   SMC_ReadNcFile2 -> SMC_NcInterpreter -> (G38/G51 isaretleme)
+//   -> SMC_SmoothMerge -> SMC_SmoothPath -> SMC_LimitDynamics
+//   -> SMC_CheckVelocities -> o_poqDataOut
+//
+// Ozellikler:
+//   - 3 eksen (X, Y, Z) icin wAxis = 16#0007 (A ekseni yok).
+//   - Kose yumusatma daima aktiftir; G-Code dosyasinda G51 / G38 yazmasa bile
+//     ardisik G1 segmentleri duraksamadan akici olarak islenir.
+//   - Sure ve iterasyon butceli WHILE dongusu kuyrugu her taramada dolu tutar.
+//   - i_bExecute FALSE oldugunda 2 asamali guvenli kapatma (70 ABORT -> 75 RELEASE).
+//
+// Durumlar (o_iState):
+//   0 = IDLE, 10 = RUNNING, 70 = ABORT, 75 = RELEASE, 90 = ERROR
+// ============================================================================
+
+// Cross-task guvenligi: i_bExecute tarama basinda yerel degiskene kopyalanir
+_bExec := i_bExecute;
+_fbRtrigExec (CLK := _bExec);
+_fbRtrigReset(CLK := i_bReset);
+
+// Parametre ve zaman asimi kontrolleri
+_bCfgOk := (i_stConfig.lrDefaultVelG1 &gt; 0.0)
+       AND (i_stConfig.lrDefaultAccG1 &gt; 0.0)
+       AND (i_stConfig.lrDefaultDecG1 &gt; 0.0)
+       AND (i_stConfig.lrDefaultVelG0 &gt; 0.0)
+       AND (i_stConfig.lrDefaultAccG0 &gt; 0.0)
+       AND (i_stConfig.lrDefaultDecG0 &gt; 0.0)
+       AND (i_stConfig.lrMaxPathVel &gt; 0.0)
+       AND (i_stConfig.lrMaxPathAccDec &gt; 0.0)
+       AND (i_stConfig.lrSmoothTol &gt; 0.0)
+       AND (i_stConfig.lrEdgeDistance &gt; 0.0)
+       AND (i_stConfig.lrAngleTol &gt;= 0.0)
+       AND (i_stConfig.lrMinCurvRadius &gt;= 0.0)
+       AND (i_stConfig.uiPathMaxIter &gt; 0)
+       AND (i_stConfig.tPathBudget &gt; T#0MS);
+
+IF i_stConfig.tTimeout &gt; T#0MS THEN
+    _tTimeoutEff := i_stConfig.tTimeout;
+ELSE
+    _tTimeoutEff := T#5S;
+END_IF;
+
+IF i_stConfig.tPathBudget &gt; T#0MS THEN
+    _tBudgetEff := i_stConfig.tPathBudget;
+ELSE
+    _tBudgetEff := T#5MS;
+END_IF;
+
+IF i_stConfig.uiPathMaxIter &gt; 0 THEN
+    _uiMaxIterEff := i_stConfig.uiPathMaxIter;
+ELSE
+    _uiMaxIterEff := 30;
+END_IF;
+
+// i_bExecute dustugunde (AutoMotionFB interpolatoru durdurduktan sonra) temiz kapat
+// Not: 207 (reset zaman asimi) kilitliyse sonsuz donguyu onlemek icin 90'da kalir
+IF (NOT _bExec) AND (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 70) AND (_iState &lt;&gt; 75) AND (o_udiErrorID &lt;&gt; 207) THEN
+    _iState := 70;
+END_IF;
+
+// ============================================================================
+// DURUM MAKINESI (CASE)
+// ============================================================================
+_bEntry     := (_iState &lt;&gt; _iPrevState);
+_iPrevState := _iState;
+
+CASE _iState OF
+
+    // ------------------------------------------------------------------------
+    // 0: IDLE - Yeni program komutu bekleniyor
+    // ------------------------------------------------------------------------
+    0:
+        o_poqDataOut    := 0;
+        o_diDecodedLine := 0;
+
+        // Son hata bilgisi teshis icin korunur; i_bReset veya yeni calistirmada temizlenir
+        IF _fbRtrigReset.Q THEN
+            o_udiErrorID  := 0;
+            o_wSmcErrorID := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine := -1;
+        END_IF;
+
+        IF _fbRtrigExec.Q THEN
+            o_udiErrorID  := 0;
+            o_wSmcErrorID := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine := -1;
+
+            IF LEN(i_sFileName) = 0 THEN
+                o_udiErrorID := 101;
+                _iState      := 90;
+            ELSIF NOT _bCfgOk THEN
+                o_udiErrorID := 102;
+                _iState      := 90;
+            ELSE
+                // Tam dosya yolunu olustur (sProgramDir + i_sFileName)
+                _sFirstChar := LEFT(i_sFileName, 1);
+                IF (LEN(i_stConfig.sProgramDir) = 0)
+                OR (_sFirstChar = '/')
+                OR (_sFirstChar = '\')
+                OR (FIND(i_sFileName, ':') &gt; 0) THEN
+                    _sFullPath := i_sFileName;
+                ELSE
+                    _sDirLast := RIGHT(i_stConfig.sProgramDir, 1);
+                    IF (_sDirLast = '/') OR (_sDirLast = '\') THEN
+                        _sFullPath := CONCAT(i_stConfig.sProgramDir, i_sFileName);
+                    ELSE
+                        _sFullPath := CONCAT(CONCAT(i_stConfig.sProgramDir, '/'), i_sFileName);
+                    END_IF;
+                END_IF;
+
+                // Baslangic pozisyonu ve 3 eksen (X, Y, Z) yumusatma toleransi kilitle
+                _piStartLatched := i_piStartPos;
+                _piMaxDiff.dX   := i_stConfig.lrSmoothTol;
+                _piMaxDiff.dY   := i_stConfig.lrSmoothTol;
+                _piMaxDiff.dZ   := i_stConfig.lrSmoothTol;
+                _bFirstInterp   := TRUE;
+                _iState         := 10;
+            END_IF;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 10: RUNNING - Butceli WHILE dongusuyle kuyrugu dolu tut
+    // ------------------------------------------------------------------------
+    10:
+        _tLoopStart := TIME();
+        _uiIter     := 0;
+        _bPipeErr   := FALSE;
+
+        WHILE (_uiIter &lt; _uiMaxIterEff)
+        AND ((TIME() - _tLoopStart) &lt; _tBudgetEff)
+        AND (NOT _bPipeErr)
+        AND ((o_poqDataOut = 0) OR_ELSE ((NOT o_poqDataOut^.bFull) AND (NOT o_poqDataOut^.bEndOfList))) DO
+
+            _uiIter := _uiIter + 1;
+
+            // 1. G-Code dosyasini oku
+            _fbReadFile(
+                bExecute        := TRUE,
+                bAbort          := FALSE,
+                sFileName       := _sFullPath,
+                fDefaultVel     := i_stConfig.lrDefaultVelG1,
+                fDefaultAccel   := i_stConfig.lrDefaultAccG1,
+                fDefaultDecel   := ABS(i_stConfig.lrDefaultDecG1),
+                fDefaultVelFF   := i_stConfig.lrDefaultVelG0,
+                fDefaultAccelFF := i_stConfig.lrDefaultAccG0,
+                fDefaultDecelFF := ABS(i_stConfig.lrDefaultDecG0),
+                b3DMode         := TRUE
+            );
+
+            IF _fbReadFile.bError THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := _fbReadFile.ErrorID;
+                o_diErrorLine := _fbReadFile.errorPos.diLine;
+                _bPipeErr     := TRUE;
+                EXIT;
+            END_IF;
+
+            // 2. Interpreter oncesi kuyruk sinirini al
+            _poqInterpBefore := _fbInterpreter.poqDataOut;
+            _uiBefore        := 0;
+            IF (NOT _bFirstInterp) AND (_poqInterpBefore &lt;&gt; 0) THEN
+                _uiBefore := SMC_GetCount(poq := _poqInterpBefore);
+            END_IF;
+
+            // 3. G-Code satirlarini SMC_GeoInfo nesnelerine cevir
+            _fbInterpreter(
+                sentences         := _fbReadFile.sentences,
+                bExecute          := TRUE,
+                bAbort            := FALSE,
+                bAppend           := FALSE,
+                piStartPosition   := _piStartLatched,
+                nSizeOutQueue     := SIZEOF(_aBufInterp),
+                pbyBufferOutQueue := ADR(_aBufInterp),
+                iLineNumberDecoded =&gt; o_diDecodedLine
+            );
+
+            IF _fbInterpreter.bError THEN
+                o_udiErrorID  := 202;
+                o_wSmcErrorID := _fbInterpreter.wErrorID;
+                o_diErrorLine := _fbInterpreter.errorPos.diLine;
+                _bPipeErr     := TRUE;
+                EXIT;
+            END_IF;
+
+            IF _fbInterpreter.poqDataOut &lt;&gt; _poqInterpBefore THEN
+                _uiBefore := 0;
+            END_IF;
+            _bFirstInterp := FALSE;
+
+            // 4. Yeni eklenen segmentlere daima aktif yumusatma bayraklarini (G51 + G38) ekle
+            IF _fbInterpreter.poqDataOut &lt;&gt; 0 THEN
+                _uiCount := SMC_GetCount(poq := _fbInterpreter.poqDataOut);
+                IF _uiBefore &lt; _uiCount THEN
+                    FOR _uiIdx := _uiBefore TO _uiCount - 1 DO
+                        _pGeo := SMC_GetObj(poq := _fbInterpreter.poqDataOut, N := _uiIdx);
+                        IF _pGeo &lt;&gt; 0 THEN
+                            _stGeo := _pGeo^;
+                            // G51 kose yumusatma daima aktif (Bit 4 set, G50 Bit 3 temiz)
+                            _stGeo.byInternMark := (_stGeo.byInternMark AND BYTE#16#F7) OR BYTE#16#10;
+                            // SmoothMerge yalnizca G1 (LIN) segmentlerinde aktif (4.16 G0 korumasi)
+                            IF _stGeo.iMoveType = SMC_MOVTYP.LIN THEN
+                                _stGeo.dwFeatureFlags := _stGeo.dwFeatureFlags OR DWORD#16#00000003;
+                            END_IF;
+                            _bSetObjOk := SMC_SetObj(
+                                poq := _fbInterpreter.poqDataOut,
+                                N   := _uiIdx,
+                                pgi := ADR(_stGeo)
+                            );
+                        END_IF;
+                    END_FOR;
+                END_IF;
+            END_IF;
+
+            // 5. Kucuk ardisik G1 segmentlerini birlestir (SMC_SmoothMerge)
+            _fbSmoothMerge(
+                bExecute                := TRUE,
+                poqDataIn               := _fbInterpreter.poqDataOut,
+                nSizeOutQueue           := SIZEOF(_aBufMerge),
+                pbyBufferOutQueue       := ADR(_aBufMerge),
+                piMaxDifference         := _piMaxDiff,
+                usiMaxDegree            := 5,
+                wFeatureFlag            := 1,
+                wAdditionalParamNumber  := 0,
+                dMinimumCurvatureRadius := i_stConfig.lrMinCurvRadius
+            );
+
+            IF _fbSmoothMerge.bError THEN
+                o_udiErrorID  := 203;
+                o_wSmcErrorID := _fbSmoothMerge.wErrorID;
+                o_diErrorLine := o_diDecodedLine;
+                _bPipeErr     := TRUE;
+                EXIT;
+            END_IF;
+
+            // 6. Kose yumusatma (SMC_SmoothPath - durmadan kose donusu)
+            _fbSmoothPath(
+                bExecute                := TRUE,
+                poqDataIn               := _fbSmoothMerge.poqDataOut,
+                bAbort                  := FALSE,
+                bAppend                 := FALSE,
+                eMode                   := SMC_SMOOTHPATHMODE.SP_SPLINE5_MIN_CURVATURE,
+                nSizeOutQueue           := SIZEOF(_aBufSmooth),
+                pbyBufferOutQueue       := ADR(_aBufSmooth),
+                dEdgeDistance           := i_stConfig.lrEdgeDistance,
+                dAngleTol               := i_stConfig.lrAngleTol,
+                bSymmetricalDistances   := TRUE,
+                bImprovedSymmetricCuts  := TRUE,
+                eAddAxMode              := SMC_SMOOTHPATHADDAXMODE.SPAA_EXACT,
+                dMinimumCurvatureRadius := i_stConfig.lrMinCurvRadius,
+                bCheckCurvature         := FALSE
+            );
+
+            IF _fbSmoothPath.bError THEN
+                o_udiErrorID  := 204;
+                o_wSmcErrorID := _fbSmoothPath.wErrorID;
+                o_diErrorLine := o_diDecodedLine;
+                _bPipeErr     := TRUE;
+                EXIT;
+            END_IF;
+
+            // 7. 3 eksen (X=Bit0, Y=Bit1, Z=Bit2 -> 16#0007) hiz ve ivme sinirlandirma
+            _fbLimitDyn(
+                bExecute             := TRUE,
+                poqDataIn            := _fbSmoothPath.poqDataOut,
+                bAbort               := FALSE,
+                bAppend              := FALSE,
+                wAxis                := WORD#16#0007,
+                nSizeOutQueue        := SIZEOF(_aBufLimit),
+                pbyBufferOutQueue    := ADR(_aBufLimit),
+                bIncludePathSettings := TRUE,
+                dMaxVel              := i_stConfig.lrMaxPathVel,
+                dMaxAccDec           := i_stConfig.lrMaxPathAccDec
+            );
+
+            IF _fbLimitDyn.bError THEN
+                o_udiErrorID  := 205;
+                o_wSmcErrorID := _fbLimitDyn.wErrorID;
+                o_diErrorLine := o_diDecodedLine;
+                _bPipeErr     := TRUE;
+                EXIT;
+            END_IF;
+
+            // 8. Look-Ahead hiz profili hesapla (ardisik G1'lerde frenlemeden gecis)
+            _fbCheckVel(
+                bExecute  := TRUE,
+                bAbort    := FALSE,
+                poqDataIn := _fbLimitDyn.poqDataOut
+            );
+
+            IF _fbCheckVel.bError THEN
+                o_udiErrorID  := 206;
+                o_wSmcErrorID := _fbCheckVel.wErrorID;
+                o_diErrorLine := o_diDecodedLine;
+                _bPipeErr     := TRUE;
+                EXIT;
+            END_IF;
+
+            o_poqDataOut := _fbCheckVel.poqDataOut;
+        END_WHILE;
+
+        IF _bPipeErr THEN
+            _iState := 90;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 70: ABORT - 1. Asama: Tum boru hatti bloklarini Abort ile durdur
+    // ------------------------------------------------------------------------
+    70:
+        _bRunTimeout := TRUE;
+        o_poqDataOut := 0;
+
+        _fbReadFile(bExecute := FALSE, bAbort := TRUE);
+        _fbInterpreter(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE, sentences := _fbReadFile.sentences);
+        _fbSmoothMerge(bExecute := FALSE);
+        _fbSmoothPath(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
+        _fbLimitDyn(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
+        _fbCheckVel(bExecute := FALSE, bAbort := TRUE);
+
+        _bPipeBusy := _fbReadFile.bBusy
+                   OR _fbInterpreter.bBusy
+                   OR _fbSmoothMerge.bBusy
+                   OR _fbSmoothPath.bBusy
+                   OR _fbLimitDyn.bBusy
+                   OR _fbCheckVel.bBusy;
+
+        IF (NOT _bEntry) AND (NOT _bPipeBusy) THEN
+            _iState := 75;
+        ELSIF _fbTonTimeout.Q THEN
+            o_udiErrorID := 207;
+            _iState      := 75;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 75: RELEASE - 2. Asama: Abort'lari birak ve temizce IDLE'a don
+    // ------------------------------------------------------------------------
+    75:
+        _bRunTimeout := TRUE;
+        o_poqDataOut := 0;
+
+        _fbReadFile(bExecute := FALSE, bAbort := FALSE);
+        // Interpreter bAbort=TRUE tutulur (arizali okuyucu kuyrugunda takilmayi onler; sonraki calismada acilir)
+        _fbInterpreter(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE, sentences := _fbReadFile.sentences);
+        _fbSmoothMerge(bExecute := FALSE);
+        _fbSmoothPath(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
+        _fbLimitDyn(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
+        _fbCheckVel(bExecute := FALSE, bAbort := FALSE);
+
+        _bPipeBusy := _fbReadFile.bBusy
+                   OR _fbInterpreter.bBusy
+                   OR _fbSmoothMerge.bBusy
+                   OR _fbSmoothPath.bBusy
+                   OR _fbLimitDyn.bBusy
+                   OR _fbCheckVel.bBusy;
+
+        IF (NOT _bEntry) AND (NOT _bPipeBusy) THEN
+            o_diDecodedLine := 0;
+            _bFirstInterp   := TRUE;
+            _iState         := 0;
+        ELSIF _fbTonTimeout.Q THEN
+            o_udiErrorID := 207;
+            _iState      := 90;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 90: ERROR - Hata kilitli; AutoMotionFB i_bExecute=FALSE yapinca temizlenir
+    // ------------------------------------------------------------------------
+    90:
+        o_poqDataOut := 0;
+
+        // 207 (reset zaman asimi) durumunda i_bReset ile tekrar kapatma denenebilir
+        IF (o_udiErrorID = 207) AND _fbRtrigReset.Q THEN
+            o_udiErrorID := 0;
+            _iState      := 70;
+        END_IF;
+
+ELSE
+    _iState := 0;
+END_CASE;
+
+// ============================================================================
+// ZAMANLAYICI VE CIKISLARIN GUNCELLENMESI
+// ============================================================================
+_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
+
+o_iState     := _iState;
+o_bReady     := (_iState = 0);
+o_bActive    := (_iState = 10);
+o_bEndOfList := (_iState = 10) AND (o_poqDataOut &lt;&gt; 0) AND_THEN o_poqDataOut^.bEndOfList;
+// Canli hata sinyali yalnizca 90 adiminda TRUE (cross-task sonraki start yarisi engellenir)
+// o_udiErrorID / o_wSmcErrorID / o_diErrorLine / out_ErrorString teshis icin 0'da korunur
+o_bError     := (_iState = 90);
+
+CASE o_udiErrorID OF
+    0:   out_ErrorString := 'Hata yok';
+    101: out_ErrorString := '101: G-Code dosya adi bos - program secilmedi';
+    102: out_ErrorString := '102: Gecersiz Auto hiz, ivme, yumusatma veya butce ayari (&lt;= 0)';
+    201: out_ErrorString := '201: G-Code dosyasi okunamadi veya sozdizimi hatasi (ReadNcFile2)';
+    202: out_ErrorString := '202: G-Code yorumlama hatasi olustu (SMC_NcInterpreter)';
+    203: out_ErrorString := '203: Yol birlestirme hatasi olustu (SMC_SmoothMerge)';
+    204: out_ErrorString := '204: Kose yumusatma hatasi olustu (SMC_SmoothPath)';
+    205: out_ErrorString := '205: Yol dinamik limit hatasi olustu (SMC_LimitDynamics)';
+    206: out_ErrorString := '206: Hiz profili kontrol hatasi olustu (SMC_CheckVelocities)';
+    207: out_ErrorString := '207: Yol hazirlama sifirlama zaman asimi (tTimeout)';
+ELSE
+    out_ErrorString := 'Bilinmeyen AutoPath hatasi';
+END_CASE;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK AutoPathFB
+VAR_INPUT
+    i_bExecute      : BOOL;          // AutoMotionFB.o_bPathExecute (TRUE=oku, FALSE=sifirla)
+    i_sFileName     : STRING(120);   // G-Code dosya adi (veya tam yol)
+    i_piStartPos    : SMC_POSINFO;   // AutoMotionFB.o_piStartPos (sicramasiz baslangic)
+    i_bReset        : BOOL;          // Opsiyonel: bNcReset (IDLE'da son hata teshisini temizler)
+    i_stConfig      : ST_AutoConfig; // RetainGVL.stAutoCfg
+END_VAR
+
+VAR_OUTPUT
+    o_bReady        : BOOL := TRUE;  // Yeni program kabul etmeye hazir (o_iState = 0)
+    o_bActive       : BOOL;          // Yol hazirlama aktif (o_iState = 10)
+    o_bEndOfList    : BOOL;          // G-Code dosyasinin sonuna ulasildi
+    o_poqDataOut    : POINTER TO SMC_OutQueue; // AutoMotionFB.i_poqDataIn baglantisi
+    o_diDecodedLine : DINT;          // Son cozumlenen G-Code satir numarasi
+    o_bError        : BOOL;          // Hata aktif (o_iState = 90)
+    o_udiErrorID    : UDINT;         // Son hata kodu (0 = Hata yok; teshis icin korunur)
+    o_wSmcErrorID   : SMC_ERROR;     // Ham SoftMotion SMC_ERROR kodu
+    o_diErrorLine   : DINT := -1;    // Hata olusan G-Code satir no (-1 = bilinmiyor)
+    out_ErrorString : STRING;        // Hata kodunun okunabilir metin aciklamasi
+    o_iState        : INT;           // Durum makinesi adimi (0, 10, 70, 75, 90)
+END_VAR
+
+VAR
+    _iState          : INT  := 0;
+    _iPrevState      : INT  := -1;
+    _sFullPath       : STRING(255);
+    _piStartLatched  : SMC_POSINFO;
+    _piMaxDiff       : SMC_POSINFO;
+    _bFirstInterp    : BOOL := TRUE;
+
+    _fbRtrigExec     : R_TRIG;
+    _fbRtrigReset    : R_TRIG;
+    _fbTonTimeout    : TON;
+
+    _fbReadFile      : SMC_ReadNcFile2;
+    _fbInterpreter   : SMC_NcInterpreter;
+    _fbSmoothMerge   : SMC_SmoothMerge;
+    _fbSmoothPath    : SMC_SmoothPath;
+    _fbLimitDyn      : SMC_LimitDynamics;
+    _fbCheckVel      : SMC_CheckVelocities;
+
+    _aBufInterp      : ARRAY[0..130] OF SMC_GeoInfo;
+    _aBufMerge       : ARRAY[0..49] OF SMC_GeoInfo;
+    _aBufSmooth      : ARRAY[0..49] OF SMC_GeoInfo;
+    _aBufLimit       : ARRAY[0..99] OF SMC_GeoInfo;
+END_VAR
+
+VAR_TEMP
+    _bExec           : BOOL;
+    _bEntry          : BOOL;
+    _bCfgOk          : BOOL;
+    _bRunTimeout     : BOOL;
+    _bPipeBusy       : BOOL;
+    _bPipeErr        : BOOL;
+    _bSetObjOk       : BOOL;
+    _tTimeoutEff     : TIME;
+    _tBudgetEff      : TIME;
+    _tLoopStart      : TIME;
+    _uiMaxIterEff    : UINT;
+    _uiIter          : UINT;
+    _uiBefore        : UINT;
+    _uiCount         : UINT;
+    _uiIdx           : UINT;
+    _poqInterpBefore : POINTER TO SMC_OutQueue;
+    _pGeo            : POINTER TO SMC_GeoInfo;
+    _stGeo           : SMC_GeoInfo;
+    _sDirLast        : STRING(1);
+    _sFirstChar      : STRING(1);
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">a3c7e902-4b28-4d62-9f11-8c3e5a7b2002</ObjectId>
+          </data>
+        </addData>
+      </pou>
+      <pou name="AutoMotionFB" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bHold">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_lrOverride">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+            </variable>
+            <variable name="i_iMode">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="1" />
+              </initialValue>
+            </variable>
+            <variable name="i_bAllHomed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_iGantryMode">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="i_bGantryActive">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bPathReady">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bPathActive">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bPathError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_poqDataIn">
+              <type>
+                <pointer>
+                  <baseType>
+                    <derived name="SMC_OutQueue" />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="i_stConfig">
+              <type>
+                <derived name="ST_AutoConfig" />
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_bPathExecute">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_piStartPos">
+              <type>
+                <derived name="SMC_POSINFO" />
+              </type>
+            </variable>
+            <variable name="o_bRunning">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bHeld">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bDone">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bBusy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_diActiveLine">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="-1" />
+              </initialValue>
+            </variable>
+            <variable name="o_lrPathVel">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="o_bError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_udiErrorID">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="o_wSmcErrorID">
+              <type>
+                <derived name="SMC_ERROR" />
+              </type>
+            </variable>
+            <variable name="out_ErrorString">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="o_iState">
+              <type>
+                <INT />
+              </type>
+            </variable>
+          </outputVars>
+          <inOutVars>
+            <variable name="io_AxisX">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+            <variable name="io_AxisY">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+            <variable name="io_AxisZ">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+            <variable name="io_VirtualMaster">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+          </inOutVars>
+          <localVars>
+            <variable name="_iState">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iPrevState">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="-1" />
+              </initialValue>
+            </variable>
+            <variable name="_iLatchedGantry">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_bGantryRouted">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bStartLockout">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bProgramDone">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_udiPendingError">
+              <type>
+                <UDINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_piLatchedStart">
+              <type>
+                <derived name="SMC_POSINFO" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigStart">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigStop">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigReset">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbTonTimeout">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="_fbIpo">
+              <type>
+                <derived name="SMC_Interpolator" />
+              </type>
+            </variable>
+            <variable name="_fbCtrl">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <derived name="SMC_ControlAxisByPos" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_fbStop">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <derived name="MC_Stop" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+          </localVars>
+          <tempVars>
+            <variable name="_bEntry">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_iSlotX">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="_iSlotY">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="_iGantryUse">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="_bGantryValid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bDynamicsOk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAllPowered">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAnyFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAllStandstill">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAnyCtrlBusy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAnyCtrlError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAnyCtrlAborted">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAnyStopIpo">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAllStopDone">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAnyStopError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_wCtrlErrID">
+              <type>
+                <derived name="SMC_ERROR" />
+              </type>
+            </variable>
+            <variable name="_lrCurPosX">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrCurPosY">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrOverrideEff">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrStopDecSafe">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrStopJerkSafe">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrGapVelSafe">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_lrGapAccSafe">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_tTimeoutEff">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="_dwIpoTime">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="_eVelMode">
+              <type>
+                <derived name="SMC_INT_VELMODE" />
+              </type>
+            </variable>
+            <variable name="_bRunTimeout">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bPathExec">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bIpoExec">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bIpoAbort">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bIpoSlowStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bIpoQuickStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_poqIpoIn">
+              <type>
+                <pointer>
+                  <baseType>
+                    <derived name="SMC_OutQueue" />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="_bAllowCtrl">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bEnableCtrl">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_abCmdCtrl">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_alrSetPos">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <LREAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_abCmdStop">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+          </tempVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// AutoMotionFB - 3 Eksen + Gantry Otomatik CNC Interpolator Blogu (EtherCAT_Task)
+// ============================================================================
+// Mimari:
+//   - AutoPathFB'nin (FileReadTask) hazirladigi o_poqDataOut kuyrugunu gercek
+//     zamanli SMC_Interpolator + SMC_ControlAxisByPos ile 3 eksene uygular.
+//   - Gantry uyumu:
+//       i_iGantryMode = 0 (Yok)     : X -> Axis_X, Y -> Axis_Y, Z -> Axis_Z
+//       i_iGantryMode = 1 (X+Slave) : X -> VirtualMaster, Y -> Axis_Y, Z -> Axis_Z
+//       i_iGantryMode = 2 (Y+Slave) : X -> Axis_X, Y -> VirtualMaster, Z -> Axis_Z
+//   - Guvenli kapatma el sikismasi:
+//       Once SMC_Interpolator durur ve SMC_ControlAxisByPos birakilir (Standstill),
+//       ardindan o_bPathExecute FALSE yapilip AutoPathFB'nin hazir olmasi beklenir.
+//
+// Durumlar (o_iState):
+//   0 = IDLE, 10 = WAIT_PATH, 20 = RUNNING, 30 = HOLD,
+//   70 = STOP_IPO, 72 = RELEASE_AXES, 73 = STOP_AXES, 74 = RELEASE_STOP,
+//   75 = RESET_PATH, 90 = ERROR
+// ============================================================================
+
+// ============================================================================
+// 1. TETIKLER, KILITLER VE PARAMETRE KONTROLU
+// ============================================================================
+_fbRtrigStart(CLK := i_bStart);
+_fbRtrigStop (CLK := i_bStop);
+_fbRtrigReset(CLK := i_bReset);
+
+IF NOT i_bStart THEN
+    _bStartLockout := FALSE;
+END_IF;
+
+// Override sinirlandirma (0.0 .. 1.5)
+IF i_lrOverride &lt; 0.0 THEN
+    _lrOverrideEff := 0.0;
+ELSIF i_lrOverride &gt; 1.5 THEN
+    _lrOverrideEff := 1.5;
+ELSE
+    _lrOverrideEff := i_lrOverride;
+END_IF;
+
+_bDynamicsOk := (i_stConfig.lrDefaultVelG1 &gt; 0.0)
+            AND (i_stConfig.lrDefaultAccG1 &gt; 0.0)
+            AND (i_stConfig.lrDefaultDecG1 &gt; 0.0)
+            AND (i_stConfig.lrStopDec &gt; 0.0)
+            AND (i_stConfig.lrStopJerk &gt;= 0.0);
+
+IF i_stConfig.lrStopDec &gt; 0.0 THEN
+    _lrStopDecSafe := i_stConfig.lrStopDec;
+ELSE
+    _lrStopDecSafe := 2000.0;
+END_IF;
+
+IF i_stConfig.lrStopJerk &gt; 0.0 THEN
+    _lrStopJerkSafe := i_stConfig.lrStopJerk;
+    _eVelMode       := SMC_INT_VELMODE.QUADRATIC;
+ELSE
+    _lrStopJerkSafe := 20000.0;
+    _eVelMode       := SMC_INT_VELMODE.TRAPEZOID;
+END_IF;
+
+IF i_stConfig.lrDefaultVelG1 &gt; 0.0 THEN
+    _lrGapVelSafe := i_stConfig.lrDefaultVelG1;
+ELSE
+    _lrGapVelSafe := 50.0;
+END_IF;
+
+IF i_stConfig.lrDefaultAccG1 &gt; 0.0 THEN
+    _lrGapAccSafe := i_stConfig.lrDefaultAccG1;
+ELSE
+    _lrGapAccSafe := 500.0;
+END_IF;
+
+IF i_stConfig.tTimeout &gt; T#0MS THEN
+    _tTimeoutEff := i_stConfig.tTimeout;
+ELSE
+    _tTimeoutEff := T#5S;
+END_IF;
+
+// EtherCAT_Task cevrim suresini eksenden otomatik mikrosaniye olarak oku
+IF (io_AxisZ.fTaskCycle &gt;= 0.0002) AND (io_AxisZ.fTaskCycle &lt;= 0.1) THEN
+    _dwIpoTime := LREAL_TO_DWORD(io_AxisZ.fTaskCycle * 1000000.0 + 0.5);
+ELSE
+    _dwIpoTime := 4000;
+END_IF;
+
+// ============================================================================
+// 2. GANTRY EKSEN YONLENDIRME VE EKSEN DURUMLARININ OKUNMASI
+// ============================================================================
+// Slot indeksleri: 1=Axis_X, 2=Axis_Y, 3=Axis_Z, 4=Axis_VirtualMaster
+IF _iState = 0 THEN
+    _iGantryUse := i_iGantryMode;
+ELSE
+    _iGantryUse := _iLatchedGantry;
+END_IF;
+
+_bGantryValid := TRUE;
+CASE _iGantryUse OF
+    0:
+        _iSlotX := 1;
+        _iSlotY := 2;
+    1:
+        _iSlotX := 4; // X+Slave Gantry -> VirtualMaster
+        _iSlotY := 2;
+    2:
+        _iSlotX := 1;
+        _iSlotY := 4; // Y+Slave Gantry -> VirtualMaster
+ELSE
+    _bGantryValid := FALSE;
+    _iSlotX       := 1;
+    _iSlotY       := 2;
+END_CASE;
+
+// Aktif X ve Y kanallarinin durumunu ve pozisyonunu oku
+CASE _iSlotX OF
+    1:
+        _bAllPowered    := io_AxisX.bRegulatorRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bAnyFault      := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bAllStandstill := (io_AxisX.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrCurPosX      := io_AxisX.fSetPosition;
+    4:
+        _bAllPowered    := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bAnyFault      := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bAllStandstill := (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrCurPosX      := io_VirtualMaster.fSetPosition;
+END_CASE;
+
+CASE _iSlotY OF
+    2:
+        _bAllPowered    := _bAllPowered AND io_AxisY.bRegulatorRealState AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bAnyFault      := _bAnyFault OR io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bAllStandstill := _bAllStandstill AND (io_AxisY.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrCurPosY      := io_AxisY.fSetPosition;
+    4:
+        _bAllPowered    := _bAllPowered AND io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+        _bAnyFault      := _bAnyFault OR io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
+        _bAllStandstill := _bAllStandstill AND (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
+        _lrCurPosY      := io_VirtualMaster.fSetPosition;
+END_CASE;
+
+// Z ekseni her zaman dogrudan kontrol edilir
+_bAllPowered    := _bAllPowered AND io_AxisZ.bRegulatorRealState AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+_bAnyFault      := _bAnyFault OR io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
+_bAllStandstill := _bAllStandstill AND (io_AxisZ.nAxisState = SMC_AXIS_STATE.standstill);
+
+// Aktif 3 kanalin SMC_ControlAxisByPos ve MC_Stop durumlarini topla
+_bAnyCtrlBusy    := _fbCtrl[_iSlotX].bBusy OR _fbCtrl[_iSlotY].bBusy OR _fbCtrl[3].bBusy;
+_bAnyCtrlError   := _fbCtrl[_iSlotX].bError OR _fbCtrl[_iSlotY].bError OR _fbCtrl[3].bError;
+_bAnyCtrlAborted := _fbCtrl[_iSlotX].bCommandAborted OR _fbCtrl[_iSlotY].bCommandAborted OR _fbCtrl[3].bCommandAborted;
+_bAnyStopIpo     := _fbCtrl[_iSlotX].bStopIpo OR _fbCtrl[_iSlotY].bStopIpo OR _fbCtrl[3].bStopIpo;
+
+_wCtrlErrID := SMC_ERROR.SMC_NO_ERROR;
+IF _fbCtrl[_iSlotX].bError THEN
+    _wCtrlErrID := _fbCtrl[_iSlotX].iErrorID;
+ELSIF _fbCtrl[_iSlotY].bError THEN
+    _wCtrlErrID := _fbCtrl[_iSlotY].iErrorID;
+ELSIF _fbCtrl[3].bError THEN
+    _wCtrlErrID := _fbCtrl[3].iErrorID;
+END_IF;
+
+_bAllStopDone := _fbStop[_iSlotX].Done AND _fbStop[_iSlotY].Done AND _fbStop[3].Done;
+_bAnyStopError := _fbStop[_iSlotX].Error OR _fbStop[_iSlotY].Error OR _fbStop[3].Error;
+
+// ============================================================================
+// 3. DURUM MAKINESI (CASE)
+// ============================================================================
+_bEntry     := (_iState &lt;&gt; _iPrevState);
+_iPrevState := _iState;
+
+CASE _iState OF
+
+    // ------------------------------------------------------------------------
+    // 0: IDLE - Bekleme ve Cycle Start on kontrolleri
+    // ------------------------------------------------------------------------
+    0:
+        _bGantryRouted   := FALSE;
+        _udiPendingError := 0;
+
+        // Anlik pozisyonu AutoPathFB'ye hazir tut
+        _piLatchedStart.dX := _lrCurPosX;
+        _piLatchedStart.dY := _lrCurPosY;
+        _piLatchedStart.dZ := io_AxisZ.fSetPosition;
+
+        IF _fbRtrigReset.Q THEN
+            o_udiErrorID  := 0;
+            o_wSmcErrorID := SMC_ERROR.SMC_NO_ERROR;
+            _bProgramDone := FALSE;
+        END_IF;
+
+        IF _fbRtrigStart.Q THEN
+            _bProgramDone := FALSE;
+            IF _bStartLockout THEN
+                o_udiErrorID := 111;
+            ELSIF i_iMode &lt;&gt; 1 THEN
+                o_udiErrorID := 101;
+            ELSIF NOT i_bAllHomed THEN
+                o_udiErrorID := 102;
+            ELSIF NOT _bGantryValid THEN
+                o_udiErrorID := 103;
+            ELSIF ((i_iGantryMode = 1) OR (i_iGantryMode = 2)) AND (NOT i_bGantryActive) THEN
+                o_udiErrorID := 104;
+            ELSIF i_bHold OR i_bStop THEN
+                o_udiErrorID := 110;
+            ELSIF NOT _bDynamicsOk THEN
+                o_udiErrorID := 108;
+            ELSIF _bAnyFault THEN
+                o_udiErrorID := 106;
+            ELSIF NOT _bAllPowered THEN
+                o_udiErrorID := 105;
+            ELSIF NOT _bAllStandstill THEN
+                o_udiErrorID := 107;
+            ELSIF NOT i_bPathReady THEN
+                o_udiErrorID := 109;
+            ELSE
+                // Tum on kontroller gecti: AutoPathFB'yi baslat
+                o_udiErrorID       := 0;
+                o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+                _iLatchedGantry    := i_iGantryMode;
+                _bGantryRouted     := (i_iGantryMode = 1) OR (i_iGantryMode = 2);
+                _piLatchedStart.dX := _lrCurPosX;
+                _piLatchedStart.dY := _lrCurPosY;
+                _piLatchedStart.dZ := io_AxisZ.fSetPosition;
+                _bPathExec         := TRUE;
+                _iState            := 10;
+            END_IF;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 10: WAIT_PATH - AutoPathFB kuyrugunu (Look-Ahead) doldurana kadar bekle
+    // ------------------------------------------------------------------------
+    10:
+        _bRunTimeout := TRUE;
+        _bPathExec   := TRUE;
+
+        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            _udiPendingError := 204;
+            _iState          := 75;
+        ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
+            _udiPendingError := 203;
+            _iState          := 75;
+        ELSIF i_bPathError THEN
+            _udiPendingError := 201;
+            _iState          := 75;
+        ELSIF i_bReset OR _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
+            _udiPendingError := 0;
+            _iState          := 75;
+        ELSIF _fbTonTimeout.Q THEN
+            _udiPendingError := 206;
+            _iState          := 75;
+        ELSIF i_bPathActive AND (i_poqDataIn &lt;&gt; 0) AND_THEN (i_poqDataIn^.bFull OR i_poqDataIn^.bEndOfList) THEN
+            // Kuyruk doldu (veya kisa dosya sonlandi): SMC_Interpolator'u baslat
+            _iState := 20;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 20: RUNNING - Gercek zamanli CNC interpolasyonu ve eksen surme
+    // ------------------------------------------------------------------------
+    20:
+        _bPathExec := TRUE;
+        _bIpoExec  := TRUE;
+        _poqIpoIn  := i_poqDataIn;
+
+        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            // Gantry koptu: VirtualMaster uzerinde FB_Gantry ile cakismadan hemen birak
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            _udiPendingError := 204;
+            _iState          := 75;
+        ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            _udiPendingError := 203;
+            _iState          := 72;
+        ELSIF (NOT _bEntry) AND _fbIpo.bError THEN
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            o_wSmcErrorID    := _fbIpo.wErrorID;
+            _udiPendingError := 202;
+            _iState          := 72;
+        ELSIF (NOT _bEntry) AND _bAnyCtrlError THEN
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            o_wSmcErrorID    := _wCtrlErrID;
+            _udiPendingError := 205;
+            _iState          := 72;
+        ELSIF (NOT _bEntry) AND _bAnyCtrlAborted THEN
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            _udiPendingError := 207;
+            _iState          := 72;
+        ELSIF i_bPathError THEN
+            _bIpoQuickStop   := TRUE;
+            _udiPendingError := 201;
+            _iState          := 70;
+        ELSIF i_bReset OR _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
+            _bIpoQuickStop   := TRUE;
+            _udiPendingError := 0;
+            _iState          := 70;
+        ELSIF (NOT _bEntry) AND _fbIpo.bDone THEN
+            // Program basariyla tamamlandi
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            _bProgramDone    := TRUE;
+            _udiPendingError := 0;
+            _iState          := 72;
+        ELSIF i_bHold THEN
+            // Feed Hold: yol uzerinde yumusak yavaslayip 30 (HOLD) adimina gec
+            _bIpoSlowStop := TRUE;
+            _iState       := 30;
+        END_IF;
+
+        IF (_iState = 20) OR (_iState = 30) OR (_iState = 70) THEN
+            _bAllowCtrl := TRUE;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 30: HOLD - Feed Hold (yol uzerinde bekleme; Start ile devam)
+    // ------------------------------------------------------------------------
+    30:
+        _bPathExec    := TRUE;
+        _bIpoExec     := TRUE;
+        _bIpoSlowStop := TRUE;
+        _poqIpoIn     := i_poqDataIn;
+
+        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            _udiPendingError := 204;
+            _iState          := 75;
+        ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            _udiPendingError := 203;
+            _iState          := 72;
+        ELSIF _fbIpo.bError THEN
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            o_wSmcErrorID    := _fbIpo.wErrorID;
+            _udiPendingError := 202;
+            _iState          := 72;
+        ELSIF _bAnyCtrlError THEN
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            o_wSmcErrorID    := _wCtrlErrID;
+            _udiPendingError := 205;
+            _iState          := 72;
+        ELSIF _bAnyCtrlAborted THEN
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            _udiPendingError := 207;
+            _iState          := 72;
+        ELSIF i_bPathError THEN
+            _bIpoQuickStop   := TRUE;
+            _udiPendingError := 201;
+            _iState          := 70;
+        ELSIF i_bReset OR _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
+            _bIpoQuickStop   := TRUE;
+            _udiPendingError := 0;
+            _iState          := 70;
+        ELSIF _fbIpo.bDone THEN
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            _bProgramDone    := TRUE;
+            _udiPendingError := 0;
+            _iState          := 72;
+        ELSIF (NOT i_bHold) AND _fbRtrigStart.Q THEN
+            // Hold birakildi ve Start verildi: kaldigi yerden devam
+            _bIpoSlowStop := FALSE;
+            _iState       := 20;
+        END_IF;
+
+        IF (_iState = 30) OR (_iState = 20) OR (_iState = 70) THEN
+            _bAllowCtrl := TRUE;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 70: STOP_IPO - Interpolator'u yol uzerinde lrStopDec ile durdur
+    // ------------------------------------------------------------------------
+    70:
+        _bRunTimeout   := TRUE;
+        _bPathExec     := TRUE;
+        _bIpoExec      := TRUE;
+        _bIpoQuickStop := TRUE;
+        _poqIpoIn      := i_poqDataIn;
+
+        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            _udiPendingError := 204;
+            _iState          := 75;
+        ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
+            _bIpoExec  := FALSE;
+            _bIpoAbort := TRUE;
+            _poqIpoIn  := 0;
+            _iState    := 72;
+        ELSIF _fbIpo.bError OR _fbIpo.bDone OR (NOT _fbIpo.bBusy)
+           OR ((_fbIpo.iStatus = SMC_INT_STATUS.IPO_WAIT) AND (ABS(_fbIpo.dVel) &lt;= 0.01)) THEN
+            _bIpoExec  := FALSE;
+            _bIpoAbort := TRUE;
+            _poqIpoIn  := 0;
+            _iState    := 72;
+        ELSIF _fbTonTimeout.Q THEN
+            IF _udiPendingError = 0 THEN
+                _udiPendingError := 206;
+            END_IF;
+            _bIpoExec  := FALSE;
+            _bIpoAbort := TRUE;
+            _poqIpoIn  := 0;
+            _iState    := 72;
+        ELSE
+            _bAllowCtrl := TRUE;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 72: RELEASE_AXES - Interpolator'u ve SMC_ControlAxisByPos'u birak
+    // ------------------------------------------------------------------------
+    72:
+        _bRunTimeout := TRUE;
+        _bPathExec   := TRUE; // Kuyruk serbest kalana kadar AutoPathFB resetlenmez
+        _bIpoExec    := FALSE;
+        _bIpoAbort   := TRUE;
+        _poqIpoIn    := 0;
+
+        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            _udiPendingError := 204;
+            _iState          := 75;
+        ELSIF (NOT _bEntry) AND (NOT _fbIpo.bBusy) AND (NOT _bAnyCtrlBusy) THEN
+            IF _bAllStandstill OR _bAnyFault OR (NOT _bAllPowered) THEN
+                _iState := 75;
+            ELSE
+                _iState := 73;
+            END_IF;
+        ELSIF _fbTonTimeout.Q THEN
+            IF _udiPendingError = 0 THEN
+                _udiPendingError := 206;
+            END_IF;
+            _iState := 73;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 73: STOP_AXES - Gerekirse aktif eksenleri MC_Stop ile Standstill'e cek
+    // ------------------------------------------------------------------------
+    73:
+        _bRunTimeout := TRUE;
+        _bPathExec   := TRUE;
+        _bIpoExec    := FALSE;
+        _bIpoAbort   := TRUE;
+        _poqIpoIn    := 0;
+
+        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            _udiPendingError := 204;
+            _iState          := 75;
+        ELSIF _bAllStandstill OR _bAnyFault OR (NOT _bAllPowered) THEN
+            _iState := 74;
+        ELSIF (NOT _bEntry) AND (_bAllStopDone OR _bAnyStopError) THEN
+            _iState := 74;
+        ELSIF _fbTonTimeout.Q THEN
+            IF _udiPendingError = 0 THEN
+                _udiPendingError := 206;
+            END_IF;
+            _iState := 74;
+        ELSE
+            _abCmdStop[_iSlotX] := TRUE;
+            _abCmdStop[_iSlotY] := TRUE;
+            _abCmdStop[3]       := TRUE;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 74: RELEASE_STOP - MC_Stop birak, Standstill teyit et
+    // ------------------------------------------------------------------------
+    74:
+        _bRunTimeout := TRUE;
+        _bPathExec   := TRUE;
+        _bIpoExec    := FALSE;
+        _bIpoAbort   := FALSE;
+        _poqIpoIn    := 0;
+
+        IF (NOT _bEntry) AND (_bAllStandstill OR _bAnyFault OR (NOT _bAllPowered)) THEN
+            _iState := 75;
+        ELSIF _fbTonTimeout.Q THEN
+            IF _udiPendingError = 0 THEN
+                _udiPendingError := 206;
+            END_IF;
+            _iState := 75;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 75: RESET_PATH - Eksenler serbest: AutoPathFB'yi guvenle sifirla ve bekle
+    // ------------------------------------------------------------------------
+    75:
+        _bRunTimeout := TRUE;
+        _bPathExec   := FALSE;
+        _bIpoExec    := FALSE;
+        _bIpoAbort   := FALSE;
+        _poqIpoIn    := 0;
+
+        IF i_bPathReady THEN
+            IF _udiPendingError &lt;&gt; 0 THEN
+                o_udiErrorID     := _udiPendingError;
+                _udiPendingError := 0;
+                _iState          := 90;
+            ELSE
+                _bGantryRouted := FALSE;
+                _iState        := 0;
+            END_IF;
+        ELSIF _fbTonTimeout.Q THEN
+            IF _udiPendingError &lt;&gt; 0 THEN
+                o_udiErrorID := _udiPendingError;
+            ELSE
+                o_udiErrorID := 206;
+            END_IF;
+            _udiPendingError := 0;
+            _iState          := 90;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 90: ERROR - Hata kilitli, i_bReset (bNcReset) beklenir
+    // ------------------------------------------------------------------------
+    90:
+        _bPathExec := FALSE;
+        _bIpoExec  := FALSE;
+        _bIpoAbort := FALSE;
+        _poqIpoIn  := 0;
+
+        IF _fbRtrigReset.Q THEN
+            o_udiErrorID     := 0;
+            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
+            _udiPendingError := 0;
+            _bGantryRouted   := FALSE;
+            _bProgramDone    := FALSE;
+            _bStartLockout   := i_bStart;
+            _iState          := 0;
+        END_IF;
+
+ELSE
+    _iState := 0;
+END_CASE;
+
+// ============================================================================
+// 4. ZAMANLAYICI, SMC_Interpolator, SMC_ControlAxisByPos VE MC_Stop
+// ============================================================================
+_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
+
+// 4.1 SMC_Interpolator (SMC_ControlAxisByPos'tan ONCE cagrilir)
+// Faz 1'de M-kod yoneticisi yok: bSuppressSystemMFunctions=TRUE ve wM otomatik onaylanir
+_fbIpo(
+    bExecute                  := _bIpoExec,
+    poqDataIn                 := _poqIpoIn,
+    bSlow_Stop                := _bIpoSlowStop,
+    bEmergency_Stop           := _bAnyStopIpo,
+    bWaitAtNextStop           := FALSE,
+    dOverride                 := _lrOverrideEff,
+    iVelMode                  := _eVelMode,
+    dwIpoTime                 := _dwIpoTime,
+    bAbort                    := _bIpoAbort,
+    bSingleStep               := FALSE,
+    bAcknM                    := (_fbIpo.wM &lt;&gt; 0),
+    bQuick_Stop               := _bIpoQuickStop,
+    dQuickDeceleration        := _lrStopDecSafe,
+    dJerkMax                  := _lrStopJerkSafe,
+    dQuickStopJerk            := _lrStopJerkSafe,
+    bSuppressSystemMFunctions := TRUE
+);
+
+// 4.2 Aktif 3 eksen kanalina pozisyon ve enable yonlendir (1=X, 2=Y, 3=Z, 4=VirtualMaster)
+// _fbIpo cagrisindan hemen sonra hesaplanir -> ilk ve son taramada 1 cevrimlik gecikme olmaz
+_bEnableCtrl := _bAllowCtrl AND _fbIpo.bWorking;
+IF _bEnableCtrl THEN
+    _abCmdCtrl[_iSlotX] := TRUE;
+    _abCmdCtrl[_iSlotY] := TRUE;
+    _abCmdCtrl[3]       := TRUE;
+END_IF;
+
+_alrSetPos[_iSlotX] := _fbIpo.piSetPosition.dX;
+_alrSetPos[_iSlotY] := _fbIpo.piSetPosition.dY;
+_alrSetPos[3]       := _fbIpo.piSetPosition.dZ;
+
+_fbCtrl[1](
+    Axis             := io_AxisX,
+    iStatus          := _fbIpo.iStatus,
+    bEnable          := _abCmdCtrl[1],
+    bAvoidGaps       := TRUE,
+    fSetPosition     := _alrSetPos[1],
+    fGapVelocity     := _lrGapVelSafe,
+    fGapAcceleration := _lrGapAccSafe,
+    fGapDeceleration := _lrStopDecSafe,
+    fGapJerk         := _lrStopJerkSafe
+);
+_fbCtrl[2](
+    Axis             := io_AxisY,
+    iStatus          := _fbIpo.iStatus,
+    bEnable          := _abCmdCtrl[2],
+    bAvoidGaps       := TRUE,
+    fSetPosition     := _alrSetPos[2],
+    fGapVelocity     := _lrGapVelSafe,
+    fGapAcceleration := _lrGapAccSafe,
+    fGapDeceleration := _lrStopDecSafe,
+    fGapJerk         := _lrStopJerkSafe
+);
+_fbCtrl[3](
+    Axis             := io_AxisZ,
+    iStatus          := _fbIpo.iStatus,
+    bEnable          := _abCmdCtrl[3],
+    bAvoidGaps       := TRUE,
+    fSetPosition     := _alrSetPos[3],
+    fGapVelocity     := _lrGapVelSafe,
+    fGapAcceleration := _lrGapAccSafe,
+    fGapDeceleration := _lrStopDecSafe,
+    fGapJerk         := _lrStopJerkSafe
+);
+_fbCtrl[4](
+    Axis             := io_VirtualMaster,
+    iStatus          := _fbIpo.iStatus,
+    bEnable          := _abCmdCtrl[4],
+    bAvoidGaps       := TRUE,
+    fSetPosition     := _alrSetPos[4],
+    fGapVelocity     := _lrGapVelSafe,
+    fGapAcceleration := _lrGapAccSafe,
+    fGapDeceleration := _lrStopDecSafe,
+    fGapJerk         := _lrStopJerkSafe
+);
+
+// 4.3 Yedek MC_Stop dizisi (yalnizca anormal cikista Standstill teyidi icin)
+_fbStop[1](Axis := io_AxisX,         Execute := _abCmdStop[1], Deceleration := _lrStopDecSafe, Jerk := _lrStopJerkSafe);
+_fbStop[2](Axis := io_AxisY,         Execute := _abCmdStop[2], Deceleration := _lrStopDecSafe, Jerk := _lrStopJerkSafe);
+_fbStop[3](Axis := io_AxisZ,         Execute := _abCmdStop[3], Deceleration := _lrStopDecSafe, Jerk := _lrStopJerkSafe);
+_fbStop[4](Axis := io_VirtualMaster, Execute := _abCmdStop[4], Deceleration := _lrStopDecSafe, Jerk := _lrStopJerkSafe);
+
+// ============================================================================
+// 5. CIKISLARIN VE out_ErrorString METNININ GUNCELLENMESI
+// ============================================================================
+o_iState       := _iState;
+o_bPathExecute := _bPathExec;
+o_piStartPos   := _piLatchedStart;
+o_bRunning     := (_iState = 20);
+o_bHeld        := (_iState = 30);
+o_bDone        := _bProgramDone;
+o_bBusy        := (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 90);
+o_diActiveLine := _fbIpo.iActObjectSourceNo;
+o_lrPathVel    := _fbIpo.dVel;
+o_bError       := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0);
+
+CASE o_udiErrorID OF
+    0:   out_ErrorString := 'Hata yok';
+    101: out_ErrorString := '101: AUTO modu (1) aktif degil - program baslatilamadi';
+    102: out_ErrorString := '102: Tum eksenler Home almadan Auto baslatilamaz';
+    103: out_ErrorString := '103: Gecersiz Gantry modu (0=Yok, 1=X+Slave, 2=Y+Slave)';
+    104: out_ErrorString := '104: Gantry aktif degil - Auto baslatilamadi';
+    105: out_ErrorString := '105: Eksenler enerjili degil (Power OFF)';
+    106: out_ErrorString := '106: Eksenlerde aktif surucu hatasi var';
+    107: out_ErrorString := '107: Eksenler durgun (Standstill) degil';
+    108: out_ErrorString := '108: Gecersiz Auto hiz, ivme veya durus ayari (&lt;= 0)';
+    109: out_ErrorString := '109: AutoPathFB hazir degil (FileReadTask veya reset bekliyor)';
+    110: out_ErrorString := '110: Hold veya Stop aktifken Cycle Start verilemez';
+    111: out_ErrorString := '111: Hata/Reset sonrasi devam icin Start butonunu birakin';
+    201: out_ErrorString := '201: Yol hazirlama (AutoPathFB) hatasi olustu';
+    202: out_ErrorString := '202: Interpolator (SMC_Interpolator) hatasi olustu';
+    203: out_ErrorString := '203: Auto calisma sirasinda eksen hatasi veya enerji kesintisi';
+    204: out_ErrorString := '204: Auto sirasinda Gantry kuplaji bozuldu - hareket durduruldu';
+    205: out_ErrorString := '205: Eksen surme (SMC_ControlAxisByPos) hatasi olustu';
+    206: out_ErrorString := '206: Auto baslatma, durus veya reset zaman asimi (tTimeout)';
+    207: out_ErrorString := '207: Auto hareketi harici bir komut tarafindan kesildi';
+ELSE
+    out_ErrorString := 'Bilinmeyen AutoMotion hatasi';
+END_CASE;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK AutoMotionFB
+VAR_IN_OUT
+    io_AxisX         : AXIS_REF_SM3; // X ekseni (iGantryMode &lt;&gt; 1 iken surulur)
+    io_AxisY         : AXIS_REF_SM3; // Y ekseni (iGantryMode &lt;&gt; 2 iken surulur)
+    io_AxisZ         : AXIS_REF_SM3; // Z ekseni (her zaman dogrudan surulur)
+    io_VirtualMaster : AXIS_REF_SM3; // Sanal Master (Gantry aktifken X veya Y yerine surulur)
+END_VAR
+
+VAR_INPUT
+    i_bStart         : BOOL;          // Cycle Start tetigi (baslatma ve Hold'dan devam)
+    i_bHold          : BOOL;          // Feed Hold (TRUE = yol uzerinde yumusak bekleme)
+    i_bStop          : BOOL;          // Cycle Stop (yumusak durus ve program sifirlama)
+    i_lrOverride     : LREAL := 1.0;  // Hiz carpani (0.0 .. 1.5; 1.0 = %100)
+    i_iMode          : INT   := 1;    // Aktif calisma modu (ModeControlFB.o_iActiveMode; 1 = AUTO)
+    i_bAllHomed      : BOOL;          // Tum eksenler Home aldi (bAllHomed)
+    i_iGantryMode    : INT   := 0;    // RetainGVL.iGantryMode (0=Yok, 1=X+Slave, 2=Y+Slave)
+    i_bGantryActive  : BOOL;          // fbGantry.o_bActive
+    i_bReset         : BOOL;          // Hata / uyari temizleme (bNcReset)
+    i_bPathReady     : BOOL;          // AutoPathFB.o_bReady
+    i_bPathActive    : BOOL;          // AutoPathFB.o_bActive
+    i_bPathError     : BOOL;          // AutoPathFB.o_bError
+    i_poqDataIn      : POINTER TO SMC_OutQueue; // AutoPathFB.o_poqDataOut
+    i_stConfig       : ST_AutoConfig; // RetainGVL.stAutoCfg
+END_VAR
+
+VAR_OUTPUT
+    o_bPathExecute   : BOOL;          // AutoPathFB.i_bExecute baglantisi
+    o_piStartPos     : SMC_POSINFO;   // AutoPathFB.i_piStartPos baglantisi
+    o_bRunning       : BOOL;          // Program aktif calisiyor (o_iState = 20)
+    o_bHeld          : BOOL;          // Program Feed Hold beklemesinde (o_iState = 30)
+    o_bDone          : BOOL;          // Program basariyla tamamlandi
+    o_bBusy          : BOOL;          // Auto aktif/mesgul (fbMode.i_bAutoRunning ve bAnyAxisBusy)
+    o_diActiveLine   : DINT  := -1;   // Su an islenen gercek G-Code satir no (-1 = pasif)
+    o_lrPathVel      : LREAL;         // Anlik yol hizi [u/s]
+    o_bError         : BOOL;          // Hata aktif
+    o_udiErrorID     : UDINT;         // Hata/uyari kodu (0 = Hata yok)
+    o_wSmcErrorID    : SMC_ERROR;     // Ham SoftMotion SMC_ERROR kodu
+    out_ErrorString  : STRING;        // Hata/uyari kodunun okunabilir metin aciklamasi
+    o_iState         : INT;           // Durum makinesi adimi (0..90)
+END_VAR
+
+VAR
+    _iState          : INT   := 0;
+    _iPrevState      : INT   := -1;
+    _iLatchedGantry  : INT   := 0;
+    _bGantryRouted   : BOOL  := FALSE;
+    _bStartLockout   : BOOL  := FALSE;
+    _bProgramDone    : BOOL  := FALSE;
+    _udiPendingError : UDINT := 0;
+    _piLatchedStart  : SMC_POSINFO;
+
+    _fbRtrigStart    : R_TRIG;
+    _fbRtrigStop     : R_TRIG;
+    _fbRtrigReset    : R_TRIG;
+    _fbTonTimeout    : TON;
+
+    _fbIpo           : SMC_Interpolator;
+    _fbCtrl          : ARRAY[1..4] OF SMC_ControlAxisByPos;
+    _fbStop          : ARRAY[1..4] OF MC_Stop;
+END_VAR
+
+VAR_TEMP
+    _bEntry          : BOOL;
+    _iSlotX          : INT;
+    _iSlotY          : INT;
+    _iGantryUse      : INT;
+    _bGantryValid    : BOOL;
+    _bDynamicsOk     : BOOL;
+
+    _bAllPowered     : BOOL;
+    _bAnyFault       : BOOL;
+    _bAllStandstill  : BOOL;
+    _bAnyCtrlBusy    : BOOL;
+    _bAnyCtrlError   : BOOL;
+    _bAnyCtrlAborted : BOOL;
+    _bAnyStopIpo     : BOOL;
+    _bAllStopDone    : BOOL;
+    _bAnyStopError   : BOOL;
+    _wCtrlErrID      : SMC_ERROR;
+    _lrCurPosX       : LREAL;
+    _lrCurPosY       : LREAL;
+
+    _lrOverrideEff   : LREAL;
+    _lrStopDecSafe   : LREAL;
+    _lrStopJerkSafe  : LREAL;
+    _lrGapVelSafe    : LREAL;
+    _lrGapAccSafe    : LREAL;
+    _tTimeoutEff     : TIME;
+    _dwIpoTime       : DWORD;
+    _eVelMode        : SMC_INT_VELMODE;
+
+    _bRunTimeout     : BOOL;
+    _bPathExec       : BOOL;
+    _bIpoExec        : BOOL;
+    _bIpoAbort       : BOOL;
+    _bIpoSlowStop    : BOOL;
+    _bIpoQuickStop   : BOOL;
+    _poqIpoIn        : POINTER TO SMC_OutQueue;
+    _bAllowCtrl      : BOOL;
+    _bEnableCtrl     : BOOL;
+    _abCmdCtrl       : ARRAY[1..4] OF BOOL;
+    _alrSetPos       : ARRAY[1..4] OF LREAL;
+    _abCmdStop       : ARRAY[1..4] OF BOOL;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">a3c7e903-4b28-4d62-9f11-8c3e5a7b2003</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure xmlns="">
+        <Folder Name="AutoControl">
+          <Object Name="ST_AutoConfig" ObjectId="a3c7e901-4b28-4d62-9f11-8c3e5a7b2001" />
+          <Object Name="AutoPathFB" ObjectId="a3c7e902-4b28-4d62-9f11-8c3e5a7b2002" />
+          <Object Name="AutoMotionFB" ObjectId="a3c7e903-4b28-4d62-9f11-8c3e5a7b2003" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
