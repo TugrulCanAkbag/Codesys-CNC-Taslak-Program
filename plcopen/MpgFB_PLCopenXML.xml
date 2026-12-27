@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-27T02:20:00" />
-  <contentHeader name="CodesysMpgControl" modificationDateTime="2026-12-27T03:18:00">
+  <contentHeader name="CodesysMpgControl" modificationDateTime="2026-12-27T03:35:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -228,6 +228,11 @@ END_TYPE</xhtml>
             </variable>
           </outputVars>
           <inOutVars>
+            <variable name="io_FreeEncoder">
+              <type>
+                <derived name="FREE_ENCODER_REF" />
+              </type>
+            </variable>
             <variable name="io_AxisX">
               <type>
                 <derived name="AXIS_REF_SM3" />
@@ -376,6 +381,14 @@ END_TYPE</xhtml>
                 <simpleValue value="0.004" />
               </initialValue>
             </variable>
+            <variable name="_lrIncPerUnit">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1000.0" />
+              </initialValue>
+            </variable>
             <variable name="_diPrevCount">
               <type>
                 <DINT />
@@ -385,14 +398,6 @@ END_TYPE</xhtml>
               <type>
                 <DINT />
               </type>
-            </variable>
-            <variable name="_diEncOutCount">
-              <type>
-                <DINT />
-              </type>
-              <initialValue>
-                <simpleValue value="0" />
-              </initialValue>
             </variable>
             <variable name="_lrAxisStartPos">
               <type>
@@ -687,11 +692,6 @@ END_TYPE</xhtml>
                 <derived name="TON" />
               </type>
             </variable>
-            <variable name="_fbFreeEnc">
-              <type>
-                <derived name="SMC_FreeEncoder" />
-              </type>
-            </variable>
             <variable name="_fbGearInX">
               <type>
                 <derived name="MC_GearIn" />
@@ -775,14 +775,17 @@ END_TYPE</xhtml>
 // MpgFB - 5 Eksenli El Carki (MPG) Blogu (SMC_FreeEncoder + 1:1 MC_GearIn/Out)
 // ============================================================================
 // Mimari:
-//   - Dahili SMC_FreeEncoder (_fbFreeEnc, finite, 1000 inc = 1.000 [u]) Master eksendir.
+//   - SoftMotion General Axis Pool altinda olusturulan SMC_FreeEncoder objesi
+//     io_FreeEncoder (FREE_ENCODER_REF) uzerinden Master olarak baglanir.
+//     Not: SMC_FreeEncoder eksenine MC_Power CAGIRMAYIN (SM3_Basic 4.16 kurali).
 //   - Secili hedef eksen (X / Y / Z / Slave / VirtualMaster) 1:1 MC_GearIn ile
-//     _fbFreeEnc.Encoder masterina kuple edilir; cikista MC_GearOut + MC_Stop ile
+//     io_FreeEncoder masterina kuple edilir; cikista MC_GearOut + MC_Stop ile
 //     temizce standstill durumuna donulur.
+//   - io_FreeEncoder'in olcekleme oranini (dwRatioTechUnitsDenom / iRatioTechUnitsNum)
+//     otomatik okur; hiz/ivme sinirli sifir-asimli profil ile io_FreeEncoder.diEncoderPosition
+//     surulur (x100'de bile gercek servoya darbesiz, 1:1 kesin hareket).
 //   - MC_MoveAbsolute ve SMC_TrackSetValues kullanilmaz (SM3_Basic 4.16.0.0
 //     quadratic_smooth bug'indan [SM-5203] %100 bagimsizdir).
-//   - Dahili hiz/ivme sinirlayici profil, x100 modunda bile gercek servoya
-//     darbesiz (sifir asim / zero-overshoot) master referansi uretir.
 //
 // Eksen secimi (i_iAxisSelect):
 //   0 = OFF, 1 = X, 2 = Y, 3 = Z, 4 = Slave, 5 = VirtualMaster
@@ -838,6 +841,14 @@ IF i_stConfig.tTimeout &gt; T#0MS THEN
     _tTimeoutEff := i_stConfig.tTimeout;
 ELSE
     _tTimeoutEff := T#5S;
+END_IF;
+
+// Device-tree SMC_FreeEncoder olcekleme oranini otomatik oku (inc / [u])
+IF (io_FreeEncoder.dwRatioTechUnitsDenom &gt; 0) AND (io_FreeEncoder.iRatioTechUnitsNum &gt; 0) THEN
+    _lrIncPerUnit := DWORD_TO_LREAL(io_FreeEncoder.dwRatioTechUnitsDenom)
+                   / DINT_TO_LREAL(io_FreeEncoder.iRatioTechUnitsNum);
+ELSE
+    _lrIncPerUnit := 1000.0;
 END_IF;
 
 // ============================================================================
@@ -925,7 +936,7 @@ _bActFault        := FALSE;
 _bActStandstill   := FALSE;
 _bActInSync       := FALSE;
 _lrActVel         := 0.0;
-_lrActTaskCycle   := io_VirtualMaster.fTaskCycle;
+_lrActTaskCycle   := io_FreeEncoder.fTaskCycle;
 _bActGearInGear   := FALSE;
 _bActGearError    := FALSE;
 _bActGearAborted  := FALSE;
@@ -1066,9 +1077,9 @@ CASE _iState OF
         ELSIF i_iMode &lt;&gt; 4 THEN
             // Yalnizca MPG (4) modunda calisir
             o_udiErrorID := 101;
-        ELSIF _fbFreeEnc.Error THEN
+        ELSIF io_FreeEncoder.bError THEN
             o_udiErrorID := 111;
-        ELSIF NOT _fbFreeEnc.Initialized THEN
+        ELSIF NOT io_FreeEncoder.bCommunication THEN
             o_udiErrorID := 112;
         ELSIF _bAxisInvalid THEN
             o_udiErrorID := 102;
@@ -1115,6 +1126,15 @@ CASE _iState OF
         IF i_bReset OR (NOT i_bEnable) OR (i_iMode &lt;&gt; 4) OR (i_iAxisSelect &lt;&gt; _iLatchedSelect) THEN
             _udiPendingError := 0;
             _iState          := 70;
+        ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            o_udiErrorID := 204;
+            _iState      := 90;
+        ELSIF io_FreeEncoder.bError THEN
+            _udiPendingError := 111;
+            _iState          := 70;
+        ELSIF NOT io_FreeEncoder.bCommunication THEN
+            _udiPendingError := 112;
+            _iState          := 70;
         ELSIF _bActFault OR (NOT _bActPowered) THEN
             o_udiErrorID := 202;
             _iState      := 90;
@@ -1147,6 +1167,16 @@ CASE _iState OF
     20:
         IF i_bReset THEN
             _udiPendingError := 0;
+            _iState          := 70;
+        ELSIF io_FreeEncoder.bError THEN
+            _lrEncVel        := 0.0;
+            _lrEncTarget     := _lrEncCmdPos;
+            _udiPendingError := 111;
+            _iState          := 70;
+        ELSIF NOT io_FreeEncoder.bCommunication THEN
+            _lrEncVel        := 0.0;
+            _lrEncTarget     := _lrEncCmdPos;
+            _udiPendingError := 112;
             _iState          := 70;
         ELSIF _bActFault OR (NOT _bActPowered) THEN
             _lrEncVel    := 0.0;
@@ -1283,7 +1313,12 @@ CASE _iState OF
         _bRunTimeout := TRUE;
         _diPrevCount := i_diEncoderCount;
 
-        IF (NOT _bActPowered) OR _bActFault THEN
+        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            _lrEncVel    := 0.0;
+            _lrEncTarget := _lrEncCmdPos;
+            o_udiErrorID := 204;
+            _iState      := 90;
+        ELSIF (NOT _bActPowered) OR _bActFault THEN
             _lrEncVel    := 0.0;
             _lrEncTarget := _lrEncCmdPos;
             _iState      := 78;
@@ -1292,6 +1327,18 @@ CASE _iState OF
             _lrEncVel    := 0.0;
             _lrEncTarget := _lrEncCmdPos;
             _iState      := 75;
+        ELSIF io_FreeEncoder.bError OR (NOT io_FreeEncoder.bCommunication) THEN
+            // Master enkoder hatali/cevrimdisi -> beklemeden GearOut + MC_Stop ile ekseni durdur
+            _lrEncVel    := 0.0;
+            _lrEncTarget := _lrEncCmdPos;
+            IF _udiPendingError = 0 THEN
+                IF io_FreeEncoder.bError THEN
+                    _udiPendingError := 111;
+                ELSE
+                    _udiPendingError := 112;
+                END_IF;
+            END_IF;
+            _iState := 72;
         ELSE
             // Master yavaslarken Slave 1:1 takip ederek sifir hiza iner
             _lrPrevVel := _lrEncVel;
@@ -1316,7 +1363,10 @@ CASE _iState OF
                 5: _bCmdGearInVirtual := TRUE;
             END_CASE;
 
-            IF (ABS(_lrEncVel) &lt;= 0.0001) AND (ABS(_lrActVel) &lt;= 0.1) THEN
+            IF (ABS(_lrEncVel) &lt;= 0.0001)
+               AND (ABS(io_FreeEncoder.fActVelocity) &lt;= 0.1)
+               AND (ABS(_lrActVel) &lt;= 0.1)
+            THEN
                 _lrEncVel := 0.0;
                 _iState   := 72;
             ELSIF _fbTonTimeout.Q THEN
@@ -1434,28 +1484,18 @@ ELSE
 END_CASE;
 
 // ============================================================================
-// 5. ZAMANLAYICILAR, SMC_FreeEncoder VE 1:1 MC_GearIn / MC_GearOut / MC_Stop
-//    (HER CEVRIMDE KOSULSUZ VE DOGRU SIRADA: MASTER ONCE, SLAVE SONRA)
+// 5. ZAMANLAYICILAR, io_FreeEncoder GUNCELLEME VE 1:1 MC_GearIn/Out/Stop
+//    (HER CEVRIMDE KOSULSUZ)
 // ============================================================================
 _fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
 _fbTonIdle   (IN := _bRunIdleCancel,                PT := T#150MS);
 
-// 5.1 Master: SMC_FreeEncoder (1000 inc = 1.000 [u], 0.001 mm cozunurluk, MC_Power CAGIRMA!)
-_diEncOutCount := LREAL_TO_DINT(_lrEncCmdPos * 1000.0);
+// 5.1 Device-tree SMC_FreeEncoder sayici guncellemesi (otomatik olcekli)
+io_FreeEncoder.diEncoderPosition := LREAL_TO_DINT(_lrEncCmdPos * _lrIncPerUnit);
 
-_fbFreeEnc(
-    Execute               := TRUE,
-    diEncoderPosition     := _diEncOutCount,
-    wDriveID              := 99,
-    iMovementType         := SMC_AXIS_TYPE.finite,
-    dwRatioTechUnitsDenom := 1000,
-    iRatioTechUnitsNum    := 1,
-    usiEncoderBitWidth    := 32
-);
-
-// 5.2 1:1 MC_GearIn (Master = _fbFreeEnc.Encoder, Slave = Secili Eksen)
+// 5.2 1:1 MC_GearIn (Master = io_FreeEncoder, Slave = Secili Eksen)
 _fbGearInX(
-    Master           := _fbFreeEnc.Encoder,
+    Master           := io_FreeEncoder,
     Slave            := io_AxisX,
     Execute          := _bCmdGearInX,
     RatioNumerator   := 1,
@@ -1466,7 +1506,7 @@ _fbGearInX(
 );
 
 _fbGearInY(
-    Master           := _fbFreeEnc.Encoder,
+    Master           := io_FreeEncoder,
     Slave            := io_AxisY,
     Execute          := _bCmdGearInY,
     RatioNumerator   := 1,
@@ -1477,7 +1517,7 @@ _fbGearInY(
 );
 
 _fbGearInZ(
-    Master           := _fbFreeEnc.Encoder,
+    Master           := io_FreeEncoder,
     Slave            := io_AxisZ,
     Execute          := _bCmdGearInZ,
     RatioNumerator   := 1,
@@ -1488,7 +1528,7 @@ _fbGearInZ(
 );
 
 _fbGearInSlave(
-    Master           := _fbFreeEnc.Encoder,
+    Master           := io_FreeEncoder,
     Slave            := io_AxisSlave,
     Execute          := _bCmdGearInSlave,
     RatioNumerator   := 1,
@@ -1499,7 +1539,7 @@ _fbGearInSlave(
 );
 
 _fbGearInVirtual(
-    Master           := _fbFreeEnc.Encoder,
+    Master           := io_FreeEncoder,
     Slave            := io_VirtualMaster,
     Execute          := _bCmdGearInVirtual,
     RatioNumerator   := 1,
@@ -1531,6 +1571,7 @@ o_bActive     := (_iState = 20);
 o_bMoving     := ((_iState = 20)
                   AND ((ABS(_lrEncTarget - _lrEncCmdPos) &gt; 0.0005)
                     OR (ABS(_lrEncVel) &gt; 0.001)
+                    OR (ABS(io_FreeEncoder.fActVelocity) &gt; 0.1)
                     OR (ABS(_lrActVel) &gt; 0.1)))
               OR (_iState = 70);
 o_bBusy       := (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 90);
@@ -1551,8 +1592,8 @@ CASE o_udiErrorID OF
     108: out_ErrorString := '108: Gecersiz MPG hiz, ivme veya enkoder ayari (&lt;= 0)';
     109: out_ErrorString := '109: Hata/Reset sonrasi devam etmek icin Enable (Deadman) birakin';
     110: out_ErrorString := '110: Secili eksen harici senkron (IN_SYNC) modda';
-    111: out_ErrorString := '111: SMC_FreeEncoder baslatma hatasi olustu';
-    112: out_ErrorString := '112: SMC_FreeEncoder henuz hazir (Initialized) degil';
+    111: out_ErrorString := '111: SMC_FreeEncoder hatasi aktif (io_FreeEncoder.bError)';
+    112: out_ErrorString := '112: SMC_FreeEncoder hazir degil (bCommunication = FALSE)';
     201: out_ErrorString := '201: MPG kuplaj (MC_GearIn) hatasi olustu';
     202: out_ErrorString := '202: MPG hareketi sirasinda eksen hatasi veya enerji kesintisi';
     203: out_ErrorString := '203: MPG kuplaji (MC_GearIn) harici komut tarafindan kesildi';
@@ -1566,21 +1607,16 @@ END_CASE;</xhtml>
           </ST>
         </body>
         <addData>
-          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
-            <Attributes xmlns="">
-              <Attribute Name="no_assign" Value="" />
-            </Attributes>
-          </data>
           <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
             <InterfaceAsPlainText xmlns="">
-              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'no_assign'}
-FUNCTION_BLOCK MpgFB
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK MpgFB
 VAR_IN_OUT
-    io_AxisX         : AXIS_REF_SM3; // Eksen 1: X ekseni
-    io_AxisY         : AXIS_REF_SM3; // Eksen 2: Y ekseni
-    io_AxisZ         : AXIS_REF_SM3; // Eksen 3: Z ekseni
-    io_AxisSlave     : AXIS_REF_SM3; // Eksen 4: Slave ekseni (GantryOFF iken bagimsiz test)
-    io_VirtualMaster : AXIS_REF_SM3; // Eksen 5: Sanal Master (veya Gantry aktifken X/Y)
+    io_FreeEncoder   : FREE_ENCODER_REF; // SoftMotion General Axis Pool altindaki SMC_FreeEncoder (Master)
+    io_AxisX         : AXIS_REF_SM3;     // Eksen 1: X ekseni
+    io_AxisY         : AXIS_REF_SM3;     // Eksen 2: Y ekseni
+    io_AxisZ         : AXIS_REF_SM3;     // Eksen 3: Z ekseni
+    io_AxisSlave     : AXIS_REF_SM3;     // Eksen 4: Slave ekseni (GantryOFF iken bagimsiz test)
+    io_VirtualMaster : AXIS_REF_SM3;     // Eksen 5: Sanal Master (veya Gantry aktifken X/Y)
 END_VAR
 
 VAR_INPUT
@@ -1627,10 +1663,10 @@ VAR
     _lrStopDecSafe      : LREAL := 2000.0;
     _tTimeoutEff        : TIME  := T#5S;
     _lrDt               : LREAL := 0.004;
+    _lrIncPerUnit       : LREAL := 1000.0;
 
     _diPrevCount        : DINT;
     _diDelta            : DINT;
-    _diEncOutCount      : DINT  := 0;
     _lrAxisStartPos     : LREAL := 0.0;
     _lrEncStartPos      : LREAL := 0.0;
     _lrEncTarget        : LREAL := 0.0;
@@ -1690,8 +1726,6 @@ VAR
     _fbRtrigReset       : R_TRIG;
     _fbTonTimeout       : TON;
     _fbTonIdle          : TON;
-
-    _fbFreeEnc          : SMC_FreeEncoder;
 
     _fbGearInX          : MC_GearIn;
     _fbGearInY          : MC_GearIn;
