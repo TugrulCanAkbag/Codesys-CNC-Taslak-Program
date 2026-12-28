@@ -160128,35 +160128,35 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340954709365839</Single>
+        <Single Name="Timestamp" Type="long">639341014254563137</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">Axis_X.fSWMaxVelocity					:= RetainGVL.stAxisDynamicLimits[0].SWMaxAcceleration ;
-Axis_X.fSWMaxAcceleration   			:= RetainGVL.stAxisDynamicLimits[0].SWMaxDeceleration ;
-Axis_X.fSWMaxDeceleration   			:= RetainGVL.stAxisDynamicLimits[0].SWMaxJerk ;
-Axis_X.fSWMaxJerk           			:= RetainGVL.stAxisDynamicLimits[0].SWMaxVelocity ;
-                            			
-Axis_Y.fSWMaxVelocity					:= RetainGVL.stAxisDynamicLimits[1].SWMaxAcceleration ;
-Axis_Y.fSWMaxAcceleration   			:= RetainGVL.stAxisDynamicLimits[1].SWMaxDeceleration ;
-Axis_Y.fSWMaxDeceleration   			:= RetainGVL.stAxisDynamicLimits[1].SWMaxJerk ;        
-Axis_Y.fSWMaxJerk           			:= RetainGVL.stAxisDynamicLimits[1].SWMaxVelocity ;    
-                            			
-Axis_Z.fSWMaxVelocity					:= RetainGVL.stAxisDynamicLimits[2].SWMaxAcceleration ;
-Axis_Z.fSWMaxAcceleration   			:= RetainGVL.stAxisDynamicLimits[2].SWMaxDeceleration ;
-Axis_Z.fSWMaxDeceleration   			:= RetainGVL.stAxisDynamicLimits[2].SWMaxJerk ;        
-Axis_Z.fSWMaxJerk           			:= RetainGVL.stAxisDynamicLimits[2].SWMaxVelocity ;    
-
-Axis_Slave.fSWMaxVelocity				:=RetainGVL.stAxisDynamicLimits[3].SWMaxAcceleration ;
-Axis_Slave.fSWMaxAcceleration   		:=RetainGVL.stAxisDynamicLimits[3].SWMaxDeceleration ;
-Axis_Slave.fSWMaxDeceleration   		:=RetainGVL.stAxisDynamicLimits[3].SWMaxJerk ;        
-Axis_Slave.fSWMaxJerk           		:=RetainGVL.stAxisDynamicLimits[3].SWMaxVelocity ;    
-
-Axis_VirtualMaster.fSWMaxVelocity		:= RetainGVL.stAxisDynamicLimits[4].SWMaxAcceleration ;
-Axis_VirtualMaster.fSWMaxAcceleration   := RetainGVL.stAxisDynamicLimits[4].SWMaxDeceleration ;
-Axis_VirtualMaster.fSWMaxDeceleration   := RetainGVL.stAxisDynamicLimits[4].SWMaxJerk ;        
-Axis_VirtualMaster.fSWMaxJerk           := RetainGVL.stAxisDynamicLimits[4].SWMaxVelocity ;    </Single>
+            <Single Name="TextBlobForSerialisation" Type="string">Axis_X.fSWMaxVelocity					:= RetainGVL.stAxisDynamicLimits[0].swmaxVelocity		;
+Axis_X.fSWMaxAcceleration   			:= RetainGVL.stAxisDynamicLimits[0].SWMaxAcceleration   ;
+Axis_X.fSWMaxDeceleration   			:= RetainGVL.stAxisDynamicLimits[0].SWMaxDeceleration   ;
+Axis_X.fSWMaxJerk           			:= RetainGVL.stAxisDynamicLimits[0].SWMaxJerk           ;
+                            			                                    
+Axis_Y.fSWMaxVelocity					:= RetainGVL.stAxisDynamicLimits[1].swmaxVelocity		;
+Axis_Y.fSWMaxAcceleration   			:= RetainGVL.stAxisDynamicLimits[1].SWMaxAcceleration   ;
+Axis_Y.fSWMaxDeceleration   			:= RetainGVL.stAxisDynamicLimits[1].SWMaxDeceleration   ;
+Axis_Y.fSWMaxJerk           			:= RetainGVL.stAxisDynamicLimits[1].SWMaxJerk           ;
+                            			                                    
+Axis_Z.fSWMaxVelocity					:= RetainGVL.stAxisDynamicLimits[2].swmaxVelocity		;
+Axis_Z.fSWMaxAcceleration   			:= RetainGVL.stAxisDynamicLimits[2].SWMaxAcceleration   ;
+Axis_Z.fSWMaxDeceleration   			:= RetainGVL.stAxisDynamicLimits[2].SWMaxDeceleration   ;
+Axis_Z.fSWMaxJerk           			:= RetainGVL.stAxisDynamicLimits[2].SWMaxJerk           ;
+                                                                            
+Axis_Slave.fSWMaxVelocity				:=RetainGVL.stAxisDynamicLimits[3].swmaxVelocity		;     
+Axis_Slave.fSWMaxAcceleration   		:=RetainGVL.stAxisDynamicLimits[3].SWMaxAcceleration   ;
+Axis_Slave.fSWMaxDeceleration   		:=RetainGVL.stAxisDynamicLimits[3].SWMaxDeceleration   ;
+Axis_Slave.fSWMaxJerk           		:=RetainGVL.stAxisDynamicLimits[3].SWMaxJerk           ;
+                                                                            
+Axis_VirtualMaster.fSWMaxVelocity		:= RetainGVL.stAxisDynamicLimits[4].swmaxVelocity		;
+Axis_VirtualMaster.fSWMaxAcceleration   := RetainGVL.stAxisDynamicLimits[4].SWMaxAcceleration   ;
+Axis_VirtualMaster.fSWMaxDeceleration   := RetainGVL.stAxisDynamicLimits[4].SWMaxDeceleration   ;
+Axis_VirtualMaster.fSWMaxJerk           := RetainGVL.stAxisDynamicLimits[4].SWMaxJerk           ;</Single>
             <Single Name="LineInfoPersistence" Type="string">089baa90-e5a8-414c-8892-760fb45fde14_Impl_LineIds</Single>
           </Single>
         </Single>
