@@ -1020,6 +1020,11 @@ END_VAR</xhtml>
                 <BOOL />
               </type>
             </variable>
+            <variable name="i_sPathErrorString">
+              <type>
+                <string />
+              </type>
+            </variable>
             <variable name="i_poqDataIn">
               <type>
                 <pointer>
@@ -2183,10 +2188,17 @@ o_bDone        := _bProgramDone;
 o_bBusy        := (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 90);
 o_diActiveLine := _fbIpo.iActObjectSourceNo;
 o_lrPathVel    := _fbIpo.dVel;
-o_bError       := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0);
+o_bError       := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0) OR i_bPathError;
 
 CASE o_udiErrorID OF
-    0:   out_ErrorString := 'Hata yok';
+    0:
+        IF i_bPathError AND (LEN(i_sPathErrorString) &gt; 0) AND (i_sPathErrorString &lt;&gt; 'Hata yok') THEN
+            out_ErrorString := CONCAT('FileRead: ', i_sPathErrorString);
+        ELSIF i_bPathError THEN
+            out_ErrorString := '201: Yol hazirlama (fbFileRead) hatasi olustu';
+        ELSE
+            out_ErrorString := 'Hata yok';
+        END_IF;
     101: out_ErrorString := '101: AUTO modu (1) aktif degil - program baslatilamadi';
     102: out_ErrorString := '102: Tum eksenler Home almadan Auto baslatilamaz';
     103: out_ErrorString := '103: Gecersiz Gantry modu (0=Yok, 1=X+Slave, 2=Y+Slave)';
@@ -2195,10 +2207,20 @@ CASE o_udiErrorID OF
     106: out_ErrorString := '106: Eksenlerde aktif surucu hatasi var';
     107: out_ErrorString := '107: Eksenler durgun (Standstill) degil';
     108: out_ErrorString := '108: Gecersiz Auto hiz, ivme veya durus ayari (&lt;= 0)';
-    109: out_ErrorString := '109: AutoPathFB hazir degil (FileReadTask veya reset bekliyor)';
+    109:
+        IF i_bPathError AND (LEN(i_sPathErrorString) &gt; 0) AND (i_sPathErrorString &lt;&gt; 'Hata yok') THEN
+            out_ErrorString := CONCAT('FileRead: ', i_sPathErrorString);
+        ELSE
+            out_ErrorString := '109: fbFileRead hazir degil (FileReadTask veya reset bekliyor)';
+        END_IF;
     110: out_ErrorString := '110: Hold, Stop veya Reset aktifken Cycle Start verilemez';
     111: out_ErrorString := '111: Hata/Reset sonrasi devam icin Start butonunu birakin';
-    201: out_ErrorString := '201: Yol hazirlama (AutoPathFB) hatasi olustu';
+    201:
+        IF (LEN(i_sPathErrorString) &gt; 0) AND (i_sPathErrorString &lt;&gt; 'Hata yok') THEN
+            out_ErrorString := CONCAT('FileRead: ', i_sPathErrorString);
+        ELSE
+            out_ErrorString := '201: Yol hazirlama (fbFileRead) hatasi olustu';
+        END_IF;
     202: out_ErrorString := '202: Interpolator (SMC_Interpolator) hatasi olustu';
     203: out_ErrorString := '203: Auto calisma sirasinda eksen hatasi veya enerji kesintisi';
     204: out_ErrorString := '204: Auto sirasinda Gantry kuplaji bozuldu - hareket durduruldu';
@@ -2222,20 +2244,21 @@ VAR_IN_OUT
 END_VAR
 
 VAR_INPUT
-    i_bStart         : BOOL;          // Cycle Start tetigi (baslatma ve Hold'dan devam)
-    i_bHold          : BOOL;          // Feed Hold (TRUE = yol uzerinde yumusak bekleme)
-    i_bStop          : BOOL;          // Cycle Stop (yumusak durus ve program sifirlama)
-    i_lrOverride     : LREAL;         // Hiz carpani (0.0 .. 1.5; 1.0 = %100)
-    i_iMode          : INT   := 1;    // Aktif calisma modu (fbModeControl.o_iActiveMode; 1 = AUTO)
-    i_bAllHomed      : BOOL;          // Tum eksenler Home aldi (bAllHomed)
-    i_iGantryMode    : INT;           // RetainGVL.iGantryMode (0=Yok, 1=X+Slave, 2=Y+Slave)
-    i_bGantryActive  : BOOL;          // fbGantry.o_bActive
-    i_bReset         : BOOL;          // Hata / uyari temizleme (bNcReset)
-    i_bPathReady     : BOOL;          // fbFileRead.o_bReady
-    i_bPathActive    : BOOL;          // fbFileRead.o_bActive
-    i_bPathError     : BOOL;          // fbFileRead.o_bError
-    i_poqDataIn      : POINTER TO SMC_OutQueue; // fbFileRead.o_poqDataOut
-    i_stConfig       : ST_AutoConfig; // RetainGVL.stAutoCfg
+    i_bStart           : BOOL;          // Cycle Start tetigi (baslatma ve Hold'dan devam)
+    i_bHold            : BOOL;          // Feed Hold (TRUE = yol uzerinde yumusak bekleme)
+    i_bStop            : BOOL;          // Cycle Stop (yumusak durus ve program sifirlama)
+    i_lrOverride       : LREAL;         // Hiz carpani (0.0 .. 1.5; 1.0 = %100)
+    i_iMode            : INT   := 1;    // Aktif calisma modu (fbModeControl.o_iActiveMode; 1 = AUTO)
+    i_bAllHomed        : BOOL;          // Tum eksenler Home aldi (bAllHomed)
+    i_iGantryMode      : INT;           // RetainGVL.iGantryMode (0=Yok, 1=X+Slave, 2=Y+Slave)
+    i_bGantryActive    : BOOL;          // fbGantry.o_bActive
+    i_bReset           : BOOL;          // Hata / uyari temizleme (bNcReset)
+    i_bPathReady       : BOOL;          // fbFileRead.o_bReady
+    i_bPathActive      : BOOL;          // fbFileRead.o_bActive
+    i_bPathError       : BOOL;          // fbFileRead.o_bError
+    i_sPathErrorString : STRING;        // Opsiyonel: fbFileRead.out_ErrorString (tek noktadan hata izleme)
+    i_poqDataIn        : POINTER TO SMC_OutQueue; // fbFileRead.o_poqDataOut
+    i_stConfig         : ST_AutoConfig; // RetainGVL.stAutoCfg
 END_VAR
 
 VAR_OUTPUT
