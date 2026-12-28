@@ -2435,36 +2435,12 @@ END_VAR</xhtml>
                 <simpleValue value="1.0" />
               </initialValue>
             </variable>
-            <variable name="i_lrMaxOverride">
-              <type>
-                <LREAL />
-              </type>
-              <initialValue>
-                <simpleValue value="1.0" />
-              </initialValue>
-            </variable>
-            <variable name="i_lrFullSpeedPps">
+            <variable name="i_lrMaxSpeedPps">
               <type>
                 <LREAL />
               </type>
               <initialValue>
                 <simpleValue value="100.0" />
-              </initialValue>
-            </variable>
-            <variable name="i_bInvertDir">
-              <type>
-                <BOOL />
-              </type>
-              <initialValue>
-                <simpleValue value="FALSE" />
-              </initialValue>
-            </variable>
-            <variable name="i_lrCycleTime">
-              <type>
-                <LREAL />
-              </type>
-              <initialValue>
-                <simpleValue value="0.006" />
               </initialValue>
             </variable>
           </inputVars>
@@ -2509,7 +2485,7 @@ END_VAR</xhtml>
                 <simpleValue value="0" />
               </initialValue>
             </variable>
-            <variable name="_lrFiltPps">
+            <variable name="_lrSimSpeedPps">
               <type>
                 <LREAL />
               </type>
@@ -2517,49 +2493,24 @@ END_VAR</xhtml>
                 <simpleValue value="0.0" />
               </initialValue>
             </variable>
-            <variable name="_lrIdleTime">
+            <variable name="_lrSimOverride">
               <type>
                 <LREAL />
               </type>
               <initialValue>
                 <simpleValue value="0.0" />
               </initialValue>
+            </variable>
+            <variable name="_fbTonSample">
+              <type>
+                <derived name="TON" />
+              </type>
             </variable>
           </localVars>
           <tempVars>
             <variable name="_diDelta">
               <type>
                 <DINT />
-              </type>
-            </variable>
-            <variable name="_lrInstPps">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrTau">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrAlpha">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrOv">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrMaxOv">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrMaxPps">
-              <type>
-                <LREAL />
               </type>
             </variable>
           </tempVars>
@@ -2570,88 +2521,65 @@ END_VAR</xhtml>
 // fbMpgSim - El Carki (Handwheel) ile Auto/MDI Override Simulasyonu
 // ============================================================================
 // i_bEnable = FALSE : o_lrOverride = i_lrBaseOverride (RetainGVL.lrAutoOverride)
-// i_bEnable = TRUE  : El carki (+) yonde cevrildikce donme hizina orantili
-//                     Override (0.0 .. i_lrMaxOverride) uretir; cevrilmediginde
-//                     veya (-) yonde cevrildiginde yumusakca 0.0'a duser.
+// i_bEnable = TRUE  : Her 100 ms'de bir diEncoderPos farkindan donme hizini
+//                     (pulse/sn) hesaplayip i_lrMaxSpeedPps oranina gore
+//                     0.0 .. 1.0 Override uretir. (-) cevrilirse 0.0 kalir.
 // ============================================================================
 
 o_bError     := FALSE;
 o_udiErrorID := 0;
 
 IF NOT i_bEnable THEN
-    // Pasifken enkoder pozisyonunu takip et (aktif olunca sicrama olmaz)
-    _diPrevPos   := i_diEncoderPos;
-    _lrFiltPps   := 0.0;
-    _lrIdleTime  := 0.0;
-    o_bActive    := FALSE;
-    o_lrSpeedPps := 0.0;
-    o_lrOverride := i_lrBaseOverride;
+    _fbTonSample(IN := FALSE, PT := T#100MS);
+    _diPrevPos     := i_diEncoderPos;
+    _lrSimSpeedPps := 0.0;
+    _lrSimOverride := 0.0;
+    o_bActive      := FALSE;
+    o_lrSpeedPps   := 0.0;
+    o_lrOverride   := i_lrBaseOverride;
 
-ELSIF (i_lrFullSpeedPps &lt;= 0.0) OR (i_lrCycleTime &lt;= 0.0) OR (i_lrMaxOverride &lt;= 0.0) THEN
-    _diPrevPos   := i_diEncoderPos;
-    _lrFiltPps   := 0.0;
-    _lrIdleTime  := 0.0;
-    o_bActive    := FALSE;
-    o_lrSpeedPps := 0.0;
-    o_lrOverride := 0.0;
-    o_bError     := TRUE;
-    o_udiErrorID := 101;
+ELSIF i_lrMaxSpeedPps &lt;= 0.0 THEN
+    _fbTonSample(IN := FALSE, PT := T#100MS);
+    _diPrevPos     := i_diEncoderPos;
+    _lrSimSpeedPps := 0.0;
+    _lrSimOverride := 0.0;
+    o_bActive      := FALSE;
+    o_lrSpeedPps   := 0.0;
+    o_lrOverride   := 0.0;
+    o_bError       := TRUE;
+    o_udiErrorID   := 101;
 
 ELSE
     o_bActive := TRUE;
 
-    // 1. Anlik pulse farki
-    _diDelta   := i_diEncoderPos - _diPrevPos;
-    _diPrevPos := i_diEncoderPos;
-    IF i_bInvertDir THEN
-        _diDelta := -_diDelta;
-    END_IF;
+    // 100 ms pencereyle el carki hizini olc (gorev cevrim suresinden bagimsiz)
+    _fbTonSample(IN := TRUE, PT := T#100MS);
 
-    // 2. Sadece (+) yon ilerletir; durunca veya (-) yonde hizla 0'a sonumlenir
-    IF _diDelta &gt; 0 THEN
-        _lrInstPps  := DINT_TO_LREAL(_diDelta) / i_lrCycleTime;
-        _lrIdleTime := 0.0;
-        _lrTau      := 0.15;
-    ELSE
-        _lrInstPps  := 0.0;
-        _lrIdleTime := _lrIdleTime + i_lrCycleTime;
-        IF _lrIdleTime &gt; 0.12 THEN
-            _lrTau := 0.035;
+    IF _fbTonSample.Q THEN
+        _diDelta   := i_diEncoderPos - _diPrevPos;
+        _diPrevPos := i_diEncoderPos;
+        _fbTonSample(IN := FALSE, PT := T#100MS);
+
+        IF _diDelta &gt; 0 THEN
+            _lrSimSpeedPps := DINT_TO_LREAL(_diDelta) / 0.1;
+            _lrSimOverride := _lrSimSpeedPps / i_lrMaxSpeedPps;
+            IF _lrSimOverride &gt; 1.0 THEN
+                _lrSimOverride := 1.0;
+            END_IF;
         ELSE
-            _lrTau := 0.15;
+            // (-) cevrilirse veya cevrilmiyorsa 0.0 (hicbir sey olmaz)
+            _lrSimSpeedPps := 0.0;
+            _lrSimOverride := 0.0;
         END_IF;
     END_IF;
 
-    // 3. PT1 yumusatma filtresi + tavan siniri (hizli cevirmeden durusta gecikme olmaz)
-    IF i_lrMaxOverride &gt; 1.5 THEN
-        _lrMaxOv := 1.5;
-    ELSE
-        _lrMaxOv := i_lrMaxOverride;
-    END_IF;
-
-    _lrMaxPps  := i_lrFullSpeedPps * _lrMaxOv;
-    _lrAlpha   := i_lrCycleTime / (_lrTau + i_lrCycleTime);
-    _lrFiltPps := _lrFiltPps + _lrAlpha * (_lrInstPps - _lrFiltPps);
-    IF _lrFiltPps &gt; _lrMaxPps THEN
-        _lrFiltPps := _lrMaxPps;
-    END_IF;
-
-    // 4. Override hesabi (0.0 .. _lrMaxOv)
-    _lrOv := _lrFiltPps / i_lrFullSpeedPps;
-    IF _lrOv &lt; 0.005 THEN
-        _lrOv      := 0.0;
-        _lrFiltPps := 0.0;
-    ELSIF _lrOv &gt; _lrMaxOv THEN
-        _lrOv := _lrMaxOv;
-    END_IF;
-
-    o_lrSpeedPps := _lrFiltPps;
-    o_lrOverride := _lrOv;
+    o_lrSpeedPps := _lrSimSpeedPps;
+    o_lrOverride := _lrSimOverride;
 END_IF;
 
 CASE o_udiErrorID OF
     0:   out_ErrorString := 'Hata yok';
-    101: out_ErrorString := '101: Gecersiz MPG Sim ayari (FullSpeedPps, MaxOverride veya CycleTime &lt;= 0)';
+    101: out_ErrorString := '101: Gecersiz MPG Sim MaxSpeedPps ayari (&lt;= 0)';
 ELSE
     out_ErrorString := 'Bilinmeyen MPG Sim hatasi';
 END_CASE;</xhtml>
@@ -2665,16 +2593,13 @@ VAR_INPUT
     i_bEnable        : BOOL;          // fbMode.o_bMpgSim (TRUE = Handwheel override, FALSE = BaseOverride)
     i_diEncoderPos   : DINT;          // Axis_Handwheel.diActPosition (1 tik = 1 pulse)
     i_lrBaseOverride : LREAL := 1.0;  // RetainGVL.lrAutoOverride (pasifken bu deger cikar)
-    i_lrMaxOverride  : LREAL := 1.0;  // MPG Sim aktifken tavan Override (varsayilan 1.0 = %100)
-    i_lrFullSpeedPps : LREAL := 100.0;// %100 override icin el carki hizi [pulse/sn] (100 ppr -&gt; 1 tur/sn)
-    i_bInvertDir     : BOOL  := FALSE;// TRUE = El carki sayim yonunu ters cevir
-    i_lrCycleTime    : LREAL := 0.006;// Gorev cevrim suresi [sn] (Axis_Z.fTaskCycle)
+    i_lrMaxSpeedPps  : LREAL := 100.0;// %100 override icin el carki hizi [pulse/sn] (100 ppr -&gt; 1 tur/sn)
 END_VAR
 
 VAR_OUTPUT
     o_bActive        : BOOL;          // MPG Sim su an aktif
-    o_lrOverride     : LREAL;         // fbIpo.i_lrOverride baglantisi (0.0 .. 1.5)
-    o_lrSpeedPps     : LREAL;         // Olculen filtrelenmis el carki hizi [pulse/sn]
+    o_lrOverride     : LREAL;         // fbIpo.i_lrOverride baglantisi (0.0 .. 1.0 veya BaseOverride)
+    o_lrSpeedPps     : LREAL;         // Olculen el carki hizi [pulse/sn]
     o_bError         : BOOL;          // Hata aktif
     o_udiErrorID     : UDINT;         // Hata kodu (0 = Hata yok)
     out_ErrorString  : STRING;        // Hata aciklamasi
@@ -2682,18 +2607,13 @@ END_VAR
 
 VAR
     _diPrevPos       : DINT  := 0;
-    _lrFiltPps       : LREAL := 0.0;
-    _lrIdleTime      : LREAL := 0.0;
+    _lrSimSpeedPps   : LREAL := 0.0;
+    _lrSimOverride   : LREAL := 0.0;
+    _fbTonSample     : TON;
 END_VAR
 
 VAR_TEMP
     _diDelta         : DINT;
-    _lrInstPps       : LREAL;
-    _lrTau           : LREAL;
-    _lrAlpha         : LREAL;
-    _lrOv            : LREAL;
-    _lrMaxOv         : LREAL;
-    _lrMaxPps        : LREAL;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
