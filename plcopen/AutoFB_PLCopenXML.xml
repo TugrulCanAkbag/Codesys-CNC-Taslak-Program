@@ -371,6 +371,21 @@ END_TYPE</xhtml>
                 </array>
               </type>
             </variable>
+            <variable name="_oqEmptyMerge">
+              <type>
+                <derived name="SMC_OutQueue" />
+              </type>
+            </variable>
+            <variable name="_aBufEmptyMerge">
+              <type>
+                <array>
+                  <dimension lower="0" upper="4" />
+                  <baseType>
+                    <derived name="SMC_GeoInfo" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
           </localVars>
           <tempVars>
             <variable name="_bExec">
@@ -404,6 +419,11 @@ END_TYPE</xhtml>
               </type>
             </variable>
             <variable name="_bSetObjOk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bQueueOk">
               <type>
                 <BOOL />
               </type>
@@ -448,7 +468,26 @@ END_TYPE</xhtml>
                 <UINT />
               </type>
             </variable>
+            <variable name="_uiFlush">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="_uiDrain">
+              <type>
+                <UINT />
+              </type>
+            </variable>
             <variable name="_poqInterpBefore">
+              <type>
+                <pointer>
+                  <baseType>
+                    <derived name="SMC_OutQueue" />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="_poqMergeFlush">
               <type>
                 <pointer>
                   <baseType>
@@ -469,6 +508,11 @@ END_TYPE</xhtml>
             <variable name="_stGeo">
               <type>
                 <derived name="SMC_GeoInfo" />
+              </type>
+            </variable>
+            <variable name="_lrMinCurvSafe">
+              <type>
+                <LREAL />
               </type>
             </variable>
           </tempVars>
@@ -606,6 +650,7 @@ CASE _iState OF
             _fbReadFile(
                 bExecute        := TRUE,
                 bAbort          := FALSE,
+                bAppend         := FALSE,
                 sFileName       := _sFullPath,
                 fDefaultVel     := i_stConfig.lrDefaultVelG1,
                 fDefaultAccel   := i_stConfig.lrDefaultAccG1,
@@ -773,22 +818,96 @@ CASE _iState OF
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 70: ABORT - 1. Asama: Tum boru hatti bloklarini Abort ile durdur
+    // 70: ABORT - 1. Asama: Tum boru hatti bloklarini durdur ve SmoothMerge'i bosalt
     // ------------------------------------------------------------------------
     70:
         _bRunTimeout := TRUE;
         o_poqDataOut := 0;
 
-        _fbReadFile(bExecute := FALSE, bAbort := TRUE);
+        _fbReadFile(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
         _fbInterpreter(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE, sentences := _fbReadFile.sentences);
-        _fbSmoothMerge(bExecute := FALSE);
         _fbSmoothPath(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
         _fbLimitDyn(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
         _fbCheckVel(bExecute := FALSE, bAbort := TRUE);
 
-        // Not: SMC_SmoothMerge'in SM3_CNC 4.16'da bAbort girisi yoktur; bBusy kontrolune dahil edilmez
+        // SMC_SmoothMerge'in SM3_CNC 4.16'da bAbort girisi yoktur.
+        // Yari yolda kesildiginde bBusy=TRUE ve _aBufMerge dolu kalir; sonraki startta
+        // eski segmentler tekrar islenir. Bos + bEndOfList=TRUE ile dogal bitise
+        // (bDone=TRUE) zorlayip ardindan bExecute=FALSE ile tamamen sifirliyoruz.
+        IF (NOT _fbInterpreter.bBusy) AND (NOT _fbSmoothPath.bBusy) THEN
+            IF _fbSmoothMerge.bBusy THEN
+                IF _fbInterpreter.poqDataOut &lt;&gt; 0 THEN
+                    _uiDrain := 0;
+                    WHILE (_uiDrain &lt; 64) AND (SMC_GetCount(poq := _fbInterpreter.poqDataOut) &gt; 0) DO
+                        _bQueueOk := SMC_DeleteObj(poq := _fbInterpreter.poqDataOut, N := 0);
+                        IF NOT _bQueueOk THEN EXIT; END_IF;
+                        _uiDrain := _uiDrain + 1;
+                    END_WHILE;
+                    _fbInterpreter.poqDataOut^.bEndOfList := TRUE;
+                    _poqMergeFlush := _fbInterpreter.poqDataOut;
+                ELSE
+                    _oqEmptyMerge.pbyBuffer := ADR(_aBufEmptyMerge[0]);
+                    _bQueueOk := SMC_SetQueueCapacity(poq := ADR(_oqEmptyMerge), nSizeInBytes := SIZEOF(_aBufEmptyMerge));
+                    _bQueueOk := SMC_OutQueueInit(poq := ADR(_oqEmptyMerge));
+                    _oqEmptyMerge.bEndOfList := TRUE;
+                    _poqMergeFlush := ADR(_oqEmptyMerge);
+                END_IF;
+
+                IF i_stConfig.lrMinCurvRadius &gt; 0.0 THEN
+                    _lrMinCurvSafe := i_stConfig.lrMinCurvRadius;
+                ELSE
+                    _lrMinCurvSafe := 0.0;
+                END_IF;
+
+                _uiFlush := 0;
+                WHILE (_uiFlush &lt; 16) AND _fbSmoothMerge.bBusy AND (NOT _fbSmoothMerge.bDone) AND (NOT _fbSmoothMerge.bError) DO
+                    IF _fbSmoothMerge.poqDataOut &lt;&gt; 0 THEN
+                        _uiDrain := 0;
+                        WHILE (_uiDrain &lt; 32) AND (SMC_GetCount(poq := _fbSmoothMerge.poqDataOut) &gt; 0) DO
+                            _bQueueOk := SMC_DeleteObj(poq := _fbSmoothMerge.poqDataOut, N := 0);
+                            IF NOT _bQueueOk THEN EXIT; END_IF;
+                            _uiDrain := _uiDrain + 1;
+                        END_WHILE;
+                    END_IF;
+
+                    _fbSmoothMerge(
+                        bExecute                := TRUE,
+                        poqDataIn               := _poqMergeFlush,
+                        nSizeOutQueue           := SIZEOF(_aBufMerge),
+                        pbyBufferOutQueue       := ADR(_aBufMerge),
+                        piMaxDifference         := _piMaxDiff,
+                        usiMaxDegree            := 5,
+                        wFeatureFlag            := 1,
+                        wAdditionalParamNumber  := 0,
+                        dMinimumCurvatureRadius := _lrMinCurvSafe
+                    );
+                    _uiFlush := _uiFlush + 1;
+                END_WHILE;
+
+                IF _fbInterpreter.poqDataOut &lt;&gt; 0 THEN
+                    _fbInterpreter.poqDataOut^.bEndOfList := FALSE;
+                END_IF;
+            END_IF;
+
+            IF (NOT _fbSmoothMerge.bBusy) OR _fbSmoothMerge.bDone OR _fbSmoothMerge.bError THEN
+                IF _fbSmoothMerge.poqDataOut &lt;&gt; 0 THEN
+                    _uiDrain := 0;
+                    WHILE (_uiDrain &lt; 32) AND (SMC_GetCount(poq := _fbSmoothMerge.poqDataOut) &gt; 0) DO
+                        _bQueueOk := SMC_DeleteObj(poq := _fbSmoothMerge.poqDataOut, N := 0);
+                        IF NOT _bQueueOk THEN EXIT; END_IF;
+                        _uiDrain := _uiDrain + 1;
+                    END_WHILE;
+                    _fbSmoothMerge.poqDataOut^.bEndOfList := FALSE;
+                END_IF;
+                _fbSmoothMerge(bExecute := FALSE);
+            END_IF;
+        ELSIF NOT _fbSmoothMerge.bBusy THEN
+            _fbSmoothMerge(bExecute := FALSE);
+        END_IF;
+
         _bPipeBusy := _fbReadFile.bBusy
                    OR _fbInterpreter.bBusy
+                   OR _fbSmoothMerge.bBusy
                    OR _fbSmoothPath.bBusy
                    OR _fbLimitDyn.bBusy
                    OR _fbCheckVel.bBusy;
@@ -801,13 +920,13 @@ CASE _iState OF
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 75: RELEASE - 2. Asama: Abort'lari birak ve temizce IDLE'a don
+    // 75: RELEASE - 2. Asama: Abort'lari birak, tum kuyruklari bosalt ve IDLE'a don
     // ------------------------------------------------------------------------
     75:
         _bRunTimeout := TRUE;
         o_poqDataOut := 0;
 
-        _fbReadFile(bExecute := FALSE, bAbort := FALSE);
+        _fbReadFile(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
         // Interpreter bAbort=TRUE tutulur (arizali okuyucu kuyrugunda takilmayi onler; sonraki calismada acilir)
         _fbInterpreter(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE, sentences := _fbReadFile.sentences);
         _fbSmoothMerge(bExecute := FALSE);
@@ -815,14 +934,55 @@ CASE _iState OF
         _fbLimitDyn(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
         _fbCheckVel(bExecute := FALSE, bAbort := FALSE);
 
-        // Not: SMC_SmoothMerge'in SM3_CNC 4.16'da bAbort girisi yoktur; bBusy kontrolune dahil edilmez
         _bPipeBusy := _fbReadFile.bBusy
                    OR _fbInterpreter.bBusy
+                   OR _fbSmoothMerge.bBusy
                    OR _fbSmoothPath.bBusy
                    OR _fbLimitDyn.bBusy
                    OR _fbCheckVel.bBusy;
 
         IF (NOT _bEntry) AND (NOT _bPipeBusy) THEN
+            // Tum ara kuyruklarda eski calismadan kalan GeoInfo kalintilarini temizle
+            IF _fbInterpreter.poqDataOut &lt;&gt; 0 THEN
+                _uiDrain := 0;
+                WHILE (_uiDrain &lt; 64) AND (SMC_GetCount(poq := _fbInterpreter.poqDataOut) &gt; 0) DO
+                    _bQueueOk := SMC_DeleteObj(poq := _fbInterpreter.poqDataOut, N := 0);
+                    IF NOT _bQueueOk THEN EXIT; END_IF;
+                    _uiDrain := _uiDrain + 1;
+                END_WHILE;
+                _fbInterpreter.poqDataOut^.bEndOfList := FALSE;
+            END_IF;
+
+            IF _fbSmoothMerge.poqDataOut &lt;&gt; 0 THEN
+                _uiDrain := 0;
+                WHILE (_uiDrain &lt; 32) AND (SMC_GetCount(poq := _fbSmoothMerge.poqDataOut) &gt; 0) DO
+                    _bQueueOk := SMC_DeleteObj(poq := _fbSmoothMerge.poqDataOut, N := 0);
+                    IF NOT _bQueueOk THEN EXIT; END_IF;
+                    _uiDrain := _uiDrain + 1;
+                END_WHILE;
+                _fbSmoothMerge.poqDataOut^.bEndOfList := FALSE;
+            END_IF;
+
+            IF _fbSmoothPath.poqDataOut &lt;&gt; 0 THEN
+                _uiDrain := 0;
+                WHILE (_uiDrain &lt; 32) AND (SMC_GetCount(poq := _fbSmoothPath.poqDataOut) &gt; 0) DO
+                    _bQueueOk := SMC_DeleteObj(poq := _fbSmoothPath.poqDataOut, N := 0);
+                    IF NOT _bQueueOk THEN EXIT; END_IF;
+                    _uiDrain := _uiDrain + 1;
+                END_WHILE;
+                _fbSmoothPath.poqDataOut^.bEndOfList := FALSE;
+            END_IF;
+
+            IF _fbLimitDyn.poqDataOut &lt;&gt; 0 THEN
+                _uiDrain := 0;
+                WHILE (_uiDrain &lt; 64) AND (SMC_GetCount(poq := _fbLimitDyn.poqDataOut) &gt; 0) DO
+                    _bQueueOk := SMC_DeleteObj(poq := _fbLimitDyn.poqDataOut, N := 0);
+                    IF NOT _bQueueOk THEN EXIT; END_IF;
+                    _uiDrain := _uiDrain + 1;
+                END_WHILE;
+                _fbLimitDyn.poqDataOut^.bEndOfList := FALSE;
+            END_IF;
+
             o_diDecodedLine := 0;
             _bFirstInterp   := TRUE;
             _iState         := 0;
@@ -835,6 +995,7 @@ CASE _iState OF
     // 90: ERROR - Hata kilitli; AutoMotionFB i_bExecute=FALSE yapinca temizlenir
     // ------------------------------------------------------------------------
     90:
+
         o_poqDataOut := 0;
 
         // 207 (reset zaman asimi) durumunda i_bReset ile tekrar kapatma denenebilir
@@ -925,6 +1086,8 @@ VAR
     _aBufMerge       : ARRAY[0..9]  OF SMC_GeoInfo;
     _aBufSmooth      : ARRAY[0..9]  OF SMC_GeoInfo;
     _aBufLimit       : ARRAY[0..49] OF SMC_GeoInfo;
+    _oqEmptyMerge    : SMC_OutQueue;
+    _aBufEmptyMerge  : ARRAY[0..4]  OF SMC_GeoInfo;
 END_VAR
 
 VAR_TEMP
@@ -935,6 +1098,7 @@ VAR_TEMP
     _bPipeBusy       : BOOL;
     _bPipeErr        : BOOL;
     _bSetObjOk       : BOOL;
+    _bQueueOk        : BOOL;
     _tTimeoutEff     : TIME;
     _tBudgetEff      : TIME;
     _tLoopStart      : TIME;
@@ -943,9 +1107,13 @@ VAR_TEMP
     _uiBefore        : UINT;
     _uiCount         : UINT;
     _uiIdx           : UINT;
+    _uiFlush         : UINT;
+    _uiDrain         : UINT;
     _poqInterpBefore : POINTER TO SMC_OutQueue;
+    _poqMergeFlush   : POINTER TO SMC_OutQueue;
     _pGeo            : POINTER TO SMC_GeoInfo;
     _stGeo           : SMC_GeoInfo;
+    _lrMinCurvSafe   : LREAL;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
@@ -2090,7 +2258,7 @@ CASE _iState OF
             _bStartLockout   := i_bStart;
         END_IF;
 
-        IF i_bPathReady THEN
+        IF (NOT _bEntry) AND i_bPathReady AND (NOT i_bPathActive) THEN
             IF _udiPendingError &lt;&gt; 0 THEN
                 o_udiErrorID     := _udiPendingError;
                 _udiPendingError := 0;
@@ -2249,7 +2417,11 @@ o_bRunning     := (_iState = 20);
 o_bHeld        := (_iState = 30);
 o_bDone        := _bProgramDone;
 o_bBusy        := (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 90);
-o_diActiveLine := _fbIpo.iActObjectSourceNo;
+IF ((_iState = 20) OR (_iState = 30) OR (_iState = 70)) AND _fbIpo.bWorking THEN
+    o_diActiveLine := _fbIpo.iActObjectSourceNo;
+ELSE
+    o_diActiveLine := -1;
+END_IF;
 o_lrPathVel    := _fbIpo.dVel;
 o_bError       := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0) OR i_bPathError;
 
