@@ -1084,6 +1084,14 @@ END_VAR</xhtml>
                 <simpleValue value="0" />
               </initialValue>
             </variable>
+            <variable name="_iLatchedMode">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="1" />
+              </initialValue>
+            </variable>
             <variable name="_bGantryRouted">
               <type>
                 <BOOL />
@@ -1644,7 +1652,7 @@ CASE _iState OF
             _bProgramDone := FALSE;
             IF _bStartLockout THEN
                 o_udiErrorID := 111;
-            ELSIF i_iMode &lt;&gt; 1 THEN
+            ELSIF (i_iMode &lt;&gt; 1) AND (i_iMode &lt;&gt; 6) THEN
                 o_udiErrorID := 101;
             ELSIF NOT i_bAllHomed THEN
                 o_udiErrorID := 102;
@@ -1669,6 +1677,7 @@ CASE _iState OF
                 o_udiErrorID       := 0;
                 o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
                 _iLatchedGantry    := i_iGantryMode;
+                _iLatchedMode      := i_iMode;
                 _bGantryRouted     := (i_iGantryMode = 1) OR (i_iGantryMode = 2);
                 _bGantryLostStop   := FALSE;
                 _bResetCancel      := FALSE;
@@ -1704,7 +1713,7 @@ CASE _iState OF
         ELSIF i_bPathError THEN
             _udiPendingError := 201;
             _iState          := 75;
-        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
+        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; _iLatchedMode) THEN
             _udiPendingError := 0;
             _iState          := 75;
         ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
@@ -1772,7 +1781,7 @@ CASE _iState OF
             _bIpoQuickStop   := TRUE;
             _udiPendingError := 201;
             _iState          := 70;
-        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
+        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; _iLatchedMode) THEN
             _bIpoQuickStop   := TRUE;
             _udiPendingError := 0;
             _iState          := 70;
@@ -1848,7 +1857,7 @@ CASE _iState OF
             _bIpoQuickStop   := TRUE;
             _udiPendingError := 201;
             _iState          := 70;
-        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
+        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; _iLatchedMode) THEN
             _bIpoQuickStop   := TRUE;
             _udiPendingError := 0;
             _iState          := 70;
@@ -2239,10 +2248,10 @@ CASE o_udiErrorID OF
         ELSE
             out_ErrorString := 'Hata yok';
         END_IF;
-    101: out_ErrorString := '101: AUTO modu (1) aktif degil - program baslatilamadi';
-    102: out_ErrorString := '102: Tum eksenler Home almadan Auto baslatilamaz';
+    101: out_ErrorString := '101: AUTO (1) veya MDI (6) modu aktif degil - baslatilamadi';
+    102: out_ErrorString := '102: Tum eksenler Home almadan Auto/MDI baslatilamaz';
     103: out_ErrorString := '103: Gecersiz Gantry modu (0=Yok, 1=X+Slave, 2=Y+Slave)';
-    104: out_ErrorString := '104: Gantry aktif degil - Auto baslatilamadi';
+    104: out_ErrorString := '104: Gantry aktif degil - Auto/MDI baslatilamadi';
     105: out_ErrorString := '105: Eksenler enerjili degil (Power OFF)';
     106: out_ErrorString := '106: Eksenlerde aktif surucu hatasi var';
     107: out_ErrorString := '107: Eksenler durgun (Standstill) degil';
@@ -2298,7 +2307,7 @@ VAR_INPUT
     i_bHold            : BOOL;          // Feed Hold (TRUE = yol uzerinde yumusak bekleme)
     i_bStop            : BOOL;          // Cycle Stop (yumusak durus ve program sifirlama)
     i_lrOverride       : LREAL;         // Hiz carpani (0.0 .. 1.5; 1.0 = %100)
-    i_iMode            : INT   := 1;    // Aktif calisma modu (fbModeControl.o_iActiveMode; 1 = AUTO)
+    i_iMode            : INT   := 1;    // Aktif calisma modu (fbModeControl.o_iActiveMode; 1 = AUTO, 6 = MDI)
     i_bAllHomed        : BOOL;          // Tum eksenler Home aldi (bAllHomed)
     i_iGantryMode      : INT;           // RetainGVL.iGantryMode (0=Yok, 1=X+Slave, 2=Y+Slave)
     i_bGantryActive    : BOOL;          // fbGantry.o_bActive
@@ -2317,7 +2326,7 @@ VAR_OUTPUT
     o_bRunning       : BOOL;          // Program aktif calisiyor (o_iState = 20)
     o_bHeld          : BOOL;          // Program Feed Hold beklemesinde (o_iState = 30)
     o_bDone          : BOOL;          // Program basariyla tamamlandi
-    o_bBusy          : BOOL;          // Auto aktif/mesgul (fbMode.i_bAutoRunning ve bAnyAxisBusy)
+    o_bBusy          : BOOL;          // Auto/MDI aktif/mesgul (fbMode ve bAnyAxisBusy)
     o_diActiveLine   : DINT  := -1;   // Su an islenen gercek G-Code satir no (-1 = pasif)
     o_lrPathVel      : LREAL;         // Anlik yol hizi [u/s]
     o_bError         : BOOL;          // Hata aktif
@@ -2331,6 +2340,7 @@ VAR
     _iState          : INT   := 0;
     _iPrevState      : INT   := -1;
     _iLatchedGantry  : INT   := 0;
+    _iLatchedMode    : INT   := 1;
     _bGantryRouted   : BOOL  := FALSE;
     _bGantryLostStop : BOOL  := FALSE;
     _bStartLockout   : BOOL  := FALSE;
