@@ -182,7 +182,7 @@ END_TYPE</xhtml>
       </dataType>
     </dataTypes>
     <pous>
-      <pou name="FB_Gantry" pouType="functionBlock">
+      <pou name="fbGantry" pouType="functionBlock">
         <interface>
           <inputVars>
             <variable name="i_bEnable">
@@ -1163,7 +1163,7 @@ END_CASE;</xhtml>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
             <InterfaceAsPlainText xmlns="">
-              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Gantry
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbGantry
 VAR_INPUT
     i_bEnable        : BOOL;            // GantryON (TRUE) / GantryOFF (FALSE)
     i_bHomed         : BOOL;            // Sistem Home alindi bilgisi (TRUE: Skew limiti kontrol et, FALSE: Yazilimsal esitle)
@@ -1266,7 +1266,7 @@ END_VAR</xhtml>
         <Folder Name="Gantry">
           <Object Name="E_GantryState" ObjectId="a1b2c3d4-1101-4e10-8a01-100000000001" />
           <Object Name="ST_GantryConfig" ObjectId="a1b2c3d4-1102-4e10-8a02-100000000002" />
-          <Object Name="FB_Gantry" ObjectId="a1b2c3d4-1103-4e10-8a03-100000000003" />
+          <Object Name="fbGantry" ObjectId="a1b2c3d4-1103-4e10-8a03-100000000003" />
         </Folder>
       </ProjectStructure>
     </data>

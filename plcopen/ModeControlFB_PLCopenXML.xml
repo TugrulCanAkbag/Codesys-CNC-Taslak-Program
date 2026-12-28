@@ -22,7 +22,7 @@
   <types>
     <dataTypes />
     <pous>
-      <pou name="ModeControlFB" pouType="functionBlock">
+      <pou name="fbModeControl" pouType="functionBlock">
         <interface>
           <inputVars>
             <variable name="i_bSelAuto">
@@ -179,7 +179,7 @@
                 <INT />
               </type>
               <initialValue>
-                <simpleValue value="2" />
+                <simpleValue value="5" />
               </initialValue>
             </variable>
             <variable name="_iReqMode">
@@ -440,7 +440,7 @@ END_CASE;</xhtml>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
             <InterfaceAsPlainText xmlns="">
-              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK ModeControlFB
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbModeControl
 VAR_INPUT
     // --- Ana Calisma Modu Secim Tetikleri (Trigger: islem sonrasi otomatik FALSE olur) ---
     i_bSelAuto         : BOOL; // Auto modu secim tetigi (i_bAllHomed = TRUE gerektirir)
@@ -484,7 +484,7 @@ VAR_OUTPUT
 END_VAR
 
 VAR
-    _iActiveMode       : INT  := 2;     // Varsayilan baslangic modu: 2 = JOG
+    _iActiveMode       : INT  := 5;     // Varsayilan baslangic modu: 5 = HOME
     _iReqMode          : INT  := 0;     // Talep edilen mod kodu (0 = talep yok)
     _iSelCount         : INT  := 0;     // Ayni cevrimde tetiklenen mod secim biti sayisi
     _iBlockCode        : INT  := 0;     // Mod gecisini engelleyen sebep kodu (CASE icin)
@@ -513,7 +513,7 @@ END_VAR</xhtml>
     <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
       <ProjectStructure xmlns="">
         <Folder Name="ModeControl">
-          <Object Name="ModeControlFB" ObjectId="500c720b-b5a5-434c-b4b5-e096664a04a0" />
+          <Object Name="fbModeControl" ObjectId="500c720b-b5a5-434c-b4b5-e096664a04a0" />
         </Folder>
       </ProjectStructure>
     </data>

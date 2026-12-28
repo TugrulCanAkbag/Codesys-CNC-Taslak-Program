@@ -108,7 +108,7 @@ END_TYPE</xhtml>
       </dataType>
     </dataTypes>
     <pous>
-      <pou name="MpgRampFB" pouType="functionBlock">
+      <pou name="fbMpgRamp" pouType="functionBlock">
         <interface>
           <inputVars>
             <variable name="i_bInit">
@@ -357,7 +357,7 @@ o_bAtTarget := (ABS(i_lrTarget - _lrPos) &lt;= 0.0005) AND (ABS(_lrVel) &lt;= 0.
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
             <InterfaceAsPlainText xmlns="">
-              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK MpgRampFB
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbMpgRamp
 VAR_INPUT
     i_bInit     : BOOL;         // TRUE = Pozisyonu i_lrInitPos'a esitle ve hizi sifirla
     i_bRampStop : BOOL;         // TRUE = i_lrStopDec ile yumusakca sifir hiza in
@@ -402,7 +402,7 @@ END_VAR</xhtml>
           </data>
         </addData>
       </pou>
-      <pou name="MpgFB" pouType="functionBlock">
+      <pou name="fbMPG" pouType="functionBlock">
         <interface>
           <inputVars>
             <variable name="i_bEnable">
@@ -642,7 +642,7 @@ END_VAR</xhtml>
             </variable>
             <variable name="_fbRamp">
               <type>
-                <derived name="MpgRampFB" />
+                <derived name="fbMpgRamp" />
               </type>
             </variable>
             <variable name="_fbFollow">
@@ -1362,7 +1362,7 @@ END_CASE;</xhtml>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
             <InterfaceAsPlainText xmlns="">
-              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK MpgFB
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbMPG
 VAR_IN_OUT
     io_AxisX         : AXIS_REF_SM3; // Eksen 1: X ekseni
     io_AxisY         : AXIS_REF_SM3; // Eksen 2: Y ekseni
@@ -1373,7 +1373,7 @@ END_VAR
 
 VAR_INPUT
     i_bEnable        : BOOL;         // Deadman / Enable butonu (zorunlu; birakilinca yumusak durur)
-    i_iMode          : INT   := 4;   // Aktif calisma modu (ModeControlFB.o_iActiveMode; 4 = MPG)
+    i_iMode          : INT   := 4;   // Aktif calisma modu (fbModeControl.o_iActiveMode; 4 = MPG)
     i_iAxisSelect    : INT   := 0;   // 0=OFF, 1=X, 2=Y, 3=Z, 4=Slave, 5=VirtualMaster
     i_iMultSelect    : INT   := 1;   // 1=x1 (0.01), 2=x10 (0.1), 3=x100 (1.0)
     i_diEncoderPos   : DINT;         // Modulden gelen ham sayisal enkoder verisi (1 tik = 1 pulse)
@@ -1413,7 +1413,7 @@ VAR
     _fbRtrigReset    : R_TRIG;
     _fbTonTimeout    : TON;
     _fbTonIdle       : TON;
-    _fbRamp          : MpgRampFB;
+    _fbRamp          : fbMpgRamp;
 
     _fbFollow        : ARRAY[1..5] OF SMC_FollowPositionVelocity;
     _fbStop          : ARRAY[1..5] OF MC_Stop;
@@ -1474,8 +1474,8 @@ END_VAR</xhtml>
       <ProjectStructure xmlns="">
         <Folder Name="MpgControl">
           <Object Name="ST_MpgConfig" ObjectId="28ee0dce-2826-42a3-90de-8f3ac81dcafa" />
-          <Object Name="MpgRampFB" ObjectId="6a3f4b12-9d74-4e8b-a319-7c2d5e8f1042" />
-          <Object Name="MpgFB" ObjectId="1eeddb49-5674-4303-86a7-24e85ba99ac1" />
+          <Object Name="fbMpgRamp" ObjectId="6a3f4b12-9d74-4e8b-a319-7c2d5e8f1042" />
+          <Object Name="fbMPG" ObjectId="1eeddb49-5674-4303-86a7-24e85ba99ac1" />
         </Folder>
       </ProjectStructure>
     </data>

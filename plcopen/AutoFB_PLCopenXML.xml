@@ -150,7 +150,7 @@ END_TYPE</xhtml>
       </dataType>
     </dataTypes>
     <pous>
-      <pou name="AutoPathFB" pouType="functionBlock">
+      <pou name="fbFileRead" pouType="functionBlock">
         <interface>
           <inputVars>
             <variable name="i_bExecute">
@@ -471,16 +471,6 @@ END_TYPE</xhtml>
                 <derived name="SMC_GeoInfo" />
               </type>
             </variable>
-            <variable name="_sDirLast">
-              <type>
-                <string length="1" />
-              </type>
-            </variable>
-            <variable name="_sFirstChar">
-              <type>
-                <string length="1" />
-              </type>
-            </variable>
           </tempVars>
         </interface>
         <body>
@@ -585,20 +575,7 @@ CASE _iState OF
                 _iState      := 90;
             ELSE
                 // Tam dosya yolunu olustur (sProgramDir + i_sFileName)
-                _sFirstChar := LEFT(i_sFileName, 1);
-                IF (LEN(i_stConfig.sProgramDir) = 0)
-                OR (_sFirstChar = '/')
-                OR (_sFirstChar = '\')
-                OR (FIND(i_sFileName, ':') &gt; 0) THEN
-                    _sFullPath := i_sFileName;
-                ELSE
-                    _sDirLast := RIGHT(i_stConfig.sProgramDir, 1);
-                    IF (_sDirLast = '/') OR (_sDirLast = '\') THEN
-                        _sFullPath := CONCAT(i_stConfig.sProgramDir, i_sFileName);
-                    ELSE
-                        _sFullPath := CONCAT(CONCAT(i_stConfig.sProgramDir, '/'), i_sFileName);
-                    END_IF;
-                END_IF;
+                _sFullPath := CONCAT(i_stConfig.sProgramDir, i_sFileName);
 
                 // Baslangic pozisyonu ve 3 eksen (X, Y, Z) yumusatma toleransi kilitle
                 _piStartLatched := i_piStartPos;
@@ -901,11 +878,11 @@ END_CASE;</xhtml>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
             <InterfaceAsPlainText xmlns="">
-              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK AutoPathFB
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbFileRead
 VAR_INPUT
-    i_bExecute      : BOOL;          // AutoMotionFB.o_bPathExecute (TRUE=oku, FALSE=sifirla)
+    i_bExecute      : BOOL;          // fbIpo.o_bPathExecute (TRUE=oku, FALSE=sifirla)
     i_sFileName     : STRING(120);   // G-Code dosya adi (veya tam yol)
-    i_piStartPos    : SMC_POSINFO;   // AutoMotionFB.o_piStartPos (sicramasiz baslangic)
+    i_piStartPos    : SMC_POSINFO;   // fbIpo.o_piStartPos (sicramasiz baslangic)
     i_bReset        : BOOL;          // Opsiyonel: bNcReset (IDLE'da son hata teshisini temizler)
     i_stConfig      : ST_AutoConfig; // RetainGVL.stAutoCfg
 END_VAR
@@ -914,7 +891,7 @@ VAR_OUTPUT
     o_bReady        : BOOL := TRUE;  // Yeni program kabul etmeye hazir (o_iState = 0)
     o_bActive       : BOOL;          // Yol hazirlama aktif (o_iState = 10)
     o_bEndOfList    : BOOL;          // G-Code dosyasinin sonuna ulasildi
-    o_poqDataOut    : POINTER TO SMC_OutQueue; // AutoMotionFB.i_poqDataIn baglantisi
+    o_poqDataOut    : POINTER TO SMC_OutQueue; // fbIpo.i_poqDataIn baglantisi
     o_diDecodedLine : DINT;          // Son cozumlenen G-Code satir numarasi
     o_bError        : BOOL;          // Hata aktif (o_iState = 90)
     o_udiErrorID    : UDINT;         // Son hata kodu (0 = Hata yok; teshis icin korunur)
@@ -968,8 +945,6 @@ VAR_TEMP
     _poqInterpBefore : POINTER TO SMC_OutQueue;
     _pGeo            : POINTER TO SMC_GeoInfo;
     _stGeo           : SMC_GeoInfo;
-    _sDirLast        : STRING(1);
-    _sFirstChar      : STRING(1);
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
@@ -978,7 +953,7 @@ END_VAR</xhtml>
           </data>
         </addData>
       </pou>
-      <pou name="AutoMotionFB" pouType="functionBlock">
+      <pou name="fbIpo" pouType="functionBlock">
         <interface>
           <inputVars>
             <variable name="i_bStart">
@@ -1000,9 +975,6 @@ END_VAR</xhtml>
               <type>
                 <LREAL />
               </type>
-              <initialValue>
-                <simpleValue value="1.0" />
-              </initialValue>
             </variable>
             <variable name="i_iMode">
               <type>
@@ -1021,9 +993,6 @@ END_VAR</xhtml>
               <type>
                 <INT />
               </type>
-              <initialValue>
-                <simpleValue value="0" />
-              </initialValue>
             </variable>
             <variable name="i_bGantryActive">
               <type>
@@ -2161,7 +2130,7 @@ END_CASE;</xhtml>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
             <InterfaceAsPlainText xmlns="">
-              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK AutoMotionFB
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbIpo
 VAR_IN_OUT
     io_AxisX         : AXIS_REF_SM3; // X ekseni (iGantryMode &lt;&gt; 1 iken surulur)
     io_AxisY         : AXIS_REF_SM3; // Y ekseni (iGantryMode &lt;&gt; 2 iken surulur)
@@ -2173,22 +2142,22 @@ VAR_INPUT
     i_bStart         : BOOL;          // Cycle Start tetigi (baslatma ve Hold'dan devam)
     i_bHold          : BOOL;          // Feed Hold (TRUE = yol uzerinde yumusak bekleme)
     i_bStop          : BOOL;          // Cycle Stop (yumusak durus ve program sifirlama)
-    i_lrOverride     : LREAL := 1.0;  // Hiz carpani (0.0 .. 1.5; 1.0 = %100)
-    i_iMode          : INT   := 1;    // Aktif calisma modu (ModeControlFB.o_iActiveMode; 1 = AUTO)
+    i_lrOverride     : LREAL;         // Hiz carpani (0.0 .. 1.5; 1.0 = %100)
+    i_iMode          : INT   := 1;    // Aktif calisma modu (fbModeControl.o_iActiveMode; 1 = AUTO)
     i_bAllHomed      : BOOL;          // Tum eksenler Home aldi (bAllHomed)
-    i_iGantryMode    : INT   := 0;    // RetainGVL.iGantryMode (0=Yok, 1=X+Slave, 2=Y+Slave)
+    i_iGantryMode    : INT;           // RetainGVL.iGantryMode (0=Yok, 1=X+Slave, 2=Y+Slave)
     i_bGantryActive  : BOOL;          // fbGantry.o_bActive
     i_bReset         : BOOL;          // Hata / uyari temizleme (bNcReset)
-    i_bPathReady     : BOOL;          // AutoPathFB.o_bReady
-    i_bPathActive    : BOOL;          // AutoPathFB.o_bActive
-    i_bPathError     : BOOL;          // AutoPathFB.o_bError
-    i_poqDataIn      : POINTER TO SMC_OutQueue; // AutoPathFB.o_poqDataOut
+    i_bPathReady     : BOOL;          // fbFileRead.o_bReady
+    i_bPathActive    : BOOL;          // fbFileRead.o_bActive
+    i_bPathError     : BOOL;          // fbFileRead.o_bError
+    i_poqDataIn      : POINTER TO SMC_OutQueue; // fbFileRead.o_poqDataOut
     i_stConfig       : ST_AutoConfig; // RetainGVL.stAutoCfg
 END_VAR
 
 VAR_OUTPUT
-    o_bPathExecute   : BOOL;          // AutoPathFB.i_bExecute baglantisi
-    o_piStartPos     : SMC_POSINFO;   // AutoPathFB.i_piStartPos baglantisi
+    o_bPathExecute   : BOOL;          // fbFileRead.i_bExecute baglantisi
+    o_piStartPos     : SMC_POSINFO;   // fbFileRead.i_piStartPos baglantisi
     o_bRunning       : BOOL;          // Program aktif calisiyor (o_iState = 20)
     o_bHeld          : BOOL;          // Program Feed Hold beklemesinde (o_iState = 30)
     o_bDone          : BOOL;          // Program basariyla tamamlandi
@@ -2282,8 +2251,8 @@ END_VAR</xhtml>
       <ProjectStructure xmlns="">
         <Folder Name="AutoControl">
           <Object Name="ST_AutoConfig" ObjectId="a3c7e901-4b28-4d62-9f11-8c3e5a7b2001" />
-          <Object Name="AutoPathFB" ObjectId="a3c7e902-4b28-4d62-9f11-8c3e5a7b2002" />
-          <Object Name="AutoMotionFB" ObjectId="a3c7e903-4b28-4d62-9f11-8c3e5a7b2003" />
+          <Object Name="fbFileRead" ObjectId="a3c7e902-4b28-4d62-9f11-8c3e5a7b2002" />
+          <Object Name="fbIpo" ObjectId="a3c7e903-4b28-4d62-9f11-8c3e5a7b2003" />
         </Folder>
       </ProjectStructure>
     </data>

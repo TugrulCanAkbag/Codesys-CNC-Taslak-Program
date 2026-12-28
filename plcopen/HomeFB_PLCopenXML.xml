@@ -114,7 +114,7 @@ END_TYPE</xhtml>
       </dataType>
     </dataTypes>
     <pous>
-      <pou name="GantryHomeFB" pouType="functionBlock">
+      <pou name="fbGantryHome" pouType="functionBlock">
         <interface>
           <inputVars>
             <variable name="i_bStart">
@@ -721,7 +721,7 @@ END_CASE;</xhtml>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
             <InterfaceAsPlainText xmlns="">
-              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK GantryHomeFB
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbGantryHome
 VAR_INPUT
     i_bStart           : BOOL;          // Gantry Home baslatma tetigi (otomatik FALSE olur)
     i_bStop            : BOOL;          // Durdurma talebi
@@ -786,7 +786,7 @@ END_VAR</xhtml>
           </data>
         </addData>
       </pou>
-      <pou name="HomeFB" pouType="functionBlock">
+      <pou name="fbHome" pouType="functionBlock">
         <interface>
           <inputVars>
             <variable name="i_bHomeZ">
@@ -1964,12 +1964,9 @@ END_CASE;</xhtml>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
             <InterfaceAsPlainText xmlns="">
-              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK HomeFB
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbHome
 VAR_IN_OUT
-    i_bHomeAll         : BOOL;          // Tam Home sirasini baslat (Once Z, sonra X &amp; Y / Gantry; otomatik FALSE olur)
-    io_AxisZ           : AXIS_REF_SM3;  // Z ekseni
-    io_AxisX           : AXIS_REF_SM3;  // X ekseni
-    io_AxisY           : AXIS_REF_SM3;  // Y ekseni
+    i_bHomeAll         : BOOL;          // Tam Home sirasini baslat (Once Z, sonra X &amp; Y / Gantry)
 END_VAR
 
 VAR_INPUT
@@ -2013,6 +2010,12 @@ VAR_OUTPUT
     o_udiErrorID       : UDINT;         // Hata kodu (0 = Hata yok)
     out_ErrorString    : STRING;        // Hata kodunun okunabilir metin aciklamasi
     o_iState           : INT;           // Durum makinesi adimi (0..90)
+END_VAR
+
+VAR_IN_OUT
+    io_AxisZ           : AXIS_REF_SM3;  // Z ekseni
+    io_AxisX           : AXIS_REF_SM3;  // X ekseni
+    io_AxisY           : AXIS_REF_SM3;  // Y ekseni
 END_VAR
 
 VAR
@@ -2089,8 +2092,8 @@ END_VAR</xhtml>
       <ProjectStructure xmlns="">
         <Folder Name="Home">
           <Object Name="ST_HomeConfig" ObjectId="706d4593-a97f-42f3-bb93-21c16d78e3cd" />
-          <Object Name="HomeFB" ObjectId="b3743faa-9806-48bb-913f-46c6b48956ae" />
-          <Object Name="GantryHomeFB" ObjectId="5514e318-7fdd-42be-92a0-466bf8ebcebc" />
+          <Object Name="fbHome" ObjectId="b3743faa-9806-48bb-913f-46c6b48956ae" />
+          <Object Name="fbGantryHome" ObjectId="5514e318-7fdd-42be-92a0-466bf8ebcebc" />
         </Folder>
       </ProjectStructure>
     </data>

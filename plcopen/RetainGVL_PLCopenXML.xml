@@ -310,7 +310,7 @@
           <initialValue>
             <structValue>
               <value member="sProgramDir">
-                <simpleValue value="''" />
+                <simpleValue value="'_cnc/'" />
               </value>
               <value member="lrDefaultVelG1">
                 <simpleValue value="50.0" />
@@ -364,6 +364,14 @@
                 <simpleValue value="T#5S" />
               </value>
             </structValue>
+          </initialValue>
+        </variable>
+        <variable name="lrAutoOverride">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="1.0" />
           </initialValue>
         </variable>
         <addData>
@@ -474,7 +482,7 @@ VAR_GLOBAL PERSISTENT RETAIN
 
     // --- Otomatik Calisma (AUTO / G-Code) Ayarlari (ST_AutoConfig) ---
     stAutoCfg : ST_AutoConfig := (
-        sProgramDir     := '',      // G-Code program klasoru (orn. '/PlcLogic/cnc/' veya bos)
+        sProgramDir     := '_cnc/', // G-Code program klasoru (orn. '_cnc/' veya '/PlcLogic/cnc/')
         lrDefaultVelG1  := 50.0,    // G1 varsayilan ilerleme hizi [u/s]
         lrDefaultAccG1  := 500.0,   // G1 varsayilan ivmelenme [u/s2]
         lrDefaultDecG1  := 500.0,   // G1 varsayilan yavaslama [u/s2]
@@ -493,6 +501,9 @@ VAR_GLOBAL PERSISTENT RETAIN
         tPathBudget     := T#5MS,   // FileReadTask tarama basina max sure butcesi
         tTimeout        := T#5S     // Baslatma / durus / reset zaman asimi
     );
+
+    // CNC Override
+    lrAutoOverride : LREAL := 1.0;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
