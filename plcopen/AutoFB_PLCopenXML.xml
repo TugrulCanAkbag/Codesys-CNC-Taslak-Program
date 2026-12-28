@@ -278,14 +278,6 @@ END_TYPE</xhtml>
                 <derived name="SMC_POSINFO" />
               </type>
             </variable>
-            <variable name="_bFirstInterp">
-              <type>
-                <BOOL />
-              </type>
-              <initialValue>
-                <simpleValue value="TRUE" />
-              </initialValue>
-            </variable>
             <variable name="_fbRtrigExec">
               <type>
                 <derived name="R_TRIG" />
@@ -294,6 +286,11 @@ END_TYPE</xhtml>
             <variable name="_fbRtrigReset">
               <type>
                 <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbResetDelay">
+              <type>
+                <derived name="TON" />
               </type>
             </variable>
             <variable name="_fbTonTimeout">
@@ -344,7 +341,7 @@ END_TYPE</xhtml>
             <variable name="_aBufMerge">
               <type>
                 <array>
-                  <dimension lower="0" upper="9" />
+                  <dimension lower="0" upper="49" />
                   <baseType>
                     <derived name="SMC_GeoInfo" />
                   </baseType>
@@ -354,7 +351,7 @@ END_TYPE</xhtml>
             <variable name="_aBufSmooth">
               <type>
                 <array>
-                  <dimension lower="0" upper="9" />
+                  <dimension lower="0" upper="49" />
                   <baseType>
                     <derived name="SMC_GeoInfo" />
                   </baseType>
@@ -365,21 +362,6 @@ END_TYPE</xhtml>
               <type>
                 <array>
                   <dimension lower="0" upper="49" />
-                  <baseType>
-                    <derived name="SMC_GeoInfo" />
-                  </baseType>
-                </array>
-              </type>
-            </variable>
-            <variable name="_oqEmptyMerge">
-              <type>
-                <derived name="SMC_OutQueue" />
-              </type>
-            </variable>
-            <variable name="_aBufEmptyMerge">
-              <type>
-                <array>
-                  <dimension lower="0" upper="4" />
                   <baseType>
                     <derived name="SMC_GeoInfo" />
                   </baseType>
@@ -418,16 +400,6 @@ END_TYPE</xhtml>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bSetObjOk">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
-            <variable name="_bQueueOk">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
             <variable name="_tTimeoutEff">
               <type>
                 <TIME />
@@ -453,66 +425,9 @@ END_TYPE</xhtml>
                 <UINT />
               </type>
             </variable>
-            <variable name="_uiBefore">
+            <variable name="_sErrDetail">
               <type>
-                <UINT />
-              </type>
-            </variable>
-            <variable name="_uiCount">
-              <type>
-                <UINT />
-              </type>
-            </variable>
-            <variable name="_uiIdx">
-              <type>
-                <UINT />
-              </type>
-            </variable>
-            <variable name="_uiFlush">
-              <type>
-                <UINT />
-              </type>
-            </variable>
-            <variable name="_uiDrain">
-              <type>
-                <UINT />
-              </type>
-            </variable>
-            <variable name="_poqInterpBefore">
-              <type>
-                <pointer>
-                  <baseType>
-                    <derived name="SMC_OutQueue" />
-                  </baseType>
-                </pointer>
-              </type>
-            </variable>
-            <variable name="_poqMergeFlush">
-              <type>
-                <pointer>
-                  <baseType>
-                    <derived name="SMC_OutQueue" />
-                  </baseType>
-                </pointer>
-              </type>
-            </variable>
-            <variable name="_pGeo">
-              <type>
-                <pointer>
-                  <baseType>
-                    <derived name="SMC_GeoInfo" />
-                  </baseType>
-                </pointer>
-              </type>
-            </variable>
-            <variable name="_stGeo">
-              <type>
-                <derived name="SMC_GeoInfo" />
-              </type>
-            </variable>
-            <variable name="_lrMinCurvSafe">
-              <type>
-                <LREAL />
+                <string length="40" />
               </type>
             </variable>
           </tempVars>
@@ -520,23 +435,25 @@ END_TYPE</xhtml>
         <body>
           <ST>
             <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
-// AutoPathFB - G-Code Okuma ve Kesintisiz Yol Hazirlama Blogu (FileReadTask)
+// fbFileRead - G-Code Okuma ve Kesintisiz Yol Hazirlama Blogu (FileReadTask)
 // ============================================================================
-// Yalnizca dusuk oncelikli FileReadTask (orn. 15 ms, Oncelik 5) icinde cagrilir.
-// Zincir:
-//   SMC_ReadNcFile2 -> SMC_NcInterpreter -> (G38/G51 isaretleme)
-//   -> SMC_SmoothMerge -> SMC_SmoothPath -> SMC_LimitDynamics
+// Yalnizca dusuk oncelikli FileReadTask (15 ms) icinde cagrilir.
+// Referans mimari (DosyaOkuma.xml / SM3_CNC 4.16.0.0) ile birebir uyumlu zincir:
+//   SMC_ReadNcFile2 -> SMC_NcInterpreter -> SMC_SmoothMerge (G38 O1)
+//   -> SMC_SmoothPath (G51/G50) -> SMC_LimitDynamics (XYZ)
 //   -> SMC_CheckVelocities -> o_poqDataOut
 //
 // Ozellikler:
+//   - Tum 4 ara tampon 50 elemanlidir (ARRAY[0..49] OF SMC_GeoInfo).
 //   - 3 eksen (X, Y, Z) icin wAxis = 16#0007 (A ekseni yok).
-//   - Kose yumusatma daima aktiftir; G-Code dosyasinda G51 / G38 yazmasa bile
-//     ardisik G1 segmentleri duraksamadan akici olarak islenir.
+//   - Dosyadaki G38 O1 (SmoothMerge) ve G51/G50 (SmoothPath) komutlarina
+//     mudahale edilmez; zorla G51/byInternMark enjeksiyonu yapilmaz.
 //   - Sure ve iterasyon butceli WHILE dongusu kuyrugu her taramada dolu tutar.
-//   - i_bExecute FALSE oldugunda 2 asamali guvenli kapatma (70 ABORT -> 75 RELEASE).
+//   - i_bExecute FALSE oldugunda DosyaOkuma.xml ile ayni 2 fazli kapatma:
+//     70 ABORT_DELAY (T#100ms + bAbort=TRUE) -> 75 RELEASE (bAbort=FALSE) -> 0 IDLE.
 //
 // Durumlar (o_iState):
-//   0 = IDLE, 10 = RUNNING, 70 = ABORT, 75 = RELEASE, 90 = ERROR
+//   0 = IDLE, 10 = RUNNING, 70 = ABORT_DELAY, 75 = RELEASE, 90 = ERROR
 // ============================================================================
 
 // Cross-task guvenligi: i_bExecute tarama basinda yerel degiskene kopyalanir
@@ -554,7 +471,7 @@ _bCfgOk := (i_stConfig.lrDefaultVelG1 &gt; 0.0)
        AND (i_stConfig.lrMaxPathVel &gt; 0.0)
        AND (i_stConfig.lrMaxPathAccDec &gt; 0.0)
        AND (i_stConfig.lrSmoothTol &gt; 0.0)
-       AND (i_stConfig.lrEdgeDistance &gt; 0.0)
+       AND (i_stConfig.lrEdgeDistance &gt;= 0.0)
        AND (i_stConfig.lrAngleTol &gt;= 0.0)
        AND (i_stConfig.lrMinCurvRadius &gt;= 0.0)
        AND (i_stConfig.uiPathMaxIter &gt; 0)
@@ -578,7 +495,7 @@ ELSE
     _uiMaxIterEff := 30;
 END_IF;
 
-// i_bExecute dustugunde (AutoMotionFB interpolatoru durdurduktan sonra) temiz kapat
+// i_bExecute dustugunde (fbIpo interpolatoru durdurduktan sonra) 2 fazli temiz kapatma
 // Not: 207 (reset zaman asimi) kilitliyse sonsuz donguyu onlemek icin 90'da kalir
 IF (NOT _bExec) AND (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 70) AND (_iState &lt;&gt; 75) AND (o_udiErrorID &lt;&gt; 207) THEN
     _iState := 70;
@@ -626,13 +543,12 @@ CASE _iState OF
                 _piMaxDiff.dX   := i_stConfig.lrSmoothTol;
                 _piMaxDiff.dY   := i_stConfig.lrSmoothTol;
                 _piMaxDiff.dZ   := i_stConfig.lrSmoothTol;
-                _bFirstInterp   := TRUE;
                 _iState         := 10;
             END_IF;
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 10: RUNNING - Butceli WHILE dongusuyle kuyrugu dolu tut
+    // 10: RUNNING - Butceli WHILE dongusuyle kuyrugu dolu tut (DosyaOkuma.xml)
     // ------------------------------------------------------------------------
     10:
         _tLoopStart := TIME();
@@ -668,22 +584,16 @@ CASE _iState OF
                 EXIT;
             END_IF;
 
-            // 2. Interpreter oncesi kuyruk sinirini al
-            _poqInterpBefore := _fbInterpreter.poqDataOut;
-            _uiBefore        := 0;
-            IF (NOT _bFirstInterp) AND (_poqInterpBefore &lt;&gt; 0) THEN
-                _uiBefore := SMC_GetCount(poq := _poqInterpBefore);
-            END_IF;
-
-            // 3. G-Code satirlarini SMC_GeoInfo nesnelerine cevir
+            // 2. G-Code satirlarini SMC_GeoInfo nesnelerine cevir
             _fbInterpreter(
-                sentences         := _fbReadFile.sentences,
-                bExecute          := TRUE,
-                bAbort            := FALSE,
-                bAppend           := FALSE,
-                piStartPosition   := _piStartLatched,
-                nSizeOutQueue     := SIZEOF(_aBufInterp),
-                pbyBufferOutQueue := ADR(_aBufInterp),
+                sentences          := _fbReadFile.sentences,
+                bExecute           := TRUE,
+                bAbort             := FALSE,
+                bAppend            := FALSE,
+                piStartPosition    := _piStartLatched,
+                nSizeOutQueue      := SIZEOF(_aBufInterp),
+                pbyBufferOutQueue  := ADR(_aBufInterp),
+                eOriConv           := SMC_ORI_CONVENTION.ADDAXES,
                 iLineNumberDecoded =&gt; o_diDecodedLine
             );
 
@@ -695,37 +605,7 @@ CASE _iState OF
                 EXIT;
             END_IF;
 
-            IF _fbInterpreter.poqDataOut &lt;&gt; _poqInterpBefore THEN
-                _uiBefore := 0;
-            END_IF;
-            _bFirstInterp := FALSE;
-
-            // 4. Kesme hareketlerinde (G1/G2/G3) kose yumusatma bayragini (G51) daima aktif tut
-            // Not: SMC_SmoothMerge (dwFeatureFlags / G38) zorla basilmaz; G-Code'da G38 varsa calisir (DosyaOkuma.xml ile ayni)
-            IF _fbInterpreter.poqDataOut &lt;&gt; 0 THEN
-                _uiCount := SMC_GetCount(poq := _fbInterpreter.poqDataOut);
-                IF _uiBefore &lt; _uiCount THEN
-                    FOR _uiIdx := _uiBefore TO _uiCount - 1 DO
-                        _pGeo := SMC_GetObj(poq := _fbInterpreter.poqDataOut, N := _uiIdx);
-                        IF _pGeo &lt;&gt; 0 THEN
-                            _stGeo := _pGeo^;
-                            IF (_stGeo.iMoveType = SMC_MOVTYP.LIN)
-                            OR (_stGeo.iMoveType = SMC_MOVTYP.CLW)
-                            OR (_stGeo.iMoveType = SMC_MOVTYP.CCLW) THEN
-                                // G51 kose yumusatma daima aktif (Bit 4 set, G50 Bit 3 temiz)
-                                _stGeo.byInternMark := (_stGeo.byInternMark AND BYTE#16#F7) OR BYTE#16#10;
-                                _bSetObjOk := SMC_SetObj(
-                                    poq := _fbInterpreter.poqDataOut,
-                                    N   := _uiIdx,
-                                    pgi := ADR(_stGeo)
-                                );
-                            END_IF;
-                        END_IF;
-                    END_FOR;
-                END_IF;
-            END_IF;
-
-            // 5. Kucuk ardisik G1 segmentlerini birlestir (SMC_SmoothMerge)
+            // 3. Kucuk ardisik G1 segmentlerini birlestir (SMC_SmoothMerge - G38 O1)
             _fbSmoothMerge(
                 bExecute                := TRUE,
                 poqDataIn               := _fbInterpreter.poqDataOut,
@@ -746,7 +626,7 @@ CASE _iState OF
                 EXIT;
             END_IF;
 
-            // 6. Kose yumusatma (SMC_SmoothPath - durmadan kose donusu)
+            // 4. Kose yumusatma (SMC_SmoothPath - G51/G50 bolgeleri)
             _fbSmoothPath(
                 bExecute                := TRUE,
                 poqDataIn               := _fbSmoothMerge.poqDataOut,
@@ -761,7 +641,8 @@ CASE _iState OF
                 bImprovedSymmetricCuts  := TRUE,
                 eAddAxMode              := SMC_SMOOTHPATHADDAXMODE.SPAA_EXACT,
                 dMinimumCurvatureRadius := i_stConfig.lrMinCurvRadius,
-                bCheckCurvature         := FALSE
+                bCheckCurvature         := FALSE,
+                dRelativeCurvatureTol   := 0.001
             );
 
             IF _fbSmoothPath.bError THEN
@@ -772,7 +653,7 @@ CASE _iState OF
                 EXIT;
             END_IF;
 
-            // 7. 3 eksen (X=Bit0, Y=Bit1, Z=Bit2 -> 16#0007) hiz ve ivme sinirlandirma
+            // 5. 3 eksen (X=Bit0, Y=Bit1, Z=Bit2 -> 16#0007) hiz ve ivme sinirlandirma
             _fbLimitDyn(
                 bExecute             := TRUE,
                 poqDataIn            := _fbSmoothPath.poqDataOut,
@@ -794,7 +675,7 @@ CASE _iState OF
                 EXIT;
             END_IF;
 
-            // 8. Look-Ahead hiz profili hesapla (ardisik G1'lerde frenlemeden gecis)
+            // 6. Look-Ahead hiz profili hesapla (ardisik G1'lerde frenlemeden gecis)
             _fbCheckVel(
                 bExecute  := TRUE,
                 bAbort    := FALSE,
@@ -817,7 +698,7 @@ CASE _iState OF
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 70: ABORT - 1. Asama: Tum boru hatti bloklarini durdur ve SmoothMerge'i bosalt
+    // 70: ABORT_DELAY - 1. Asama: bAbort=TRUE + 100 ms bekleme (DosyaOkuma.xml)
     // ------------------------------------------------------------------------
     70:
         _bRunTimeout := TRUE;
@@ -825,93 +706,19 @@ CASE _iState OF
 
         _fbReadFile(bExecute := FALSE, bAbort := TRUE);
         _fbInterpreter(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE, sentences := _fbReadFile.sentences);
+        // SMC_SmoothMerge'in SM3_CNC 4.16'da bAbort girisi yoktur; bBusy kontrolune dahil edilmez
+        _fbSmoothMerge(bExecute := FALSE);
         _fbSmoothPath(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
         _fbLimitDyn(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
         _fbCheckVel(bExecute := FALSE, bAbort := TRUE);
 
-        // SMC_SmoothMerge'in SM3_CNC 4.16'da bAbort girisi yoktur.
-        // Yari yolda kesildiginde bBusy=TRUE ve _aBufMerge dolu kalir; sonraki startta
-        // eski segmentler tekrar islenir. Bos + bEndOfList=TRUE ile dogal bitise
-        // (bDone=TRUE) zorlayip ardindan bExecute=FALSE ile tamamen sifirliyoruz.
-        IF (NOT _fbInterpreter.bBusy) AND (NOT _fbSmoothPath.bBusy) THEN
-            IF _fbSmoothMerge.bBusy THEN
-                IF _fbInterpreter.poqDataOut &lt;&gt; 0 THEN
-                    _uiDrain := 0;
-                    WHILE (_uiDrain &lt; 64) AND (SMC_GetCount(poq := _fbInterpreter.poqDataOut) &gt; 0) DO
-                        _bQueueOk := SMC_DeleteObj(poq := _fbInterpreter.poqDataOut, N := 0);
-                        IF NOT _bQueueOk THEN EXIT; END_IF;
-                        _uiDrain := _uiDrain + 1;
-                    END_WHILE;
-                    _fbInterpreter.poqDataOut^.bEndOfList := TRUE;
-                    _poqMergeFlush := _fbInterpreter.poqDataOut;
-                ELSE
-                    _oqEmptyMerge.pbyBuffer := ADR(_aBufEmptyMerge[0]);
-                    _bQueueOk := SMC_SetQueueCapacity(poq := ADR(_oqEmptyMerge), nSizeInBytes := SIZEOF(_aBufEmptyMerge));
-                    _bQueueOk := SMC_OutQueueInit(poq := ADR(_oqEmptyMerge));
-                    _oqEmptyMerge.bEndOfList := TRUE;
-                    _poqMergeFlush := ADR(_oqEmptyMerge);
-                END_IF;
-
-                IF i_stConfig.lrMinCurvRadius &gt; 0.0 THEN
-                    _lrMinCurvSafe := i_stConfig.lrMinCurvRadius;
-                ELSE
-                    _lrMinCurvSafe := 0.0;
-                END_IF;
-
-                _uiFlush := 0;
-                WHILE (_uiFlush &lt; 16) AND _fbSmoothMerge.bBusy AND (NOT _fbSmoothMerge.bDone) AND (NOT _fbSmoothMerge.bError) DO
-                    IF _fbSmoothMerge.poqDataOut &lt;&gt; 0 THEN
-                        _uiDrain := 0;
-                        WHILE (_uiDrain &lt; 32) AND (SMC_GetCount(poq := _fbSmoothMerge.poqDataOut) &gt; 0) DO
-                            _bQueueOk := SMC_DeleteObj(poq := _fbSmoothMerge.poqDataOut, N := 0);
-                            IF NOT _bQueueOk THEN EXIT; END_IF;
-                            _uiDrain := _uiDrain + 1;
-                        END_WHILE;
-                    END_IF;
-
-                    _fbSmoothMerge(
-                        bExecute                := TRUE,
-                        poqDataIn               := _poqMergeFlush,
-                        nSizeOutQueue           := SIZEOF(_aBufMerge),
-                        pbyBufferOutQueue       := ADR(_aBufMerge),
-                        piMaxDifference         := _piMaxDiff,
-                        usiMaxDegree            := 5,
-                        wFeatureFlag            := 1,
-                        wAdditionalParamNumber  := 0,
-                        dMinimumCurvatureRadius := _lrMinCurvSafe
-                    );
-                    _uiFlush := _uiFlush + 1;
-                END_WHILE;
-
-                IF _fbInterpreter.poqDataOut &lt;&gt; 0 THEN
-                    _fbInterpreter.poqDataOut^.bEndOfList := FALSE;
-                END_IF;
-            END_IF;
-
-            IF (NOT _fbSmoothMerge.bBusy) OR _fbSmoothMerge.bDone OR _fbSmoothMerge.bError THEN
-                IF _fbSmoothMerge.poqDataOut &lt;&gt; 0 THEN
-                    _uiDrain := 0;
-                    WHILE (_uiDrain &lt; 32) AND (SMC_GetCount(poq := _fbSmoothMerge.poqDataOut) &gt; 0) DO
-                        _bQueueOk := SMC_DeleteObj(poq := _fbSmoothMerge.poqDataOut, N := 0);
-                        IF NOT _bQueueOk THEN EXIT; END_IF;
-                        _uiDrain := _uiDrain + 1;
-                    END_WHILE;
-                    _fbSmoothMerge.poqDataOut^.bEndOfList := FALSE;
-                END_IF;
-                _fbSmoothMerge(bExecute := FALSE);
-            END_IF;
-        ELSIF NOT _fbSmoothMerge.bBusy THEN
-            _fbSmoothMerge(bExecute := FALSE);
-        END_IF;
-
         _bPipeBusy := _fbReadFile.bBusy
                    OR _fbInterpreter.bBusy
-                   OR _fbSmoothMerge.bBusy
                    OR _fbSmoothPath.bBusy
                    OR _fbLimitDyn.bBusy
                    OR _fbCheckVel.bBusy;
 
-        IF (NOT _bEntry) AND (NOT _bPipeBusy) THEN
+        IF (NOT _bEntry) AND _fbResetDelay.Q AND (NOT _bPipeBusy) THEN
             _iState := 75;
         ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
             o_udiErrorID := 207;
@@ -919,14 +726,14 @@ CASE _iState OF
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 75: RELEASE - 2. Asama: Abort'lari birak, tum kuyruklari bosalt ve IDLE'a don
+    // 75: RELEASE - 2. Asama: Abort'lari birak ve IDLE'a don (DosyaOkuma.xml)
     // ------------------------------------------------------------------------
     75:
         _bRunTimeout := TRUE;
         o_poqDataOut := 0;
 
         _fbReadFile(bExecute := FALSE, bAbort := FALSE);
-        // Interpreter bAbort=TRUE tutulur (arizali okuyucu kuyrugunda takilmayi onler; sonraki calismada acilir)
+        // DosyaOkuma.xml ile ayni: Interpreter bAbort=TRUE tutulur (yarim cumlede asili kalmayi onler)
         _fbInterpreter(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE, sentences := _fbReadFile.sentences);
         _fbSmoothMerge(bExecute := FALSE);
         _fbSmoothPath(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
@@ -935,55 +742,12 @@ CASE _iState OF
 
         _bPipeBusy := _fbReadFile.bBusy
                    OR _fbInterpreter.bBusy
-                   OR _fbSmoothMerge.bBusy
                    OR _fbSmoothPath.bBusy
                    OR _fbLimitDyn.bBusy
                    OR _fbCheckVel.bBusy;
 
         IF (NOT _bEntry) AND (NOT _bPipeBusy) THEN
-            // Tum ara kuyruklarda eski calismadan kalan GeoInfo kalintilarini temizle
-            IF _fbInterpreter.poqDataOut &lt;&gt; 0 THEN
-                _uiDrain := 0;
-                WHILE (_uiDrain &lt; 64) AND (SMC_GetCount(poq := _fbInterpreter.poqDataOut) &gt; 0) DO
-                    _bQueueOk := SMC_DeleteObj(poq := _fbInterpreter.poqDataOut, N := 0);
-                    IF NOT _bQueueOk THEN EXIT; END_IF;
-                    _uiDrain := _uiDrain + 1;
-                END_WHILE;
-                _fbInterpreter.poqDataOut^.bEndOfList := FALSE;
-            END_IF;
-
-            IF _fbSmoothMerge.poqDataOut &lt;&gt; 0 THEN
-                _uiDrain := 0;
-                WHILE (_uiDrain &lt; 32) AND (SMC_GetCount(poq := _fbSmoothMerge.poqDataOut) &gt; 0) DO
-                    _bQueueOk := SMC_DeleteObj(poq := _fbSmoothMerge.poqDataOut, N := 0);
-                    IF NOT _bQueueOk THEN EXIT; END_IF;
-                    _uiDrain := _uiDrain + 1;
-                END_WHILE;
-                _fbSmoothMerge.poqDataOut^.bEndOfList := FALSE;
-            END_IF;
-
-            IF _fbSmoothPath.poqDataOut &lt;&gt; 0 THEN
-                _uiDrain := 0;
-                WHILE (_uiDrain &lt; 32) AND (SMC_GetCount(poq := _fbSmoothPath.poqDataOut) &gt; 0) DO
-                    _bQueueOk := SMC_DeleteObj(poq := _fbSmoothPath.poqDataOut, N := 0);
-                    IF NOT _bQueueOk THEN EXIT; END_IF;
-                    _uiDrain := _uiDrain + 1;
-                END_WHILE;
-                _fbSmoothPath.poqDataOut^.bEndOfList := FALSE;
-            END_IF;
-
-            IF _fbLimitDyn.poqDataOut &lt;&gt; 0 THEN
-                _uiDrain := 0;
-                WHILE (_uiDrain &lt; 64) AND (SMC_GetCount(poq := _fbLimitDyn.poqDataOut) &gt; 0) DO
-                    _bQueueOk := SMC_DeleteObj(poq := _fbLimitDyn.poqDataOut, N := 0);
-                    IF NOT _bQueueOk THEN EXIT; END_IF;
-                    _uiDrain := _uiDrain + 1;
-                END_WHILE;
-                _fbLimitDyn.poqDataOut^.bEndOfList := FALSE;
-            END_IF;
-
             o_diDecodedLine := 0;
-            _bFirstInterp   := TRUE;
             _iState         := 0;
         ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
             o_udiErrorID := 207;
@@ -991,10 +755,9 @@ CASE _iState OF
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 90: ERROR - Hata kilitli; AutoMotionFB i_bExecute=FALSE yapinca temizlenir
+    // 90: ERROR - Hata kilitli; fbIpo i_bExecute=FALSE yapinca temizlenir
     // ------------------------------------------------------------------------
     90:
-
         o_poqDataOut := 0;
 
         // 207 (reset zaman asimi) durumunda i_bReset ile tekrar kapatma denenebilir
@@ -1008,8 +771,9 @@ ELSE
 END_CASE;
 
 // ============================================================================
-// ZAMANLAYICI VE CIKISLARIN GUNCELLENMESI
+// ZAMANLAYICILAR VE CIKISLARIN GUNCELLENMESI
 // ============================================================================
+_fbResetDelay(IN := (_iState = 70), PT := T#100MS);
 _fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
 
 o_iState     := _iState;
@@ -1020,16 +784,25 @@ o_bEndOfList := (_iState = 10) AND (o_poqDataOut &lt;&gt; 0) AND_THEN o_poqDataO
 // o_udiErrorID / o_wSmcErrorID / o_diErrorLine / out_ErrorString teshis icin 0'da korunur
 o_bError     := (_iState = 90);
 
+_sErrDetail := '';
+IF (o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR) OR (o_diErrorLine &gt;= 0) THEN
+    _sErrDetail := CONCAT(' [SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID)));
+    IF o_diErrorLine &gt;= 0 THEN
+        _sErrDetail := CONCAT(_sErrDetail, CONCAT(', L=', DINT_TO_STRING(o_diErrorLine)));
+    END_IF;
+    _sErrDetail := CONCAT(_sErrDetail, ']');
+END_IF;
+
 CASE o_udiErrorID OF
     0:   out_ErrorString := 'Hata yok';
     101: out_ErrorString := '101: G-Code dosya adi bos - program secilmedi';
     102: out_ErrorString := '102: Gecersiz Auto hiz, ivme, yumusatma veya butce ayari (&lt;= 0)';
-    201: out_ErrorString := '201: G-Code dosyasi okunamadi veya sozdizimi hatasi (ReadNcFile2)';
-    202: out_ErrorString := '202: G-Code yorumlama hatasi olustu (SMC_NcInterpreter)';
-    203: out_ErrorString := '203: Yol birlestirme hatasi olustu (SMC_SmoothMerge)';
-    204: out_ErrorString := '204: Kose yumusatma hatasi olustu (SMC_SmoothPath)';
-    205: out_ErrorString := '205: Yol dinamik limit hatasi olustu (SMC_LimitDynamics)';
-    206: out_ErrorString := '206: Hiz profili kontrol hatasi olustu (SMC_CheckVelocities)';
+    201: out_ErrorString := CONCAT('201: ReadNcFile2 hatasi', _sErrDetail);
+    202: out_ErrorString := CONCAT('202: NcInterpreter hatasi', _sErrDetail);
+    203: out_ErrorString := CONCAT('203: SmoothMerge hatasi', _sErrDetail);
+    204: out_ErrorString := CONCAT('204: SmoothPath hatasi', _sErrDetail);
+    205: out_ErrorString := CONCAT('205: LimitDynamics hatasi', _sErrDetail);
+    206: out_ErrorString := CONCAT('206: CheckVelocities hatasi', _sErrDetail);
     207: out_ErrorString := '207: Yol hazirlama sifirlama zaman asimi (tTimeout)';
 ELSE
     out_ErrorString := 'Bilinmeyen AutoPath hatasi';
@@ -1068,10 +841,10 @@ VAR
     _sFullPath       : STRING(255);
     _piStartLatched  : SMC_POSINFO;
     _piMaxDiff       : SMC_POSINFO;
-    _bFirstInterp    : BOOL := TRUE;
 
     _fbRtrigExec     : R_TRIG;
     _fbRtrigReset    : R_TRIG;
+    _fbResetDelay    : TON;
     _fbTonTimeout    : TON;
 
     _fbReadFile      : SMC_ReadNcFile2;
@@ -1082,11 +855,9 @@ VAR
     _fbCheckVel      : SMC_CheckVelocities;
 
     _aBufInterp      : ARRAY[0..49] OF SMC_GeoInfo;
-    _aBufMerge       : ARRAY[0..9]  OF SMC_GeoInfo;
-    _aBufSmooth      : ARRAY[0..9]  OF SMC_GeoInfo;
+    _aBufMerge       : ARRAY[0..49] OF SMC_GeoInfo;
+    _aBufSmooth      : ARRAY[0..49] OF SMC_GeoInfo;
     _aBufLimit       : ARRAY[0..49] OF SMC_GeoInfo;
-    _oqEmptyMerge    : SMC_OutQueue;
-    _aBufEmptyMerge  : ARRAY[0..4]  OF SMC_GeoInfo;
 END_VAR
 
 VAR_TEMP
@@ -1096,23 +867,12 @@ VAR_TEMP
     _bRunTimeout     : BOOL;
     _bPipeBusy       : BOOL;
     _bPipeErr        : BOOL;
-    _bSetObjOk       : BOOL;
-    _bQueueOk        : BOOL;
     _tTimeoutEff     : TIME;
     _tBudgetEff      : TIME;
     _tLoopStart      : TIME;
     _uiMaxIterEff    : UINT;
     _uiIter          : UINT;
-    _uiBefore        : UINT;
-    _uiCount         : UINT;
-    _uiIdx           : UINT;
-    _uiFlush         : UINT;
-    _uiDrain         : UINT;
-    _poqInterpBefore : POINTER TO SMC_OutQueue;
-    _poqMergeFlush   : POINTER TO SMC_OutQueue;
-    _pGeo            : POINTER TO SMC_GeoInfo;
-    _stGeo           : SMC_GeoInfo;
-    _lrMinCurvSafe   : LREAL;
+    _sErrDetail      : STRING(40);
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
@@ -2501,10 +2261,20 @@ CASE o_udiErrorID OF
         ELSE
             out_ErrorString := '201: Yol hazirlama (fbFileRead) hatasi olustu';
         END_IF;
-    202: out_ErrorString := '202: Interpolator (SMC_Interpolator) hatasi olustu';
+    202:
+        IF o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR THEN
+            out_ErrorString := CONCAT(CONCAT('202: Interpolator hatasi [SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID))), ']');
+        ELSE
+            out_ErrorString := '202: Interpolator (SMC_Interpolator) hatasi olustu';
+        END_IF;
     203: out_ErrorString := '203: Auto calisma sirasinda eksen hatasi veya enerji kesintisi';
     204: out_ErrorString := '204: Auto sirasinda Gantry kuplaji bozuldu - hareket durduruldu';
-    205: out_ErrorString := '205: Eksen surme (SMC_ControlAxisByPos) hatasi olustu';
+    205:
+        IF o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR THEN
+            out_ErrorString := CONCAT(CONCAT('205: ControlAxisByPos hatasi [SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID))), ']');
+        ELSE
+            out_ErrorString := '205: Eksen surme (SMC_ControlAxisByPos) hatasi olustu';
+        END_IF;
     206: out_ErrorString := '206: Auto baslatma, durus veya reset zaman asimi (tTimeout)';
     207: out_ErrorString := '207: Auto hareketi harici bir komut tarafindan kesildi';
 ELSE
