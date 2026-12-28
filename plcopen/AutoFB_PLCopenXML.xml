@@ -334,7 +334,7 @@ END_TYPE</xhtml>
             <variable name="_aBufInterp">
               <type>
                 <array>
-                  <dimension lower="0" upper="130" />
+                  <dimension lower="0" upper="49" />
                   <baseType>
                     <derived name="SMC_GeoInfo" />
                   </baseType>
@@ -344,7 +344,7 @@ END_TYPE</xhtml>
             <variable name="_aBufMerge">
               <type>
                 <array>
-                  <dimension lower="0" upper="49" />
+                  <dimension lower="0" upper="9" />
                   <baseType>
                     <derived name="SMC_GeoInfo" />
                   </baseType>
@@ -354,7 +354,7 @@ END_TYPE</xhtml>
             <variable name="_aBufSmooth">
               <type>
                 <array>
-                  <dimension lower="0" upper="49" />
+                  <dimension lower="0" upper="9" />
                   <baseType>
                     <derived name="SMC_GeoInfo" />
                   </baseType>
@@ -364,7 +364,7 @@ END_TYPE</xhtml>
             <variable name="_aBufLimit">
               <type>
                 <array>
-                  <dimension lower="0" upper="99" />
+                  <dimension lower="0" upper="49" />
                   <baseType>
                     <derived name="SMC_GeoInfo" />
                   </baseType>
@@ -656,7 +656,8 @@ CASE _iState OF
             END_IF;
             _bFirstInterp := FALSE;
 
-            // 4. Yeni eklenen segmentlere daima aktif yumusatma bayraklarini (G51 + G38) ekle
+            // 4. Kesme hareketlerinde (G1/G2/G3) kose yumusatma bayragini (G51) daima aktif tut
+            // Not: SMC_SmoothMerge (dwFeatureFlags / G38) zorla basilmaz; G-Code'da G38 varsa calisir (DosyaOkuma.xml ile ayni)
             IF _fbInterpreter.poqDataOut &lt;&gt; 0 THEN
                 _uiCount := SMC_GetCount(poq := _fbInterpreter.poqDataOut);
                 IF _uiBefore &lt; _uiCount THEN
@@ -664,17 +665,17 @@ CASE _iState OF
                         _pGeo := SMC_GetObj(poq := _fbInterpreter.poqDataOut, N := _uiIdx);
                         IF _pGeo &lt;&gt; 0 THEN
                             _stGeo := _pGeo^;
-                            // G51 kose yumusatma daima aktif (Bit 4 set, G50 Bit 3 temiz)
-                            _stGeo.byInternMark := (_stGeo.byInternMark AND BYTE#16#F7) OR BYTE#16#10;
-                            // SmoothMerge yalnizca G1 (LIN) segmentlerinde aktif (4.16 G0 korumasi)
-                            IF _stGeo.iMoveType = SMC_MOVTYP.LIN THEN
-                                _stGeo.dwFeatureFlags := _stGeo.dwFeatureFlags OR DWORD#16#00000003;
+                            IF (_stGeo.iMoveType = SMC_MOVTYP.LIN)
+                            OR (_stGeo.iMoveType = SMC_MOVTYP.CLW)
+                            OR (_stGeo.iMoveType = SMC_MOVTYP.CCLW) THEN
+                                // G51 kose yumusatma daima aktif (Bit 4 set, G50 Bit 3 temiz)
+                                _stGeo.byInternMark := (_stGeo.byInternMark AND BYTE#16#F7) OR BYTE#16#10;
+                                _bSetObjOk := SMC_SetObj(
+                                    poq := _fbInterpreter.poqDataOut,
+                                    N   := _uiIdx,
+                                    pgi := ADR(_stGeo)
+                                );
                             END_IF;
-                            _bSetObjOk := SMC_SetObj(
-                                poq := _fbInterpreter.poqDataOut,
-                                N   := _uiIdx,
-                                pgi := ADR(_stGeo)
-                            );
                         END_IF;
                     END_FOR;
                 END_IF;
@@ -794,7 +795,7 @@ CASE _iState OF
 
         IF (NOT _bEntry) AND (NOT _bPipeBusy) THEN
             _iState := 75;
-        ELSIF _fbTonTimeout.Q THEN
+        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
             o_udiErrorID := 207;
             _iState      := 75;
         END_IF;
@@ -825,7 +826,7 @@ CASE _iState OF
             o_diDecodedLine := 0;
             _bFirstInterp   := TRUE;
             _iState         := 0;
-        ELSIF _fbTonTimeout.Q THEN
+        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
             o_udiErrorID := 207;
             _iState      := 90;
         END_IF;
@@ -920,10 +921,10 @@ VAR
     _fbLimitDyn      : SMC_LimitDynamics;
     _fbCheckVel      : SMC_CheckVelocities;
 
-    _aBufInterp      : ARRAY[0..130] OF SMC_GeoInfo;
-    _aBufMerge       : ARRAY[0..49] OF SMC_GeoInfo;
-    _aBufSmooth      : ARRAY[0..49] OF SMC_GeoInfo;
-    _aBufLimit       : ARRAY[0..99] OF SMC_GeoInfo;
+    _aBufInterp      : ARRAY[0..49] OF SMC_GeoInfo;
+    _aBufMerge       : ARRAY[0..9]  OF SMC_GeoInfo;
+    _aBufSmooth      : ARRAY[0..9]  OF SMC_GeoInfo;
+    _aBufLimit       : ARRAY[0..49] OF SMC_GeoInfo;
 END_VAR
 
 VAR_TEMP
@@ -1710,11 +1711,11 @@ CASE _iState OF
         ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
             _udiPendingError := 0;
             _iState          := 75;
-        ELSIF _fbTonTimeout.Q THEN
+        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
             _udiPendingError := 206;
             _iState          := 75;
-        ELSIF i_bPathActive AND (i_poqDataIn &lt;&gt; 0) AND_THEN (i_poqDataIn^.bFull OR i_poqDataIn^.bEndOfList) THEN
-            // Kuyruk doldu (veya kisa dosya sonlandi): SMC_Interpolator'u baslat
+        ELSIF i_bPathActive AND (i_poqDataIn &lt;&gt; 0) THEN
+            // fbFileRead aktif ve kuyruk hazir: SMC_Interpolator'u baslat (kuyruk dolana kadar IPO_INIT'te bekler)
             _iState := 20;
         END_IF;
 
@@ -1906,7 +1907,7 @@ CASE _iState OF
             _bIpoAbort := TRUE;
             _poqIpoIn  := 0;
             _iState    := 72;
-        ELSIF _fbTonTimeout.Q THEN
+        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
             IF _udiPendingError = 0 THEN
                 _udiPendingError := 206;
             END_IF;
@@ -1945,7 +1946,7 @@ CASE _iState OF
             ELSE
                 _iState := 73;
             END_IF;
-        ELSIF _fbTonTimeout.Q THEN
+        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
             IF _udiPendingError = 0 THEN
                 _udiPendingError := 206;
             END_IF;
@@ -1980,7 +1981,7 @@ CASE _iState OF
             _iState := 74;
         ELSIF (NOT _bEntry) AND (_bAllStopDone OR _bAnyStopError) THEN
             _iState := 74;
-        ELSIF _fbTonTimeout.Q THEN
+        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
             IF _udiPendingError = 0 THEN
                 _udiPendingError := 206;
             END_IF;
@@ -2010,7 +2011,7 @@ CASE _iState OF
 
         IF (NOT _bEntry) AND (_bResetCancel OR _bAllStandstill OR _bAnyFault OR (NOT _bAllPowered)) THEN
             _iState := 75;
-        ELSIF _fbTonTimeout.Q THEN
+        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
             IF _udiPendingError = 0 THEN
                 _udiPendingError := 206;
             END_IF;
@@ -2045,7 +2046,7 @@ CASE _iState OF
                 _bResetCancel  := FALSE;
                 _iState        := 0;
             END_IF;
-        ELSIF _fbTonTimeout.Q THEN
+        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
             IF _udiPendingError &lt;&gt; 0 THEN
                 o_udiErrorID := _udiPendingError;
             ELSE
