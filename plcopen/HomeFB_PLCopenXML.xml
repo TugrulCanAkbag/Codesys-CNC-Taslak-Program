@@ -132,6 +132,11 @@ END_TYPE</xhtml>
                 <BOOL />
               </type>
             </variable>
+            <variable name="i_HomedReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
             <variable name="i_iMode">
               <type>
                 <INT />
@@ -340,6 +345,11 @@ END_TYPE</xhtml>
                 <derived name="R_TRIG" />
               </type>
             </variable>
+            <variable name="_fbRtrigHomedReset">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
             <variable name="_fbTonTimeout">
               <type>
                 <derived name="TON" />
@@ -370,10 +380,12 @@ END_TYPE</xhtml>
         <body>
           <ST>
             <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
-// GantryHomeFB - AYRI GANTRY HOME BLOGU (X+Slave veya Y+Slave)
-//   Not: Motion_PRG icinde FB_Gantry'den ONCE cagrilmalidir (0 cevrim gecikme).
+// fbGantryHome - AYRI GANTRY HOME BLOGU (X+Slave veya Y+Slave)
+//   Not: Motion_PRG icinde fbGantry'den ONCE cagrilmalidir (0 cevrim gecikme).
 //        Gantry kuplaji bozulmadan VirtualMaster uzerinden senkron Home alir,
 //        ardindan Master ve Slave pozisyonlarini ayni cevrimde esitler.
+//        Home alindiktan sonra alarmlar sonucunda sifirlanmaz; yalnizca
+//        i_HomedReset tetigi (veya yeni Home baslatma) ile sifirlanir.
 //
 // DURUM ADIMLARI (o_iState)
 //    0 : IDLE           - i_bStart tetigi bekleniyor
@@ -402,8 +414,9 @@ END_TYPE</xhtml>
 // ============================================================================
 // 1. KENAR TESPITI, SENSOR VE EKSEN DURUMLARI
 // ============================================================================
-_fbRtrigStart(CLK := i_bStart);
-_fbRtrigReset(CLK := i_bReset);
+_fbRtrigStart     (CLK := i_bStart);
+_fbRtrigReset     (CLK := i_bReset);
+_fbRtrigHomedReset(CLK := i_HomedReset);
 
 _bAllPowered := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off)
             AND io_Master.bRegulatorRealState AND io_Master.bDriveStartRealState AND (io_Master.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off)
@@ -438,8 +451,8 @@ ELSE
     _eDir := MC_DIRECTION.negative;
 END_IF;
 
-// Gantry kuplaji koparsa, enerji giderse veya eksen arizalanirsa Home bilgisi dusurulur
-IF o_bHomed AND ((NOT i_bGantryActive) OR (NOT _bAllPowered) OR _bAnyFault) THEN
+// Home bilgisi alarmlar veya enerji kesintisi ile sifirlanmaz; yalnizca i_HomedReset ile sifirlanir
+IF _fbRtrigHomedReset.Q THEN
     o_bHomed := FALSE;
 END_IF;
 
@@ -646,8 +659,9 @@ CASE _iState OF
 
 END_CASE;
 
-// Trigger mantigi: islenen i_bStart bitini otomatik FALSE yap
-i_bStart := FALSE;
+// Trigger mantigi: islenen tetik bitlerini otomatik FALSE yap
+i_bStart     := FALSE;
+i_HomedReset := FALSE;
 
 // ============================================================================
 // 5. ZAMANLAYICI VE SOFTMOTION FB CAGRILARI
@@ -726,6 +740,7 @@ VAR_INPUT
     i_bStart           : BOOL;          // Gantry Home baslatma tetigi (otomatik FALSE olur)
     i_bStop            : BOOL;          // Durdurma talebi
     i_bReset           : BOOL;          // Hata temizleme (bNcReset)
+    i_HomedReset       : BOOL;          // Home durumunu (o_bHomed) sifirlama tetigi (otomatik FALSE olur)
     i_iMode            : INT   := 5;    // Aktif calisma modu (5 = HOME olmali)
     i_bGantryActive    : BOOL;          // fbGantry.o_bActive (Gantry kuplaj aktif olmali)
     i_bMasterSensor    : BOOL;          // Master eksen Home sensoru
@@ -736,7 +751,7 @@ VAR_INPUT
 END_VAR
 
 VAR_OUTPUT
-    o_bHomed           : BOOL;          // Gantry Home tamamlandi ve gecerli
+    o_bHomed           : BOOL;          // Gantry Home tamamlandi (alarmlarla sifirlanmaz)
     o_bBusy            : BOOL;          // Gantry Home suruyor
     o_bDone            : BOOL;          // Son Gantry Home islemi tamamlandi
     o_bError           : BOOL;          // Hata aktif
@@ -772,6 +787,7 @@ VAR
 
     _fbRtrigStart      : R_TRIG;
     _fbRtrigReset      : R_TRIG;
+    _fbRtrigHomedReset : R_TRIG;
     _fbTonTimeout      : TON;
 
     _fbHoming          : SMC_Homing;
@@ -810,6 +826,11 @@ END_VAR</xhtml>
               </type>
             </variable>
             <variable name="i_bReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_HomedReset">
               <type>
                 <BOOL />
               </type>
@@ -903,6 +924,11 @@ END_VAR</xhtml>
               </type>
             </variable>
             <variable name="o_bStopGantryHome">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bResetGantryHome">
               <type>
                 <BOOL />
               </type>
@@ -1231,6 +1257,11 @@ END_VAR</xhtml>
                 <derived name="R_TRIG" />
               </type>
             </variable>
+            <variable name="_fbRtrigHomedReset">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
             <variable name="_fbTonTimeout">
               <type>
                 <derived name="TON" />
@@ -1314,11 +1345,12 @@ END_VAR</xhtml>
 // ============================================================================
 // 1. KENAR TESPITI, EKSEN DURUMLARI VE SENSOR POLARITESI
 // ============================================================================
-_fbRtrigHomeAll(CLK := i_bHomeAll);
-_fbRtrigHomeZ(CLK   := i_bHomeZ);
-_fbRtrigHomeX(CLK   := i_bHomeX);
-_fbRtrigHomeY(CLK   := i_bHomeY);
-_fbRtrigReset(CLK   := i_bReset);
+_fbRtrigHomeAll   (CLK := i_bHomeAll);
+_fbRtrigHomeZ     (CLK := i_bHomeZ);
+_fbRtrigHomeX     (CLK := i_bHomeX);
+_fbRtrigHomeY     (CLK := i_bHomeY);
+_fbRtrigReset     (CLK := i_bReset);
+_fbRtrigHomedReset(CLK := i_HomedReset);
 
 _bPoweredZ := io_AxisZ.bRegulatorRealState AND io_AxisZ.bDriveStartRealState AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
 _bPoweredX := io_AxisX.bRegulatorRealState AND io_AxisX.bDriveStartRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
@@ -1341,10 +1373,14 @@ IF i_stCfgZ.bDirPositive THEN _eDirZ := MC_DIRECTION.positive; ELSE _eDirZ := MC
 IF i_stCfgX.bDirPositive THEN _eDirX := MC_DIRECTION.positive; ELSE _eDirX := MC_DIRECTION.negative; END_IF;
 IF i_stCfgY.bDirPositive THEN _eDirY := MC_DIRECTION.positive; ELSE _eDirY := MC_DIRECTION.negative; END_IF;
 
-// Enerji kesilirse veya surucu arizalanirsa ilgili eksenin Home bilgisi otomatik dusurulur
-IF _bHomedZ AND ((NOT _bPoweredZ) OR _bFaultZ) THEN _bHomedZ := FALSE; END_IF;
-IF _bHomedX AND ((NOT _bPoweredX) OR _bFaultX) THEN _bHomedX := FALSE; END_IF;
-IF _bHomedY AND ((NOT _bPoweredY) OR _bFaultY) THEN _bHomedY := FALSE; END_IF;
+// Home bilgileri alarmlar veya enerji kesintisi ile sifirlanmaz; yalnizca i_HomedReset ile sifirlanir
+o_bResetGantryHome := FALSE;
+IF _fbRtrigHomedReset.Q THEN
+    _bHomedZ           := FALSE;
+    _bHomedX           := FALSE;
+    _bHomedY           := FALSE;
+    o_bResetGantryHome := TRUE;
+END_IF;
 
 // ============================================================================
 // 2. RESET YONLENDIRMESI
@@ -1831,10 +1867,11 @@ CASE _iState OF
 END_CASE;
 
 // Trigger mantigi: islenen tum Home tetik bitlerini otomatik FALSE yap
-i_bHomeAll := FALSE;
-i_bHomeZ   := FALSE;
-i_bHomeX   := FALSE;
-i_bHomeY   := FALSE;
+i_bHomeAll   := FALSE;
+i_bHomeZ     := FALSE;
+i_bHomeX     := FALSE;
+i_bHomeY     := FALSE;
+i_HomedReset := FALSE;
 
 // ============================================================================
 // 5. ZAMANLAYICILAR VE SOFTMOTION FB CAGRILARI
@@ -1976,9 +2013,10 @@ VAR_INPUT
     i_bHomeY           : BOOL;          // Sadece Y ekseni Home baslat (Z Home zorunlu)
     i_bStop            : BOOL;          // Home islemini durdur
     i_bReset           : BOOL;          // Hata temizleme (bNcReset)
+    i_HomedReset       : BOOL;          // Tum Home bilgilerini (Z, X, Y ve Gantry) sifirlama tetigi
 
     // --- Mod ve Gantry Yapilandirmasi ---
-    i_iMode            : INT   := 5;    // Aktif calisma modu (ModeControlFB.o_iActiveMode; 5 = HOME)
+    i_iMode            : INT   := 5;    // Aktif calisma modu (fbModeControl.o_iActiveMode; 5 = HOME)
     i_iGantryMode      : INT   := 0;    // 0 = Gantry Yok, 1 = X+Slave Gantry, 2 = Y+Slave Gantry
 
     // --- Tek Eksen Home Sensorleri ---
@@ -1986,7 +2024,7 @@ VAR_INPUT
     i_bSensorX         : BOOL;          // X ekseni Home sensoru (i_iGantryMode &lt;&gt; 1 ise)
     i_bSensorY         : BOOL;          // Y ekseni Home sensoru (i_iGantryMode &lt;&gt; 2 ise)
 
-    // --- GantryHomeFB El Sikisma Girisleri ---
+    // --- fbGantryHome El Sikisma Girisleri ---
     i_bGantryHomeBusy  : BOOL;          // fbGantryHome.o_bBusy
     i_bGantryHomed     : BOOL;          // fbGantryHome.o_bHomed
     i_bGantryHomeError : BOOL;          // fbGantryHome.o_bError
@@ -1998,12 +2036,13 @@ VAR_INPUT
 END_VAR
 
 VAR_OUTPUT
-    o_bAllHomed        : BOOL;          // Tum eksenler Home alindi (Motion_PRG.bAllHomed'a baglanir)
+    o_bAllHomed        : BOOL;          // Tum eksenler Home alindi (alarmlarla sifirlanmaz)
     o_bHomedZ          : BOOL;          // Z ekseni Home tamam
-    o_bHomedX          : BOOL;          // X ekseni Home tamam (GantryMode=1 ise GantryHomeFB'den gelir)
-    o_bHomedY          : BOOL;          // Y ekseni Home tamam (GantryMode=2 ise GantryHomeFB'den gelir)
+    o_bHomedX          : BOOL;          // X ekseni Home tamam (GantryMode=1 ise fbGantryHome'dan gelir)
+    o_bHomedY          : BOOL;          // Y ekseni Home tamam (GantryMode=2 ise fbGantryHome'dan gelir)
     o_bStartGantryHome : BOOL;          // fbGantryHome.i_bStart girisine baglanir
     o_bStopGantryHome  : BOOL;          // fbGantryHome.i_bStop girisine baglanir
+    o_bResetGantryHome : BOOL;          // fbGantryHome.i_HomedReset girisine baglanir (1 tarama darbesi)
     o_bBusy            : BOOL;          // Home islemi devam ediyor (fbMode.i_bHomingActive'e baglanir)
     o_bDone            : BOOL;          // Son Home komutu tamamlandi
     o_bError           : BOOL;          // Hata aktif
@@ -2065,6 +2104,7 @@ VAR
     _fbRtrigHomeX      : R_TRIG;
     _fbRtrigHomeY      : R_TRIG;
     _fbRtrigReset      : R_TRIG;
+    _fbRtrigHomedReset : R_TRIG;
     _fbTonTimeout      : TON;
     _fbTonGantryAck    : TON;
 
