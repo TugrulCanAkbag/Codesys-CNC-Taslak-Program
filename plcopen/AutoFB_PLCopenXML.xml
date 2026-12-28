@@ -650,7 +650,6 @@ CASE _iState OF
             _fbReadFile(
                 bExecute        := TRUE,
                 bAbort          := FALSE,
-                bAppend         := FALSE,
                 sFileName       := _sFullPath,
                 fDefaultVel     := i_stConfig.lrDefaultVelG1,
                 fDefaultAccel   := i_stConfig.lrDefaultAccG1,
@@ -824,7 +823,7 @@ CASE _iState OF
         _bRunTimeout := TRUE;
         o_poqDataOut := 0;
 
-        _fbReadFile(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
+        _fbReadFile(bExecute := FALSE, bAbort := TRUE);
         _fbInterpreter(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE, sentences := _fbReadFile.sentences);
         _fbSmoothPath(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
         _fbLimitDyn(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
@@ -926,7 +925,7 @@ CASE _iState OF
         _bRunTimeout := TRUE;
         o_poqDataOut := 0;
 
-        _fbReadFile(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
+        _fbReadFile(bExecute := FALSE, bAbort := FALSE);
         // Interpreter bAbort=TRUE tutulur (arizali okuyucu kuyrugunda takilmayi onler; sonraki calismada acilir)
         _fbInterpreter(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE, sentences := _fbReadFile.sentences);
         _fbSmoothMerge(bExecute := FALSE);
