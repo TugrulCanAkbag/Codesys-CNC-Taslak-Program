@@ -1175,6 +1175,14 @@ END_VAR</xhtml>
                 <simpleValue value="FALSE" />
               </initialValue>
             </variable>
+            <variable name="_bResetCancel">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
             <variable name="_udiPendingError">
               <type>
                 <UDINT />
@@ -1623,9 +1631,10 @@ CASE _iState OF
     // ------------------------------------------------------------------------
     0:
         _bGantryRouted   := FALSE;
+        _bResetCancel    := FALSE;
         _udiPendingError := 0;
 
-        // Anlik pozisyonu AutoPathFB'ye hazir tut
+        // Anlik pozisyonu fbFileRead'e hazir tut
         _piLatchedStart.dX := _lrCurPosX;
         _piLatchedStart.dY := _lrCurPosY;
         _piLatchedStart.dZ := io_AxisZ.fSetPosition;
@@ -1648,7 +1657,7 @@ CASE _iState OF
                 o_udiErrorID := 103;
             ELSIF ((i_iGantryMode = 1) OR (i_iGantryMode = 2)) AND (NOT i_bGantryActive) THEN
                 o_udiErrorID := 104;
-            ELSIF i_bHold OR i_bStop THEN
+            ELSIF i_bHold OR i_bStop OR i_bReset THEN
                 o_udiErrorID := 110;
             ELSIF NOT _bDynamicsOk THEN
                 o_udiErrorID := 108;
@@ -1661,11 +1670,12 @@ CASE _iState OF
             ELSIF NOT i_bPathReady THEN
                 o_udiErrorID := 109;
             ELSE
-                // Tum on kontroller gecti: AutoPathFB'yi baslat
+                // Tum on kontroller gecti: fbFileRead'i baslat
                 o_udiErrorID       := 0;
                 o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
                 _iLatchedGantry    := i_iGantryMode;
                 _bGantryRouted     := (i_iGantryMode = 1) OR (i_iGantryMode = 2);
+                _bResetCancel      := FALSE;
                 _piLatchedStart.dX := _lrCurPosX;
                 _piLatchedStart.dY := _lrCurPosY;
                 _piLatchedStart.dZ := io_AxisZ.fSetPosition;
@@ -1675,13 +1685,20 @@ CASE _iState OF
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 10: WAIT_PATH - AutoPathFB kuyrugunu (Look-Ahead) doldurana kadar bekle
+    // 10: WAIT_PATH - fbFileRead kuyrugunu (Look-Ahead) doldurana kadar bekle
     // ------------------------------------------------------------------------
     10:
         _bRunTimeout := TRUE;
         _bPathExec   := TRUE;
 
-        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+        IF i_bReset THEN
+            // NcReset en ust oncelik: hatasiz iptal et ve fbFileRead'i sifirla
+            _bGantryRouted   := FALSE;
+            _bResetCancel    := TRUE;
+            _udiPendingError := 0;
+            _bStartLockout   := i_bStart;
+            _iState          := 75;
+        ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
             _udiPendingError := 204;
             _iState          := 75;
         ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
@@ -1690,7 +1707,7 @@ CASE _iState OF
         ELSIF i_bPathError THEN
             _udiPendingError := 201;
             _iState          := 75;
-        ELSIF i_bReset OR _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
+        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
             _udiPendingError := 0;
             _iState          := 75;
         ELSIF _fbTonTimeout.Q THEN
@@ -1709,8 +1726,18 @@ CASE _iState OF
         _bIpoExec  := TRUE;
         _poqIpoIn  := i_poqDataIn;
 
-        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
-            // Gantry koptu: VirtualMaster uzerinde FB_Gantry ile cakismadan hemen birak
+        IF i_bReset THEN
+            // NcReset en ust oncelik: P2_AxisControl ve P3_Gantry durdururken cakismadan birak ve hatasiz sifirla
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            _bGantryRouted   := FALSE;
+            _bResetCancel    := TRUE;
+            _udiPendingError := 0;
+            _bStartLockout   := i_bStart;
+            _iState          := 72;
+        ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            // Gantry koptu: VirtualMaster uzerinde fbGantry ile cakismadan hemen birak
             _bIpoExec        := FALSE;
             _bIpoAbort       := TRUE;
             _poqIpoIn        := 0;
@@ -1746,7 +1773,7 @@ CASE _iState OF
             _bIpoQuickStop   := TRUE;
             _udiPendingError := 201;
             _iState          := 70;
-        ELSIF i_bReset OR _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
+        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
             _bIpoQuickStop   := TRUE;
             _udiPendingError := 0;
             _iState          := 70;
@@ -1777,7 +1804,16 @@ CASE _iState OF
         _bIpoSlowStop := TRUE;
         _poqIpoIn     := i_poqDataIn;
 
-        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+        IF i_bReset THEN
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            _bGantryRouted   := FALSE;
+            _bResetCancel    := TRUE;
+            _udiPendingError := 0;
+            _bStartLockout   := i_bStart;
+            _iState          := 72;
+        ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
             _bIpoExec        := FALSE;
             _bIpoAbort       := TRUE;
             _poqIpoIn        := 0;
@@ -1813,7 +1849,7 @@ CASE _iState OF
             _bIpoQuickStop   := TRUE;
             _udiPendingError := 201;
             _iState          := 70;
-        ELSIF i_bReset OR _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
+        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
             _bIpoQuickStop   := TRUE;
             _udiPendingError := 0;
             _iState          := 70;
@@ -1844,7 +1880,16 @@ CASE _iState OF
         _bIpoQuickStop := TRUE;
         _poqIpoIn      := i_poqDataIn;
 
-        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+        IF i_bReset THEN
+            _bIpoExec        := FALSE;
+            _bIpoAbort       := TRUE;
+            _poqIpoIn        := 0;
+            _bGantryRouted   := FALSE;
+            _bResetCancel    := TRUE;
+            _udiPendingError := 0;
+            _bStartLockout   := i_bStart;
+            _iState          := 72;
+        ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
             _bIpoExec        := FALSE;
             _bIpoAbort       := TRUE;
             _poqIpoIn        := 0;
@@ -1878,16 +1923,24 @@ CASE _iState OF
     // ------------------------------------------------------------------------
     72:
         _bRunTimeout := TRUE;
-        _bPathExec   := TRUE; // Kuyruk serbest kalana kadar AutoPathFB resetlenmez
+        _bPathExec   := TRUE; // Kuyruk serbest kalana kadar fbFileRead resetlenmez
         _bIpoExec    := FALSE;
         _bIpoAbort   := TRUE;
         _poqIpoIn    := 0;
+
+        IF i_bReset THEN
+            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
+            _bGantryRouted   := FALSE;
+            _bResetCancel    := TRUE;
+            _udiPendingError := 0;
+            _bStartLockout   := i_bStart;
+        END_IF;
 
         IF _bGantryRouted AND (NOT i_bGantryActive) THEN
             _udiPendingError := 204;
             _iState          := 75;
         ELSIF (NOT _bEntry) AND (NOT _fbIpo.bBusy) AND (NOT _bAnyCtrlBusy) THEN
-            IF _bAllStandstill OR _bAnyFault OR (NOT _bAllPowered) THEN
+            IF _bResetCancel OR _bAllStandstill OR _bAnyFault OR (NOT _bAllPowered) THEN
                 _iState := 75;
             ELSE
                 _iState := 73;
@@ -1896,7 +1949,11 @@ CASE _iState OF
             IF _udiPendingError = 0 THEN
                 _udiPendingError := 206;
             END_IF;
-            _iState := 73;
+            IF _bResetCancel THEN
+                _iState := 75;
+            ELSE
+                _iState := 73;
+            END_IF;
         END_IF;
 
     // ------------------------------------------------------------------------
@@ -1909,10 +1966,17 @@ CASE _iState OF
         _bIpoAbort   := TRUE;
         _poqIpoIn    := 0;
 
-        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
+        IF i_bReset THEN
+            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
+            _bGantryRouted   := FALSE;
+            _bResetCancel    := TRUE;
+            _udiPendingError := 0;
+            _bStartLockout   := i_bStart;
+            _iState          := 74;
+        ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
             _udiPendingError := 204;
             _iState          := 75;
-        ELSIF _bAllStandstill OR _bAnyFault OR (NOT _bAllPowered) THEN
+        ELSIF _bResetCancel OR _bAllStandstill OR _bAnyFault OR (NOT _bAllPowered) THEN
             _iState := 74;
         ELSIF (NOT _bEntry) AND (_bAllStopDone OR _bAnyStopError) THEN
             _iState := 74;
@@ -1937,7 +2001,14 @@ CASE _iState OF
         _bIpoAbort   := FALSE;
         _poqIpoIn    := 0;
 
-        IF (NOT _bEntry) AND (_bAllStandstill OR _bAnyFault OR (NOT _bAllPowered)) THEN
+        IF i_bReset THEN
+            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
+            _bResetCancel    := TRUE;
+            _udiPendingError := 0;
+            _bStartLockout   := i_bStart;
+        END_IF;
+
+        IF (NOT _bEntry) AND (_bResetCancel OR _bAllStandstill OR _bAnyFault OR (NOT _bAllPowered)) THEN
             _iState := 75;
         ELSIF _fbTonTimeout.Q THEN
             IF _udiPendingError = 0 THEN
@@ -1947,7 +2018,7 @@ CASE _iState OF
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 75: RESET_PATH - Eksenler serbest: AutoPathFB'yi guvenle sifirla ve bekle
+    // 75: RESET_PATH - Eksenler serbest: fbFileRead'i guvenle sifirla ve bekle
     // ------------------------------------------------------------------------
     75:
         _bRunTimeout := TRUE;
@@ -1956,13 +2027,22 @@ CASE _iState OF
         _bIpoAbort   := FALSE;
         _poqIpoIn    := 0;
 
+        IF i_bReset THEN
+            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
+            _udiPendingError := 0;
+            _bResetCancel    := TRUE;
+            _bStartLockout   := i_bStart;
+        END_IF;
+
         IF i_bPathReady THEN
             IF _udiPendingError &lt;&gt; 0 THEN
                 o_udiErrorID     := _udiPendingError;
                 _udiPendingError := 0;
+                _bResetCancel    := FALSE;
                 _iState          := 90;
             ELSE
                 _bGantryRouted := FALSE;
+                _bResetCancel  := FALSE;
                 _iState        := 0;
             END_IF;
         ELSIF _fbTonTimeout.Q THEN
@@ -1972,6 +2052,7 @@ CASE _iState OF
                 o_udiErrorID := 206;
             END_IF;
             _udiPendingError := 0;
+            _bResetCancel    := FALSE;
             _iState          := 90;
         END_IF;
 
@@ -1989,6 +2070,7 @@ CASE _iState OF
             o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
             _udiPendingError := 0;
             _bGantryRouted   := FALSE;
+            _bResetCancel    := FALSE;
             _bProgramDone    := FALSE;
             _bStartLockout   := i_bStart;
             _iState          := 0;
@@ -2113,7 +2195,7 @@ CASE o_udiErrorID OF
     107: out_ErrorString := '107: Eksenler durgun (Standstill) degil';
     108: out_ErrorString := '108: Gecersiz Auto hiz, ivme veya durus ayari (&lt;= 0)';
     109: out_ErrorString := '109: AutoPathFB hazir degil (FileReadTask veya reset bekliyor)';
-    110: out_ErrorString := '110: Hold veya Stop aktifken Cycle Start verilemez';
+    110: out_ErrorString := '110: Hold, Stop veya Reset aktifken Cycle Start verilemez';
     111: out_ErrorString := '111: Hata/Reset sonrasi devam icin Start butonunu birakin';
     201: out_ErrorString := '201: Yol hazirlama (AutoPathFB) hatasi olustu';
     202: out_ErrorString := '202: Interpolator (SMC_Interpolator) hatasi olustu';
@@ -2178,6 +2260,7 @@ VAR
     _bGantryRouted   : BOOL  := FALSE;
     _bStartLockout   : BOOL  := FALSE;
     _bProgramDone    : BOOL  := FALSE;
+    _bResetCancel    : BOOL  := FALSE;
     _udiPendingError : UDINT := 0;
     _piLatchedStart  : SMC_POSINFO;
 
