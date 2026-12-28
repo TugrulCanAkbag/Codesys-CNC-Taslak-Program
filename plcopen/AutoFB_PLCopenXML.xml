@@ -1510,6 +1510,11 @@ END_VAR</xhtml>
                 <BOOL />
               </type>
             </variable>
+            <variable name="_bCanQuickStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
             <variable name="_wCtrlErrID">
               <type>
                 <derived name="SMC_ERROR" />
@@ -1838,6 +1843,16 @@ _bAnyStopError := ((NOT (_bGantryLostStop AND (_iSlotX = 4))) AND _fbStop[_iSlot
                OR ((NOT (_bGantryLostStop AND (_iSlotY = 4))) AND _fbStop[_iSlotY].Error)
                OR _fbStop[3].Error;
 
+// Kontrollu QuickStop (70: STOP_IPO) yalnizca eksenler saglikli, enerjili,
+// Gantry aktif ve interpolator aktif hareket uretiyorken uygulanir
+_bCanQuickStop := (NOT _bAnyFault)
+              AND _bAllPowered
+              AND (NOT (_bGantryRouted AND (NOT i_bGantryActive)))
+              AND (NOT _fbIpo.bError)
+              AND (NOT _bAnyCtrlError)
+              AND (NOT _bAnyCtrlAborted)
+              AND _fbIpo.bWorking;
+
 // ============================================================================
 // 3. DURUM MAKINESI (CASE)
 // ============================================================================
@@ -1950,15 +1965,21 @@ CASE _iState OF
         _poqIpoIn  := i_poqDataIn;
 
         IF i_bReset THEN
-            // NcReset en ust oncelik: once _fbCtrl birakilir (72), sonra _fbIpo abort edilir (74)
-            _bIpoQuickStop   := TRUE;
-            _bIpoHoldFreeze  := TRUE;
-            _bGantryRouted   := FALSE;
-            _bGantryLostStop := FALSE;
+            // NcReset: eksenler saglikliysa once 70'te bQuick_Stop ile yol ustunde frenle,
+            // ariza / enerji kesintisi / Gantry kaybi varsa dogrudan 72'de eksenleri birak
+            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
             _bResetCancel    := TRUE;
             _udiPendingError := 0;
             _bStartLockout   := i_bStart;
-            _iState          := 72;
+            _bIpoQuickStop   := TRUE;
+            IF _bCanQuickStop THEN
+                _iState := 70;
+            ELSE
+                _bIpoHoldFreeze  := TRUE;
+                _bGantryRouted   := FALSE;
+                _bGantryLostStop := FALSE;
+                _iState          := 72;
+            END_IF;
         ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
             // Gantry koptu: VirtualMaster fbGantry'ye birakilir, diger eksenler 72/73 ile guvenle durdurulur
             _bIpoQuickStop   := TRUE;
@@ -2023,14 +2044,19 @@ CASE _iState OF
         _poqIpoIn     := i_poqDataIn;
 
         IF i_bReset THEN
-            _bIpoQuickStop   := TRUE;
-            _bIpoHoldFreeze  := TRUE;
-            _bGantryRouted   := FALSE;
-            _bGantryLostStop := FALSE;
+            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
             _bResetCancel    := TRUE;
             _udiPendingError := 0;
             _bStartLockout   := i_bStart;
-            _iState          := 72;
+            _bIpoQuickStop   := TRUE;
+            IF _bCanQuickStop THEN
+                _iState := 70;
+            ELSE
+                _bIpoHoldFreeze  := TRUE;
+                _bGantryRouted   := FALSE;
+                _bGantryLostStop := FALSE;
+                _iState          := 72;
+            END_IF;
         ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
@@ -2093,23 +2119,43 @@ CASE _iState OF
         _bIpoQuickStop := TRUE;
         _poqIpoIn      := i_poqDataIn;
 
+        // NcReset bu adimda aktifse iptal bayragini koru; eksenler saglikliysa bQuick_Stop bitene kadar bekle
         IF i_bReset THEN
-            _bIpoHoldFreeze  := TRUE;
-            _bGantryRouted   := FALSE;
-            _bGantryLostStop := FALSE;
+            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
             _bResetCancel    := TRUE;
             _udiPendingError := 0;
             _bStartLockout   := i_bStart;
-            _iState          := 72;
-        ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
+        END_IF;
+
+        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
             _bIpoHoldFreeze  := TRUE;
             _bGantryLostStop := TRUE;
-            _udiPendingError := 204;
-            _iState          := 72;
+            IF NOT _bResetCancel THEN
+                _udiPendingError := 204;
+            END_IF;
+            _iState := 72;
         ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
             _bIpoHoldFreeze := TRUE;
-            _iState         := 72;
-        ELSIF _fbIpo.bError OR _fbIpo.bDone OR (NOT _fbIpo.bBusy)
+            IF (NOT _bResetCancel) AND (_udiPendingError = 0) THEN
+                _udiPendingError := 203;
+            END_IF;
+            _iState := 72;
+        ELSIF _fbIpo.bError OR _bAnyCtrlError OR _bAnyCtrlAborted THEN
+            // Dis MC_Stop (orn. AxisControlFB NcReset) veya blok hatasi olursa hemen 72'de birak
+            _bIpoHoldFreeze := TRUE;
+            IF (NOT _bResetCancel) AND (_udiPendingError = 0) THEN
+                IF _fbIpo.bError THEN
+                    o_wSmcErrorID    := _fbIpo.wErrorID;
+                    _udiPendingError := 202;
+                ELSIF _bAnyCtrlError THEN
+                    o_wSmcErrorID    := _wCtrlErrID;
+                    _udiPendingError := 205;
+                ELSE
+                    _udiPendingError := 207;
+                END_IF;
+            END_IF;
+            _iState := 72;
+        ELSIF _fbIpo.bDone OR (NOT _fbIpo.bBusy)
            OR ((NOT _fbIpo.bWorking) AND (NOT _bAnyCtrlBusy))
            OR ((NOT _bEntry) AND (ABS(_fbIpo.dVel) &lt;= 0.01) AND (NOT _bAnyStopIpo) AND _bAxesVelZero) THEN
             // Interpolator ve bAvoidGaps tamamen durdu: _fbIpo'yu abort etmeden 72'de eksenleri birak
@@ -2553,6 +2599,7 @@ VAR_TEMP
     _bAnyStopIpo     : BOOL;
     _bAllStopDone    : BOOL;
     _bAnyStopError   : BOOL;
+    _bCanQuickStop   : BOOL;
     _wCtrlErrID      : SMC_ERROR;
     _lrCurPosX       : LREAL;
     _lrCurPosY       : LREAL;
