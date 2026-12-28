@@ -1165,6 +1165,14 @@ END_VAR</xhtml>
                 <simpleValue value="FALSE" />
               </initialValue>
             </variable>
+            <variable name="_bGantryLostStop">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
             <variable name="_bStartLockout">
               <type>
                 <BOOL />
@@ -1294,6 +1302,16 @@ END_VAR</xhtml>
                 <BOOL />
               </type>
             </variable>
+            <variable name="_bCheckStandstill">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAxesVelZero">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
             <variable name="_bAnyCtrlBusy">
               <type>
                 <BOOL />
@@ -1409,6 +1427,11 @@ END_VAR</xhtml>
                 <BOOL />
               </type>
             </variable>
+            <variable name="_bIpoHoldFreeze">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
             <variable name="_poqIpoIn">
               <type>
                 <pointer>
@@ -1426,6 +1449,11 @@ END_VAR</xhtml>
             <variable name="_bEnableCtrl">
               <type>
                 <BOOL />
+              </type>
+            </variable>
+            <variable name="_eCtrlStatus">
+              <type>
+                <derived name="SMC_INT_STATUS" />
               </type>
             </variable>
             <variable name="_abCmdCtrl">
@@ -1478,7 +1506,7 @@ END_VAR</xhtml>
 //
 // Durumlar (o_iState):
 //   0 = IDLE, 10 = WAIT_PATH, 20 = RUNNING, 30 = HOLD,
-//   70 = STOP_IPO, 72 = RELEASE_AXES, 73 = STOP_AXES, 74 = RELEASE_STOP,
+//   70 = STOP_IPO, 72 = RELEASE_AXES, 73 = STOP_AXES, 74 = ABORT_IPO,
 //   75 = RESET_PATH, 90 = ERROR
 // ============================================================================
 
@@ -1580,11 +1608,13 @@ CASE _iSlotX OF
         _bAllPowered    := io_AxisX.bRegulatorRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
         _bAnyFault      := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
         _bAllStandstill := (io_AxisX.nAxisState = SMC_AXIS_STATE.standstill);
+        _bAxesVelZero   := (ABS(io_AxisX.fSetVelocity) &lt;= 0.05);
         _lrCurPosX      := io_AxisX.fSetPosition;
     4:
         _bAllPowered    := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
         _bAnyFault      := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
         _bAllStandstill := (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
+        _bAxesVelZero   := (ABS(io_VirtualMaster.fSetVelocity) &lt;= 0.05);
         _lrCurPosX      := io_VirtualMaster.fSetPosition;
 END_CASE;
 
@@ -1593,11 +1623,13 @@ CASE _iSlotY OF
         _bAllPowered    := _bAllPowered AND io_AxisY.bRegulatorRealState AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
         _bAnyFault      := _bAnyFault OR io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
         _bAllStandstill := _bAllStandstill AND (io_AxisY.nAxisState = SMC_AXIS_STATE.standstill);
+        _bAxesVelZero   := _bAxesVelZero AND (ABS(io_AxisY.fSetVelocity) &lt;= 0.05);
         _lrCurPosY      := io_AxisY.fSetPosition;
     4:
         _bAllPowered    := _bAllPowered AND io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
         _bAnyFault      := _bAnyFault OR io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
         _bAllStandstill := _bAllStandstill AND (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
+        _bAxesVelZero   := _bAxesVelZero AND (ABS(io_VirtualMaster.fSetVelocity) &lt;= 0.05);
         _lrCurPosY      := io_VirtualMaster.fSetPosition;
 END_CASE;
 
@@ -1605,6 +1637,16 @@ END_CASE;
 _bAllPowered    := _bAllPowered AND io_AxisZ.bRegulatorRealState AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
 _bAnyFault      := _bAnyFault OR io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
 _bAllStandstill := _bAllStandstill AND (io_AxisZ.nAxisState = SMC_AXIS_STATE.standstill);
+_bAxesVelZero   := _bAxesVelZero AND (ABS(io_AxisZ.fSetVelocity) &lt;= 0.05);
+
+// Gantry kaybinda VirtualMaster fbGantry tarafindan durdurulur; diger aktif eksenler kontrol edilir
+IF _bGantryLostStop THEN
+    _bCheckStandstill := (io_AxisZ.nAxisState = SMC_AXIS_STATE.standstill)
+                     AND ((_iSlotX = 4) OR (io_AxisX.nAxisState = SMC_AXIS_STATE.standstill))
+                     AND ((_iSlotY = 4) OR (io_AxisY.nAxisState = SMC_AXIS_STATE.standstill));
+ELSE
+    _bCheckStandstill := _bAllStandstill;
+END_IF;
 
 // Aktif 3 kanalin SMC_ControlAxisByPos ve MC_Stop durumlarini topla
 _bAnyCtrlBusy    := _fbCtrl[_iSlotX].bBusy OR _fbCtrl[_iSlotY].bBusy OR _fbCtrl[3].bBusy;
@@ -1621,8 +1663,12 @@ ELSIF _fbCtrl[3].bError THEN
     _wCtrlErrID := _fbCtrl[3].iErrorID;
 END_IF;
 
-_bAllStopDone := _fbStop[_iSlotX].Done AND _fbStop[_iSlotY].Done AND _fbStop[3].Done;
-_bAnyStopError := _fbStop[_iSlotX].Error OR _fbStop[_iSlotY].Error OR _fbStop[3].Error;
+_bAllStopDone := ((_bGantryLostStop AND (_iSlotX = 4)) OR _fbStop[_iSlotX].Done)
+             AND ((_bGantryLostStop AND (_iSlotY = 4)) OR _fbStop[_iSlotY].Done)
+             AND _fbStop[3].Done;
+_bAnyStopError := ((NOT (_bGantryLostStop AND (_iSlotX = 4))) AND _fbStop[_iSlotX].Error)
+               OR ((NOT (_bGantryLostStop AND (_iSlotY = 4))) AND _fbStop[_iSlotY].Error)
+               OR _fbStop[3].Error;
 
 // ============================================================================
 // 3. DURUM MAKINESI (CASE)
@@ -1637,6 +1683,7 @@ CASE _iState OF
     // ------------------------------------------------------------------------
     0:
         _bGantryRouted   := FALSE;
+        _bGantryLostStop := FALSE;
         _bResetCancel    := FALSE;
         _udiPendingError := 0;
 
@@ -1681,6 +1728,7 @@ CASE _iState OF
                 o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
                 _iLatchedGantry    := i_iGantryMode;
                 _bGantryRouted     := (i_iGantryMode = 1) OR (i_iGantryMode = 2);
+                _bGantryLostStop   := FALSE;
                 _bResetCancel      := FALSE;
                 _piLatchedStart.dX := _lrCurPosX;
                 _piLatchedStart.dY := _lrCurPosY;
@@ -1700,6 +1748,7 @@ CASE _iState OF
         IF i_bReset THEN
             // NcReset en ust oncelik: hatasiz iptal et ve fbFileRead'i sifirla
             _bGantryRouted   := FALSE;
+            _bGantryLostStop := FALSE;
             _bResetCancel    := TRUE;
             _udiPendingError := 0;
             _bStartLockout   := i_bStart;
@@ -1733,46 +1782,42 @@ CASE _iState OF
         _poqIpoIn  := i_poqDataIn;
 
         IF i_bReset THEN
-            // NcReset en ust oncelik: P2_AxisControl ve P3_Gantry durdururken cakismadan birak ve hatasiz sifirla
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            // NcReset en ust oncelik: once _fbCtrl birakilir (72), sonra _fbIpo abort edilir (74)
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
             _bGantryRouted   := FALSE;
+            _bGantryLostStop := FALSE;
             _bResetCancel    := TRUE;
             _udiPendingError := 0;
             _bStartLockout   := i_bStart;
             _iState          := 72;
         ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
-            // Gantry koptu: VirtualMaster uzerinde fbGantry ile cakismadan hemen birak
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            // Gantry koptu: VirtualMaster fbGantry'ye birakilir, diger eksenler 72/73 ile guvenle durdurulur
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
+            _bGantryLostStop := TRUE;
             _udiPendingError := 204;
-            _iState          := 75;
+            _iState          := 72;
         ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
             _udiPendingError := 203;
             _iState          := 72;
         ELSIF (NOT _bEntry) AND _fbIpo.bError THEN
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
             o_wSmcErrorID    := _fbIpo.wErrorID;
             _udiPendingError := 202;
             _iState          := 72;
         ELSIF (NOT _bEntry) AND _bAnyCtrlError THEN
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
             o_wSmcErrorID    := _wCtrlErrID;
             _udiPendingError := 205;
             _iState          := 72;
         ELSIF (NOT _bEntry) AND _bAnyCtrlAborted THEN
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
             _udiPendingError := 207;
             _iState          := 72;
         ELSIF i_bPathError THEN
@@ -1784,10 +1829,9 @@ CASE _iState OF
             _udiPendingError := 0;
             _iState          := 70;
         ELSIF (NOT _bEntry) AND _fbIpo.bDone THEN
-            // Program basariyla tamamlandi
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            // Program basariyla tamamlandi: once _fbCtrl serbest birakilir (72), sonra _fbIpo sifirlanir (74)
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
             _bProgramDone    := TRUE;
             _udiPendingError := 0;
             _iState          := 72;
@@ -1811,44 +1855,40 @@ CASE _iState OF
         _poqIpoIn     := i_poqDataIn;
 
         IF i_bReset THEN
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
             _bGantryRouted   := FALSE;
+            _bGantryLostStop := FALSE;
             _bResetCancel    := TRUE;
             _udiPendingError := 0;
             _bStartLockout   := i_bStart;
             _iState          := 72;
         ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
+            _bGantryLostStop := TRUE;
             _udiPendingError := 204;
-            _iState          := 75;
+            _iState          := 72;
         ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
             _udiPendingError := 203;
             _iState          := 72;
         ELSIF _fbIpo.bError THEN
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
             o_wSmcErrorID    := _fbIpo.wErrorID;
             _udiPendingError := 202;
             _iState          := 72;
         ELSIF _bAnyCtrlError THEN
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
             o_wSmcErrorID    := _wCtrlErrID;
             _udiPendingError := 205;
             _iState          := 72;
         ELSIF _bAnyCtrlAborted THEN
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
             _udiPendingError := 207;
             _iState          := 72;
         ELSIF i_bPathError THEN
@@ -1860,9 +1900,8 @@ CASE _iState OF
             _udiPendingError := 0;
             _iState          := 70;
         ELSIF _fbIpo.bDone THEN
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
             _bProgramDone    := TRUE;
             _udiPendingError := 0;
             _iState          := 72;
@@ -1877,7 +1916,7 @@ CASE _iState OF
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 70: STOP_IPO - Interpolator'u yol uzerinde lrStopDec ile durdur
+    // 70: STOP_IPO - Interpolator'u ve tum eksenleri yol uzerinde durdur
     // ------------------------------------------------------------------------
     70:
         _bRunTimeout   := TRUE;
@@ -1887,67 +1926,66 @@ CASE _iState OF
         _poqIpoIn      := i_poqDataIn;
 
         IF i_bReset THEN
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            _bIpoHoldFreeze  := TRUE;
             _bGantryRouted   := FALSE;
+            _bGantryLostStop := FALSE;
             _bResetCancel    := TRUE;
             _udiPendingError := 0;
             _bStartLockout   := i_bStart;
             _iState          := 72;
         ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
-            _bIpoExec        := FALSE;
-            _bIpoAbort       := TRUE;
-            _poqIpoIn        := 0;
+            _bIpoHoldFreeze  := TRUE;
+            _bGantryLostStop := TRUE;
             _udiPendingError := 204;
-            _iState          := 75;
+            _iState          := 72;
         ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
-            _bIpoExec  := FALSE;
-            _bIpoAbort := TRUE;
-            _poqIpoIn  := 0;
-            _iState    := 72;
+            _bIpoHoldFreeze := TRUE;
+            _iState         := 72;
         ELSIF _fbIpo.bError OR _fbIpo.bDone OR (NOT _fbIpo.bBusy)
-           OR ((_fbIpo.iStatus = SMC_INT_STATUS.IPO_WAIT) AND (ABS(_fbIpo.dVel) &lt;= 0.01)) THEN
-            _bIpoExec  := FALSE;
-            _bIpoAbort := TRUE;
-            _poqIpoIn  := 0;
-            _iState    := 72;
+           OR ((NOT _fbIpo.bWorking) AND (NOT _bAnyCtrlBusy))
+           OR ((NOT _bEntry) AND (ABS(_fbIpo.dVel) &lt;= 0.01) AND (NOT _bAnyStopIpo) AND _bAxesVelZero) THEN
+            // Interpolator ve bAvoidGaps tamamen durdu: _fbIpo'yu abort etmeden 72'de eksenleri birak
+            _bIpoHoldFreeze := TRUE;
+            _iState         := 72;
         ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
             IF _udiPendingError = 0 THEN
                 _udiPendingError := 206;
             END_IF;
-            _bIpoExec  := FALSE;
-            _bIpoAbort := TRUE;
-            _poqIpoIn  := 0;
-            _iState    := 72;
+            _bIpoHoldFreeze := TRUE;
+            _iState         := 72;
         ELSE
             _bAllowCtrl := TRUE;
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 72: RELEASE_AXES - Interpolator'u ve SMC_ControlAxisByPos'u birak
+    // 72: RELEASE_AXES - Once SMC_ControlAxisByPos'u birak (_fbIpo donmus tutulur)
     // ------------------------------------------------------------------------
     72:
-        _bRunTimeout := TRUE;
-        _bPathExec   := TRUE; // Kuyruk serbest kalana kadar fbFileRead resetlenmez
-        _bIpoExec    := FALSE;
-        _bIpoAbort   := TRUE;
-        _poqIpoIn    := 0;
+        _bRunTimeout    := TRUE;
+        _bPathExec      := TRUE;
+        _bIpoExec       := TRUE;
+        _bIpoQuickStop  := TRUE;
+        _bIpoHoldFreeze := TRUE;
+        _bIpoAbort      := FALSE;
+        _poqIpoIn       := i_poqDataIn;
 
         IF i_bReset THEN
             o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
             _bGantryRouted   := FALSE;
+            _bGantryLostStop := FALSE;
             _bResetCancel    := TRUE;
             _udiPendingError := 0;
             _bStartLockout   := i_bStart;
+        ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            _bGantryLostStop := TRUE;
+            IF _udiPendingError = 0 THEN
+                _udiPendingError := 204;
+            END_IF;
         END_IF;
 
-        IF _bGantryRouted AND (NOT i_bGantryActive) THEN
-            _udiPendingError := 204;
-            _iState          := 75;
-        ELSIF (NOT _bEntry) AND (NOT _fbIpo.bBusy) AND (NOT _bAnyCtrlBusy) THEN
-            IF _bResetCancel OR _bAllStandstill OR _bAnyFault OR (NOT _bAllPowered) THEN
-                _iState := 75;
+        IF (NOT _bEntry) AND (NOT _bAnyCtrlBusy) THEN
+            IF _bResetCancel OR _bCheckStandstill OR _bAnyFault OR (NOT _bAllPowered) THEN
+                _iState := 74;
             ELSE
                 _iState := 73;
             END_IF;
@@ -1956,7 +1994,7 @@ CASE _iState OF
                 _udiPendingError := 206;
             END_IF;
             IF _bResetCancel THEN
-                _iState := 75;
+                _iState := 74;
             ELSE
                 _iState := 73;
             END_IF;
@@ -1966,23 +2004,28 @@ CASE _iState OF
     // 73: STOP_AXES - Gerekirse aktif eksenleri MC_Stop ile Standstill'e cek
     // ------------------------------------------------------------------------
     73:
-        _bRunTimeout := TRUE;
-        _bPathExec   := TRUE;
-        _bIpoExec    := FALSE;
-        _bIpoAbort   := TRUE;
-        _poqIpoIn    := 0;
+        _bRunTimeout    := TRUE;
+        _bPathExec      := TRUE;
+        _bIpoExec       := TRUE;
+        _bIpoQuickStop  := TRUE;
+        _bIpoHoldFreeze := TRUE;
+        _bIpoAbort      := FALSE;
+        _poqIpoIn       := i_poqDataIn;
 
         IF i_bReset THEN
             o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
             _bGantryRouted   := FALSE;
+            _bGantryLostStop := FALSE;
             _bResetCancel    := TRUE;
             _udiPendingError := 0;
             _bStartLockout   := i_bStart;
             _iState          := 74;
-        ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
-            _udiPendingError := 204;
-            _iState          := 75;
-        ELSIF _bResetCancel OR _bAllStandstill OR _bAnyFault OR (NOT _bAllPowered) THEN
+        ELSIF _bGantryRouted AND (NOT i_bGantryActive) AND (NOT _bGantryLostStop) THEN
+            _bGantryLostStop := TRUE;
+            IF _udiPendingError = 0 THEN
+                _udiPendingError := 204;
+            END_IF;
+        ELSIF _bResetCancel OR _bCheckStandstill OR _bAnyFault OR (NOT _bAllPowered) THEN
             _iState := 74;
         ELSIF (NOT _bEntry) AND (_bAllStopDone OR _bAnyStopError) THEN
             _iState := 74;
@@ -1992,29 +2035,36 @@ CASE _iState OF
             END_IF;
             _iState := 74;
         ELSE
-            _abCmdStop[_iSlotX] := TRUE;
-            _abCmdStop[_iSlotY] := TRUE;
-            _abCmdStop[3]       := TRUE;
+            IF NOT (_bGantryLostStop AND (_iSlotX = 4)) THEN
+                _abCmdStop[_iSlotX] := TRUE;
+            END_IF;
+            IF NOT (_bGantryLostStop AND (_iSlotY = 4)) THEN
+                _abCmdStop[_iSlotY] := TRUE;
+            END_IF;
+            _abCmdStop[3] := TRUE;
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 74: RELEASE_STOP - MC_Stop birak, Standstill teyit et
+    // 74: ABORT_IPO - Eksenler serbest/durgun: MC_Stop birak ve _fbIpo'yu abort et
     // ------------------------------------------------------------------------
     74:
         _bRunTimeout := TRUE;
-        _bPathExec   := TRUE;
+        _bPathExec   := TRUE; // _fbIpo bosalana kadar fbFileRead kuyrugu korunur
         _bIpoExec    := FALSE;
-        _bIpoAbort   := FALSE;
+        _bIpoAbort   := TRUE;
         _poqIpoIn    := 0;
 
         IF i_bReset THEN
             o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
+            _bGantryRouted   := FALSE;
+            _bGantryLostStop := FALSE;
             _bResetCancel    := TRUE;
             _udiPendingError := 0;
             _bStartLockout   := i_bStart;
         END_IF;
 
-        IF (NOT _bEntry) AND (_bResetCancel OR _bAllStandstill OR _bAnyFault OR (NOT _bAllPowered)) THEN
+        IF (NOT _bEntry) AND (NOT _fbIpo.bBusy)
+       AND (_bResetCancel OR _bCheckStandstill OR _bAnyFault OR (NOT _bAllPowered)) THEN
             _iState := 75;
         ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
             IF _udiPendingError = 0 THEN
@@ -2024,7 +2074,7 @@ CASE _iState OF
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 75: RESET_PATH - Eksenler serbest: fbFileRead'i guvenle sifirla ve bekle
+    // 75: RESET_PATH - Interpolator ve eksenler bos: fbFileRead'i guvenle sifirla
     // ------------------------------------------------------------------------
     75:
         _bRunTimeout := TRUE;
@@ -2044,12 +2094,14 @@ CASE _iState OF
             IF _udiPendingError &lt;&gt; 0 THEN
                 o_udiErrorID     := _udiPendingError;
                 _udiPendingError := 0;
+                _bGantryLostStop := FALSE;
                 _bResetCancel    := FALSE;
                 _iState          := 90;
             ELSE
-                _bGantryRouted := FALSE;
-                _bResetCancel  := FALSE;
-                _iState        := 0;
+                _bGantryRouted   := FALSE;
+                _bGantryLostStop := FALSE;
+                _bResetCancel    := FALSE;
+                _iState          := 0;
             END_IF;
         ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
             IF _udiPendingError &lt;&gt; 0 THEN
@@ -2058,6 +2110,7 @@ CASE _iState OF
                 o_udiErrorID := 206;
             END_IF;
             _udiPendingError := 0;
+            _bGantryLostStop := FALSE;
             _bResetCancel    := FALSE;
             _iState          := 90;
         END_IF;
@@ -2076,6 +2129,7 @@ CASE _iState OF
             o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
             _udiPendingError := 0;
             _bGantryRouted   := FALSE;
+            _bGantryLostStop := FALSE;
             _bResetCancel    := FALSE;
             _bProgramDone    := FALSE;
             _bStartLockout   := i_bStart;
@@ -2097,7 +2151,7 @@ _fbIpo(
     bExecute                  := _bIpoExec,
     poqDataIn                 := _poqIpoIn,
     bSlow_Stop                := _bIpoSlowStop,
-    bEmergency_Stop           := _bAnyStopIpo,
+    bEmergency_Stop           := _bAnyStopIpo OR _bIpoHoldFreeze,
     bWaitAtNextStop           := FALSE,
     dOverride                 := _lrOverrideEff,
     iVelMode                  := _eVelMode,
@@ -2113,21 +2167,30 @@ _fbIpo(
 );
 
 // 4.2 Aktif 3 eksen kanalina pozisyon ve enable yonlendir (1=X, 2=Y, 3=Z, 4=VirtualMaster)
-// _fbIpo cagrisindan hemen sonra hesaplanir -> ilk ve son taramada 1 cevrimlik gecikme olmaz
+// _bEnableCtrl = FALSE iken her eksene anlik kendi fSetPosition degeri ve IPO_WAIT verilir:
+// SMC_ControlAxisByPos asla 0.0 veya IPO_INIT sicramasi gormez (SM3_CNC 4.16 SM-5355 korumasi).
 _bEnableCtrl := _bAllowCtrl AND _fbIpo.bWorking;
+
+_alrSetPos[1] := io_AxisX.fSetPosition;
+_alrSetPos[2] := io_AxisY.fSetPosition;
+_alrSetPos[3] := io_AxisZ.fSetPosition;
+_alrSetPos[4] := io_VirtualMaster.fSetPosition;
+
 IF _bEnableCtrl THEN
     _abCmdCtrl[_iSlotX] := TRUE;
     _abCmdCtrl[_iSlotY] := TRUE;
     _abCmdCtrl[3]       := TRUE;
+    _alrSetPos[_iSlotX] := _fbIpo.piSetPosition.dX;
+    _alrSetPos[_iSlotY] := _fbIpo.piSetPosition.dY;
+    _alrSetPos[3]       := _fbIpo.piSetPosition.dZ;
+    _eCtrlStatus        := _fbIpo.iStatus;
+ELSE
+    _eCtrlStatus        := SMC_INT_STATUS.IPO_WAIT;
 END_IF;
-
-_alrSetPos[_iSlotX] := _fbIpo.piSetPosition.dX;
-_alrSetPos[_iSlotY] := _fbIpo.piSetPosition.dY;
-_alrSetPos[3]       := _fbIpo.piSetPosition.dZ;
 
 _fbCtrl[1](
     Axis             := io_AxisX,
-    iStatus          := _fbIpo.iStatus,
+    iStatus          := _eCtrlStatus,
     bEnable          := _abCmdCtrl[1],
     bAvoidGaps       := TRUE,
     fSetPosition     := _alrSetPos[1],
@@ -2138,7 +2201,7 @@ _fbCtrl[1](
 );
 _fbCtrl[2](
     Axis             := io_AxisY,
-    iStatus          := _fbIpo.iStatus,
+    iStatus          := _eCtrlStatus,
     bEnable          := _abCmdCtrl[2],
     bAvoidGaps       := TRUE,
     fSetPosition     := _alrSetPos[2],
@@ -2149,7 +2212,7 @@ _fbCtrl[2](
 );
 _fbCtrl[3](
     Axis             := io_AxisZ,
-    iStatus          := _fbIpo.iStatus,
+    iStatus          := _eCtrlStatus,
     bEnable          := _abCmdCtrl[3],
     bAvoidGaps       := TRUE,
     fSetPosition     := _alrSetPos[3],
@@ -2160,7 +2223,7 @@ _fbCtrl[3](
 );
 _fbCtrl[4](
     Axis             := io_VirtualMaster,
-    iStatus          := _fbIpo.iStatus,
+    iStatus          := _eCtrlStatus,
     bEnable          := _abCmdCtrl[4],
     bAvoidGaps       := TRUE,
     fSetPosition     := _alrSetPos[4],
@@ -2282,6 +2345,7 @@ VAR
     _iPrevState      : INT   := -1;
     _iLatchedGantry  : INT   := 0;
     _bGantryRouted   : BOOL  := FALSE;
+    _bGantryLostStop : BOOL  := FALSE;
     _bStartLockout   : BOOL  := FALSE;
     _bProgramDone    : BOOL  := FALSE;
     _bResetCancel    : BOOL  := FALSE;
@@ -2309,6 +2373,8 @@ VAR_TEMP
     _bAllPowered     : BOOL;
     _bAnyFault       : BOOL;
     _bAllStandstill  : BOOL;
+    _bCheckStandstill: BOOL;
+    _bAxesVelZero    : BOOL;
     _bAnyCtrlBusy    : BOOL;
     _bAnyCtrlError   : BOOL;
     _bAnyCtrlAborted : BOOL;
@@ -2334,9 +2400,11 @@ VAR_TEMP
     _bIpoAbort       : BOOL;
     _bIpoSlowStop    : BOOL;
     _bIpoQuickStop   : BOOL;
+    _bIpoHoldFreeze  : BOOL;
     _poqIpoIn        : POINTER TO SMC_OutQueue;
     _bAllowCtrl      : BOOL;
     _bEnableCtrl     : BOOL;
+    _eCtrlStatus     : SMC_INT_STATUS;
     _abCmdCtrl       : ARRAY[1..4] OF BOOL;
     _alrSetPos       : ARRAY[1..4] OF LREAL;
     _abCmdStop       : ARRAY[1..4] OF BOOL;

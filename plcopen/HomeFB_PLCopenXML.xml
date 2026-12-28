@@ -276,6 +276,11 @@ END_TYPE</xhtml>
                 <BOOL />
               </type>
             </variable>
+            <variable name="_bHomedResetBlocked">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
             <variable name="_bMasterHit">
               <type>
                 <BOOL />
@@ -384,8 +389,8 @@ END_TYPE</xhtml>
 //   Not: Motion_PRG icinde fbGantry'den ONCE cagrilmalidir (0 cevrim gecikme).
 //        Gantry kuplaji bozulmadan VirtualMaster uzerinden senkron Home alir,
 //        ardindan Master ve Slave pozisyonlarini ayni cevrimde esitler.
-//        Home alindiktan sonra alarmlar sonucunda sifirlanmaz; yalnizca
-//        i_HomedReset tetigi (veya yeni Home baslatma) ile sifirlanir.
+//        Home alindiktan sonra alarmlar sonucunda sifirlanmaz; yalnizca eksen
+//        durgunken i_HomedReset tetigi (veya yeni Home baslatma) ile sifirlanir.
 //
 // DURUM ADIMLARI (o_iState)
 //    0 : IDLE           - i_bStart tetigi bekleniyor
@@ -403,6 +408,7 @@ END_TYPE</xhtml>
 //  104 : Gantry eksenleri enerjili (Power ON) degil
 //  105 : Gecersiz Home hiz veya ivme parametresi (&lt;= 0)
 //  106 : VirtualMaster durgun (Standstill) degil
+//  107 : Eksen hareketli veya Gantry Home aktifken Home sifirlanamaz
 //  201 : Gantry eksenlerinden birinde ariza (errorstop)
 //  202 : Home sirasinda Gantry kuplaji veya enerji dustu
 //  301 : VirtualMaster SMC_Homing hatasi veya CommandAborted
@@ -451,9 +457,24 @@ ELSE
     _eDir := MC_DIRECTION.negative;
 END_IF;
 
-// Home bilgisi alarmlar veya enerji kesintisi ile sifirlanmaz; yalnizca i_HomedReset ile sifirlanir
+_bHomedResetBlocked := (_iState &lt;&gt; 0)
+                    OR ((io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill)
+                    AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off)
+                    AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.errorstop))
+                    OR (ABS(io_VirtualMaster.fSetVelocity) &gt; 0.05)
+                    OR (ABS(io_Master.fSetVelocity) &gt; 0.05)
+                    OR (ABS(io_Slave.fSetVelocity) &gt; 0.05);
+
+// Home bilgisi alarmlar veya enerji kesintisi ile sifirlanmaz; yalnizca eksen durgunken i_HomedReset ile sifirlanir
 IF _fbRtrigHomedReset.Q THEN
-    o_bHomed := FALSE;
+    IF _bHomedResetBlocked THEN
+        o_udiErrorID := 107;
+    ELSE
+        o_bHomed := FALSE;
+        IF o_udiErrorID = 107 THEN
+            o_udiErrorID := 0;
+        END_IF;
+    END_IF;
 END_IF;
 
 // ============================================================================
@@ -721,6 +742,7 @@ CASE o_udiErrorID OF
     104: out_ErrorString := '104: Gantry eksenleri enerjili (Power ON) degil';
     105: out_ErrorString := '105: Gecersiz Home hiz veya ivme parametresi (&lt;= 0)';
     106: out_ErrorString := '106: VirtualMaster durgun (Standstill) degil';
+    107: out_ErrorString := '107: Eksen hareketli veya Gantry Home aktifken Home sifirlanamaz';
     201: out_ErrorString := '201: Gantry eksenlerinden birinde ariza (errorstop)';
     202: out_ErrorString := '202: Home sirasinda Gantry kuplaji veya enerji dustu';
     301: out_ErrorString := '301: VirtualMaster SMC_Homing hatasi veya CommandAborted';
@@ -773,23 +795,21 @@ VAR
     _bAllPowered       : BOOL;
     _bAnyFault         : BOOL;
     _bDynamicsOk       : BOOL;
+    _bHomedResetBlocked: BOOL;
     _bMasterHit        : BOOL;
     _bSlaveHit         : BOOL;
     _bRefSw            : BOOL         := TRUE;
     _eDir              : MC_DIRECTION := MC_DIRECTION.negative;
     _bRunTimeout       : BOOL;
     _tActiveTimeout    : TIME         := T#30S;
-
     _bCmdHomeVirtual   : BOOL;
     _bCmdSetPosMaster  : BOOL;
     _bCmdSetPosSlave   : BOOL;
     _bCmdStopVirtual   : BOOL;
-
     _fbRtrigStart      : R_TRIG;
     _fbRtrigReset      : R_TRIG;
     _fbRtrigHomedReset : R_TRIG;
     _fbTonTimeout      : TON;
-
     _fbHoming          : SMC_Homing;
     _fbSetPosMaster    : MC_SetPosition;
     _fbSetPosSlave     : MC_SetPosition;
@@ -834,6 +854,14 @@ END_VAR</xhtml>
               <type>
                 <BOOL />
               </type>
+            </variable>
+            <variable name="i_bMotionActive">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
             </variable>
             <variable name="i_iMode">
               <type>
@@ -1136,6 +1164,26 @@ END_VAR</xhtml>
                 <BOOL />
               </type>
             </variable>
+            <variable name="_bMovingZ">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bMovingX">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bMovingY">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bHomedResetBlocked">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
             <variable name="_bRefSwZ">
               <type>
                 <BOOL />
@@ -1332,6 +1380,7 @@ END_VAR</xhtml>
 //  106 : Gecersiz GantryMode degeri (0, 1 veya 2 olmali)
 //  107 : Birden fazla Home komutu ayni anda tetiklendi
 //  108 : GantryHomeFB yanit vermedi (baglantiyi kontrol edin)
+//  109 : Eksen hareketli veya Auto/Home aktifken Home sifirlanamaz
 //  201 : Eksen veya surucu arizasi (errorstop)
 //  202 : Home sirasinda eksen enerjisi (Power) dustu
 //  301 : Z ekseni SMC_Homing hatasi veya CommandAborted
@@ -1373,13 +1422,47 @@ IF i_stCfgZ.bDirPositive THEN _eDirZ := MC_DIRECTION.positive; ELSE _eDirZ := MC
 IF i_stCfgX.bDirPositive THEN _eDirX := MC_DIRECTION.positive; ELSE _eDirX := MC_DIRECTION.negative; END_IF;
 IF i_stCfgY.bDirPositive THEN _eDirY := MC_DIRECTION.positive; ELSE _eDirY := MC_DIRECTION.negative; END_IF;
 
-// Home bilgileri alarmlar veya enerji kesintisi ile sifirlanmaz; yalnizca i_HomedReset ile sifirlanir
+// Eksen hareket / aktif Auto-Home tespiti (Gantry kuplajli eksen hiz ile izlenir)
+_bMovingZ := ((io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill)
+          AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off)
+          AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.errorstop))
+          OR (ABS(io_AxisZ.fSetVelocity) &gt; 0.05);
+
+IF i_iGantryMode = 1 THEN
+    _bMovingX := (ABS(io_AxisX.fSetVelocity) &gt; 0.05) OR (ABS(io_AxisX.fActVelocity) &gt; 0.05);
+ELSE
+    _bMovingX := ((io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill)
+              AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off)
+              AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.errorstop))
+              OR (ABS(io_AxisX.fSetVelocity) &gt; 0.05);
+END_IF;
+
+IF i_iGantryMode = 2 THEN
+    _bMovingY := (ABS(io_AxisY.fSetVelocity) &gt; 0.05) OR (ABS(io_AxisY.fActVelocity) &gt; 0.05);
+ELSE
+    _bMovingY := ((io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill)
+              AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off)
+              AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.errorstop))
+              OR (ABS(io_AxisY.fSetVelocity) &gt; 0.05);
+END_IF;
+
+_bHomedResetBlocked := i_bMotionActive OR (_iState &lt;&gt; 0) OR i_bGantryHomeBusy
+                    OR _bMovingZ OR _bMovingX OR _bMovingY;
+
+// Home bilgileri alarmlar veya enerji kesintisi ile sifirlanmaz; yalnizca eksenler durgunken i_HomedReset ile sifirlanir
 o_bResetGantryHome := FALSE;
 IF _fbRtrigHomedReset.Q THEN
-    _bHomedZ           := FALSE;
-    _bHomedX           := FALSE;
-    _bHomedY           := FALSE;
-    o_bResetGantryHome := TRUE;
+    IF _bHomedResetBlocked THEN
+        o_udiErrorID := 109;
+    ELSE
+        _bHomedZ           := FALSE;
+        _bHomedX           := FALSE;
+        _bHomedY           := FALSE;
+        o_bResetGantryHome := TRUE;
+        IF o_udiErrorID = 109 THEN
+            o_udiErrorID := 0;
+        END_IF;
+    END_IF;
 END_IF;
 
 // ============================================================================
@@ -1985,6 +2068,7 @@ CASE o_udiErrorID OF
     106: out_ErrorString := '106: Gecersiz GantryMode degeri (0, 1 veya 2 olmali)';
     107: out_ErrorString := '107: Birden fazla Home komutu ayni anda tetiklendi';
     108: out_ErrorString := '108: GantryHomeFB yanit vermedi (baglantiyi kontrol edin)';
+    109: out_ErrorString := '109: Eksen hareketli veya Auto/Home aktifken Home sifirlanamaz';
     201: out_ErrorString := '201: Eksen veya surucu arizasi (errorstop)';
     202: out_ErrorString := '202: Home sirasinda eksen enerjisi (Power) dustu';
     301: out_ErrorString := '301: Z ekseni SMC_Homing hatasi veya CommandAborted';
@@ -2014,6 +2098,7 @@ VAR_INPUT
     i_bStop            : BOOL;          // Home islemini durdur
     i_bReset           : BOOL;          // Hata temizleme (bNcReset)
     i_HomedReset       : BOOL;          // Tum Home bilgilerini (Z, X, Y ve Gantry) sifirlama tetigi
+    i_bMotionActive    : BOOL  := FALSE;// Opsiyonel: GVL.bAnyAxisBusy (Auto/MPG/Jog aktifken Home sifirlamayi engeller)
 
     // --- Mod ve Gantry Yapilandirmasi ---
     i_iMode            : INT   := 5;    // Aktif calisma modu (fbModeControl.o_iActiveMode; 5 = HOME)
@@ -2082,6 +2167,10 @@ VAR
     _bDynOkZ           : BOOL;
     _bDynOkX           : BOOL;
     _bDynOkY           : BOOL;
+    _bMovingZ          : BOOL;
+    _bMovingX          : BOOL;
+    _bMovingY          : BOOL;
+    _bHomedResetBlocked: BOOL;
     _bRefSwZ           : BOOL         := TRUE;
     _bRefSwX           : BOOL         := TRUE;
     _bRefSwY           : BOOL         := TRUE;
