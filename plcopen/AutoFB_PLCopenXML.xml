@@ -785,9 +785,9 @@ CASE _iState OF
         _fbLimitDyn(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
         _fbCheckVel(bExecute := FALSE, bAbort := TRUE);
 
+        // Not: SMC_SmoothMerge'in SM3_CNC 4.16'da bAbort girisi yoktur; bBusy kontrolune dahil edilmez
         _bPipeBusy := _fbReadFile.bBusy
                    OR _fbInterpreter.bBusy
-                   OR _fbSmoothMerge.bBusy
                    OR _fbSmoothPath.bBusy
                    OR _fbLimitDyn.bBusy
                    OR _fbCheckVel.bBusy;
@@ -814,9 +814,9 @@ CASE _iState OF
         _fbLimitDyn(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
         _fbCheckVel(bExecute := FALSE, bAbort := FALSE);
 
+        // Not: SMC_SmoothMerge'in SM3_CNC 4.16'da bAbort girisi yoktur; bBusy kontrolune dahil edilmez
         _bPipeBusy := _fbReadFile.bBusy
                    OR _fbInterpreter.bBusy
-                   OR _fbSmoothMerge.bBusy
                    OR _fbSmoothPath.bBusy
                    OR _fbLimitDyn.bBusy
                    OR _fbCheckVel.bBusy;
