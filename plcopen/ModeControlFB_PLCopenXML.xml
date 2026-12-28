@@ -206,14 +206,6 @@
                 <simpleValue value="0" />
               </initialValue>
             </variable>
-            <variable name="_bMpgSimState">
-              <type>
-                <BOOL />
-              </type>
-              <initialValue>
-                <simpleValue value="FALSE" />
-              </initialValue>
-            </variable>
             <variable name="_fbRtrigReset">
               <type>
                 <derived name="R_TRIG" />
@@ -262,8 +254,8 @@
 //   5 : HOME    - Eksen referans (Homing) modu
 //   6 : MDI     - Manuel veri girisi (tek/kisa komut) modu
 //
-// YARDIMCI CALISMA MODLARI (Auto veya MDI modunda etkin)
-//   o_bMpgSim      : El carki simulasyonu (Auto/MDI calisirken degistirilemez)
+// YARDIMCI KONTROLLER (Yalnizca Auto veya MDI modunda anlik aktif/pasif; disinda OFF)
+//   o_bMpgSim      : El carki simulasyonu (Momentary: Auto/MDI calisirken de degisebilir)
 //   o_bSingleBlock : Tek satir calisma
 //
 // HATA / ENGELLEME KODLARI (o_udiErrorID / out_ErrorString)
@@ -274,7 +266,6 @@
 //   104 : MDI calisma aktifken mod degistirilemez
 //   105 : Home islemi aktifken mod degistirilemez
 //   106 : Harici kilit aktif - mod degistirilemez
-//   107 : Auto/MDI calisirken MPG Sim degistirilemez
 //   108 : Home alinmadan Auto/MDI moduna gecilemez
 // ============================================================================
 
@@ -372,31 +363,7 @@ i_bSelHome   := FALSE;
 i_bSelMDI    := FALSE;
 
 // ============================================================================
-// 3. YARDIMCI MODLAR (MPG Sim VE SingleBlock)
-// ============================================================================
-// MPG Sim sadece Auto veya MDI modunda ve program calismiyorken degistirilebilir
-IF (_iActiveMode = 1) OR (_iActiveMode = 6) THEN
-    IF i_bAuxMpgSim &lt;&gt; _bMpgSimState THEN
-        IF i_bAutoRunning OR i_bMdiRunning THEN
-            IF o_udiErrorID = 0 THEN
-                o_udiErrorID := 107;
-            END_IF;
-        ELSE
-            _bMpgSimState := i_bAuxMpgSim;
-            IF o_udiErrorID = 107 THEN
-                o_udiErrorID := 0;
-            END_IF;
-        END_IF;
-    END_IF;
-ELSE
-    _bMpgSimState := FALSE;
-    IF o_udiErrorID = 107 THEN
-        o_udiErrorID := 0;
-    END_IF;
-END_IF;
-
-// ============================================================================
-// 4. CIKISLARIN VE out_ErrorString METNININ GUNCELLENMESI (CASE)
+// 3. CIKISLARIN VE YARDIMCI KONTROLLERIN GUNCELLENMESI (CASE)
 // ============================================================================
 o_iActiveMode  := _iActiveMode;
 o_bAuto        := FALSE;
@@ -417,7 +384,11 @@ ELSE
     o_sActiveMode := 'NONE';
 END_CASE;
 
-o_bMpgSim         := _bMpgSimState AND (o_bAuto OR o_bMDI);
+// Yardimci kontroller: Momentary - yalnizca AUTO (1) veya MDI (6) modunda aktif olabilir, disinda OFF
+IF NOT (o_bAuto OR o_bMDI) THEN
+    i_bAuxMpgSim := FALSE;
+END_IF;
+o_bMpgSim         := i_bAuxMpgSim AND (o_bAuto OR o_bMDI);
 o_bSingleBlock    := i_bAuxSingleBlock AND (o_bAuto OR o_bMDI);
 o_bChangeRejected := (o_udiErrorID &lt;&gt; 0);
 o_bError          := (o_udiErrorID &lt;&gt; 0);
@@ -430,7 +401,6 @@ CASE o_udiErrorID OF
     104: out_ErrorString := '104: MDI calisma aktifken mod degistirilemez';
     105: out_ErrorString := '105: Home islemi aktifken mod degistirilemez';
     106: out_ErrorString := '106: Harici kilit aktif - mod degistirilemez';
-    107: out_ErrorString := '107: Auto/MDI calisirken MPG Sim degistirilemez';
     108: out_ErrorString := '108: Home alinmadan Auto/MDI moduna gecilemez';
 ELSE
     out_ErrorString := 'Bilinmeyen mod hatasi';
@@ -450,9 +420,9 @@ VAR_INPUT
     i_bSelHome         : BOOL; // Home (Referans) modu secim tetigi
     i_bSelMDI          : BOOL; // MDI (Manuel Veri Girisi) modu secim tetigi (i_bAllHomed = TRUE gerektirir)
 
-    // --- Yardimci Calisma Modlari ---
-    i_bAuxMpgSim       : BOOL; // Yardimci mod: MPG Sim (Auto/MDI icinde el carki simulasyonu)
-    i_bAuxSingleBlock  : BOOL; // Yardimci mod: SingleBlock (Auto/MDI icinde tek satir calisma)
+    // --- Yardimci Kontroller (Momentary: sadece Auto/MDI modunda etkin, disinda OFF) ---
+    i_bAuxMpgSim       : BOOL; // Yardimci kontrol: MPG Sim (Auto/MDI icinde el carki simulasyonu)
+    i_bAuxSingleBlock  : BOOL; // Yardimci kontrol: SingleBlock (Auto/MDI icinde tek satir calisma)
 
     // --- Mod Degisim Engelleme (Interlock) Girisleri ---
     i_bAllHomed        : BOOL; // Tum eksenler Home alindi (FALSE iken sadece Jog/IncJog/MPG/Home; Auto/MDI -> JOG)
@@ -475,8 +445,8 @@ VAR_OUTPUT
     o_bMPG             : BOOL;   // MPG modu aktif
     o_bHome            : BOOL;   // Home modu aktif
     o_bMDI             : BOOL;   // MDI modu aktif
-    o_bMpgSim          : BOOL;   // Yardimci mod: MPG Sim aktif (Auto/MDI)
-    o_bSingleBlock     : BOOL;   // Yardimci mod: SingleBlock aktif (Auto/MDI)
+    o_bMpgSim          : BOOL;   // Yardimci kontrol: MPG Sim aktif (Auto/MDI)
+    o_bSingleBlock     : BOOL;   // Yardimci kontrol: SingleBlock aktif (Auto/MDI)
     o_bChangeRejected  : BOOL;   // Son mod degisim talebi engellendi
     o_bError           : BOOL;   // Hata / engelleme uyarisi aktif
     o_udiErrorID       : UDINT;  // Hata / engelleme kodu (0 = Hata yok)
@@ -488,7 +458,6 @@ VAR
     _iReqMode          : INT  := 0;     // Talep edilen mod kodu (0 = talep yok)
     _iSelCount         : INT  := 0;     // Ayni cevrimde tetiklenen mod secim biti sayisi
     _iBlockCode        : INT  := 0;     // Mod gecisini engelleyen sebep kodu (CASE icin)
-    _bMpgSimState      : BOOL := FALSE; // MPG Sim kilitli yardimci durum
     _fbRtrigReset      : R_TRIG;
     _fbRtrigSelAuto    : R_TRIG;
     _fbRtrigSelJog     : R_TRIG;
