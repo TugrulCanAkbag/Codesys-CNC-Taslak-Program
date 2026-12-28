@@ -152701,7 +152701,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340992937691379</Single>
+        <Single Name="Timestamp" Type="long">639341028431306217</Single>
       </Single>
       <Single Name="Object" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -152719,6 +152719,8 @@ VAR_GLOBAL
     sFileReadErrorString : STRING;
 	
 	ActLine : DINT ;
+	
+	sFileName  : STRING(120);
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">05e123e6-80e8-4760-b00f-1ff94a63e502_Decl_LineIds</Single>
           </Single>
@@ -153417,15 +153419,25 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340994562248580</Single>
+        <Single Name="Timestamp" Type="long">639341029920278253</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">fbAutoPath(
+            <Single Name="TextBlobForSerialisation" Type="string">IF Motion_PRG.fbMode.o_bMDI THEN
+    HMI.sFileName := 'MDI.nc';
+ELSE
+    HMI.sFileName := RetainGVL.NC_FileName;
+END_IF;
+
+
+
+
+
+fbAutoPath(
     i_bExecute      := Motion_PRG.fbAutoMotion.o_bPathExecute,
-    i_sFileName     := RetainGVL.NC_FileName,
+    i_sFileName     := HMI.sFileName,
     i_piStartPos    := Motion_PRG.fbAutoMotion.o_piStartPos,
     i_bReset        := IO.bNcReset,
     i_stConfig      := RetainGVL.stAutoCfg,
@@ -153445,7 +153457,7 @@ END_VAR
             <Single Name="LineInfoPersistence" Type="string">aa9e69f0-e056-4f3c-a4b1-fbf415e13e4e_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">45</Single>
+        <Single Name="UniqueIdGenerator" Type="string">83</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
@@ -160183,7 +160195,7 @@ Axis_VirtualMaster.fSWMaxJerk           := RetainGVL.stAxisDynamicLimits[4].SWMa
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340493387152585</Single>
+        <Single Name="Timestamp" Type="long">639341037812796054</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -160197,14 +160209,15 @@ GVL.bAnyAxisBusy := fbAxisVirtual.o_bBusy OR fbAxisX.o_bBusy OR fbAxisY.o_bBusy
 fbMode(
     i_bAllHomed     := HMI.bAllHomed,
     i_bAxisMoving   := GVL.bAnyAxisBusy,
-    i_bAutoRunning  := fbAutoMotion.o_bBusy,
+    i_bAutoRunning  := fbAutoMotion.o_bBusy AND fbMode.o_bAuto,
+    i_bMdiRunning   := fbAutoMotion.o_bBusy AND fbMode.o_bMDI,
     i_bHomingActive := Gantry.fbHome.o_bBusy OR Gantry.fbGantryHome.o_bBusy,
     i_bReset        := IO.bNcReset
 );</Single>
             <Single Name="LineInfoPersistence" Type="string">91300b34-8aa0-4a4b-b617-a50a239ea79b_Impl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">35</Single>
+        <Single Name="UniqueIdGenerator" Type="string">43</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
       <Array Name="Path" Type="string">
