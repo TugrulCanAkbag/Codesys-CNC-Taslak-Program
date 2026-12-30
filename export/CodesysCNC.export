@@ -130418,7 +130418,7 @@
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f7aa3620-8073-4c91-b6ec-86ed9eb60303</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340545834455797</Single>
+        <Single Name="Timestamp" Type="long">639342632556118993</Single>
       </Single>
       <Single Name="Object" Type="{f7aa3620-8073-4c91-b6ec-86ed9eb60303}" Method="IArchivable">
         <Dictionary Type="System.Collections.Hashtable" Name="TraceDataConfig" />
@@ -130437,7 +130437,7 @@
           <Single Name="VariableList" Type="{adcdd50b-433c-4999-986a-b4c67e7333be}" Method="IArchivable">
             <List Name="InnerList" Type="System.Collections.ArrayList">
               <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-                <Single Name="VariableName" Type="string">IO.bAutoStart</Single>
+                <Single Name="VariableName" Type="string">IO.bNcStart</Single>
                 <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
                 <Single Name="GraphColor" Type="int">-16776961</Single>
                 <Single Name="GraphName" Type="string"></Single>
@@ -152581,6 +152581,80 @@
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">8f31d2c4-7a6b-4e19-9c05-4d2e8a71b901</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
+        <Single Name="Name" Type="string">ST_SoftLimit</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">24568a24-c491-472c-a21f-ee5d33859fab</Single>
+            </Key>
+            <Value>
+              <Single Type="{24568a24-c491-472c-a21f-ee5d33859fab}" Method="IArchivable">
+                <Single Name="MemoryReserveForOnlineChange" Type="int">0</Single>
+                <Single Name="ExcludeFromBuild" Type="bool">False</Single>
+                <Single Name="External" Type="bool">False</Single>
+                <Single Name="EnableSystemCall" Type="bool">False</Single>
+                <Single Name="CompilerDefines" Type="string"></Single>
+                <Single Name="LinkAlways" Type="bool">False</Single>
+                <Array Name="Undefines" Type="string" />
+              </Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">829a18f2-c514-4f6e-9634-1df173429203</Single>
+            </Key>
+            <Value>
+              <Single Type="{829a18f2-c514-4f6e-9634-1df173429203}" Method="IArchivable">
+                <Dictionary Type="{fa2ee218-a39b-4b6d-b249-49dbddbd168a}" Name="ParentObjects">
+                  <Entry>
+                    <Key>
+                      <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+                    </Key>
+                    <Value>
+                      <Single Type="System.Guid">8cc8e0d2-9a45-4318-b34a-5582c5edf511</Single>
+                    </Value>
+                  </Entry>
+                </Dictionary>
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639342553274431501</Single>
+      </Single>
+      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">TYPE ST_SoftLimit :
+STRUCT
+    bEnable        : BOOL  := TRUE;   // Eksen software limit aktif/pasif
+    lrPosLimit     : LREAL := 1000.0; // Pozitif (+) yazilim limiti [mm]
+    lrNegLimit     : LREAL := -0.1;   // Negatif (-) yazilim limiti [mm]
+    lrDeceleration : LREAL := 5000.0; // Limit ihlalinde frenleme ivmesi [mm/s2]
+END_STRUCT
+END_TYPE</Single>
+            <Single Name="LineInfoPersistence" Type="string">8f31d2c4-7a6b-4e19-9c05-4d2e8a71b901_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">8</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">8cc8e0d2-9a45-4318-b34a-5582c5edf511</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">1_GVL</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">8e8574d4-445a-4934-a910-67307589ead8</Single>
         <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">Gantry</Single>
@@ -152723,7 +152797,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342398318594443</Single>
+        <Single Name="Timestamp" Type="long">639342632053583414</Single>
       </Single>
       <Single Name="Object" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -152745,10 +152819,21 @@ VAR_GLOBAL
 	sFileName  : STRING(120);
 	
 	
-	bMpgSim : BOOL ;
-	bSingleBlock : BOOL ;
+	
+	
 	
 	DisableSoftwareLimitsALL : BOOL ;
+	
+	
+	SelectMode_Auto         : BOOL;		ActivatedMode_Auto				: BOOL ;
+	SelectMode_Jog          : BOOL;     ActivatedMode_Jog       		: BOOL ;
+	SelectMode_IncJog       : BOOL;     ActivatedMode_IncJog			: BOOL ;
+	SelectMode_MPG          : BOOL;     ActivatedMode_MPG       		: BOOL ;
+	SelectMode_Home         : BOOL;     ActivatedMode_Home      		: BOOL ;
+	SelectMode_MDI          : BOOL;     ActivatedMode_MDI       		: BOOL ;
+	SelectAuxMode_MPGSim : BOOL ;		ActivatedAuxMode_MPGSim 		: BOOL ;
+	SelectAuxMode_SingleBlock : BOOL ;  ActivatedAuxMode_SingleBlock    : BOOL ;
+										ActivatedMode_String    		: STRING ;
 	
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">05e123e6-80e8-4760-b00f-1ff94a63e502_Decl_LineIds</Single>
@@ -152798,7 +152883,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639341059137465043</Single>
+        <Single Name="Timestamp" Type="long">639342632645445361</Single>
       </Single>
       <Single Name="Object" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -152812,9 +152897,9 @@ VAR_GLOBAL
     bSensorSlave   : BOOL;
 	
 	
-	bAutoStart     : BOOL;
-    bAutoPause     : BOOL;
-	bNcReset       : BOOL;
+	bNcStart     : BOOL;
+    bNcPause     : BOOL;
+	bNcReset     : BOOL;
 	
 	
 END_VAR</Single>
@@ -152941,7 +153026,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342322963918877</Single>
+        <Single Name="Timestamp" Type="long">639342636986497742</Single>
       </Single>
       <Single Name="Object" Type="{261bd6e6-249c-4232-bb6f-84c2fbeef430}" Method="IArchivable">
         <Null Name="persvarlist" />
@@ -153066,14 +153151,31 @@ VAR_GLOBAL PERSISTENT RETAIN
         tPathBudget     := T#5MS,   // FileReadTask tarama basina max sure butcesi
         tTimeout        := T#5S     // Baslatma / durus / reset zaman asimi
     );
-	// MpgSimMaxSpeedPps
-	lrMpgSimMaxSpeed : LREAL := 100.0 ;
+
+    // MpgSimMaxSpeedPps
+    lrMpgSimMaxSpeed : LREAL := 100.0;
 
     // CNC Override
     lrAutoOverride : LREAL := 1.0;
-	NC_FileName : STRING(120) := 'hhh.nc' ;
-	// Eksen Max Hız-Rampa Limitleri
-	stAxisDynamicLimits : ARRAY[0..4] OF ST_DynamicLimit ;
+    NC_FileName    : STRING(120) := 'hhh.nc';
+
+    // Eksen Max Hiz-Rampa Limitleri
+    stAxisDynamicLimits : ARRAY[0..4] OF ST_DynamicLimit := [
+		(SWMaxVelocity := 10000.0 , SWMaxAcceleration := 10000.0 , SWMaxDeceleration := 10000.0 , SWMaxJerk := 10000.0 ),
+		(SWMaxVelocity := 10000.0 , SWMaxAcceleration := 10000.0 , SWMaxDeceleration := 10000.0 , SWMaxJerk := 10000.0 ),
+		(SWMaxVelocity := 10000.0 , SWMaxAcceleration := 10000.0 , SWMaxDeceleration := 10000.0 , SWMaxJerk := 10000.0 ),
+		(SWMaxVelocity := 10000.0 , SWMaxAcceleration := 10000.0 , SWMaxDeceleration := 10000.0 , SWMaxJerk := 10000.0 )
+	];
+		
+
+    // Eksen Yazilim Limitleri (ST_SoftLimit: 0=X, 1=Y1, 2=Z, 3=Y2/Slave, 4=Virtual)
+    stAxisSoftLimits : ARRAY[0..4] OF ST_SoftLimit := [
+        (bEnable := TRUE, lrPosLimit := 500.0, lrNegLimit := -0.1,   lrDeceleration := 5000.0), // [0] Axis_X
+        (bEnable := TRUE, lrPosLimit := 700.0, lrNegLimit := -0.1,   lrDeceleration := 5000.0), // [1] Axis_Y
+        (bEnable := TRUE, lrPosLimit := 0.1,    lrNegLimit := -970.0, lrDeceleration := 5000.0), // [2] Axis_Z
+        (bEnable := TRUE, lrPosLimit := 2200.0, lrNegLimit := -0.1,   lrDeceleration := 5000.0), // [3] Axis_Slave
+        (bEnable := TRUE, lrPosLimit := 2200.0, lrNegLimit := -0.1,   lrDeceleration := 5000.0)  // [4] Axis_VirtualMaster
+    ];
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">8048f93b-6ba2-426c-9442-7e6363a82335_Decl_LineIds</Single>
           </Single>
@@ -153082,12 +153184,12 @@ END_VAR</Single>
         <Null Name="NewModeInterface" />
         <Null Name="FBInterface" />
         <Single Name="NewModeFlag" Type="bool">False</Single>
-        <Single Name="guidinit" Type="System.Guid">cf48e4f8-229e-4481-8188-4914b54f895a</Single>
-        <Single Name="guidcyclic" Type="System.Guid">61f5dd58-df01-4b7a-ad8f-657cdee59611</Single>
+        <Single Name="guidinit" Type="System.Guid">8feba866-e6d4-4db1-959c-74da6985f3a8</Single>
+        <Single Name="guidcyclic" Type="System.Guid">6560146e-d500-4e7a-8a7a-55ffeb04b238</Single>
         <Single Name="dymmattributecount" Type="int">0</Single>
-        <Single Name="GuidGvl" Type="System.Guid">10ccda46-5b28-44f3-98b9-98877c1a34d3</Single>
-        <Single Name="GuidNewModeGvl" Type="System.Guid">510b69ed-d0ea-460c-b782-894295738bd9</Single>
-        <Single Name="GuidCopyDataFunction" Type="System.Guid">751db950-54aa-40cf-b79b-56ac2fa241f8</Single>
+        <Single Name="GuidGvl" Type="System.Guid">514e0404-1e25-4cd5-99dd-a53797064fff</Single>
+        <Single Name="GuidNewModeGvl" Type="System.Guid">e174d653-5443-4d87-ab4b-396bf586f387</Single>
+        <Single Name="GuidCopyDataFunction" Type="System.Guid">79743b72-42cc-4292-95cc-ea7617591bab</Single>
         <Single Name="VarsCrc" Type="uint">0</Single>
         <List2 Name="CopyDataFunctionContent" />
       </Single>
@@ -153103,7 +153205,7 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
+        <Single Name="Guid" Type="System.Guid">b5c57769-6ec4-48b4-a708-fc1d0b3f277d</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">AutoControl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
@@ -153129,7 +153231,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639342305786285706</Single>
+        <Single Name="Timestamp" Type="long">639342553417699217</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -153433,7 +153535,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639341029920278253</Single>
+        <Single Name="Timestamp" Type="long">639342554221565110</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -153445,16 +153547,16 @@ ELSE
     HMI.sFileName := RetainGVL.NC_FileName;
 END_IF;
 
-
-
-
-
 fbAutoPath(
     i_bExecute      := Motion_PRG.fbAutoMotion.o_bPathExecute,
     i_sFileName     := HMI.sFileName,
     i_piStartPos    := Motion_PRG.fbAutoMotion.o_piStartPos,
     i_bReset        := IO.bNcReset,
     i_stConfig      := RetainGVL.stAutoCfg,
+    i_bCheckLimits  := NOT HMI.DisableSoftwareLimitsALL,
+    i_stLimitX      := RetainGVL.stAxisSoftLimits[0],
+    i_stLimitY      := RetainGVL.stAxisSoftLimits[1],
+    i_stLimitZ      := RetainGVL.stAxisSoftLimits[2],
     o_bError        =&gt; HMI.bFileReadError,
     out_ErrorString =&gt; HMI.sFileReadErrorString
 );</Single>
@@ -153471,7 +153573,7 @@ END_VAR
             <Single Name="LineInfoPersistence" Type="string">aa9e69f0-e056-4f3c-a4b1-fbf415e13e4e_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">83</Single>
+        <Single Name="UniqueIdGenerator" Type="string">151</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
@@ -153769,7 +153871,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
+                      <Single Type="System.Guid">b5c57769-6ec4-48b4-a708-fc1d0b3f277d</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -153781,7 +153883,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342305786867808</Single>
+        <Single Name="Timestamp" Type="long">639342553418149877</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -153813,7 +153915,7 @@ END_TYPE</Single>
         </Single>
         <Single Name="UniqueIdGenerator" Type="string">22</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">b5c57769-6ec4-48b4-a708-fc1d0b3f277d</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -153858,7 +153960,7 @@ END_TYPE</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
+                      <Single Type="System.Guid">b5c57769-6ec4-48b4-a708-fc1d0b3f277d</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -153871,7 +153973,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342305786676368</Single>
+        <Single Name="Timestamp" Type="long">639342553417949879</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -153881,14 +153983,17 @@ END_TYPE</Single>
 // fbFileRead - G-Code Okuma ve Kesintisiz Yol Hazirlama Blogu (FileReadTask)
 // ============================================================================
 // Yalnizca dusuk oncelikli FileReadTask (15 ms) icinde cagrilir.
-// Referans mimari (DosyaOkuma.xml / SM3_CNC 4.16.0.0) ile birebir uyumlu zincir:
+// Referans mimari (DosyaOkuma.xml / SM3_CNC 4.16.0.0) ile uyumlu zincir:
 //   SMC_ReadNcFile2 -&gt; SMC_NcInterpreter -&gt; SMC_SmoothMerge (G38 O1)
 //   -&gt; SMC_SmoothPath (G51/G50) -&gt; SMC_LimitDynamics (XYZ)
+//   -&gt; [SMC_CheckForLimits (XYZ Look-Ahead, opsiyonel)]
 //   -&gt; SMC_CheckVelocities -&gt; o_poqDataOut
 //
 // Ozellikler:
 //   - Tum 4 ara tampon 50 elemanlidir (ARRAY[0..49] OF SMC_GeoInfo).
 //   - 3 eksen (X, Y, Z) icin wAxis = 16#0007 (A ekseni yok).
+//   - i_bCheckLimits=TRUE iken SMC_CheckForLimits (ek tamponsuz, in-place)
+//     aktif eksenlerin (bEnable=TRUE) yazilim limitlerini Look-Ahead olarak denetler.
 //   - Dosyadaki G38 O1 (SmoothMerge) ve G51/G50 (SmoothPath) komutlarina
 //     mudahale edilmez; zorla G51/byInternMark enjeksiyonu yapilmaz.
 //   - Sure ve iterasyon butceli WHILE dongusu kuyrugu her taramada dolu tutar.
@@ -153930,12 +154035,16 @@ CASE _iState OF
             o_udiErrorID  := 0;
             o_wSmcErrorID := SMC_ERROR.SMC_NO_ERROR;
             o_diErrorLine := -1;
+            _wLimitPosHit := WORD#0;
+            _wLimitNegHit := WORD#0;
         END_IF;
 
         IF _fbRtrigExec.Q THEN
             o_udiErrorID  := 0;
             o_wSmcErrorID := SMC_ERROR.SMC_NO_ERROR;
             o_diErrorLine := -1;
+            _wLimitPosHit := WORD#0;
+            _wLimitNegHit := WORD#0;
 
             IF LEN(i_sFileName) = 0 THEN
                 o_udiErrorID := 101;
@@ -153949,7 +154058,23 @@ CASE _iState OF
                 _piMaxDiff.dX   := i_stConfig.lrSmoothTol;
                 _piMaxDiff.dY   := i_stConfig.lrSmoothTol;
                 _piMaxDiff.dZ   := i_stConfig.lrSmoothTol;
-                _iState         := 10;
+
+                // Look-Ahead yazilim limiti maskesi ve sinirlari (X=Bit0, Y=Bit1, Z=Bit2)
+                _wLimitAxisMask := WORD#0;
+                IF i_bCheckLimits THEN
+                    IF i_stLimitX.bEnable THEN _wLimitAxisMask := _wLimitAxisMask OR WORD#16#0001; END_IF;
+                    IF i_stLimitY.bEnable THEN _wLimitAxisMask := _wLimitAxisMask OR WORD#16#0002; END_IF;
+                    IF i_stLimitZ.bEnable THEN _wLimitAxisMask := _wLimitAxisMask OR WORD#16#0004; END_IF;
+                END_IF;
+                _bCheckLimitsLatched := (_wLimitAxisMask &lt;&gt; WORD#0);
+                _piLimitMin.dX := i_stLimitX.lrNegLimit;
+                _piLimitMax.dX := i_stLimitX.lrPosLimit;
+                _piLimitMin.dY := i_stLimitY.lrNegLimit;
+                _piLimitMax.dY := i_stLimitY.lrPosLimit;
+                _piLimitMin.dZ := i_stLimitZ.lrNegLimit;
+                _piLimitMax.dZ := i_stLimitZ.lrPosLimit;
+
+                _iState := 10;
             END_IF;
         END_IF;
 
@@ -154081,11 +154206,41 @@ CASE _iState OF
                 EXIT;
             END_IF;
 
-            // 6. Look-Ahead hiz profili hesapla (ardisik G1'lerde frenlemeden gecis)
+            // 6. Look-Ahead yazilim limiti kontrolu (SMC_CheckForLimits - in-place, opsiyonel)
+            IF _bCheckLimitsLatched THEN
+                _fbCheckLimits(
+                    bExecute  := TRUE,
+                    bAbort    := FALSE,
+                    poqDataIn := _fbLimitDyn.poqDataOut,
+                    wAddAxis  := _wLimitAxisMask,
+                    piMin     := _piLimitMin,
+                    piMax     := _piLimitMax
+                );
+
+                IF _fbCheckLimits.bError OR (_fbCheckLimits.wAxisOutOfLimits &lt;&gt; WORD#0) THEN
+                    o_udiErrorID  := 208;
+                    o_wSmcErrorID := _fbCheckLimits.wErrorID;
+                    _wLimitPosHit := _fbCheckLimits.wLimitSwPositive;
+                    _wLimitNegHit := _fbCheckLimits.wLimitSwNegative;
+                    IF _fbCheckLimits.iSourceLine_No &gt;= 0 THEN
+                        o_diErrorLine := _fbCheckLimits.iSourceLine_No;
+                    ELSE
+                        o_diErrorLine := o_diDecodedLine;
+                    END_IF;
+                    _bPipeErr := TRUE;
+                    EXIT;
+                END_IF;
+
+                _poqForCheckVel := _fbCheckLimits.poqDataOut;
+            ELSE
+                _poqForCheckVel := _fbLimitDyn.poqDataOut;
+            END_IF;
+
+            // 7. Look-Ahead hiz profili hesapla (ardisik G1'lerde frenlemeden gecis)
             _fbCheckVel(
                 bExecute  := TRUE,
                 bAbort    := FALSE,
-                poqDataIn := _fbLimitDyn.poqDataOut
+                poqDataIn := _poqForCheckVel
             );
 
             IF _fbCheckVel.bError THEN
@@ -154116,12 +154271,14 @@ CASE _iState OF
         _fbSmoothMerge(bExecute := FALSE);
         _fbSmoothPath(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
         _fbLimitDyn(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
+        _fbCheckLimits(bExecute := FALSE, bAbort := TRUE);
         _fbCheckVel(bExecute := FALSE, bAbort := TRUE);
 
         _bPipeBusy := _fbReadFile.bBusy
                    OR _fbInterpreter.bBusy
                    OR _fbSmoothPath.bBusy
                    OR _fbLimitDyn.bBusy
+                   OR _fbCheckLimits.bBusy
                    OR _fbCheckVel.bBusy;
 
         IF (NOT _bEntry) AND _fbResetDelay.Q AND (NOT _bPipeBusy) THEN
@@ -154144,12 +154301,14 @@ CASE _iState OF
         _fbSmoothMerge(bExecute := FALSE);
         _fbSmoothPath(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
         _fbLimitDyn(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
+        _fbCheckLimits(bExecute := FALSE, bAbort := FALSE);
         _fbCheckVel(bExecute := FALSE, bAbort := FALSE);
 
         _bPipeBusy := _fbReadFile.bBusy
                    OR _fbInterpreter.bBusy
                    OR _fbSmoothPath.bBusy
                    OR _fbLimitDyn.bBusy
+                   OR _fbCheckLimits.bBusy
                    OR _fbCheckVel.bBusy;
 
         IF (NOT _bEntry) AND (NOT _bPipeBusy) THEN
@@ -154162,10 +154321,11 @@ CASE _iState OF
 
     // ------------------------------------------------------------------------
     // 90: ERROR - Hata kilitli; fbIpo i_bExecute=FALSE yapinca temizlenir
+    // Not: o_poqDataOut burada sifirlanmaz; fbIpo 70 (STOP_IPO) adiminda yol
+    // uzerinde yumusak frenlerken mevcut kuyruk korunur. i_bExecute=FALSE
+    // geldiginde 70 (ABORT_DELAY) adiminda sifirlanir.
     // ------------------------------------------------------------------------
     90:
-        o_poqDataOut := 0;
-
         // 207 (reset zaman asimi) durumunda i_bReset ile tekrar kapatma denenebilir
         IF (o_udiErrorID = 207) AND _fbRtrigReset.Q THEN
             o_udiErrorID := 0;
@@ -154192,11 +154352,28 @@ o_bError     := (_iState = 90);
 
 _sErrDetail := '';
 IF (o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR) OR (o_diErrorLine &gt;= 0) THEN
-    _sErrDetail := CONCAT(' [SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID)));
-    IF o_diErrorLine &gt;= 0 THEN
-        _sErrDetail := CONCAT(_sErrDetail, CONCAT(', L=', DINT_TO_STRING(o_diErrorLine)));
+    IF o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR THEN
+        _sErrDetail := CONCAT(' [SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID)));
+        IF o_diErrorLine &gt;= 0 THEN
+            _sErrDetail := CONCAT(_sErrDetail, CONCAT(', L=', DINT_TO_STRING(o_diErrorLine)));
+        END_IF;
+    ELSE
+        _sErrDetail := CONCAT(' [L=', DINT_TO_STRING(o_diErrorLine));
     END_IF;
     _sErrDetail := CONCAT(_sErrDetail, ']');
+END_IF;
+
+_sLimitAxes := '';
+IF o_udiErrorID = 208 THEN
+    IF (_wLimitPosHit AND WORD#16#0001) &lt;&gt; WORD#0 THEN _sLimitAxes := CONCAT(_sLimitAxes, 'X+,'); END_IF;
+    IF (_wLimitNegHit AND WORD#16#0001) &lt;&gt; WORD#0 THEN _sLimitAxes := CONCAT(_sLimitAxes, 'X-,'); END_IF;
+    IF (_wLimitPosHit AND WORD#16#0002) &lt;&gt; WORD#0 THEN _sLimitAxes := CONCAT(_sLimitAxes, 'Y+,'); END_IF;
+    IF (_wLimitNegHit AND WORD#16#0002) &lt;&gt; WORD#0 THEN _sLimitAxes := CONCAT(_sLimitAxes, 'Y-,'); END_IF;
+    IF (_wLimitPosHit AND WORD#16#0004) &lt;&gt; WORD#0 THEN _sLimitAxes := CONCAT(_sLimitAxes, 'Z+,'); END_IF;
+    IF (_wLimitNegHit AND WORD#16#0004) &lt;&gt; WORD#0 THEN _sLimitAxes := CONCAT(_sLimitAxes, 'Z-,'); END_IF;
+    IF LEN(_sLimitAxes) &gt; 0 THEN
+        _sLimitAxes := LEFT(_sLimitAxes, LEN(_sLimitAxes) - 1);
+    END_IF;
 END_IF;
 
 CASE o_udiErrorID OF
@@ -154209,6 +154386,12 @@ CASE o_udiErrorID OF
     205: out_ErrorString := CONCAT('205: LimitDynamics hatasi', _sErrDetail);
     206: out_ErrorString := CONCAT('206: CheckVelocities hatasi', _sErrDetail);
     207: out_ErrorString := '207: Yol hazirlama sifirlama zaman asimi (tTimeout)';
+    208:
+        IF LEN(_sLimitAxes) &gt; 0 THEN
+            out_ErrorString := CONCAT(CONCAT(CONCAT('208: Yazilim limiti asildi (', _sLimitAxes), ')'), _sErrDetail);
+        ELSE
+            out_ErrorString := CONCAT('208: CheckForLimits hatasi', _sErrDetail);
+        END_IF;
 ELSE
     out_ErrorString := 'Bilinmeyen AutoPath hatasi';
 END_CASE;</Single>
@@ -154224,6 +154407,10 @@ VAR_INPUT
     i_piStartPos    : SMC_POSINFO;   // fbIpo.o_piStartPos (sicramasiz baslangic)
     i_bReset        : BOOL;          // Opsiyonel: bNcReset (IDLE'da son hata teshisini temizler)
     i_stConfig      : ST_AutoConfig; // RetainGVL.stAutoCfg
+    i_bCheckLimits  : BOOL := FALSE; // Look-Ahead yazilim limiti kontrolu (NOT HMI.DisableSoftwareLimitsALL)
+    i_stLimitX      : ST_SoftLimit;  // RetainGVL.stAxisSoftLimits[0] (X)
+    i_stLimitY      : ST_SoftLimit;  // RetainGVL.stAxisSoftLimits[1] (Y)
+    i_stLimitZ      : ST_SoftLimit;  // RetainGVL.stAxisSoftLimits[2] (Z)
 END_VAR
 
 VAR_OUTPUT
@@ -154241,49 +154428,58 @@ VAR_OUTPUT
 END_VAR
 
 VAR
-    _iState          : INT  := 0;
-    _iPrevState      : INT  := -1;
-    _sFullPath       : STRING(255);
-    _piStartLatched  : SMC_POSINFO;
-    _piMaxDiff       : SMC_POSINFO;
+    _iState              : INT  := 0;
+    _iPrevState          : INT  := -1;
+    _sFullPath           : STRING(255);
+    _piStartLatched      : SMC_POSINFO;
+    _piMaxDiff           : SMC_POSINFO;
+    _bCheckLimitsLatched : BOOL;
+    _wLimitAxisMask      : WORD;
+    _piLimitMin          : SMC_POSINFO;
+    _piLimitMax          : SMC_POSINFO;
+    _wLimitPosHit        : WORD;
+    _wLimitNegHit        : WORD;
 
-    _fbRtrigExec     : R_TRIG;
-    _fbRtrigReset    : R_TRIG;
-    _fbResetDelay    : TON;
-    _fbTonTimeout    : TON;
+    _fbRtrigExec         : R_TRIG;
+    _fbRtrigReset        : R_TRIG;
+    _fbResetDelay        : TON;
+    _fbTonTimeout        : TON;
 
-    _fbReadFile      : SMC_ReadNcFile2;
-    _fbInterpreter   : SMC_NcInterpreter;
-    _fbSmoothMerge   : SMC_SmoothMerge;
-    _fbSmoothPath    : SMC_SmoothPath;
-    _fbLimitDyn      : SMC_LimitDynamics;
-    _fbCheckVel      : SMC_CheckVelocities;
+    _fbReadFile          : SMC_ReadNcFile2;
+    _fbInterpreter       : SMC_NcInterpreter;
+    _fbSmoothMerge       : SMC_SmoothMerge;
+    _fbSmoothPath        : SMC_SmoothPath;
+    _fbLimitDyn          : SMC_LimitDynamics;
+    _fbCheckLimits       : SMC_CheckForLimits;
+    _fbCheckVel          : SMC_CheckVelocities;
 
-    _aBufInterp      : ARRAY[0..49] OF SMC_GeoInfo;
-    _aBufMerge       : ARRAY[0..49] OF SMC_GeoInfo;
-    _aBufSmooth      : ARRAY[0..49] OF SMC_GeoInfo;
-    _aBufLimit       : ARRAY[0..49] OF SMC_GeoInfo;
+    _aBufInterp          : ARRAY[0..49] OF SMC_GeoInfo;
+    _aBufMerge           : ARRAY[0..49] OF SMC_GeoInfo;
+    _aBufSmooth          : ARRAY[0..49] OF SMC_GeoInfo;
+    _aBufLimit           : ARRAY[0..49] OF SMC_GeoInfo;
 END_VAR
 
 VAR_TEMP
-    _bExec           : BOOL;
-    _bEntry          : BOOL;
-    _bRunTimeout     : BOOL;
-    _bPipeBusy       : BOOL;
-    _bPipeErr        : BOOL;
-    _tLoopStart      : TIME;
-    _uiIter          : UINT;
-    _sErrDetail      : STRING(40);
+    _bExec               : BOOL;
+    _bEntry              : BOOL;
+    _bRunTimeout         : BOOL;
+    _bPipeBusy           : BOOL;
+    _bPipeErr            : BOOL;
+    _tLoopStart          : TIME;
+    _uiIter              : UINT;
+    _sErrDetail          : STRING(40);
+    _poqForCheckVel      : POINTER TO SMC_OutQueue;
+    _sLimitAxes          : STRING(20);
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">a3c7e902-4b28-4d62-9f11-8c3e5a7b2002_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">393</Single>
+        <Single Name="UniqueIdGenerator" Type="string">487</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">b5c57769-6ec4-48b4-a708-fc1d0b3f277d</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -154328,7 +154524,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
+                      <Single Type="System.Guid">b5c57769-6ec4-48b4-a708-fc1d0b3f277d</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -154341,7 +154537,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342305786772678</Single>
+        <Single Name="Timestamp" Type="long">639342553418069848</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -155291,7 +155487,7 @@ END_VAR</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">b5c57769-6ec4-48b4-a708-fc1d0b3f277d</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -155336,7 +155532,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
+                      <Single Type="System.Guid">b5c57769-6ec4-48b4-a708-fc1d0b3f277d</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -155349,7 +155545,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342305786802688</Single>
+        <Single Name="Timestamp" Type="long">639342553418109892</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -155444,7 +155640,7 @@ END_VAR</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">b5c57769-6ec4-48b4-a708-fc1d0b3f277d</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -156419,23 +156615,23 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340947469013732</Single>
+        <Single Name="Timestamp" Type="long">639342553298114169</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
             <Single Name="TextBlobForSerialisation" Type="string">TYPE ST_DynamicLimit :
 STRUCT
-	SWMaxVelocity		: LREAL ;
-	SWMaxAcceleration   : LREAL ;
-	SWMaxDeceleration   : LREAL ;
-	SWMaxJerk           : LREAL ;
+    SWMaxVelocity     : LREAL;
+    SWMaxAcceleration : LREAL;
+    SWMaxDeceleration : LREAL;
+    SWMaxJerk         : LREAL;
 END_STRUCT
 END_TYPE</Single>
             <Single Name="LineInfoPersistence" Type="string">36ec6805-0730-4abf-9dc3-6671d08b0d37_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">57</Single>
+        <Single Name="UniqueIdGenerator" Type="string">8</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">4dc771cf-d118-4723-a251-5cd7f622274e</Single>
       <Array Name="Path" Type="string">
@@ -160124,78 +160320,77 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342541942028616</Single>
+        <Single Name="Timestamp" Type="long">639342553811491592</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">Axis_X.fSWMaxVelocity					:= RetainGVL.stAxisDynamicLimits[0].swmaxVelocity		;
-Axis_X.fSWMaxAcceleration   			:= RetainGVL.stAxisDynamicLimits[0].SWMaxAcceleration   ;
-Axis_X.fSWMaxDeceleration   			:= RetainGVL.stAxisDynamicLimits[0].SWMaxDeceleration   ;
-Axis_X.fSWMaxJerk           			:= RetainGVL.stAxisDynamicLimits[0].SWMaxJerk           ;
-                            			                                    
-Axis_Y.fSWMaxVelocity					:= RetainGVL.stAxisDynamicLimits[1].swmaxVelocity		;
-Axis_Y.fSWMaxAcceleration   			:= RetainGVL.stAxisDynamicLimits[1].SWMaxAcceleration   ;
-Axis_Y.fSWMaxDeceleration   			:= RetainGVL.stAxisDynamicLimits[1].SWMaxDeceleration   ;
-Axis_Y.fSWMaxJerk           			:= RetainGVL.stAxisDynamicLimits[1].SWMaxJerk           ;
-                            			                                    
-Axis_Z.fSWMaxVelocity					:= RetainGVL.stAxisDynamicLimits[2].swmaxVelocity		;
-Axis_Z.fSWMaxAcceleration   			:= RetainGVL.stAxisDynamicLimits[2].SWMaxAcceleration   ;
-Axis_Z.fSWMaxDeceleration   			:= RetainGVL.stAxisDynamicLimits[2].SWMaxDeceleration   ;
-Axis_Z.fSWMaxJerk           			:= RetainGVL.stAxisDynamicLimits[2].SWMaxJerk           ;
-                                                                            
-Axis_Slave.fSWMaxVelocity				:=RetainGVL.stAxisDynamicLimits[3].swmaxVelocity		;     
-Axis_Slave.fSWMaxAcceleration   		:=RetainGVL.stAxisDynamicLimits[3].SWMaxAcceleration   ;
-Axis_Slave.fSWMaxDeceleration   		:=RetainGVL.stAxisDynamicLimits[3].SWMaxDeceleration   ;
-Axis_Slave.fSWMaxJerk           		:=RetainGVL.stAxisDynamicLimits[3].SWMaxJerk           ;
-                                                                            
-Axis_VirtualMaster.fSWMaxVelocity		:= RetainGVL.stAxisDynamicLimits[4].swmaxVelocity		;
-Axis_VirtualMaster.fSWMaxAcceleration   := RetainGVL.stAxisDynamicLimits[4].SWMaxAcceleration   ;
-Axis_VirtualMaster.fSWMaxDeceleration   := RetainGVL.stAxisDynamicLimits[4].SWMaxDeceleration   ;
-Axis_VirtualMaster.fSWMaxJerk           := RetainGVL.stAxisDynamicLimits[4].SWMaxJerk           ;
+            <Single Name="TextBlobForSerialisation" Type="string">Axis_X.fSWMaxVelocity                 := RetainGVL.stAxisDynamicLimits[0].SWMaxVelocity;
+Axis_X.fSWMaxAcceleration             := RetainGVL.stAxisDynamicLimits[0].SWMaxAcceleration;
+Axis_X.fSWMaxDeceleration             := RetainGVL.stAxisDynamicLimits[0].SWMaxDeceleration;
+Axis_X.fSWMaxJerk                     := RetainGVL.stAxisDynamicLimits[0].SWMaxJerk;
 
+Axis_Y.fSWMaxVelocity                 := RetainGVL.stAxisDynamicLimits[1].SWMaxVelocity;
+Axis_Y.fSWMaxAcceleration             := RetainGVL.stAxisDynamicLimits[1].SWMaxAcceleration;
+Axis_Y.fSWMaxDeceleration             := RetainGVL.stAxisDynamicLimits[1].SWMaxDeceleration;
+Axis_Y.fSWMaxJerk                     := RetainGVL.stAxisDynamicLimits[1].SWMaxJerk;
 
+Axis_Z.fSWMaxVelocity                 := RetainGVL.stAxisDynamicLimits[2].SWMaxVelocity;
+Axis_Z.fSWMaxAcceleration             := RetainGVL.stAxisDynamicLimits[2].SWMaxAcceleration;
+Axis_Z.fSWMaxDeceleration             := RetainGVL.stAxisDynamicLimits[2].SWMaxDeceleration;
+Axis_Z.fSWMaxJerk                     := RetainGVL.stAxisDynamicLimits[2].SWMaxJerk;
 
+Axis_Slave.fSWMaxVelocity             := RetainGVL.stAxisDynamicLimits[3].SWMaxVelocity;
+Axis_Slave.fSWMaxAcceleration         := RetainGVL.stAxisDynamicLimits[3].SWMaxAcceleration;
+Axis_Slave.fSWMaxDeceleration         := RetainGVL.stAxisDynamicLimits[3].SWMaxDeceleration;
+Axis_Slave.fSWMaxJerk                 := RetainGVL.stAxisDynamicLimits[3].SWMaxJerk;
 
-// Test: Sadece Home alindiktan sonra Software Limit aktif et
-// (Home oncesi aktif olursa 0'a yaklasirken alarm verir)
-Axis_X.fSWLimitNegative     := -0.1;
-Axis_X.fSWLimitPositive     := 200.0;
-Axis_X.fSWLimitDeceleration := 2000.0;
-Axis_X.bSWLimitEnable       := ( (HMI.bAllHomed) AND (NOT(HMI.DisableSoftwareLimitsALL))) ;
+Axis_VirtualMaster.fSWMaxVelocity     := RetainGVL.stAxisDynamicLimits[4].SWMaxVelocity;
+Axis_VirtualMaster.fSWMaxAcceleration := RetainGVL.stAxisDynamicLimits[4].SWMaxAcceleration;
+Axis_VirtualMaster.fSWMaxDeceleration := RetainGVL.stAxisDynamicLimits[4].SWMaxDeceleration;
+Axis_VirtualMaster.fSWMaxJerk         := RetainGVL.stAxisDynamicLimits[4].SWMaxJerk;
 
-Axis_Y.fSWLimitNegative     := -0.1;
-Axis_Y.fSWLimitPositive     := 200.0;
-Axis_Y.fSWLimitDeceleration := 2000.0;
-Axis_Y.bSWLimitEnable       := ( (HMI.bAllHomed) AND (NOT(HMI.DisableSoftwareLimitsALL))) ;
+// Eksen Yazilim Limitleri (Sadece Home sonrasi ve DisableSoftwareLimitsALL=FALSE iken aktif)
+Axis_X.fSWLimitNegative     := RetainGVL.stAxisSoftLimits[0].lrNegLimit;
+Axis_X.fSWLimitPositive     := RetainGVL.stAxisSoftLimits[0].lrPosLimit;
+Axis_X.fSWLimitDeceleration := RetainGVL.stAxisSoftLimits[0].lrDeceleration;
+Axis_X.bSWLimitEnable       := HMI.bAllHomed AND (NOT HMI.DisableSoftwareLimitsALL) AND RetainGVL.stAxisSoftLimits[0].bEnable;
 
-Axis_Z.fSWLimitNegative     := -100.0;
-Axis_Z.fSWLimitPositive     := 1.0;
-Axis_Z.fSWLimitDeceleration := 2000.0;
-Axis_Z.bSWLimitEnable       := ( (HMI.bAllHomed) AND (NOT(HMI.DisableSoftwareLimitsALL))) ;
+Axis_Y.fSWLimitNegative     := RetainGVL.stAxisSoftLimits[1].lrNegLimit;
+Axis_Y.fSWLimitPositive     := RetainGVL.stAxisSoftLimits[1].lrPosLimit;
+Axis_Y.fSWLimitDeceleration := RetainGVL.stAxisSoftLimits[1].lrDeceleration;
+Axis_Y.bSWLimitEnable       := HMI.bAllHomed AND (NOT HMI.DisableSoftwareLimitsALL) AND RetainGVL.stAxisSoftLimits[1].bEnable;
 
-Axis_Slave.fSWLimitNegative     := -1.0;
-Axis_Slave.fSWLimitPositive     := 200.0;
-Axis_Slave.fSWLimitDeceleration := 2000.0;
-Axis_Slave.bSWLimitEnable       := ( (HMI.bAllHomed) AND (NOT(HMI.DisableSoftwareLimitsALL))) ;
+Axis_Z.fSWLimitNegative     := RetainGVL.stAxisSoftLimits[2].lrNegLimit;
+Axis_Z.fSWLimitPositive     := RetainGVL.stAxisSoftLimits[2].lrPosLimit;
+Axis_Z.fSWLimitDeceleration := RetainGVL.stAxisSoftLimits[2].lrDeceleration;
+Axis_Z.bSWLimitEnable       := HMI.bAllHomed AND (NOT HMI.DisableSoftwareLimitsALL) AND RetainGVL.stAxisSoftLimits[2].bEnable;
+
+Axis_Slave.fSWLimitNegative     := RetainGVL.stAxisSoftLimits[3].lrNegLimit;
+Axis_Slave.fSWLimitPositive     := RetainGVL.stAxisSoftLimits[3].lrPosLimit;
+Axis_Slave.fSWLimitDeceleration := RetainGVL.stAxisSoftLimits[3].lrDeceleration;
+Axis_Slave.bSWLimitEnable       := HMI.bAllHomed AND (NOT HMI.DisableSoftwareLimitsALL) AND RetainGVL.stAxisSoftLimits[3].bEnable;
 
 IF RetainGVL.iGantryMode = 1 THEN // X + Slave Gantry
-	// Gantry aktifken hareketi VirtualMaster surdugu icin onun limiti de Gantry ekseniyle ayni olmali
-	Axis_VirtualMaster.fSWLimitNegative     := Axis_X.fSWLimitNegative ;
-	Axis_VirtualMaster.fSWLimitPositive     := Axis_X.fSWLimitPositive ;
-	Axis_VirtualMaster.fSWLimitDeceleration := Axis_X.fSWLimitDeceleration ;
-	Axis_VirtualMaster.bSWLimitEnable       := ( (HMI.bAllHomed) AND (NOT(HMI.DisableSoftwareLimitsALL))) ;
+    Axis_VirtualMaster.fSWLimitNegative     := Axis_X.fSWLimitNegative;
+    Axis_VirtualMaster.fSWLimitPositive     := Axis_X.fSWLimitPositive;
+    Axis_VirtualMaster.fSWLimitDeceleration := Axis_X.fSWLimitDeceleration;
+    Axis_VirtualMaster.bSWLimitEnable       := Axis_X.bSWLimitEnable;
 ELSIF RetainGVL.iGantryMode = 2 THEN // Y + Slave Gantry
-	Axis_VirtualMaster.fSWLimitNegative     := Axis_Y.fSWLimitNegative ;    
-	Axis_VirtualMaster.fSWLimitPositive     := Axis_Y.fSWLimitPositive ;    
-	Axis_VirtualMaster.fSWLimitDeceleration := Axis_Y.fSWLimitDeceleration ;
-	Axis_VirtualMaster.bSWLimitEnable       := ( (HMI.bAllHomed) AND (NOT(HMI.DisableSoftwareLimitsALL))) ;
-END_IF
-</Single>
+    Axis_VirtualMaster.fSWLimitNegative     := Axis_Y.fSWLimitNegative;
+    Axis_VirtualMaster.fSWLimitPositive     := Axis_Y.fSWLimitPositive;
+    Axis_VirtualMaster.fSWLimitDeceleration := Axis_Y.fSWLimitDeceleration;
+    Axis_VirtualMaster.bSWLimitEnable       := Axis_Y.bSWLimitEnable;
+ELSE // Gantry Yok
+    Axis_VirtualMaster.fSWLimitNegative     := RetainGVL.stAxisSoftLimits[4].lrNegLimit;
+    Axis_VirtualMaster.fSWLimitPositive     := RetainGVL.stAxisSoftLimits[4].lrPosLimit;
+    Axis_VirtualMaster.fSWLimitDeceleration := RetainGVL.stAxisSoftLimits[4].lrDeceleration;
+    Axis_VirtualMaster.bSWLimitEnable       := HMI.bAllHomed AND (NOT HMI.DisableSoftwareLimitsALL) AND RetainGVL.stAxisSoftLimits[4].bEnable;
+END_IF;</Single>
             <Single Name="LineInfoPersistence" Type="string">089baa90-e5a8-414c-8892-760fb45fde14_Impl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">63</Single>
+        <Single Name="UniqueIdGenerator" Type="string">124</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
       <Array Name="Path" Type="string">
@@ -160218,7 +160413,7 @@ END_IF
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342320539086857</Single>
+        <Single Name="Timestamp" Type="long">639342633095696561</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -160230,19 +160425,34 @@ GVL.bAnyAxisBusy := fbAxisVirtual.o_bBusy OR fbAxisX.o_bBusy OR fbAxisY.o_bBusy
              OR MPG.fbMpg.o_bBusy OR fbAutoMotion.o_bBusy;
 
 fbMode(
-    i_bAuxMpgSim    	:= HMI.bMpgSim,
-	i_bAuxSingleBlock	:= HMI.bSingleBlock,
+    i_bAuxMpgSim    	:= HMI.SelectAuxMode_MPGSim,
+	i_bAuxSingleBlock	:= HMI.SelectAuxMode_SingleBlock,
     i_bAllHomed     	:= HMI.bAllHomed,
     i_bAxisMoving   	:= GVL.bAnyAxisBusy,
     i_bAutoRunning  	:= fbAutoMotion.o_bBusy AND fbMode.o_bAuto,
     i_bMdiRunning   	:= fbAutoMotion.o_bBusy AND fbMode.o_bMDI,
     i_bHomingActive 	:= Gantry.fbHome.o_bBusy OR Gantry.fbGantryHome.o_bBusy,
-    i_bReset        	:= IO.bNcReset
+    i_bReset        	:= IO.bNcReset,
+	i_bSelAuto    		:= HMI.SelectMode_Auto ,	
+	i_bSelJog           := HMI.SelectMode_Jog ,
+    i_bSelIncJog        := HMI.SelectMode_IncJog ,
+    i_bSelMPG           := HMI.SelectMode_MPG ,
+    i_bSelHome          := HMI.SelectMode_Home ,
+    i_bSelMDI           := HMI.SelectMode_MDI ,
+	o_sActiveMode 		=&gt; HMI.ActivatedMode_String ,
+    o_bAuto             =&gt; HMI.activatedMode_Auto ,
+    o_bJog              =&gt; HMI.ActivatedMode_Jog ,
+    o_bIncJog           =&gt; HMI.ActivatedMode_IncJog ,
+    o_bMPG              =&gt; HMI.ActivatedMode_MPG ,
+    o_bHome             =&gt; HMI.activatedMode_Home ,
+    o_bMDI              =&gt; HMI.ActivatedMode_MDI ,
+    o_bMpgSim           =&gt; HMI.ActivatedAuxMode_MPGSim ,
+    o_bSingleBlock      =&gt; HMI.ActivatedAuxMode_SingleBlock
 );</Single>
             <Single Name="LineInfoPersistence" Type="string">91300b34-8aa0-4a4b-b617-a50a239ea79b_Impl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">63</Single>
+        <Single Name="UniqueIdGenerator" Type="string">155</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
       <Array Name="Path" Type="string">
@@ -160503,7 +160713,7 @@ MPG.fbMpg(
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342326974766584</Single>
+        <Single Name="Timestamp" Type="long">639342632615419402</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -160515,8 +160725,8 @@ MPG.fbMpg(
     i_lrMaxSpeedPps  := RetainGVL.lrMpgSimMaxSpeed
 );
 fbAutoMotion(
-    i_bStart           := IO.bAutoStart,
-    i_bHold            := IO.bAutoPause,
+    i_bStart           := IO.bNcStart,
+    i_bHold            := IO.bNcPause,
     i_bStop            := IO.bNcReset,
     i_lrOverride       := fbAutoMpgSim.o_lrOverride,
     i_iMode            := fbMode.o_iActiveMode,
