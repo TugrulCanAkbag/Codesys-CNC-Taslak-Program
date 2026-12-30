@@ -20,7 +20,51 @@
     </addData>
   </contentHeader>
   <types>
-    <dataTypes />
+    <dataTypes>
+      <dataType name="ST_DynamicLimit">
+        <baseType>
+          <struct>
+            <variable name="SWMaxVelocity">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="SWMaxAcceleration">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="SWMaxDeceleration">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="SWMaxJerk">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_DynamicLimit :
+STRUCT
+    SWMaxVelocity     : LREAL;
+    SWMaxAcceleration : LREAL;
+    SWMaxDeceleration : LREAL;
+    SWMaxJerk         : LREAL;
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">36ec6805-0730-4abf-9dc3-6671d08b0d37</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
     <pous />
   </types>
   <instances>
@@ -366,6 +410,14 @@
             </structValue>
           </initialValue>
         </variable>
+        <variable name="lrMpgSimMaxSpeed">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="100.0" />
+          </initialValue>
+        </variable>
         <variable name="lrAutoOverride">
           <type>
             <LREAL />
@@ -373,6 +425,24 @@
           <initialValue>
             <simpleValue value="1.0" />
           </initialValue>
+        </variable>
+        <variable name="NC_FileName">
+          <type>
+            <string length="120" />
+          </type>
+          <initialValue>
+            <simpleValue value="'hhh.nc'" />
+          </initialValue>
+        </variable>
+        <variable name="stAxisDynamicLimits">
+          <type>
+            <array>
+              <dimension lower="0" upper="4" />
+              <baseType>
+                <derived name="ST_DynamicLimit" />
+              </baseType>
+            </array>
+          </type>
         </variable>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
@@ -502,8 +572,15 @@ VAR_GLOBAL PERSISTENT RETAIN
         tTimeout        := T#5S     // Baslatma / durus / reset zaman asimi
     );
 
+    // MpgSimMaxSpeedPps
+    lrMpgSimMaxSpeed : LREAL := 100.0;
+
     // CNC Override
     lrAutoOverride : LREAL := 1.0;
+    NC_FileName    : STRING(120) := 'hhh.nc';
+
+    // Eksen Max Hiz-Rampa Limitleri
+    stAxisDynamicLimits : ARRAY[0..4] OF ST_DynamicLimit;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
@@ -515,6 +592,7 @@ END_VAR</xhtml>
     </data>
     <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
       <ProjectStructure xmlns="">
+        <Object Name="ST_DynamicLimit" ObjectId="36ec6805-0730-4abf-9dc3-6671d08b0d37" />
         <Object Name="RetainGVL" ObjectId="8048f93b-6ba2-426c-9442-7e6363a82335" />
       </ProjectStructure>
     </data>

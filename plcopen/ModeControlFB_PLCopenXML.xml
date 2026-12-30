@@ -55,16 +55,6 @@
                 <BOOL />
               </type>
             </variable>
-            <variable name="i_bAuxMpgSim">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
-            <variable name="i_bAuxSingleBlock">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
             <variable name="i_bAllHomed">
               <type>
                 <BOOL />
@@ -173,6 +163,18 @@
               </type>
             </variable>
           </outputVars>
+          <inOutVars>
+            <variable name="i_bAuxMpgSim">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bAuxSingleBlock">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </inOutVars>
           <localVars>
             <variable name="_iActiveMode">
               <type>
@@ -386,7 +388,8 @@ END_CASE;
 
 // Yardimci kontroller: Momentary - yalnizca AUTO (1) veya MDI (6) modunda aktif olabilir, disinda OFF
 IF NOT (o_bAuto OR o_bMDI) THEN
-    i_bAuxMpgSim := FALSE;
+    i_bAuxMpgSim      := FALSE;
+    i_bAuxSingleBlock := FALSE;
 END_IF;
 o_bMpgSim         := i_bAuxMpgSim AND (o_bAuto OR o_bMDI);
 o_bSingleBlock    := i_bAuxSingleBlock AND (o_bAuto OR o_bMDI);
@@ -411,6 +414,12 @@ END_CASE;</xhtml>
           <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbModeControl
+VAR_IN_OUT
+    // --- Yardimci Kontroller (Momentary: sadece Auto/MDI modunda etkin, disinda OFF) ---
+    i_bAuxMpgSim       : BOOL; // Yardimci kontrol: MPG Sim (Auto/MDI icinde el carki simulasyonu)
+    i_bAuxSingleBlock  : BOOL; // Yardimci kontrol: SingleBlock (Auto/MDI icinde tek satir calisma)
+END_VAR
+
 VAR_INPUT
     // --- Ana Calisma Modu Secim Tetikleri (Trigger: islem sonrasi otomatik FALSE olur) ---
     i_bSelAuto         : BOOL; // Auto modu secim tetigi (i_bAllHomed = TRUE gerektirir)
@@ -419,10 +428,6 @@ VAR_INPUT
     i_bSelMPG          : BOOL; // MPG (El Carki) modu secim tetigi
     i_bSelHome         : BOOL; // Home (Referans) modu secim tetigi
     i_bSelMDI          : BOOL; // MDI (Manuel Veri Girisi) modu secim tetigi (i_bAllHomed = TRUE gerektirir)
-
-    // --- Yardimci Kontroller (Momentary: sadece Auto/MDI modunda etkin, disinda OFF) ---
-    i_bAuxMpgSim       : BOOL; // Yardimci kontrol: MPG Sim (Auto/MDI icinde el carki simulasyonu)
-    i_bAuxSingleBlock  : BOOL; // Yardimci kontrol: SingleBlock (Auto/MDI icinde tek satir calisma)
 
     // --- Mod Degisim Engelleme (Interlock) Girisleri ---
     i_bAllHomed        : BOOL; // Tum eksenler Home alindi (FALSE iken sadece Jog/IncJog/MPG/Home; Auto/MDI -> JOG)
