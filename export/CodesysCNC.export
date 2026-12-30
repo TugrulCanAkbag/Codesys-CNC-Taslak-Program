@@ -158897,7 +158897,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342320077434496</Single>
+        <Single Name="Timestamp" Type="long">639342327414833339</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -159044,7 +159044,8 @@ END_CASE;
 
 // Yardimci kontroller: Momentary - yalnizca AUTO (1) veya MDI (6) modunda aktif olabilir, disinda OFF
 IF NOT (o_bAuto OR o_bMDI) THEN
-    i_bAuxMpgSim := FALSE;
+    i_bAuxMpgSim      := FALSE;
+    i_bAuxSingleBlock := FALSE;
 END_IF;
 o_bMpgSim         := i_bAuxMpgSim AND (o_bAuto OR o_bMDI);
 o_bSingleBlock    := i_bAuxSingleBlock AND (o_bAuto OR o_bMDI);
@@ -159133,7 +159134,7 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">500c720b-b5a5-434c-b4b5-e096664a04a0_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">224</Single>
+        <Single Name="UniqueIdGenerator" Type="string">227</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
@@ -160439,7 +160440,7 @@ MPG.fbMpg(
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342323033842662</Single>
+        <Single Name="Timestamp" Type="long">639342326974766584</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -160454,7 +160455,7 @@ fbAutoMotion(
     i_bStart           := IO.bAutoStart,
     i_bHold            := IO.bAutoPause,
     i_bStop            := IO.bNcReset,
-    i_lrOverride       := fbMpgSim.o_lrOverride,
+    i_lrOverride       := fbAutoMpgSim.o_lrOverride,
     i_iMode            := fbMode.o_iActiveMode,
     i_bAllHomed        := HMI.bAllHomed,
     i_iGantryMode      := RetainGVL.iGantryMode,
