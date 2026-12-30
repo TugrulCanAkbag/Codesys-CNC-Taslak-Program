@@ -380,11 +380,6 @@ END_TYPE</xhtml>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bCfgOk">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
             <variable name="_bRunTimeout">
               <type>
                 <BOOL />
@@ -400,24 +395,9 @@ END_TYPE</xhtml>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_tTimeoutEff">
-              <type>
-                <TIME />
-              </type>
-            </variable>
-            <variable name="_tBudgetEff">
-              <type>
-                <TIME />
-              </type>
-            </variable>
             <variable name="_tLoopStart">
               <type>
                 <TIME />
-              </type>
-            </variable>
-            <variable name="_uiMaxIterEff">
-              <type>
-                <UINT />
               </type>
             </variable>
             <variable name="_uiIter">
@@ -461,40 +441,6 @@ _bExec := i_bExecute;
 _fbRtrigExec (CLK := _bExec);
 _fbRtrigReset(CLK := i_bReset);
 
-// Parametre ve zaman asimi kontrolleri
-_bCfgOk := (i_stConfig.lrDefaultVelG1 &gt; 0.0)
-       AND (i_stConfig.lrDefaultAccG1 &gt; 0.0)
-       AND (i_stConfig.lrDefaultDecG1 &gt; 0.0)
-       AND (i_stConfig.lrDefaultVelG0 &gt; 0.0)
-       AND (i_stConfig.lrDefaultAccG0 &gt; 0.0)
-       AND (i_stConfig.lrDefaultDecG0 &gt; 0.0)
-       AND (i_stConfig.lrMaxPathVel &gt; 0.0)
-       AND (i_stConfig.lrMaxPathAccDec &gt; 0.0)
-       AND (i_stConfig.lrSmoothTol &gt; 0.0)
-       AND (i_stConfig.lrEdgeDistance &gt;= 0.0)
-       AND (i_stConfig.lrAngleTol &gt;= 0.0)
-       AND (i_stConfig.lrMinCurvRadius &gt;= 0.0)
-       AND (i_stConfig.uiPathMaxIter &gt; 0)
-       AND (i_stConfig.tPathBudget &gt; T#0MS);
-
-IF i_stConfig.tTimeout &gt; T#0MS THEN
-    _tTimeoutEff := i_stConfig.tTimeout;
-ELSE
-    _tTimeoutEff := T#5S;
-END_IF;
-
-IF i_stConfig.tPathBudget &gt; T#0MS THEN
-    _tBudgetEff := i_stConfig.tPathBudget;
-ELSE
-    _tBudgetEff := T#5MS;
-END_IF;
-
-IF i_stConfig.uiPathMaxIter &gt; 0 THEN
-    _uiMaxIterEff := i_stConfig.uiPathMaxIter;
-ELSE
-    _uiMaxIterEff := 30;
-END_IF;
-
 // i_bExecute dustugunde (fbIpo interpolatoru durdurduktan sonra) 2 fazli temiz kapatma
 // Not: 207 (reset zaman asimi) kilitliyse sonsuz donguyu onlemek icin 90'da kalir
 IF (NOT _bExec) AND (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 70) AND (_iState &lt;&gt; 75) AND (o_udiErrorID &lt;&gt; 207) THEN
@@ -531,9 +477,6 @@ CASE _iState OF
             IF LEN(i_sFileName) = 0 THEN
                 o_udiErrorID := 101;
                 _iState      := 90;
-            ELSIF NOT _bCfgOk THEN
-                o_udiErrorID := 102;
-                _iState      := 90;
             ELSE
                 // Tam dosya yolunu olustur (sProgramDir + i_sFileName)
                 _sFullPath := CONCAT(i_stConfig.sProgramDir, i_sFileName);
@@ -555,8 +498,8 @@ CASE _iState OF
         _uiIter     := 0;
         _bPipeErr   := FALSE;
 
-        WHILE (_uiIter &lt; _uiMaxIterEff)
-        AND ((TIME() - _tLoopStart) &lt; _tBudgetEff)
+        WHILE (_uiIter &lt; i_stConfig.uiPathMaxIter)
+        AND ((TIME() - _tLoopStart) &lt; i_stConfig.tPathBudget)
         AND (NOT _bPipeErr)
         AND ((o_poqDataOut = 0) OR_ELSE ((NOT o_poqDataOut^.bFull) AND (NOT o_poqDataOut^.bEndOfList))) DO
 
@@ -774,7 +717,7 @@ END_CASE;
 // ZAMANLAYICILAR VE CIKISLARIN GUNCELLENMESI
 // ============================================================================
 _fbResetDelay(IN := (_iState = 70), PT := T#100MS);
-_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
+_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := i_stConfig.tTimeout);
 
 o_iState     := _iState;
 o_bReady     := (_iState = 0);
@@ -796,7 +739,6 @@ END_IF;
 CASE o_udiErrorID OF
     0:   out_ErrorString := 'Hata yok';
     101: out_ErrorString := '101: G-Code dosya adi bos - program secilmedi';
-    102: out_ErrorString := '102: Gecersiz Auto hiz, ivme, yumusatma veya butce ayari (&lt;= 0)';
     201: out_ErrorString := CONCAT('201: ReadNcFile2 hatasi', _sErrDetail);
     202: out_ErrorString := CONCAT('202: NcInterpreter hatasi', _sErrDetail);
     203: out_ErrorString := CONCAT('203: SmoothMerge hatasi', _sErrDetail);
@@ -863,14 +805,10 @@ END_VAR
 VAR_TEMP
     _bExec           : BOOL;
     _bEntry          : BOOL;
-    _bCfgOk          : BOOL;
     _bRunTimeout     : BOOL;
     _bPipeBusy       : BOOL;
     _bPipeErr        : BOOL;
-    _tTimeoutEff     : TIME;
-    _tBudgetEff      : TIME;
     _tLoopStart      : TIME;
-    _uiMaxIterEff    : UINT;
     _uiIter          : UINT;
     _sErrDetail      : STRING(40);
 END_VAR</xhtml>
@@ -1217,11 +1155,6 @@ END_VAR</xhtml>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bDynamicsOk">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
             <variable name="_bAllPowered">
               <type>
                 <BOOL />
@@ -1300,31 +1233,6 @@ END_VAR</xhtml>
             <variable name="_lrOverrideEff">
               <type>
                 <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrStopDecSafe">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrStopJerkSafe">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrGapVelSafe">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrGapAccSafe">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_tTimeoutEff">
-              <type>
-                <TIME />
               </type>
             </variable>
             <variable name="_dwIpoTime">
@@ -1451,7 +1359,7 @@ END_VAR</xhtml>
 // ============================================================================
 
 // ============================================================================
-// 1. TETIKLER, KILITLER VE PARAMETRE KONTROLU
+// 1. TETIKLER, KILITLER VE PARAMETRE HAZIRLIGI
 // ============================================================================
 _fbRtrigStart(CLK := i_bStart);
 _fbRtrigStop (CLK := i_bStop);
@@ -1470,42 +1378,10 @@ ELSE
     _lrOverrideEff := i_lrOverride;
 END_IF;
 
-_bDynamicsOk := (i_stConfig.lrDefaultVelG1 &gt; 0.0)
-            AND (i_stConfig.lrDefaultAccG1 &gt; 0.0)
-            AND (i_stConfig.lrDefaultDecG1 &gt; 0.0)
-            AND (i_stConfig.lrStopDec &gt; 0.0)
-            AND (i_stConfig.lrStopJerk &gt;= 0.0);
-
-IF i_stConfig.lrStopDec &gt; 0.0 THEN
-    _lrStopDecSafe := i_stConfig.lrStopDec;
-ELSE
-    _lrStopDecSafe := 2000.0;
-END_IF;
-
 IF i_stConfig.lrStopJerk &gt; 0.0 THEN
-    _lrStopJerkSafe := i_stConfig.lrStopJerk;
-    _eVelMode       := SMC_INT_VELMODE.QUADRATIC;
+    _eVelMode := SMC_INT_VELMODE.QUADRATIC;
 ELSE
-    _lrStopJerkSafe := 20000.0;
-    _eVelMode       := SMC_INT_VELMODE.TRAPEZOID;
-END_IF;
-
-IF i_stConfig.lrDefaultVelG1 &gt; 0.0 THEN
-    _lrGapVelSafe := i_stConfig.lrDefaultVelG1;
-ELSE
-    _lrGapVelSafe := 50.0;
-END_IF;
-
-IF i_stConfig.lrDefaultAccG1 &gt; 0.0 THEN
-    _lrGapAccSafe := i_stConfig.lrDefaultAccG1;
-ELSE
-    _lrGapAccSafe := 500.0;
-END_IF;
-
-IF i_stConfig.tTimeout &gt; T#0MS THEN
-    _tTimeoutEff := i_stConfig.tTimeout;
-ELSE
-    _tTimeoutEff := T#5S;
+    _eVelMode := SMC_INT_VELMODE.TRAPEZOID;
 END_IF;
 
 // EtherCAT_Task cevrim suresini eksenden otomatik mikrosaniye olarak oku
@@ -1662,8 +1538,6 @@ CASE _iState OF
                 o_udiErrorID := 104;
             ELSIF i_bHold OR i_bStop OR i_bReset THEN
                 o_udiErrorID := 110;
-            ELSIF NOT _bDynamicsOk THEN
-                o_udiErrorID := 108;
             ELSIF _bAnyFault THEN
                 o_udiErrorID := 106;
             ELSIF NOT _bAllPowered THEN
@@ -2125,7 +1999,7 @@ END_CASE;
 // ============================================================================
 // 4. ZAMANLAYICI, SMC_Interpolator, SMC_ControlAxisByPos VE MC_Stop
 // ============================================================================
-_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
+_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := i_stConfig.tTimeout);
 
 // 4.1 SMC_Interpolator (SMC_ControlAxisByPos'tan ONCE cagrilir)
 // Faz 1'de M-kod yoneticisi yok: bSuppressSystemMFunctions=TRUE ve wM otomatik onaylanir
@@ -2142,9 +2016,9 @@ _fbIpo(
     bSingleStep               := FALSE,
     bAcknM                    := (_fbIpo.wM &lt;&gt; 0),
     bQuick_Stop               := _bIpoQuickStop,
-    dQuickDeceleration        := _lrStopDecSafe,
-    dJerkMax                  := _lrStopJerkSafe,
-    dQuickStopJerk            := _lrStopJerkSafe,
+    dQuickDeceleration        := i_stConfig.lrStopDec,
+    dJerkMax                  := i_stConfig.lrStopJerk,
+    dQuickStopJerk            := i_stConfig.lrStopJerk,
     bSuppressSystemMFunctions := TRUE
 );
 
@@ -2176,10 +2050,10 @@ _fbCtrl[1](
     bEnable          := _abCmdCtrl[1],
     bAvoidGaps       := TRUE,
     fSetPosition     := _alrSetPos[1],
-    fGapVelocity     := _lrGapVelSafe,
-    fGapAcceleration := _lrGapAccSafe,
-    fGapDeceleration := _lrStopDecSafe,
-    fGapJerk         := _lrStopJerkSafe
+    fGapVelocity     := i_stConfig.lrDefaultVelG1,
+    fGapAcceleration := i_stConfig.lrDefaultAccG1,
+    fGapDeceleration := i_stConfig.lrStopDec,
+    fGapJerk         := i_stConfig.lrStopJerk
 );
 _fbCtrl[2](
     Axis             := io_AxisY,
@@ -2187,10 +2061,10 @@ _fbCtrl[2](
     bEnable          := _abCmdCtrl[2],
     bAvoidGaps       := TRUE,
     fSetPosition     := _alrSetPos[2],
-    fGapVelocity     := _lrGapVelSafe,
-    fGapAcceleration := _lrGapAccSafe,
-    fGapDeceleration := _lrStopDecSafe,
-    fGapJerk         := _lrStopJerkSafe
+    fGapVelocity     := i_stConfig.lrDefaultVelG1,
+    fGapAcceleration := i_stConfig.lrDefaultAccG1,
+    fGapDeceleration := i_stConfig.lrStopDec,
+    fGapJerk         := i_stConfig.lrStopJerk
 );
 _fbCtrl[3](
     Axis             := io_AxisZ,
@@ -2198,10 +2072,10 @@ _fbCtrl[3](
     bEnable          := _abCmdCtrl[3],
     bAvoidGaps       := TRUE,
     fSetPosition     := _alrSetPos[3],
-    fGapVelocity     := _lrGapVelSafe,
-    fGapAcceleration := _lrGapAccSafe,
-    fGapDeceleration := _lrStopDecSafe,
-    fGapJerk         := _lrStopJerkSafe
+    fGapVelocity     := i_stConfig.lrDefaultVelG1,
+    fGapAcceleration := i_stConfig.lrDefaultAccG1,
+    fGapDeceleration := i_stConfig.lrStopDec,
+    fGapJerk         := i_stConfig.lrStopJerk
 );
 _fbCtrl[4](
     Axis             := io_VirtualMaster,
@@ -2209,17 +2083,17 @@ _fbCtrl[4](
     bEnable          := _abCmdCtrl[4],
     bAvoidGaps       := TRUE,
     fSetPosition     := _alrSetPos[4],
-    fGapVelocity     := _lrGapVelSafe,
-    fGapAcceleration := _lrGapAccSafe,
-    fGapDeceleration := _lrStopDecSafe,
-    fGapJerk         := _lrStopJerkSafe
+    fGapVelocity     := i_stConfig.lrDefaultVelG1,
+    fGapAcceleration := i_stConfig.lrDefaultAccG1,
+    fGapDeceleration := i_stConfig.lrStopDec,
+    fGapJerk         := i_stConfig.lrStopJerk
 );
 
 // 4.3 Yedek MC_Stop dizisi (yalnizca anormal cikista Standstill teyidi icin)
-_fbStop[1](Axis := io_AxisX,         Execute := _abCmdStop[1], Deceleration := _lrStopDecSafe, Jerk := _lrStopJerkSafe);
-_fbStop[2](Axis := io_AxisY,         Execute := _abCmdStop[2], Deceleration := _lrStopDecSafe, Jerk := _lrStopJerkSafe);
-_fbStop[3](Axis := io_AxisZ,         Execute := _abCmdStop[3], Deceleration := _lrStopDecSafe, Jerk := _lrStopJerkSafe);
-_fbStop[4](Axis := io_VirtualMaster, Execute := _abCmdStop[4], Deceleration := _lrStopDecSafe, Jerk := _lrStopJerkSafe);
+_fbStop[1](Axis := io_AxisX,         Execute := _abCmdStop[1], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrStopJerk);
+_fbStop[2](Axis := io_AxisY,         Execute := _abCmdStop[2], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrStopJerk);
+_fbStop[3](Axis := io_AxisZ,         Execute := _abCmdStop[3], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrStopJerk);
+_fbStop[4](Axis := io_VirtualMaster, Execute := _abCmdStop[4], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrStopJerk);
 
 // ============================================================================
 // 5. CIKISLARIN VE out_ErrorString METNININ GUNCELLENMESI
@@ -2255,7 +2129,6 @@ CASE o_udiErrorID OF
     105: out_ErrorString := '105: Eksenler enerjili degil (Power OFF)';
     106: out_ErrorString := '106: Eksenlerde aktif surucu hatasi var';
     107: out_ErrorString := '107: Eksenler durgun (Standstill) degil';
-    108: out_ErrorString := '108: Gecersiz Auto hiz, ivme veya durus ayari (&lt;= 0)';
     109:
         IF i_bPathError AND (LEN(i_sPathErrorString) &gt; 0) AND (i_sPathErrorString &lt;&gt; 'Hata yok') THEN
             out_ErrorString := CONCAT('FileRead: ', i_sPathErrorString);
@@ -2365,7 +2238,6 @@ VAR_TEMP
     _iSlotY          : INT;
     _iGantryUse      : INT;
     _bGantryValid    : BOOL;
-    _bDynamicsOk     : BOOL;
 
     _bAllPowered     : BOOL;
     _bAnyFault       : BOOL;
@@ -2384,11 +2256,6 @@ VAR_TEMP
     _lrCurPosY       : LREAL;
 
     _lrOverrideEff   : LREAL;
-    _lrStopDecSafe   : LREAL;
-    _lrStopJerkSafe  : LREAL;
-    _lrGapVelSafe    : LREAL;
-    _lrGapAccSafe    : LREAL;
-    _tTimeoutEff     : TIME;
     _dwIpoTime       : DWORD;
     _eVelMode        : SMC_INT_VELMODE;
 
@@ -2526,8 +2393,9 @@ END_VAR</xhtml>
 //                     0.0 .. 1.0 Override uretir. (-) cevrilirse 0.0 kalir.
 // ============================================================================
 
-o_bError     := FALSE;
-o_udiErrorID := 0;
+o_bError        := FALSE;
+o_udiErrorID    := 0;
+out_ErrorString := 'Hata yok';
 
 IF NOT i_bEnable THEN
     _fbTonSample(IN := FALSE, PT := T#100MS);
@@ -2537,17 +2405,6 @@ IF NOT i_bEnable THEN
     o_bActive      := FALSE;
     o_lrSpeedPps   := 0.0;
     o_lrOverride   := i_lrBaseOverride;
-
-ELSIF i_lrMaxSpeedPps &lt;= 0.0 THEN
-    _fbTonSample(IN := FALSE, PT := T#100MS);
-    _diPrevPos     := i_diEncoderPos;
-    _lrSimSpeedPps := 0.0;
-    _lrSimOverride := 0.0;
-    o_bActive      := FALSE;
-    o_lrSpeedPps   := 0.0;
-    o_lrOverride   := 0.0;
-    o_bError       := TRUE;
-    o_udiErrorID   := 101;
 
 ELSE
     o_bActive := TRUE;
@@ -2575,14 +2432,7 @@ ELSE
 
     o_lrSpeedPps := _lrSimSpeedPps;
     o_lrOverride := _lrSimOverride;
-END_IF;
-
-CASE o_udiErrorID OF
-    0:   out_ErrorString := 'Hata yok';
-    101: out_ErrorString := '101: Gecersiz MPG Sim MaxSpeedPps ayari (&lt;= 0)';
-ELSE
-    out_ErrorString := 'Bilinmeyen MPG Sim hatasi';
-END_CASE;</xhtml>
+END_IF;</xhtml>
           </ST>
         </body>
         <addData>

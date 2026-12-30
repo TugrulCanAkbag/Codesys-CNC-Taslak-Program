@@ -271,11 +271,6 @@ END_TYPE</xhtml>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bDynamicsOk">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
             <variable name="_bHomedResetBlocked">
               <type>
                 <BOOL />
@@ -406,7 +401,6 @@ END_TYPE</xhtml>
 //  101 : Home baslatmak icin HOME modu (5) secili olmali
 //  103 : Gantry aktif degil - Gantry Home baslatilamaz
 //  104 : Gantry eksenleri enerjili (Power ON) degil
-//  105 : Gecersiz Home hiz veya ivme parametresi (&lt;= 0)
 //  106 : VirtualMaster durgun (Standstill) degil
 //  107 : Eksen hareketli veya Gantry Home aktifken Home sifirlanamaz
 //  201 : Gantry eksenlerinden birinde ariza (errorstop)
@@ -431,10 +425,6 @@ _bAllPowered := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxis
 _bAnyFault   := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop)
              OR io_Master.bError        OR (io_Master.nAxisState        = SMC_AXIS_STATE.errorstop)
              OR io_Slave.bError         OR (io_Slave.nAxisState         = SMC_AXIS_STATE.errorstop);
-
-_bDynamicsOk := (i_stConfig.lrVelFast &gt; 0.0) AND (i_stConfig.lrVelSlow &gt; 0.0)
-            AND (i_stConfig.lrAcc &gt; 0.0)     AND (i_stConfig.lrDec &gt; 0.0)
-            AND (i_stConfig.lrStopDec &gt; 0.0);
 
 // Sensor polaritesi (SMC_Homing: bReferenceSwitch TRUE=acik, FALSE=algilandi)
 IF i_stConfig.bSensorNC THEN
@@ -528,9 +518,6 @@ CASE _iState OF
                 o_udiErrorID := 104;
             ELSIF NOT i_bGantryActive THEN
                 o_udiErrorID := 103;
-            ELSIF NOT _bDynamicsOk THEN
-                o_udiErrorID := 105;
-                _iState      := 90;
             ELSE
                 o_bHomed     := FALSE;
                 o_bDone      := FALSE;
@@ -740,7 +727,6 @@ CASE o_udiErrorID OF
     101: out_ErrorString := '101: Home baslatmak icin HOME modu (5) secili olmali';
     103: out_ErrorString := '103: Gantry aktif degil - Gantry Home baslatilamaz';
     104: out_ErrorString := '104: Gantry eksenleri enerjili (Power ON) degil';
-    105: out_ErrorString := '105: Gecersiz Home hiz veya ivme parametresi (&lt;= 0)';
     106: out_ErrorString := '106: VirtualMaster durgun (Standstill) degil';
     107: out_ErrorString := '107: Eksen hareketli veya Gantry Home aktifken Home sifirlanamaz';
     201: out_ErrorString := '201: Gantry eksenlerinden birinde ariza (errorstop)';
@@ -794,7 +780,6 @@ VAR
     _bEntry            : BOOL         := FALSE;
     _bAllPowered       : BOOL;
     _bAnyFault         : BOOL;
-    _bDynamicsOk       : BOOL;
     _bHomedResetBlocked: BOOL;
     _bMasterHit        : BOOL;
     _bSlaveHit         : BOOL;
@@ -1149,21 +1134,6 @@ END_VAR</xhtml>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bDynOkZ">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
-            <variable name="_bDynOkX">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
-            <variable name="_bDynOkY">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
             <variable name="_bMovingZ">
               <type>
                 <BOOL />
@@ -1376,7 +1346,6 @@ END_VAR</xhtml>
 //  102 : Once Z ekseni Home alinmalidir
 //  103 : Eksenler enerjili (Power ON) degil - Home engellendi
 //  104 : Eksen durgun (Standstill) degil - Home reddedildi
-//  105 : Gecersiz Home hiz veya ivme parametresi (&lt;= 0)
 //  106 : Gecersiz GantryMode degeri (0, 1 veya 2 olmali)
 //  107 : Birden fazla Home komutu ayni anda tetiklendi
 //  108 : GantryHomeFB yanit vermedi (baglantiyi kontrol edin)
@@ -1408,10 +1377,6 @@ _bPoweredY := io_AxisY.bRegulatorRealState AND io_AxisY.bDriveStartRealState AND
 _bFaultZ   := io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
 _bFaultX   := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
 _bFaultY   := io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
-
-_bDynOkZ   := (i_stCfgZ.lrVelFast &gt; 0.0) AND (i_stCfgZ.lrVelSlow &gt; 0.0) AND (i_stCfgZ.lrAcc &gt; 0.0) AND (i_stCfgZ.lrDec &gt; 0.0) AND (i_stCfgZ.lrStopDec &gt; 0.0);
-_bDynOkX   := (i_stCfgX.lrVelFast &gt; 0.0) AND (i_stCfgX.lrVelSlow &gt; 0.0) AND (i_stCfgX.lrAcc &gt; 0.0) AND (i_stCfgX.lrDec &gt; 0.0) AND (i_stCfgX.lrStopDec &gt; 0.0);
-_bDynOkY   := (i_stCfgY.lrVelFast &gt; 0.0) AND (i_stCfgY.lrVelSlow &gt; 0.0) AND (i_stCfgY.lrAcc &gt; 0.0) AND (i_stCfgY.lrDec &gt; 0.0) AND (i_stCfgY.lrStopDec &gt; 0.0);
 
 // Sensor polaritesi (SMC_Homing: bReferenceSwitch TRUE=acik, FALSE=algilandi)
 IF i_stCfgZ.bSensorNC THEN _bRefSwZ := i_bSensorZ; ELSE _bRefSwZ := NOT i_bSensorZ; END_IF;
@@ -1538,11 +1503,6 @@ CASE _iState OF
                         ELSIF ((i_iGantryMode &lt;&gt; 1) AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill))
                            OR ((i_iGantryMode &lt;&gt; 2) AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill)) THEN
                             o_udiErrorID := 104;
-                        ELSIF (NOT _bDynOkZ)
-                           OR ((i_iGantryMode &lt;&gt; 1) AND (NOT _bDynOkX))
-                           OR ((i_iGantryMode &lt;&gt; 2) AND (NOT _bDynOkY)) THEN
-                            o_udiErrorID := 105;
-                            _iState      := 90;
                         ELSE
                             _bHomedZ     := FALSE;
                             _bHomedX     := FALSE;
@@ -1561,9 +1521,6 @@ CASE _iState OF
                             o_udiErrorID := 103;
                         ELSIF io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill THEN
                             o_udiErrorID := 104;
-                        ELSIF NOT _bDynOkZ THEN
-                            o_udiErrorID := 105;
-                            _iState      := 90;
                         ELSE
                             _bHomedZ     := FALSE;
                             _bRunOthers  := FALSE;
@@ -1586,9 +1543,6 @@ CASE _iState OF
                             o_udiErrorID := 103;
                         ELSIF io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill THEN
                             o_udiErrorID := 104;
-                        ELSIF NOT _bDynOkX THEN
-                            o_udiErrorID := 105;
-                            _iState      := 90;
                         ELSE
                             _bHomedX     := FALSE;
                             o_bDone      := FALSE;
@@ -1610,9 +1564,6 @@ CASE _iState OF
                             o_udiErrorID := 103;
                         ELSIF io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill THEN
                             o_udiErrorID := 104;
-                        ELSIF NOT _bDynOkY THEN
-                            o_udiErrorID := 105;
-                            _iState      := 90;
                         ELSE
                             _bHomedY     := FALSE;
                             o_bDone      := FALSE;
@@ -2064,7 +2015,6 @@ CASE o_udiErrorID OF
     102: out_ErrorString := '102: Once Z ekseni Home alinmalidir';
     103: out_ErrorString := '103: Eksenler enerjili (Power ON) degil - Home engellendi';
     104: out_ErrorString := '104: Eksen durgun (Standstill) degil - Home reddedildi';
-    105: out_ErrorString := '105: Gecersiz Home hiz veya ivme parametresi (&lt;= 0)';
     106: out_ErrorString := '106: Gecersiz GantryMode degeri (0, 1 veya 2 olmali)';
     107: out_ErrorString := '107: Birden fazla Home komutu ayni anda tetiklendi';
     108: out_ErrorString := '108: GantryHomeFB yanit vermedi (baglantiyi kontrol edin)';
@@ -2164,9 +2114,6 @@ VAR
     _bFaultZ           : BOOL;
     _bFaultX           : BOOL;
     _bFaultY           : BOOL;
-    _bDynOkZ           : BOOL;
-    _bDynOkX           : BOOL;
-    _bDynOkY           : BOOL;
     _bMovingZ          : BOOL;
     _bMovingX          : BOOL;
     _bMovingY          : BOOL;

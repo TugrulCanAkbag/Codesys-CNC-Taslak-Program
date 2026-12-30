@@ -360,11 +360,6 @@ END_TYPE</xhtml>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bDynamicsOk">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
             <variable name="_bRunTimeout">
               <type>
                 <BOOL />
@@ -509,11 +504,9 @@ END_TYPE</xhtml>
 //  100 : Eksen enerjilenme (MC_Power) zaman asimi
 //  101 : Eksen enerjili degil (Power OFF) - komut engellendi
 //  102 : Eksen durgun (Standstill) degil - komut reddedildi
-//  103 : Gecersiz hiz veya ivme parametresi (&lt;= 0)
 //  104 : Eksen senkron (Gantry) modunda - bagimsiz hareket engellendi
 //  105 : Reset/Hata sonrasi Jog kilitli - Jog bitini FALSE yapin
 //  106 : Aktif modda Jog/IncJog izni yok (Jog veya IncJog secin)
-//  107 : Gecersiz IncJog adim mesafesi (i_lrInchDist &lt;= 0)
 //  201 : Eksen / surucu hatasi (bError / errorstop)
 //  202 : Calisma aninda eksen enerjisi (Power) dustu
 //  301 : MC_Power fonksiyon blogu hatasi
@@ -538,7 +531,6 @@ _bAxisFault  := io_Axis.bError OR (io_Axis.nAxisState = SMC_AXIS_STATE.errorstop
 _bPowered    := _fbPower.Status AND (io_Axis.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
 _bStandstill := (io_Axis.nAxisState = SMC_AXIS_STATE.standstill);
 _bInSync     := (io_Axis.nAxisState = SMC_AXIS_STATE.synchronized_motion);
-_bDynamicsOk := (i_lrVelocity &gt; 0.0) AND (i_stConfig.lrAcc &gt; 0.0) AND (i_stConfig.lrDec &gt; 0.0);
 
 // ============================================================================
 // 2. ONCELIKLI GUVENLIK, RESET VE HAREKET BITI KILIDI
@@ -714,9 +706,6 @@ CASE _iState OF
                     2: // JOG modu (MC_Jog)
                         IF NOT _bStandstill THEN
                             o_udiErrorID := 102;
-                        ELSIF NOT _bDynamicsOk THEN
-                            o_udiErrorID := 103;
-                            _iState      := 90;
                         ELSE
                             o_udiErrorID := 0;
                             o_bDone      := FALSE;
@@ -726,12 +715,6 @@ CASE _iState OF
                     3: // INCJOG modu (SMC_Inch)
                         IF NOT _bStandstill THEN
                             o_udiErrorID := 102;
-                        ELSIF NOT _bDynamicsOk THEN
-                            o_udiErrorID := 103;
-                            _iState      := 90;
-                        ELSIF i_lrInchDist &lt;= 0.0 THEN
-                            o_udiErrorID := 107;
-                            _iState      := 90;
                         ELSE
                             o_udiErrorID := 0;
                             o_bDone      := FALSE;
@@ -749,9 +732,6 @@ CASE _iState OF
             7: // MoveAbs baslat
                 IF NOT _bStandstill THEN
                     o_udiErrorID := 102;
-                ELSIF NOT _bDynamicsOk THEN
-                    o_udiErrorID := 103;
-                    _iState      := 90;
                 ELSE
                     o_udiErrorID := 0;
                     o_bDone      := FALSE;
@@ -761,9 +741,6 @@ CASE _iState OF
             8: // MoveRel baslat
                 IF NOT _bStandstill THEN
                     o_udiErrorID := 102;
-                ELSIF NOT _bDynamicsOk THEN
-                    o_udiErrorID := 103;
-                    _iState      := 90;
                 ELSE
                     o_udiErrorID := 0;
                     o_bDone      := FALSE;
@@ -1161,11 +1138,9 @@ CASE o_udiErrorID OF
     100: out_ErrorString := '100: Eksen enerjilenme (MC_Power) zaman asimi';
     101: out_ErrorString := '101: Eksen enerjili degil (Power OFF) - komut engellendi';
     102: out_ErrorString := '102: Eksen durgun (Standstill) degil - komut reddedildi';
-    103: out_ErrorString := '103: Gecersiz hiz veya ivme parametresi (&lt;= 0)';
     104: out_ErrorString := '104: Eksen senkron (Gantry) modunda - bagimsiz hareket engellendi';
     105: out_ErrorString := '105: Reset/Hata sonrasi Jog kilitli - Jog bitini FALSE yapin';
     106: out_ErrorString := '106: Aktif modda Jog/IncJog izni yok (Jog veya IncJog secin)';
-    107: out_ErrorString := '107: Gecersiz IncJog adim mesafesi (i_lrInchDist &lt;= 0)';
     201: out_ErrorString := '201: Eksen / surucu hatasi (bError / errorstop)';
     202: out_ErrorString := '202: Calisma aninda eksen enerjisi (Power) dustu';
     301: out_ErrorString := '301: MC_Power fonksiyon blogu hatasi';
@@ -1243,7 +1218,6 @@ VAR
     _bJogLockout      : BOOL  := FALSE; // Reset/Hata/Durus sonrasi Jog bitleri birakilana kadar kilit
     _bReqJog          : BOOL;
     _bAnyMoveReq      : BOOL;
-    _bDynamicsOk      : BOOL;
     _bRunTimeout      : BOOL;
 
     // --- SoftMotion Komut Bayraklari ---

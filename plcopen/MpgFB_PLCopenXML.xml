@@ -692,24 +692,9 @@ END_VAR</xhtml>
                 <BOOL />
               </type>
             </variable>
-            <variable name="_bDynamicsOk">
-              <type>
-                <BOOL />
-              </type>
-            </variable>
             <variable name="_lrActiveStep">
               <type>
                 <LREAL />
-              </type>
-            </variable>
-            <variable name="_lrStopDecSafe">
-              <type>
-                <LREAL />
-              </type>
-            </variable>
-            <variable name="_tTimeoutEff">
-              <type>
-                <TIME />
               </type>
             </variable>
             <variable name="_lrDt">
@@ -870,7 +855,7 @@ END_VAR</xhtml>
 // ============================================================================
 
 // ============================================================================
-// 1. RESET KENARI, DEADMAN KILIDI VE PARAMETRE KONTROLU
+// 1. RESET KENARI, DEADMAN KILIDI VE CARPAN SECIMI
 // ============================================================================
 _fbRtrigReset(CLK := i_bReset);
 
@@ -887,28 +872,6 @@ CASE i_iMultSelect OF
 ELSE
     _bMultValid := FALSE;
 END_CASE;
-
-IF _lrActiveStep &lt;= 0.0 THEN
-    _bMultValid := FALSE;
-END_IF;
-
-_bDynamicsOk := (i_stConfig.lrMaxVel &gt; 0.0)
-            AND (i_stConfig.lrAcc &gt; 0.0)
-            AND (i_stConfig.lrDec &gt; 0.0)
-            AND (i_stConfig.lrStopDec &gt; 0.0)
-            AND (i_stConfig.lrJerk &gt;= 0.0);
-
-IF i_stConfig.lrStopDec &gt; 0.0 THEN
-    _lrStopDecSafe := i_stConfig.lrStopDec;
-ELSE
-    _lrStopDecSafe := 1000.0;
-END_IF;
-
-IF i_stConfig.tTimeout &gt; T#0MS THEN
-    _tTimeoutEff := i_stConfig.tTimeout;
-ELSE
-    _tTimeoutEff := T#5S;
-END_IF;
 
 // ============================================================================
 // 2. HEDEF EKSEN COZUMLEME (GANTRY YONLENDIRME + SLAVE KORUMASI)
@@ -1068,8 +1031,6 @@ CASE _iState OF
             o_udiErrorID := 106;
         ELSIF NOT _bMultValid THEN
             o_udiErrorID := 103;
-        ELSIF NOT _bDynamicsOk THEN
-            o_udiErrorID := 108;
         ELSIF _bSelFault THEN
             o_udiErrorID := 105;
         ELSIF NOT _bSelPowered THEN
@@ -1127,10 +1088,6 @@ CASE _iState OF
             _iState        := 90;
         ELSIF (NOT i_bEnable) OR (i_iMode &lt;&gt; 4) OR (i_iAxisSelect &lt;&gt; _iLatchedSelect) THEN
             _udiPendingError := 0;
-            _bRampStop       := TRUE;
-            _iState          := 70;
-        ELSIF NOT _bDynamicsOk THEN
-            _udiPendingError := 108;
             _bRampStop       := TRUE;
             _iState          := 70;
         ELSE
@@ -1291,7 +1248,7 @@ END_CASE;
 // ============================================================================
 // 5. ZAMANLAYICILAR, MpgRampFB, SMC_FollowPositionVelocity VE MC_Stop
 // ============================================================================
-_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
+_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := i_stConfig.tTimeout);
 _fbTonIdle   (IN := _bRunIdleCancel,                PT := T#150MS);
 
 // 5.1 Rampa hesaplayici (SMC_FollowPositionVelocity'den ONCE cagrilir)
@@ -1303,7 +1260,7 @@ _fbRamp(
     i_lrMaxVel  := i_stConfig.lrMaxVel,
     i_lrAcc     := i_stConfig.lrAcc,
     i_lrDec     := i_stConfig.lrDec,
-    i_lrStopDec := _lrStopDecSafe,
+    i_lrStopDec := i_stConfig.lrStopDec,
     i_lrDt      := _lrDt
 );
 
@@ -1315,11 +1272,11 @@ _fbFollow[4](Axis := io_AxisSlave,     bExecute := _abCmdFollow[4], fSetPosition
 _fbFollow[5](Axis := io_VirtualMaster, bExecute := _abCmdFollow[5], fSetPosition := _fbRamp.o_lrPos, fSetVelocity := _fbRamp.o_lrVel);
 
 // 5.3 MC_Stop (5 eksen dizisi - cikista Standstill'e cekme)
-_fbStop[1](Axis := io_AxisX,         Execute := _abCmdStop[1], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
-_fbStop[2](Axis := io_AxisY,         Execute := _abCmdStop[2], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
-_fbStop[3](Axis := io_AxisZ,         Execute := _abCmdStop[3], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
-_fbStop[4](Axis := io_AxisSlave,     Execute := _abCmdStop[4], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
-_fbStop[5](Axis := io_VirtualMaster, Execute := _abCmdStop[5], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
+_fbStop[1](Axis := io_AxisX,         Execute := _abCmdStop[1], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrJerk);
+_fbStop[2](Axis := io_AxisY,         Execute := _abCmdStop[2], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrJerk);
+_fbStop[3](Axis := io_AxisZ,         Execute := _abCmdStop[3], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrJerk);
+_fbStop[4](Axis := io_AxisSlave,     Execute := _abCmdStop[4], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrJerk);
+_fbStop[5](Axis := io_VirtualMaster, Execute := _abCmdStop[5], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrJerk);
 
 // ============================================================================
 // 6. CIKISLARIN VE out_ErrorString METNININ GUNCELLENMESI
@@ -1340,12 +1297,11 @@ CASE o_udiErrorID OF
     0:   out_ErrorString := 'Hata yok';
     101: out_ErrorString := '101: MPG modu (4) aktif degil - el carki engellendi';
     102: out_ErrorString := '102: Gecersiz eksen secimi (0=OFF, 1=X, 2=Y, 3=Z, 4=Slave, 5=Virtual)';
-    103: out_ErrorString := '103: Gecersiz MPG carpan secimi (1=x1, 2=x10, 3=x100) veya adim &lt;= 0';
+    103: out_ErrorString := '103: Gecersiz MPG carpan secimi (1=x1, 2=x10, 3=x100)';
     104: out_ErrorString := '104: Secili eksen enerjili degil (Power OFF)';
     105: out_ErrorString := '105: Secili eksende aktif surucu hatasi var';
     106: out_ErrorString := '106: Gantry aktifken Slave ekseni bagimsiz secilemez';
     107: out_ErrorString := '107: Secili eksen durgun (Standstill) degil';
-    108: out_ErrorString := '108: Gecersiz MPG hiz, ivme, jerk veya durus ivmesi ayari (&lt;= 0)';
     109: out_ErrorString := '109: Hata/Reset sonrasi devam etmek icin Enable (Deadman) birakin';
     110: out_ErrorString := '110: Secili eksen harici senkron (IN_SYNC) modda';
     201: out_ErrorString := '201: MPG takip blogu (SMC_FollowPositionVelocity) hatasi olustu';
@@ -1425,10 +1381,7 @@ VAR_TEMP
     _bAxisInvalid      : BOOL;
     _bSlaveBlocked     : BOOL;
     _bMultValid        : BOOL;
-    _bDynamicsOk       : BOOL;
     _lrActiveStep      : LREAL;
-    _lrStopDecSafe     : LREAL;
-    _tTimeoutEff       : TIME;
     _lrDt              : LREAL;
     _diDelta           : DINT;
 
