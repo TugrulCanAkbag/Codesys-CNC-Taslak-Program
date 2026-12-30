@@ -152701,7 +152701,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639341059315659298</Single>
+        <Single Name="Timestamp" Type="long">639342320493770632</Single>
       </Single>
       <Single Name="Object" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -152724,7 +152724,7 @@ VAR_GLOBAL
 	
 	
 	bMpgSim : BOOL ;
-	
+	bSingleBlock : BOOL ;
 	
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">05e123e6-80e8-4760-b00f-1ff94a63e502_Decl_LineIds</Single>
@@ -152917,7 +152917,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342312021387785</Single>
+        <Single Name="Timestamp" Type="long">639342322963918877</Single>
       </Single>
       <Single Name="Object" Type="{261bd6e6-249c-4232-bb6f-84c2fbeef430}" Method="IArchivable">
         <Null Name="persvarlist" />
@@ -153042,6 +153042,8 @@ VAR_GLOBAL PERSISTENT RETAIN
         tPathBudget     := T#5MS,   // FileReadTask tarama basina max sure butcesi
         tTimeout        := T#5S     // Baslatma / durus / reset zaman asimi
     );
+	// MpgSimMaxSpeedPps
+	lrMpgSimMaxSpeed : LREAL := 100.0 ;
 
     // CNC Override
     lrAutoOverride : LREAL := 1.0;
@@ -153491,7 +153493,7 @@ END_VAR
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639341057544785139</Single>
+        <Single Name="Timestamp" Type="long">639342321233875743</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -153520,7 +153522,7 @@ VAR
     fbAxisZ        	: fbAxisControl;
     fbAxisSlave    	: fbAxisControl;       
     fbAutoMotion   	: fbIpo;	
-	fbMpgSim 		: fbMpgSim;
+	fbAutoMpgSim  	: fbMpgSim;
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">ddcb1b88-2495-403e-9f31-21f33997b195_Decl_LineIds</Single>
           </Single>
@@ -158895,7 +158897,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342305913067499</Single>
+        <Single Name="Timestamp" Type="long">639342320077434496</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -159067,6 +159069,14 @@ END_CASE;</Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
             <Single Name="TextBlobForSerialisation" Type="string">FUNCTION_BLOCK fbModeControl
+
+VAR_IN_OUT
+	// --- Yardimci Kontroller (Momentary: sadece Auto/MDI modunda etkin, disinda OFF) ---
+    i_bAuxMpgSim       : BOOL; // Yardimci kontrol: MPG Sim (Auto/MDI icinde el carki simulasyonu)
+    i_bAuxSingleBlock  : BOOL; // Yardimci kontrol: SingleBlock (Auto/MDI icinde tek satir calisma)
+END_VAR
+
+
 VAR_INPUT
     // --- Ana Calisma Modu Secim Tetikleri (Trigger: islem sonrasi otomatik FALSE olur) ---
     i_bSelAuto         : BOOL; // Auto modu secim tetigi (i_bAllHomed = TRUE gerektirir)
@@ -159076,9 +159086,7 @@ VAR_INPUT
     i_bSelHome         : BOOL; // Home (Referans) modu secim tetigi
     i_bSelMDI          : BOOL; // MDI (Manuel Veri Girisi) modu secim tetigi (i_bAllHomed = TRUE gerektirir)
 
-    // --- Yardimci Kontroller (Momentary: sadece Auto/MDI modunda etkin, disinda OFF) ---
-    i_bAuxMpgSim       : BOOL; // Yardimci kontrol: MPG Sim (Auto/MDI icinde el carki simulasyonu)
-    i_bAuxSingleBlock  : BOOL; // Yardimci kontrol: SingleBlock (Auto/MDI icinde tek satir calisma)
+    
 
     // --- Mod Degisim Engelleme (Interlock) Girisleri ---
     i_bAllHomed        : BOOL; // Tum eksenler Home alindi (FALSE iken sadece Jog/IncJog/MPG/Home; Auto/MDI -&gt; JOG)
@@ -159125,7 +159133,7 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">500c720b-b5a5-434c-b4b5-e096664a04a0_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">216</Single>
+        <Single Name="UniqueIdGenerator" Type="string">224</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
@@ -160146,7 +160154,7 @@ Axis_VirtualMaster.fSWMaxJerk           := RetainGVL.stAxisDynamicLimits[4].SWMa
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639341059045571507</Single>
+        <Single Name="Timestamp" Type="long">639342320539086857</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -160158,18 +160166,19 @@ GVL.bAnyAxisBusy := fbAxisVirtual.o_bBusy OR fbAxisX.o_bBusy OR fbAxisY.o_bBusy
              OR MPG.fbMpg.o_bBusy OR fbAutoMotion.o_bBusy;
 
 fbMode(
-    i_bAuxMpgSim    := HMI.bMpgSim,
-    i_bAllHomed     := HMI.bAllHomed,
-    i_bAxisMoving   := GVL.bAnyAxisBusy,
-    i_bAutoRunning  := fbAutoMotion.o_bBusy AND fbMode.o_bAuto,
-    i_bMdiRunning   := fbAutoMotion.o_bBusy AND fbMode.o_bMDI,
-    i_bHomingActive := Gantry.fbHome.o_bBusy OR Gantry.fbGantryHome.o_bBusy,
-    i_bReset        := IO.bNcReset
+    i_bAuxMpgSim    	:= HMI.bMpgSim,
+	i_bAuxSingleBlock	:= HMI.bSingleBlock,
+    i_bAllHomed     	:= HMI.bAllHomed,
+    i_bAxisMoving   	:= GVL.bAnyAxisBusy,
+    i_bAutoRunning  	:= fbAutoMotion.o_bBusy AND fbMode.o_bAuto,
+    i_bMdiRunning   	:= fbAutoMotion.o_bBusy AND fbMode.o_bMDI,
+    i_bHomingActive 	:= Gantry.fbHome.o_bBusy OR Gantry.fbGantryHome.o_bBusy,
+    i_bReset        	:= IO.bNcReset
 );</Single>
             <Single Name="LineInfoPersistence" Type="string">91300b34-8aa0-4a4b-b617-a50a239ea79b_Impl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">59</Single>
+        <Single Name="UniqueIdGenerator" Type="string">63</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
       <Array Name="Path" Type="string">
@@ -160430,16 +160439,16 @@ MPG.fbMpg(
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639341061276091772</Single>
+        <Single Name="Timestamp" Type="long">639342323033842662</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">fbMpgSim(
+            <Single Name="TextBlobForSerialisation" Type="string">fbAutoMpgSim(
     i_bEnable        := fbMode.o_bMpgSim,
     i_diEncoderPos   := Axis_Handwheel.diActPosition,
     i_lrBaseOverride := RetainGVL.lrAutoOverride,
-    i_lrMaxSpeedPps  := 100.0
+    i_lrMaxSpeedPps  := RetainGVL.lrMpgSimMaxSpeed
 );
 fbAutoMotion(
     i_bStart           := IO.bAutoStart,
