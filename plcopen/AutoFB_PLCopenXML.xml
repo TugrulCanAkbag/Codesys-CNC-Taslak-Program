@@ -178,6 +178,29 @@ END_TYPE</xhtml>
                 <derived name="ST_AutoConfig" />
               </type>
             </variable>
+            <variable name="i_bCheckLimits">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="i_stLimitX">
+              <type>
+                <derived name="ST_SoftLimit" />
+              </type>
+            </variable>
+            <variable name="i_stLimitY">
+              <type>
+                <derived name="ST_SoftLimit" />
+              </type>
+            </variable>
+            <variable name="i_stLimitZ">
+              <type>
+                <derived name="ST_SoftLimit" />
+              </type>
+            </variable>
           </inputVars>
           <outputVars>
             <variable name="o_bReady">
@@ -278,6 +301,36 @@ END_TYPE</xhtml>
                 <derived name="SMC_POSINFO" />
               </type>
             </variable>
+            <variable name="_bCheckLimitsLatched">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_wLimitAxisMask">
+              <type>
+                <WORD />
+              </type>
+            </variable>
+            <variable name="_piLimitMin">
+              <type>
+                <derived name="SMC_POSINFO" />
+              </type>
+            </variable>
+            <variable name="_piLimitMax">
+              <type>
+                <derived name="SMC_POSINFO" />
+              </type>
+            </variable>
+            <variable name="_wLimitPosHit">
+              <type>
+                <WORD />
+              </type>
+            </variable>
+            <variable name="_wLimitNegHit">
+              <type>
+                <WORD />
+              </type>
+            </variable>
             <variable name="_fbRtrigExec">
               <type>
                 <derived name="R_TRIG" />
@@ -321,6 +374,11 @@ END_TYPE</xhtml>
             <variable name="_fbLimitDyn">
               <type>
                 <derived name="SMC_LimitDynamics" />
+              </type>
+            </variable>
+            <variable name="_fbCheckLimits">
+              <type>
+                <derived name="SMC_CheckForLimits" />
               </type>
             </variable>
             <variable name="_fbCheckVel">
@@ -410,6 +468,20 @@ END_TYPE</xhtml>
                 <string length="40" />
               </type>
             </variable>
+            <variable name="_poqForCheckVel">
+              <type>
+                <pointer>
+                  <baseType>
+                    <derived name="SMC_OutQueue" />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="_sLimitAxes">
+              <type>
+                <string length="20" />
+              </type>
+            </variable>
           </tempVars>
         </interface>
         <body>
@@ -418,14 +490,17 @@ END_TYPE</xhtml>
 // fbFileRead - G-Code Okuma ve Kesintisiz Yol Hazirlama Blogu (FileReadTask)
 // ============================================================================
 // Yalnizca dusuk oncelikli FileReadTask (15 ms) icinde cagrilir.
-// Referans mimari (DosyaOkuma.xml / SM3_CNC 4.16.0.0) ile birebir uyumlu zincir:
+// Referans mimari (DosyaOkuma.xml / SM3_CNC 4.16.0.0) ile uyumlu zincir:
 //   SMC_ReadNcFile2 -> SMC_NcInterpreter -> SMC_SmoothMerge (G38 O1)
 //   -> SMC_SmoothPath (G51/G50) -> SMC_LimitDynamics (XYZ)
+//   -> [SMC_CheckForLimits (XYZ Look-Ahead, opsiyonel)]
 //   -> SMC_CheckVelocities -> o_poqDataOut
 //
 // Ozellikler:
 //   - Tum 4 ara tampon 50 elemanlidir (ARRAY[0..49] OF SMC_GeoInfo).
 //   - 3 eksen (X, Y, Z) icin wAxis = 16#0007 (A ekseni yok).
+//   - i_bCheckLimits=TRUE iken SMC_CheckForLimits (ek tamponsuz, in-place)
+//     aktif eksenlerin (bEnable=TRUE) yazilim limitlerini Look-Ahead olarak denetler.
 //   - Dosyadaki G38 O1 (SmoothMerge) ve G51/G50 (SmoothPath) komutlarina
 //     mudahale edilmez; zorla G51/byInternMark enjeksiyonu yapilmaz.
 //   - Sure ve iterasyon butceli WHILE dongusu kuyrugu her taramada dolu tutar.
@@ -467,12 +542,16 @@ CASE _iState OF
             o_udiErrorID  := 0;
             o_wSmcErrorID := SMC_ERROR.SMC_NO_ERROR;
             o_diErrorLine := -1;
+            _wLimitPosHit := WORD#0;
+            _wLimitNegHit := WORD#0;
         END_IF;
 
         IF _fbRtrigExec.Q THEN
             o_udiErrorID  := 0;
             o_wSmcErrorID := SMC_ERROR.SMC_NO_ERROR;
             o_diErrorLine := -1;
+            _wLimitPosHit := WORD#0;
+            _wLimitNegHit := WORD#0;
 
             IF LEN(i_sFileName) = 0 THEN
                 o_udiErrorID := 101;
@@ -486,7 +565,23 @@ CASE _iState OF
                 _piMaxDiff.dX   := i_stConfig.lrSmoothTol;
                 _piMaxDiff.dY   := i_stConfig.lrSmoothTol;
                 _piMaxDiff.dZ   := i_stConfig.lrSmoothTol;
-                _iState         := 10;
+
+                // Look-Ahead yazilim limiti maskesi ve sinirlari (X=Bit0, Y=Bit1, Z=Bit2)
+                _wLimitAxisMask := WORD#0;
+                IF i_bCheckLimits THEN
+                    IF i_stLimitX.bEnable THEN _wLimitAxisMask := _wLimitAxisMask OR WORD#16#0001; END_IF;
+                    IF i_stLimitY.bEnable THEN _wLimitAxisMask := _wLimitAxisMask OR WORD#16#0002; END_IF;
+                    IF i_stLimitZ.bEnable THEN _wLimitAxisMask := _wLimitAxisMask OR WORD#16#0004; END_IF;
+                END_IF;
+                _bCheckLimitsLatched := (_wLimitAxisMask &lt;&gt; WORD#0);
+                _piLimitMin.dX := i_stLimitX.lrNegLimit;
+                _piLimitMax.dX := i_stLimitX.lrPosLimit;
+                _piLimitMin.dY := i_stLimitY.lrNegLimit;
+                _piLimitMax.dY := i_stLimitY.lrPosLimit;
+                _piLimitMin.dZ := i_stLimitZ.lrNegLimit;
+                _piLimitMax.dZ := i_stLimitZ.lrPosLimit;
+
+                _iState := 10;
             END_IF;
         END_IF;
 
@@ -618,11 +713,41 @@ CASE _iState OF
                 EXIT;
             END_IF;
 
-            // 6. Look-Ahead hiz profili hesapla (ardisik G1'lerde frenlemeden gecis)
+            // 6. Look-Ahead yazilim limiti kontrolu (SMC_CheckForLimits - in-place, opsiyonel)
+            IF _bCheckLimitsLatched THEN
+                _fbCheckLimits(
+                    bExecute  := TRUE,
+                    bAbort    := FALSE,
+                    poqDataIn := _fbLimitDyn.poqDataOut,
+                    wAddAxis  := _wLimitAxisMask,
+                    piMin     := _piLimitMin,
+                    piMax     := _piLimitMax
+                );
+
+                IF _fbCheckLimits.bError OR (_fbCheckLimits.wAxisOutOfLimits &lt;&gt; WORD#0) THEN
+                    o_udiErrorID  := 208;
+                    o_wSmcErrorID := _fbCheckLimits.wErrorID;
+                    _wLimitPosHit := _fbCheckLimits.wLimitSwPositive;
+                    _wLimitNegHit := _fbCheckLimits.wLimitSwNegative;
+                    IF _fbCheckLimits.iSourceLine_No &gt;= 0 THEN
+                        o_diErrorLine := _fbCheckLimits.iSourceLine_No;
+                    ELSE
+                        o_diErrorLine := o_diDecodedLine;
+                    END_IF;
+                    _bPipeErr := TRUE;
+                    EXIT;
+                END_IF;
+
+                _poqForCheckVel := _fbCheckLimits.poqDataOut;
+            ELSE
+                _poqForCheckVel := _fbLimitDyn.poqDataOut;
+            END_IF;
+
+            // 7. Look-Ahead hiz profili hesapla (ardisik G1'lerde frenlemeden gecis)
             _fbCheckVel(
                 bExecute  := TRUE,
                 bAbort    := FALSE,
-                poqDataIn := _fbLimitDyn.poqDataOut
+                poqDataIn := _poqForCheckVel
             );
 
             IF _fbCheckVel.bError THEN
@@ -653,12 +778,14 @@ CASE _iState OF
         _fbSmoothMerge(bExecute := FALSE);
         _fbSmoothPath(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
         _fbLimitDyn(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
+        _fbCheckLimits(bExecute := FALSE, bAbort := TRUE);
         _fbCheckVel(bExecute := FALSE, bAbort := TRUE);
 
         _bPipeBusy := _fbReadFile.bBusy
                    OR _fbInterpreter.bBusy
                    OR _fbSmoothPath.bBusy
                    OR _fbLimitDyn.bBusy
+                   OR _fbCheckLimits.bBusy
                    OR _fbCheckVel.bBusy;
 
         IF (NOT _bEntry) AND _fbResetDelay.Q AND (NOT _bPipeBusy) THEN
@@ -681,12 +808,14 @@ CASE _iState OF
         _fbSmoothMerge(bExecute := FALSE);
         _fbSmoothPath(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
         _fbLimitDyn(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
+        _fbCheckLimits(bExecute := FALSE, bAbort := FALSE);
         _fbCheckVel(bExecute := FALSE, bAbort := FALSE);
 
         _bPipeBusy := _fbReadFile.bBusy
                    OR _fbInterpreter.bBusy
                    OR _fbSmoothPath.bBusy
                    OR _fbLimitDyn.bBusy
+                   OR _fbCheckLimits.bBusy
                    OR _fbCheckVel.bBusy;
 
         IF (NOT _bEntry) AND (NOT _bPipeBusy) THEN
@@ -699,10 +828,11 @@ CASE _iState OF
 
     // ------------------------------------------------------------------------
     // 90: ERROR - Hata kilitli; fbIpo i_bExecute=FALSE yapinca temizlenir
+    // Not: o_poqDataOut burada sifirlanmaz; fbIpo 70 (STOP_IPO) adiminda yol
+    // uzerinde yumusak frenlerken mevcut kuyruk korunur. i_bExecute=FALSE
+    // geldiginde 70 (ABORT_DELAY) adiminda sifirlanir.
     // ------------------------------------------------------------------------
     90:
-        o_poqDataOut := 0;
-
         // 207 (reset zaman asimi) durumunda i_bReset ile tekrar kapatma denenebilir
         IF (o_udiErrorID = 207) AND _fbRtrigReset.Q THEN
             o_udiErrorID := 0;
@@ -729,11 +859,28 @@ o_bError     := (_iState = 90);
 
 _sErrDetail := '';
 IF (o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR) OR (o_diErrorLine &gt;= 0) THEN
-    _sErrDetail := CONCAT(' [SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID)));
-    IF o_diErrorLine &gt;= 0 THEN
-        _sErrDetail := CONCAT(_sErrDetail, CONCAT(', L=', DINT_TO_STRING(o_diErrorLine)));
+    IF o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR THEN
+        _sErrDetail := CONCAT(' [SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID)));
+        IF o_diErrorLine &gt;= 0 THEN
+            _sErrDetail := CONCAT(_sErrDetail, CONCAT(', L=', DINT_TO_STRING(o_diErrorLine)));
+        END_IF;
+    ELSE
+        _sErrDetail := CONCAT(' [L=', DINT_TO_STRING(o_diErrorLine));
     END_IF;
     _sErrDetail := CONCAT(_sErrDetail, ']');
+END_IF;
+
+_sLimitAxes := '';
+IF o_udiErrorID = 208 THEN
+    IF (_wLimitPosHit AND WORD#16#0001) &lt;&gt; WORD#0 THEN _sLimitAxes := CONCAT(_sLimitAxes, 'X+,'); END_IF;
+    IF (_wLimitNegHit AND WORD#16#0001) &lt;&gt; WORD#0 THEN _sLimitAxes := CONCAT(_sLimitAxes, 'X-,'); END_IF;
+    IF (_wLimitPosHit AND WORD#16#0002) &lt;&gt; WORD#0 THEN _sLimitAxes := CONCAT(_sLimitAxes, 'Y+,'); END_IF;
+    IF (_wLimitNegHit AND WORD#16#0002) &lt;&gt; WORD#0 THEN _sLimitAxes := CONCAT(_sLimitAxes, 'Y-,'); END_IF;
+    IF (_wLimitPosHit AND WORD#16#0004) &lt;&gt; WORD#0 THEN _sLimitAxes := CONCAT(_sLimitAxes, 'Z+,'); END_IF;
+    IF (_wLimitNegHit AND WORD#16#0004) &lt;&gt; WORD#0 THEN _sLimitAxes := CONCAT(_sLimitAxes, 'Z-,'); END_IF;
+    IF LEN(_sLimitAxes) &gt; 0 THEN
+        _sLimitAxes := LEFT(_sLimitAxes, LEN(_sLimitAxes) - 1);
+    END_IF;
 END_IF;
 
 CASE o_udiErrorID OF
@@ -746,6 +893,12 @@ CASE o_udiErrorID OF
     205: out_ErrorString := CONCAT('205: LimitDynamics hatasi', _sErrDetail);
     206: out_ErrorString := CONCAT('206: CheckVelocities hatasi', _sErrDetail);
     207: out_ErrorString := '207: Yol hazirlama sifirlama zaman asimi (tTimeout)';
+    208:
+        IF LEN(_sLimitAxes) &gt; 0 THEN
+            out_ErrorString := CONCAT(CONCAT(CONCAT('208: Yazilim limiti asildi (', _sLimitAxes), ')'), _sErrDetail);
+        ELSE
+            out_ErrorString := CONCAT('208: CheckForLimits hatasi', _sErrDetail);
+        END_IF;
 ELSE
     out_ErrorString := 'Bilinmeyen AutoPath hatasi';
 END_CASE;</xhtml>
@@ -761,6 +914,10 @@ VAR_INPUT
     i_piStartPos    : SMC_POSINFO;   // fbIpo.o_piStartPos (sicramasiz baslangic)
     i_bReset        : BOOL;          // Opsiyonel: bNcReset (IDLE'da son hata teshisini temizler)
     i_stConfig      : ST_AutoConfig; // RetainGVL.stAutoCfg
+    i_bCheckLimits  : BOOL := FALSE; // Look-Ahead yazilim limiti kontrolu (NOT HMI.DisableSoftwareLimitsALL)
+    i_stLimitX      : ST_SoftLimit;  // RetainGVL.stAxisSoftLimits[0] (X)
+    i_stLimitY      : ST_SoftLimit;  // RetainGVL.stAxisSoftLimits[1] (Y)
+    i_stLimitZ      : ST_SoftLimit;  // RetainGVL.stAxisSoftLimits[2] (Z)
 END_VAR
 
 VAR_OUTPUT
@@ -778,39 +935,48 @@ VAR_OUTPUT
 END_VAR
 
 VAR
-    _iState          : INT  := 0;
-    _iPrevState      : INT  := -1;
-    _sFullPath       : STRING(255);
-    _piStartLatched  : SMC_POSINFO;
-    _piMaxDiff       : SMC_POSINFO;
+    _iState              : INT  := 0;
+    _iPrevState          : INT  := -1;
+    _sFullPath           : STRING(255);
+    _piStartLatched      : SMC_POSINFO;
+    _piMaxDiff           : SMC_POSINFO;
+    _bCheckLimitsLatched : BOOL;
+    _wLimitAxisMask      : WORD;
+    _piLimitMin          : SMC_POSINFO;
+    _piLimitMax          : SMC_POSINFO;
+    _wLimitPosHit        : WORD;
+    _wLimitNegHit        : WORD;
 
-    _fbRtrigExec     : R_TRIG;
-    _fbRtrigReset    : R_TRIG;
-    _fbResetDelay    : TON;
-    _fbTonTimeout    : TON;
+    _fbRtrigExec         : R_TRIG;
+    _fbRtrigReset        : R_TRIG;
+    _fbResetDelay        : TON;
+    _fbTonTimeout        : TON;
 
-    _fbReadFile      : SMC_ReadNcFile2;
-    _fbInterpreter   : SMC_NcInterpreter;
-    _fbSmoothMerge   : SMC_SmoothMerge;
-    _fbSmoothPath    : SMC_SmoothPath;
-    _fbLimitDyn      : SMC_LimitDynamics;
-    _fbCheckVel      : SMC_CheckVelocities;
+    _fbReadFile          : SMC_ReadNcFile2;
+    _fbInterpreter       : SMC_NcInterpreter;
+    _fbSmoothMerge       : SMC_SmoothMerge;
+    _fbSmoothPath        : SMC_SmoothPath;
+    _fbLimitDyn          : SMC_LimitDynamics;
+    _fbCheckLimits       : SMC_CheckForLimits;
+    _fbCheckVel          : SMC_CheckVelocities;
 
-    _aBufInterp      : ARRAY[0..49] OF SMC_GeoInfo;
-    _aBufMerge       : ARRAY[0..49] OF SMC_GeoInfo;
-    _aBufSmooth      : ARRAY[0..49] OF SMC_GeoInfo;
-    _aBufLimit       : ARRAY[0..49] OF SMC_GeoInfo;
+    _aBufInterp          : ARRAY[0..49] OF SMC_GeoInfo;
+    _aBufMerge           : ARRAY[0..49] OF SMC_GeoInfo;
+    _aBufSmooth          : ARRAY[0..49] OF SMC_GeoInfo;
+    _aBufLimit           : ARRAY[0..49] OF SMC_GeoInfo;
 END_VAR
 
 VAR_TEMP
-    _bExec           : BOOL;
-    _bEntry          : BOOL;
-    _bRunTimeout     : BOOL;
-    _bPipeBusy       : BOOL;
-    _bPipeErr        : BOOL;
-    _tLoopStart      : TIME;
-    _uiIter          : UINT;
-    _sErrDetail      : STRING(40);
+    _bExec               : BOOL;
+    _bEntry              : BOOL;
+    _bRunTimeout         : BOOL;
+    _bPipeBusy           : BOOL;
+    _bPipeErr            : BOOL;
+    _tLoopStart          : TIME;
+    _uiIter              : UINT;
+    _sErrDetail          : STRING(40);
+    _poqForCheckVel      : POINTER TO SMC_OutQueue;
+    _sLimitAxes          : STRING(20);
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
