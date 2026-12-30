@@ -7705,7 +7705,7 @@
         <Single Name="Timestamp" Type="long">639340562018142371</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
-        <Single Name="UniqueIdGenerator" Type="string">8870</Single>
+        <Single Name="UniqueIdGenerator" Type="string">6870</Single>
         <Null Name="TypeList" />
         <Single Name="NeedsBusCycle" Type="bool">False</Single>
         <Single Name="Id" Type="{05ee0b98-6639-4276-bc32-b75578b819ef}" Method="IArchivable">
@@ -152701,16 +152701,16 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639341028431306217</Single>
+        <Single Name="Timestamp" Type="long">639341059315659298</Single>
       </Single>
       <Single Name="Object" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
             <Single Name="TextBlobForSerialisation" Type="string">{attribute 'qualified_only'}
 VAR_GLOBAL
-    HomeAllExecute : BOOL;
-    bHomedReset    : BOOL;
     bPowerAll      : BOOL;
+	HomeAllExecute : BOOL;
+    bHomedReset    : BOOL;    
     bAllHomed      : BOOL;
 	
 	bAutoError           : BOOL;
@@ -152721,6 +152721,11 @@ VAR_GLOBAL
 	ActLine : DINT ;
 	
 	sFileName  : STRING(120);
+	
+	
+	bMpgSim : BOOL ;
+	
+	
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">05e123e6-80e8-4760-b00f-1ff94a63e502_Decl_LineIds</Single>
           </Single>
@@ -152769,7 +152774,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340483814045624</Single>
+        <Single Name="Timestamp" Type="long">639341059137465043</Single>
       </Single>
       <Single Name="Object" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -152781,10 +152786,12 @@ VAR_GLOBAL
     bSensorX       : BOOL;
     bSensorY       : BOOL;
     bSensorSlave   : BOOL;
-	bNcReset       : BOOL;
+	
 	
 	bAutoStart     : BOOL;
     bAutoPause     : BOOL;
+	bNcReset       : BOOL;
+	
 	
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">d0810bf7-ff3a-48de-a939-4129839ecc07_Decl_LineIds</Single>
@@ -152910,7 +152917,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340954460686113</Single>
+        <Single Name="Timestamp" Type="long">639342312021387785</Single>
       </Single>
       <Single Name="Object" Type="{261bd6e6-249c-4232-bb6f-84c2fbeef430}" Method="IArchivable">
         <Null Name="persvarlist" />
@@ -153016,7 +153023,7 @@ VAR_GLOBAL PERSISTENT RETAIN
 
     // --- Otomatik Calisma (AUTO / G-Code) Ayarlari (ST_AutoConfig) ---
     stAutoCfg : ST_AutoConfig := (
-        sProgramDir     := '_cnc/',      // G-Code program klasoru (orn. '/PlcLogic/cnc/' veya bos)
+        sProgramDir     := '_cnc/', // G-Code program klasoru (orn. '_cnc/' veya '/PlcLogic/cnc/')
         lrDefaultVelG1  := 50.0,    // G1 varsayilan ilerleme hizi [u/s]
         lrDefaultAccG1  := 500.0,   // G1 varsayilan ivmelenme [u/s2]
         lrDefaultDecG1  := 500.0,   // G1 varsayilan yavaslama [u/s2]
@@ -153035,31 +153042,12 @@ VAR_GLOBAL PERSISTENT RETAIN
         tPathBudget     := T#5MS,   // FileReadTask tarama basina max sure butcesi
         tTimeout        := T#5S     // Baslatma / durus / reset zaman asimi
     );
-	
-	// CNC 
-	lrAutoOverride : LREAL := 1.0;
-	NC_FileName : STRING(120) := 'hhh.nc'  ;	
 
+    // CNC Override
+    lrAutoOverride : LREAL := 1.0;
+	NC_FileName : STRING(120) := 'hhh.nc' ;
 	// Eksen Max Hız-Rampa Limitleri
 	stAxisDynamicLimits : ARRAY[0..4] OF ST_DynamicLimit ;
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">8048f93b-6ba2-426c-9442-7e6363a82335_Decl_LineIds</Single>
           </Single>
@@ -153068,12 +153056,12 @@ END_VAR</Single>
         <Null Name="NewModeInterface" />
         <Null Name="FBInterface" />
         <Single Name="NewModeFlag" Type="bool">False</Single>
-        <Single Name="guidinit" Type="System.Guid">5ef026d7-ef31-4f88-a6eb-47d267adc251</Single>
-        <Single Name="guidcyclic" Type="System.Guid">b552abb1-d3b1-4f1e-97de-8db039f9c597</Single>
+        <Single Name="guidinit" Type="System.Guid">cf48e4f8-229e-4481-8188-4914b54f895a</Single>
+        <Single Name="guidcyclic" Type="System.Guid">61f5dd58-df01-4b7a-ad8f-657cdee59611</Single>
         <Single Name="dymmattributecount" Type="int">0</Single>
-        <Single Name="GuidGvl" Type="System.Guid">9f744cee-975e-4a4b-94c6-1697ea4295b7</Single>
-        <Single Name="GuidNewModeGvl" Type="System.Guid">b50a5096-46ce-4c65-aaec-ec3f1195c8d0</Single>
-        <Single Name="GuidCopyDataFunction" Type="System.Guid">92a279b7-b0a4-4f29-8ea9-a60d6b53fa1b</Single>
+        <Single Name="GuidGvl" Type="System.Guid">10ccda46-5b28-44f3-98b9-98877c1a34d3</Single>
+        <Single Name="GuidNewModeGvl" Type="System.Guid">510b69ed-d0ea-460c-b782-894295738bd9</Single>
+        <Single Name="GuidCopyDataFunction" Type="System.Guid">751db950-54aa-40cf-b79b-56ac2fa241f8</Single>
         <Single Name="VarsCrc" Type="uint">0</Single>
         <List2 Name="CopyDataFunctionContent" />
       </Single>
@@ -153089,7 +153077,7 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">e180d70f-f04b-4568-a9c2-2de4712840d0</Single>
+        <Single Name="Guid" Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">AutoControl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
@@ -153115,7 +153103,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340978686140662</Single>
+        <Single Name="Timestamp" Type="long">639342305786285706</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -153132,7 +153120,7 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">2df714ee-2f84-448e-93bb-372d95d95503</Single>
+        <Single Name="Guid" Type="System.Guid">fe8622ee-8bbd-447e-a5b5-3539f4808f94</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">AxisControl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
@@ -153158,7 +153146,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340493891739899</Single>
+        <Single Name="Timestamp" Type="long">639342305817134395</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -153218,7 +153206,7 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">91295970-e313-4044-9842-1df52ee02dc5</Single>
+        <Single Name="Guid" Type="System.Guid">e6ce0740-e122-4be8-8638-2fac4a3a8c6e</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">Gantry</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
@@ -153244,7 +153232,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340507380986951</Single>
+        <Single Name="Timestamp" Type="long">639342305843306010</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -153261,7 +153249,7 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">d05e3f4e-bc81-4251-be58-e5fdb4aa63d9</Single>
+        <Single Name="Guid" Type="System.Guid">d94406d3-5fdb-49d2-8a4b-082c2ce73e7a</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">Home</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
@@ -153287,7 +153275,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340560615741866</Single>
+        <Single Name="Timestamp" Type="long">639342305876920286</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -153304,7 +153292,7 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">0e994467-11ba-4852-aaba-f44b200239b6</Single>
+        <Single Name="Guid" Type="System.Guid">26f9e9a5-ee2e-42af-9664-3a3da178d9c4</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">ModeControl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
@@ -153330,7 +153318,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340493942045326</Single>
+        <Single Name="Timestamp" Type="long">639342305913027434</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -153347,7 +153335,7 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+        <Single Name="Guid" Type="System.Guid">482465c9-53be-42fd-9298-c21480f50b52</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">MpgControl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
@@ -153373,7 +153361,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340493957534326</Single>
+        <Single Name="Timestamp" Type="long">639342311790079602</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -153503,7 +153491,7 @@ END_VAR
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340944788850757</Single>
+        <Single Name="Timestamp" Type="long">639341057544785139</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -153525,14 +153513,14 @@ P6_Auto();
             <Single Name="TextBlobForSerialisation" Type="string">PROGRAM Motion_PRG
 VAR
 
-    fbMode         : fbModeControl;
-    fbAxisVirtual  : fbAxisControl;
-    fbAxisX        : fbAxisControl;
-    fbAxisY        : fbAxisControl;
-    fbAxisZ        : fbAxisControl;
-    fbAxisSlave    : fbAxisControl;       
-    fbAutoMotion   : fbIpo;	
-	
+    fbMode         	: fbModeControl;
+    fbAxisVirtual  	: fbAxisControl;
+    fbAxisX        	: fbAxisControl;
+    fbAxisY        	: fbAxisControl;
+    fbAxisZ        	: fbAxisControl;
+    fbAxisSlave    	: fbAxisControl;       
+    fbAutoMotion   	: fbIpo;	
+	fbMpgSim 		: fbMpgSim;
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">ddcb1b88-2495-403e-9f31-21f33997b195_Decl_LineIds</Single>
           </Single>
@@ -153755,7 +153743,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">e180d70f-f04b-4568-a9c2-2de4712840d0</Single>
+                      <Single Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -153767,7 +153755,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340978686417755</Single>
+        <Single Name="Timestamp" Type="long">639342305786867808</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -153799,7 +153787,7 @@ END_TYPE</Single>
         </Single>
         <Single Name="UniqueIdGenerator" Type="string">22</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e180d70f-f04b-4568-a9c2-2de4712840d0</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -153844,7 +153832,7 @@ END_TYPE</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">e180d70f-f04b-4568-a9c2-2de4712840d0</Single>
+                      <Single Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -153857,7 +153845,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340978686220810</Single>
+        <Single Name="Timestamp" Type="long">639342305786676368</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -153889,40 +153877,6 @@ END_TYPE</Single>
 _bExec := i_bExecute;
 _fbRtrigExec (CLK := _bExec);
 _fbRtrigReset(CLK := i_bReset);
-
-// Parametre ve zaman asimi kontrolleri
-_bCfgOk := (i_stConfig.lrDefaultVelG1 &gt; 0.0)
-       AND (i_stConfig.lrDefaultAccG1 &gt; 0.0)
-       AND (i_stConfig.lrDefaultDecG1 &gt; 0.0)
-       AND (i_stConfig.lrDefaultVelG0 &gt; 0.0)
-       AND (i_stConfig.lrDefaultAccG0 &gt; 0.0)
-       AND (i_stConfig.lrDefaultDecG0 &gt; 0.0)
-       AND (i_stConfig.lrMaxPathVel &gt; 0.0)
-       AND (i_stConfig.lrMaxPathAccDec &gt; 0.0)
-       AND (i_stConfig.lrSmoothTol &gt; 0.0)
-       AND (i_stConfig.lrEdgeDistance &gt;= 0.0)
-       AND (i_stConfig.lrAngleTol &gt;= 0.0)
-       AND (i_stConfig.lrMinCurvRadius &gt;= 0.0)
-       AND (i_stConfig.uiPathMaxIter &gt; 0)
-       AND (i_stConfig.tPathBudget &gt; T#0MS);
-
-IF i_stConfig.tTimeout &gt; T#0MS THEN
-    _tTimeoutEff := i_stConfig.tTimeout;
-ELSE
-    _tTimeoutEff := T#5S;
-END_IF;
-
-IF i_stConfig.tPathBudget &gt; T#0MS THEN
-    _tBudgetEff := i_stConfig.tPathBudget;
-ELSE
-    _tBudgetEff := T#5MS;
-END_IF;
-
-IF i_stConfig.uiPathMaxIter &gt; 0 THEN
-    _uiMaxIterEff := i_stConfig.uiPathMaxIter;
-ELSE
-    _uiMaxIterEff := 30;
-END_IF;
 
 // i_bExecute dustugunde (fbIpo interpolatoru durdurduktan sonra) 2 fazli temiz kapatma
 // Not: 207 (reset zaman asimi) kilitliyse sonsuz donguyu onlemek icin 90'da kalir
@@ -153960,9 +153914,6 @@ CASE _iState OF
             IF LEN(i_sFileName) = 0 THEN
                 o_udiErrorID := 101;
                 _iState      := 90;
-            ELSIF NOT _bCfgOk THEN
-                o_udiErrorID := 102;
-                _iState      := 90;
             ELSE
                 // Tam dosya yolunu olustur (sProgramDir + i_sFileName)
                 _sFullPath := CONCAT(i_stConfig.sProgramDir, i_sFileName);
@@ -153984,8 +153935,8 @@ CASE _iState OF
         _uiIter     := 0;
         _bPipeErr   := FALSE;
 
-        WHILE (_uiIter &lt; _uiMaxIterEff)
-        AND ((TIME() - _tLoopStart) &lt; _tBudgetEff)
+        WHILE (_uiIter &lt; i_stConfig.uiPathMaxIter)
+        AND ((TIME() - _tLoopStart) &lt; i_stConfig.tPathBudget)
         AND (NOT _bPipeErr)
         AND ((o_poqDataOut = 0) OR_ELSE ((NOT o_poqDataOut^.bFull) AND (NOT o_poqDataOut^.bEndOfList))) DO
 
@@ -154203,7 +154154,7 @@ END_CASE;
 // ZAMANLAYICILAR VE CIKISLARIN GUNCELLENMESI
 // ============================================================================
 _fbResetDelay(IN := (_iState = 70), PT := T#100MS);
-_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
+_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := i_stConfig.tTimeout);
 
 o_iState     := _iState;
 o_bReady     := (_iState = 0);
@@ -154225,7 +154176,6 @@ END_IF;
 CASE o_udiErrorID OF
     0:   out_ErrorString := 'Hata yok';
     101: out_ErrorString := '101: G-Code dosya adi bos - program secilmedi';
-    102: out_ErrorString := '102: Gecersiz Auto hiz, ivme, yumusatma veya butce ayari (&lt;= 0)';
     201: out_ErrorString := CONCAT('201: ReadNcFile2 hatasi', _sErrDetail);
     202: out_ErrorString := CONCAT('202: NcInterpreter hatasi', _sErrDetail);
     203: out_ErrorString := CONCAT('203: SmoothMerge hatasi', _sErrDetail);
@@ -154292,26 +154242,22 @@ END_VAR
 VAR_TEMP
     _bExec           : BOOL;
     _bEntry          : BOOL;
-    _bCfgOk          : BOOL;
     _bRunTimeout     : BOOL;
     _bPipeBusy       : BOOL;
     _bPipeErr        : BOOL;
-    _tTimeoutEff     : TIME;
-    _tBudgetEff      : TIME;
     _tLoopStart      : TIME;
-    _uiMaxIterEff    : UINT;
     _uiIter          : UINT;
     _sErrDetail      : STRING(40);
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">a3c7e902-4b28-4d62-9f11-8c3e5a7b2002_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">435</Single>
+        <Single Name="UniqueIdGenerator" Type="string">393</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e180d70f-f04b-4568-a9c2-2de4712840d0</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -154356,7 +154302,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">e180d70f-f04b-4568-a9c2-2de4712840d0</Single>
+                      <Single Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -154369,7 +154315,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340978686355904</Single>
+        <Single Name="Timestamp" Type="long">639342305786772678</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -154396,7 +154342,7 @@ END_VAR</Single>
 // ============================================================================
 
 // ============================================================================
-// 1. TETIKLER, KILITLER VE PARAMETRE KONTROLU
+// 1. TETIKLER, KILITLER VE PARAMETRE HAZIRLIGI
 // ============================================================================
 _fbRtrigStart(CLK := i_bStart);
 _fbRtrigStop (CLK := i_bStop);
@@ -154415,42 +154361,10 @@ ELSE
     _lrOverrideEff := i_lrOverride;
 END_IF;
 
-_bDynamicsOk := (i_stConfig.lrDefaultVelG1 &gt; 0.0)
-            AND (i_stConfig.lrDefaultAccG1 &gt; 0.0)
-            AND (i_stConfig.lrDefaultDecG1 &gt; 0.0)
-            AND (i_stConfig.lrStopDec &gt; 0.0)
-            AND (i_stConfig.lrStopJerk &gt;= 0.0);
-
-IF i_stConfig.lrStopDec &gt; 0.0 THEN
-    _lrStopDecSafe := i_stConfig.lrStopDec;
-ELSE
-    _lrStopDecSafe := 2000.0;
-END_IF;
-
 IF i_stConfig.lrStopJerk &gt; 0.0 THEN
-    _lrStopJerkSafe := i_stConfig.lrStopJerk;
-    _eVelMode       := SMC_INT_VELMODE.QUADRATIC;
+    _eVelMode := SMC_INT_VELMODE.QUADRATIC;
 ELSE
-    _lrStopJerkSafe := 20000.0;
-    _eVelMode       := SMC_INT_VELMODE.TRAPEZOID;
-END_IF;
-
-IF i_stConfig.lrDefaultVelG1 &gt; 0.0 THEN
-    _lrGapVelSafe := i_stConfig.lrDefaultVelG1;
-ELSE
-    _lrGapVelSafe := 50.0;
-END_IF;
-
-IF i_stConfig.lrDefaultAccG1 &gt; 0.0 THEN
-    _lrGapAccSafe := i_stConfig.lrDefaultAccG1;
-ELSE
-    _lrGapAccSafe := 500.0;
-END_IF;
-
-IF i_stConfig.tTimeout &gt; T#0MS THEN
-    _tTimeoutEff := i_stConfig.tTimeout;
-ELSE
-    _tTimeoutEff := T#5S;
+    _eVelMode := SMC_INT_VELMODE.TRAPEZOID;
 END_IF;
 
 // EtherCAT_Task cevrim suresini eksenden otomatik mikrosaniye olarak oku
@@ -154597,7 +154511,7 @@ CASE _iState OF
             _bProgramDone := FALSE;
             IF _bStartLockout THEN
                 o_udiErrorID := 111;
-            ELSIF i_iMode &lt;&gt; 1 THEN
+            ELSIF (i_iMode &lt;&gt; 1) AND (i_iMode &lt;&gt; 6) THEN
                 o_udiErrorID := 101;
             ELSIF NOT i_bAllHomed THEN
                 o_udiErrorID := 102;
@@ -154607,8 +154521,6 @@ CASE _iState OF
                 o_udiErrorID := 104;
             ELSIF i_bHold OR i_bStop OR i_bReset THEN
                 o_udiErrorID := 110;
-            ELSIF NOT _bDynamicsOk THEN
-                o_udiErrorID := 108;
             ELSIF _bAnyFault THEN
                 o_udiErrorID := 106;
             ELSIF NOT _bAllPowered THEN
@@ -154622,6 +154534,7 @@ CASE _iState OF
                 o_udiErrorID       := 0;
                 o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
                 _iLatchedGantry    := i_iGantryMode;
+                _iLatchedMode      := i_iMode;
                 _bGantryRouted     := (i_iGantryMode = 1) OR (i_iGantryMode = 2);
                 _bGantryLostStop   := FALSE;
                 _bResetCancel      := FALSE;
@@ -154657,7 +154570,7 @@ CASE _iState OF
         ELSIF i_bPathError THEN
             _udiPendingError := 201;
             _iState          := 75;
-        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
+        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; _iLatchedMode) THEN
             _udiPendingError := 0;
             _iState          := 75;
         ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
@@ -154725,7 +154638,7 @@ CASE _iState OF
             _bIpoQuickStop   := TRUE;
             _udiPendingError := 201;
             _iState          := 70;
-        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
+        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; _iLatchedMode) THEN
             _bIpoQuickStop   := TRUE;
             _udiPendingError := 0;
             _iState          := 70;
@@ -154801,7 +154714,7 @@ CASE _iState OF
             _bIpoQuickStop   := TRUE;
             _udiPendingError := 201;
             _iState          := 70;
-        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; 1) THEN
+        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; _iLatchedMode) THEN
             _bIpoQuickStop   := TRUE;
             _udiPendingError := 0;
             _iState          := 70;
@@ -155069,7 +154982,7 @@ END_CASE;
 // ============================================================================
 // 4. ZAMANLAYICI, SMC_Interpolator, SMC_ControlAxisByPos VE MC_Stop
 // ============================================================================
-_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
+_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := i_stConfig.tTimeout);
 
 // 4.1 SMC_Interpolator (SMC_ControlAxisByPos'tan ONCE cagrilir)
 // Faz 1'de M-kod yoneticisi yok: bSuppressSystemMFunctions=TRUE ve wM otomatik onaylanir
@@ -155086,9 +154999,9 @@ _fbIpo(
     bSingleStep               := FALSE,
     bAcknM                    := (_fbIpo.wM &lt;&gt; 0),
     bQuick_Stop               := _bIpoQuickStop,
-    dQuickDeceleration        := _lrStopDecSafe,
-    dJerkMax                  := _lrStopJerkSafe,
-    dQuickStopJerk            := _lrStopJerkSafe,
+    dQuickDeceleration        := i_stConfig.lrStopDec,
+    dJerkMax                  := i_stConfig.lrStopJerk,
+    dQuickStopJerk            := i_stConfig.lrStopJerk,
     bSuppressSystemMFunctions := TRUE
 );
 
@@ -155120,10 +155033,10 @@ _fbCtrl[1](
     bEnable          := _abCmdCtrl[1],
     bAvoidGaps       := TRUE,
     fSetPosition     := _alrSetPos[1],
-    fGapVelocity     := _lrGapVelSafe,
-    fGapAcceleration := _lrGapAccSafe,
-    fGapDeceleration := _lrStopDecSafe,
-    fGapJerk         := _lrStopJerkSafe
+    fGapVelocity     := i_stConfig.lrDefaultVelG1,
+    fGapAcceleration := i_stConfig.lrDefaultAccG1,
+    fGapDeceleration := i_stConfig.lrStopDec,
+    fGapJerk         := i_stConfig.lrStopJerk
 );
 _fbCtrl[2](
     Axis             := io_AxisY,
@@ -155131,10 +155044,10 @@ _fbCtrl[2](
     bEnable          := _abCmdCtrl[2],
     bAvoidGaps       := TRUE,
     fSetPosition     := _alrSetPos[2],
-    fGapVelocity     := _lrGapVelSafe,
-    fGapAcceleration := _lrGapAccSafe,
-    fGapDeceleration := _lrStopDecSafe,
-    fGapJerk         := _lrStopJerkSafe
+    fGapVelocity     := i_stConfig.lrDefaultVelG1,
+    fGapAcceleration := i_stConfig.lrDefaultAccG1,
+    fGapDeceleration := i_stConfig.lrStopDec,
+    fGapJerk         := i_stConfig.lrStopJerk
 );
 _fbCtrl[3](
     Axis             := io_AxisZ,
@@ -155142,10 +155055,10 @@ _fbCtrl[3](
     bEnable          := _abCmdCtrl[3],
     bAvoidGaps       := TRUE,
     fSetPosition     := _alrSetPos[3],
-    fGapVelocity     := _lrGapVelSafe,
-    fGapAcceleration := _lrGapAccSafe,
-    fGapDeceleration := _lrStopDecSafe,
-    fGapJerk         := _lrStopJerkSafe
+    fGapVelocity     := i_stConfig.lrDefaultVelG1,
+    fGapAcceleration := i_stConfig.lrDefaultAccG1,
+    fGapDeceleration := i_stConfig.lrStopDec,
+    fGapJerk         := i_stConfig.lrStopJerk
 );
 _fbCtrl[4](
     Axis             := io_VirtualMaster,
@@ -155153,17 +155066,17 @@ _fbCtrl[4](
     bEnable          := _abCmdCtrl[4],
     bAvoidGaps       := TRUE,
     fSetPosition     := _alrSetPos[4],
-    fGapVelocity     := _lrGapVelSafe,
-    fGapAcceleration := _lrGapAccSafe,
-    fGapDeceleration := _lrStopDecSafe,
-    fGapJerk         := _lrStopJerkSafe
+    fGapVelocity     := i_stConfig.lrDefaultVelG1,
+    fGapAcceleration := i_stConfig.lrDefaultAccG1,
+    fGapDeceleration := i_stConfig.lrStopDec,
+    fGapJerk         := i_stConfig.lrStopJerk
 );
 
 // 4.3 Yedek MC_Stop dizisi (yalnizca anormal cikista Standstill teyidi icin)
-_fbStop[1](Axis := io_AxisX,         Execute := _abCmdStop[1], Deceleration := _lrStopDecSafe, Jerk := _lrStopJerkSafe);
-_fbStop[2](Axis := io_AxisY,         Execute := _abCmdStop[2], Deceleration := _lrStopDecSafe, Jerk := _lrStopJerkSafe);
-_fbStop[3](Axis := io_AxisZ,         Execute := _abCmdStop[3], Deceleration := _lrStopDecSafe, Jerk := _lrStopJerkSafe);
-_fbStop[4](Axis := io_VirtualMaster, Execute := _abCmdStop[4], Deceleration := _lrStopDecSafe, Jerk := _lrStopJerkSafe);
+_fbStop[1](Axis := io_AxisX,         Execute := _abCmdStop[1], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrStopJerk);
+_fbStop[2](Axis := io_AxisY,         Execute := _abCmdStop[2], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrStopJerk);
+_fbStop[3](Axis := io_AxisZ,         Execute := _abCmdStop[3], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrStopJerk);
+_fbStop[4](Axis := io_VirtualMaster, Execute := _abCmdStop[4], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrStopJerk);
 
 // ============================================================================
 // 5. CIKISLARIN VE out_ErrorString METNININ GUNCELLENMESI
@@ -155192,14 +155105,13 @@ CASE o_udiErrorID OF
         ELSE
             out_ErrorString := 'Hata yok';
         END_IF;
-    101: out_ErrorString := '101: AUTO modu (1) aktif degil - program baslatilamadi';
-    102: out_ErrorString := '102: Tum eksenler Home almadan Auto baslatilamaz';
+    101: out_ErrorString := '101: AUTO (1) veya MDI (6) modu aktif degil - baslatilamadi';
+    102: out_ErrorString := '102: Tum eksenler Home almadan Auto/MDI baslatilamaz';
     103: out_ErrorString := '103: Gecersiz Gantry modu (0=Yok, 1=X+Slave, 2=Y+Slave)';
-    104: out_ErrorString := '104: Gantry aktif degil - Auto baslatilamadi';
+    104: out_ErrorString := '104: Gantry aktif degil - Auto/MDI baslatilamadi';
     105: out_ErrorString := '105: Eksenler enerjili degil (Power OFF)';
     106: out_ErrorString := '106: Eksenlerde aktif surucu hatasi var';
     107: out_ErrorString := '107: Eksenler durgun (Standstill) degil';
-    108: out_ErrorString := '108: Gecersiz Auto hiz, ivme veya durus ayari (&lt;= 0)';
     109:
         IF i_bPathError AND (LEN(i_sPathErrorString) &gt; 0) AND (i_sPathErrorString &lt;&gt; 'Hata yok') THEN
             out_ErrorString := CONCAT('FileRead: ', i_sPathErrorString);
@@ -155251,7 +155163,7 @@ VAR_INPUT
     i_bHold            : BOOL;          // Feed Hold (TRUE = yol uzerinde yumusak bekleme)
     i_bStop            : BOOL;          // Cycle Stop (yumusak durus ve program sifirlama)
     i_lrOverride       : LREAL;         // Hiz carpani (0.0 .. 1.5; 1.0 = %100)
-    i_iMode            : INT   := 1;    // Aktif calisma modu (fbModeControl.o_iActiveMode; 1 = AUTO)
+    i_iMode            : INT   := 1;    // Aktif calisma modu (fbModeControl.o_iActiveMode; 1 = AUTO, 6 = MDI)
     i_bAllHomed        : BOOL;          // Tum eksenler Home aldi (bAllHomed)
     i_iGantryMode      : INT;           // RetainGVL.iGantryMode (0=Yok, 1=X+Slave, 2=Y+Slave)
     i_bGantryActive    : BOOL;          // fbGantry.o_bActive
@@ -155270,7 +155182,7 @@ VAR_OUTPUT
     o_bRunning       : BOOL;          // Program aktif calisiyor (o_iState = 20)
     o_bHeld          : BOOL;          // Program Feed Hold beklemesinde (o_iState = 30)
     o_bDone          : BOOL;          // Program basariyla tamamlandi
-    o_bBusy          : BOOL;          // Auto aktif/mesgul (fbMode.i_bAutoRunning ve bAnyAxisBusy)
+    o_bBusy          : BOOL;          // Auto/MDI aktif/mesgul (fbMode ve bAnyAxisBusy)
     o_diActiveLine   : DINT  := -1;   // Su an islenen gercek G-Code satir no (-1 = pasif)
     o_lrPathVel      : LREAL;         // Anlik yol hizi [u/s]
     o_bError         : BOOL;          // Hata aktif
@@ -155284,6 +155196,7 @@ VAR
     _iState          : INT   := 0;
     _iPrevState      : INT   := -1;
     _iLatchedGantry  : INT   := 0;
+    _iLatchedMode    : INT   := 1;
     _bGantryRouted   : BOOL  := FALSE;
     _bGantryLostStop : BOOL  := FALSE;
     _bStartLockout   : BOOL  := FALSE;
@@ -155308,7 +155221,6 @@ VAR_TEMP
     _iSlotY          : INT;
     _iGantryUse      : INT;
     _bGantryValid    : BOOL;
-    _bDynamicsOk     : BOOL;
 
     _bAllPowered     : BOOL;
     _bAnyFault       : BOOL;
@@ -155327,11 +155239,6 @@ VAR_TEMP
     _lrCurPosY       : LREAL;
 
     _lrOverrideEff   : LREAL;
-    _lrStopDecSafe   : LREAL;
-    _lrStopJerkSafe  : LREAL;
-    _lrGapVelSafe    : LREAL;
-    _lrGapAccSafe    : LREAL;
-    _tTimeoutEff     : TIME;
     _dwIpoTime       : DWORD;
     _eVelMode        : SMC_INT_VELMODE;
 
@@ -155353,12 +155260,165 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">a3c7e903-4b28-4d62-9f11-8c3e5a7b2003_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">970</Single>
+        <Single Name="UniqueIdGenerator" Type="string">931</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e180d70f-f04b-4568-a9c2-2de4712840d0</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">2_FB</Single>
+        <Single Type="string">AutoControl</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">a3c7e904-4b28-4d62-9f11-8c3e5a7b2004</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
+        <Single Name="Name" Type="string">fbMpgSim</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">24568a24-c491-472c-a21f-ee5d33859fab</Single>
+            </Key>
+            <Value>
+              <Single Type="{24568a24-c491-472c-a21f-ee5d33859fab}" Method="IArchivable">
+                <Single Name="MemoryReserveForOnlineChange" Type="int">0</Single>
+                <Single Name="ExcludeFromBuild" Type="bool">False</Single>
+                <Single Name="External" Type="bool">False</Single>
+                <Single Name="EnableSystemCall" Type="bool">False</Single>
+                <Single Name="CompilerDefines" Type="string"></Single>
+                <Single Name="LinkAlways" Type="bool">False</Single>
+                <Array Name="Undefines" Type="string" />
+              </Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">829a18f2-c514-4f6e-9634-1df173429203</Single>
+            </Key>
+            <Value>
+              <Single Type="{829a18f2-c514-4f6e-9634-1df173429203}" Method="IArchivable">
+                <Dictionary Type="{fa2ee218-a39b-4b6d-b249-49dbddbd168a}" Name="ParentObjects">
+                  <Entry>
+                    <Key>
+                      <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+                    </Key>
+                    <Value>
+                      <Single Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
+                    </Value>
+                  </Entry>
+                </Dictionary>
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">6f9dac99-8de1-4efc-8465-68ac443b7d08</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+          <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639342305786802688</Single>
+      </Single>
+      <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
+        <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
+        <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">// ============================================================================
+// fbMpgSim - El Carki (Handwheel) ile Auto/MDI Override Simulasyonu
+// ============================================================================
+// i_bEnable = FALSE : o_lrOverride = i_lrBaseOverride (RetainGVL.lrAutoOverride)
+// i_bEnable = TRUE  : Her 100 ms'de bir diEncoderPos farkindan donme hizini
+//                     (pulse/sn) hesaplayip i_lrMaxSpeedPps oranina gore
+//                     0.0 .. 1.0 Override uretir. (-) cevrilirse 0.0 kalir.
+// ============================================================================
+
+o_bError        := FALSE;
+o_udiErrorID    := 0;
+out_ErrorString := 'Hata yok';
+
+IF NOT i_bEnable THEN
+    _fbTonSample(IN := FALSE, PT := T#100MS);
+    _diPrevPos     := i_diEncoderPos;
+    _lrSimSpeedPps := 0.0;
+    _lrSimOverride := 0.0;
+    o_bActive      := FALSE;
+    o_lrSpeedPps   := 0.0;
+    o_lrOverride   := i_lrBaseOverride;
+
+ELSE
+    o_bActive := TRUE;
+
+    // 100 ms pencereyle el carki hizini olc (gorev cevrim suresinden bagimsiz)
+    _fbTonSample(IN := TRUE, PT := T#100MS);
+
+    IF _fbTonSample.Q THEN
+        _diDelta   := i_diEncoderPos - _diPrevPos;
+        _diPrevPos := i_diEncoderPos;
+        _fbTonSample(IN := FALSE, PT := T#100MS);
+
+        IF _diDelta &gt; 0 THEN
+            _lrSimSpeedPps := DINT_TO_LREAL(_diDelta) / 0.1;
+            _lrSimOverride := _lrSimSpeedPps / i_lrMaxSpeedPps;
+            IF _lrSimOverride &gt; 1.0 THEN
+                _lrSimOverride := 1.0;
+            END_IF;
+        ELSE
+            // (-) cevrilirse veya cevrilmiyorsa 0.0 (hicbir sey olmaz)
+            _lrSimSpeedPps := 0.0;
+            _lrSimOverride := 0.0;
+        END_IF;
+    END_IF;
+
+    o_lrSpeedPps := _lrSimSpeedPps;
+    o_lrOverride := _lrSimOverride;
+END_IF;</Single>
+            <Single Name="LineInfoPersistence" Type="string">a3c7e904-4b28-4d62-9f11-8c3e5a7b2004_Impl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">FUNCTION_BLOCK fbMpgSim
+VAR_INPUT
+    i_bEnable        : BOOL;          // fbMode.o_bMpgSim (TRUE = Handwheel override, FALSE = BaseOverride)
+    i_diEncoderPos   : DINT;          // Axis_Handwheel.diActPosition (1 tik = 1 pulse)
+    i_lrBaseOverride : LREAL := 1.0;  // RetainGVL.lrAutoOverride (pasifken bu deger cikar)
+    i_lrMaxSpeedPps  : LREAL := 100.0;// %100 override icin el carki hizi [pulse/sn] (100 ppr -&gt; 1 tur/sn)
+END_VAR
+
+VAR_OUTPUT
+    o_bActive        : BOOL;          // MPG Sim su an aktif
+    o_lrOverride     : LREAL;         // fbIpo.i_lrOverride baglantisi (0.0 .. 1.0 veya BaseOverride)
+    o_lrSpeedPps     : LREAL;         // Olculen el carki hizi [pulse/sn]
+    o_bError         : BOOL;          // Hata aktif
+    o_udiErrorID     : UDINT;         // Hata kodu (0 = Hata yok)
+    out_ErrorString  : STRING;        // Hata aciklamasi
+END_VAR
+
+VAR
+    _diPrevPos       : DINT  := 0;
+    _lrSimSpeedPps   : LREAL := 0.0;
+    _lrSimOverride   : LREAL := 0.0;
+    _fbTonSample     : TON;
+END_VAR
+
+VAR_TEMP
+    _diDelta         : DINT;
+END_VAR</Single>
+            <Single Name="LineInfoPersistence" Type="string">a3c7e904-4b28-4d62-9f11-8c3e5a7b2004_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">76</Single>
+        <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
+        <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
+        <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">5f37824c-a67e-4f14-8661-55ee947baa7f</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -155403,7 +155463,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">2df714ee-2f84-448e-93bb-372d95d95503</Single>
+                      <Single Type="System.Guid">fe8622ee-8bbd-447e-a5b5-3539f4808f94</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -155415,7 +155475,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340493891834970</Single>
+        <Single Name="Timestamp" Type="long">639342305817224612</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -155436,7 +155496,7 @@ END_TYPE</Single>
         </Single>
         <Single Name="UniqueIdGenerator" Type="string">11</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">2df714ee-2f84-448e-93bb-372d95d95503</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">fe8622ee-8bbd-447e-a5b5-3539f4808f94</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -155481,7 +155541,7 @@ END_TYPE</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">2df714ee-2f84-448e-93bb-372d95d95503</Single>
+                      <Single Type="System.Guid">fe8622ee-8bbd-447e-a5b5-3539f4808f94</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -155494,7 +155554,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340493891804905</Single>
+        <Single Name="Timestamp" Type="long">639342305817189513</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -155525,11 +155585,9 @@ END_TYPE</Single>
 //  100 : Eksen enerjilenme (MC_Power) zaman asimi
 //  101 : Eksen enerjili degil (Power OFF) - komut engellendi
 //  102 : Eksen durgun (Standstill) degil - komut reddedildi
-//  103 : Gecersiz hiz veya ivme parametresi (&lt;= 0)
 //  104 : Eksen senkron (Gantry) modunda - bagimsiz hareket engellendi
 //  105 : Reset/Hata sonrasi Jog kilitli - Jog bitini FALSE yapin
 //  106 : Aktif modda Jog/IncJog izni yok (Jog veya IncJog secin)
-//  107 : Gecersiz IncJog adim mesafesi (i_lrInchDist &lt;= 0)
 //  201 : Eksen / surucu hatasi (bError / errorstop)
 //  202 : Calisma aninda eksen enerjisi (Power) dustu
 //  301 : MC_Power fonksiyon blogu hatasi
@@ -155554,7 +155612,6 @@ _bAxisFault  := io_Axis.bError OR (io_Axis.nAxisState = SMC_AXIS_STATE.errorstop
 _bPowered    := _fbPower.Status AND (io_Axis.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
 _bStandstill := (io_Axis.nAxisState = SMC_AXIS_STATE.standstill);
 _bInSync     := (io_Axis.nAxisState = SMC_AXIS_STATE.synchronized_motion);
-_bDynamicsOk := (i_lrVelocity &gt; 0.0) AND (i_stConfig.lrAcc &gt; 0.0) AND (i_stConfig.lrDec &gt; 0.0);
 
 // ============================================================================
 // 2. ONCELIKLI GUVENLIK, RESET VE HAREKET BITI KILIDI
@@ -155730,9 +155787,6 @@ CASE _iState OF
                     2: // JOG modu (MC_Jog)
                         IF NOT _bStandstill THEN
                             o_udiErrorID := 102;
-                        ELSIF NOT _bDynamicsOk THEN
-                            o_udiErrorID := 103;
-                            _iState      := 90;
                         ELSE
                             o_udiErrorID := 0;
                             o_bDone      := FALSE;
@@ -155742,12 +155796,6 @@ CASE _iState OF
                     3: // INCJOG modu (SMC_Inch)
                         IF NOT _bStandstill THEN
                             o_udiErrorID := 102;
-                        ELSIF NOT _bDynamicsOk THEN
-                            o_udiErrorID := 103;
-                            _iState      := 90;
-                        ELSIF i_lrInchDist &lt;= 0.0 THEN
-                            o_udiErrorID := 107;
-                            _iState      := 90;
                         ELSE
                             o_udiErrorID := 0;
                             o_bDone      := FALSE;
@@ -155765,9 +155813,6 @@ CASE _iState OF
             7: // MoveAbs baslat
                 IF NOT _bStandstill THEN
                     o_udiErrorID := 102;
-                ELSIF NOT _bDynamicsOk THEN
-                    o_udiErrorID := 103;
-                    _iState      := 90;
                 ELSE
                     o_udiErrorID := 0;
                     o_bDone      := FALSE;
@@ -155777,9 +155822,6 @@ CASE _iState OF
             8: // MoveRel baslat
                 IF NOT _bStandstill THEN
                     o_udiErrorID := 102;
-                ELSIF NOT _bDynamicsOk THEN
-                    o_udiErrorID := 103;
-                    _iState      := 90;
                 ELSE
                     o_udiErrorID := 0;
                     o_bDone      := FALSE;
@@ -156177,11 +156219,9 @@ CASE o_udiErrorID OF
     100: out_ErrorString := '100: Eksen enerjilenme (MC_Power) zaman asimi';
     101: out_ErrorString := '101: Eksen enerjili degil (Power OFF) - komut engellendi';
     102: out_ErrorString := '102: Eksen durgun (Standstill) degil - komut reddedildi';
-    103: out_ErrorString := '103: Gecersiz hiz veya ivme parametresi (&lt;= 0)';
     104: out_ErrorString := '104: Eksen senkron (Gantry) modunda - bagimsiz hareket engellendi';
     105: out_ErrorString := '105: Reset/Hata sonrasi Jog kilitli - Jog bitini FALSE yapin';
     106: out_ErrorString := '106: Aktif modda Jog/IncJog izni yok (Jog veya IncJog secin)';
-    107: out_ErrorString := '107: Gecersiz IncJog adim mesafesi (i_lrInchDist &lt;= 0)';
     201: out_ErrorString := '201: Eksen / surucu hatasi (bError / errorstop)';
     202: out_ErrorString := '202: Calisma aninda eksen enerjisi (Power) dustu';
     301: out_ErrorString := '301: MC_Power fonksiyon blogu hatasi';
@@ -156259,7 +156299,6 @@ VAR
     _bJogLockout      : BOOL  := FALSE; // Reset/Hata/Durus sonrasi Jog bitleri birakilana kadar kilit
     _bReqJog          : BOOL;
     _bAnyMoveReq      : BOOL;
-    _bDynamicsOk      : BOOL;
     _bRunTimeout      : BOOL;
 
     // --- SoftMotion Komut Bayraklari ---
@@ -156292,12 +156331,12 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">b2c3d4e5-2102-4e10-8b02-200000000002_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">872</Single>
+        <Single Name="UniqueIdGenerator" Type="string">763</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">2df714ee-2f84-448e-93bb-372d95d95503</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">fe8622ee-8bbd-447e-a5b5-3539f4808f94</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -156417,7 +156456,7 @@ END_TYPE</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">91295970-e313-4044-9842-1df52ee02dc5</Single>
+                      <Single Type="System.Guid">e6ce0740-e122-4be8-8638-2fac4a3a8c6e</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -156429,7 +156468,7 @@ END_TYPE</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340507381042126</Single>
+        <Single Name="Timestamp" Type="long">639342305843351085</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -156455,7 +156494,7 @@ END_TYPE</Single>
         </Single>
         <Single Name="UniqueIdGenerator" Type="string">16</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">91295970-e313-4044-9842-1df52ee02dc5</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">e6ce0740-e122-4be8-8638-2fac4a3a8c6e</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -156500,7 +156539,7 @@ END_TYPE</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">91295970-e313-4044-9842-1df52ee02dc5</Single>
+                      <Single Type="System.Guid">e6ce0740-e122-4be8-8638-2fac4a3a8c6e</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -156512,7 +156551,7 @@ END_TYPE</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340507381167276</Single>
+        <Single Name="Timestamp" Type="long">639342305843456256</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -156547,7 +156586,7 @@ END_TYPE</Single>
         </Single>
         <Single Name="UniqueIdGenerator" Type="string">25</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">91295970-e313-4044-9842-1df52ee02dc5</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">e6ce0740-e122-4be8-8638-2fac4a3a8c6e</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -156592,7 +156631,7 @@ END_TYPE</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">91295970-e313-4044-9842-1df52ee02dc5</Single>
+                      <Single Type="System.Guid">e6ce0740-e122-4be8-8638-2fac4a3a8c6e</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -156605,7 +156644,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340507381117191</Single>
+        <Single Name="Timestamp" Type="long">639342305843416129</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -157323,7 +157362,7 @@ END_VAR</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">91295970-e313-4044-9842-1df52ee02dc5</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">e6ce0740-e122-4be8-8638-2fac4a3a8c6e</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -157368,7 +157407,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">d05e3f4e-bc81-4251-be58-e5fdb4aa63d9</Single>
+                      <Single Type="System.Guid">d94406d3-5fdb-49d2-8a4b-082c2ce73e7a</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -157380,7 +157419,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340560615927596</Single>
+        <Single Name="Timestamp" Type="long">639342305877085528</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -157406,7 +157445,7 @@ END_TYPE</Single>
         </Single>
         <Single Name="UniqueIdGenerator" Type="string">16</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">d05e3f4e-bc81-4251-be58-e5fdb4aa63d9</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">d94406d3-5fdb-49d2-8a4b-082c2ce73e7a</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -157451,7 +157490,7 @@ END_TYPE</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">d05e3f4e-bc81-4251-be58-e5fdb4aa63d9</Single>
+                      <Single Type="System.Guid">d94406d3-5fdb-49d2-8a4b-082c2ce73e7a</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -157464,7 +157503,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340560615807592</Single>
+        <Single Name="Timestamp" Type="long">639342305876990337</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -157492,7 +157531,6 @@ END_TYPE</Single>
 //  101 : Home baslatmak icin HOME modu (5) secili olmali
 //  103 : Gantry aktif degil - Gantry Home baslatilamaz
 //  104 : Gantry eksenleri enerjili (Power ON) degil
-//  105 : Gecersiz Home hiz veya ivme parametresi (&lt;= 0)
 //  106 : VirtualMaster durgun (Standstill) degil
 //  107 : Eksen hareketli veya Gantry Home aktifken Home sifirlanamaz
 //  201 : Gantry eksenlerinden birinde ariza (errorstop)
@@ -157517,10 +157555,6 @@ _bAllPowered := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxis
 _bAnyFault   := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop)
              OR io_Master.bError        OR (io_Master.nAxisState        = SMC_AXIS_STATE.errorstop)
              OR io_Slave.bError         OR (io_Slave.nAxisState         = SMC_AXIS_STATE.errorstop);
-
-_bDynamicsOk := (i_stConfig.lrVelFast &gt; 0.0) AND (i_stConfig.lrVelSlow &gt; 0.0)
-            AND (i_stConfig.lrAcc &gt; 0.0)     AND (i_stConfig.lrDec &gt; 0.0)
-            AND (i_stConfig.lrStopDec &gt; 0.0);
 
 // Sensor polaritesi (SMC_Homing: bReferenceSwitch TRUE=acik, FALSE=algilandi)
 IF i_stConfig.bSensorNC THEN
@@ -157614,9 +157648,6 @@ CASE _iState OF
                 o_udiErrorID := 104;
             ELSIF NOT i_bGantryActive THEN
                 o_udiErrorID := 103;
-            ELSIF NOT _bDynamicsOk THEN
-                o_udiErrorID := 105;
-                _iState      := 90;
             ELSE
                 o_bHomed     := FALSE;
                 o_bDone      := FALSE;
@@ -157826,7 +157857,6 @@ CASE o_udiErrorID OF
     101: out_ErrorString := '101: Home baslatmak icin HOME modu (5) secili olmali';
     103: out_ErrorString := '103: Gantry aktif degil - Gantry Home baslatilamaz';
     104: out_ErrorString := '104: Gantry eksenleri enerjili (Power ON) degil';
-    105: out_ErrorString := '105: Gecersiz Home hiz veya ivme parametresi (&lt;= 0)';
     106: out_ErrorString := '106: VirtualMaster durgun (Standstill) degil';
     107: out_ErrorString := '107: Eksen hareketli veya Gantry Home aktifken Home sifirlanamaz';
     201: out_ErrorString := '201: Gantry eksenlerinden birinde ariza (errorstop)';
@@ -157880,7 +157910,6 @@ VAR
     _bEntry            : BOOL         := FALSE;
     _bAllPowered       : BOOL;
     _bAnyFault         : BOOL;
-    _bDynamicsOk       : BOOL;
     _bHomedResetBlocked: BOOL;
     _bMasterHit        : BOOL;
     _bSlaveHit         : BOOL;
@@ -157904,12 +157933,12 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">5514e318-7fdd-42be-92a0-466bf8ebcebc_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">426</Single>
+        <Single Name="UniqueIdGenerator" Type="string">416</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">d05e3f4e-bc81-4251-be58-e5fdb4aa63d9</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">d94406d3-5fdb-49d2-8a4b-082c2ce73e7a</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -157954,7 +157983,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">d05e3f4e-bc81-4251-be58-e5fdb4aa63d9</Single>
+                      <Single Type="System.Guid">d94406d3-5fdb-49d2-8a4b-082c2ce73e7a</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -157967,7 +157996,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340560615887588</Single>
+        <Single Name="Timestamp" Type="long">639342305877055555</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -157995,7 +158024,6 @@ END_VAR</Single>
 //  102 : Once Z ekseni Home alinmalidir
 //  103 : Eksenler enerjili (Power ON) degil - Home engellendi
 //  104 : Eksen durgun (Standstill) degil - Home reddedildi
-//  105 : Gecersiz Home hiz veya ivme parametresi (&lt;= 0)
 //  106 : Gecersiz GantryMode degeri (0, 1 veya 2 olmali)
 //  107 : Birden fazla Home komutu ayni anda tetiklendi
 //  108 : GantryHomeFB yanit vermedi (baglantiyi kontrol edin)
@@ -158027,10 +158055,6 @@ _bPoweredY := io_AxisY.bRegulatorRealState AND io_AxisY.bDriveStartRealState AND
 _bFaultZ   := io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
 _bFaultX   := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
 _bFaultY   := io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
-
-_bDynOkZ   := (i_stCfgZ.lrVelFast &gt; 0.0) AND (i_stCfgZ.lrVelSlow &gt; 0.0) AND (i_stCfgZ.lrAcc &gt; 0.0) AND (i_stCfgZ.lrDec &gt; 0.0) AND (i_stCfgZ.lrStopDec &gt; 0.0);
-_bDynOkX   := (i_stCfgX.lrVelFast &gt; 0.0) AND (i_stCfgX.lrVelSlow &gt; 0.0) AND (i_stCfgX.lrAcc &gt; 0.0) AND (i_stCfgX.lrDec &gt; 0.0) AND (i_stCfgX.lrStopDec &gt; 0.0);
-_bDynOkY   := (i_stCfgY.lrVelFast &gt; 0.0) AND (i_stCfgY.lrVelSlow &gt; 0.0) AND (i_stCfgY.lrAcc &gt; 0.0) AND (i_stCfgY.lrDec &gt; 0.0) AND (i_stCfgY.lrStopDec &gt; 0.0);
 
 // Sensor polaritesi (SMC_Homing: bReferenceSwitch TRUE=acik, FALSE=algilandi)
 IF i_stCfgZ.bSensorNC THEN _bRefSwZ := i_bSensorZ; ELSE _bRefSwZ := NOT i_bSensorZ; END_IF;
@@ -158157,11 +158181,6 @@ CASE _iState OF
                         ELSIF ((i_iGantryMode &lt;&gt; 1) AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill))
                            OR ((i_iGantryMode &lt;&gt; 2) AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill)) THEN
                             o_udiErrorID := 104;
-                        ELSIF (NOT _bDynOkZ)
-                           OR ((i_iGantryMode &lt;&gt; 1) AND (NOT _bDynOkX))
-                           OR ((i_iGantryMode &lt;&gt; 2) AND (NOT _bDynOkY)) THEN
-                            o_udiErrorID := 105;
-                            _iState      := 90;
                         ELSE
                             _bHomedZ     := FALSE;
                             _bHomedX     := FALSE;
@@ -158180,9 +158199,6 @@ CASE _iState OF
                             o_udiErrorID := 103;
                         ELSIF io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill THEN
                             o_udiErrorID := 104;
-                        ELSIF NOT _bDynOkZ THEN
-                            o_udiErrorID := 105;
-                            _iState      := 90;
                         ELSE
                             _bHomedZ     := FALSE;
                             _bRunOthers  := FALSE;
@@ -158205,9 +158221,6 @@ CASE _iState OF
                             o_udiErrorID := 103;
                         ELSIF io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill THEN
                             o_udiErrorID := 104;
-                        ELSIF NOT _bDynOkX THEN
-                            o_udiErrorID := 105;
-                            _iState      := 90;
                         ELSE
                             _bHomedX     := FALSE;
                             o_bDone      := FALSE;
@@ -158229,9 +158242,6 @@ CASE _iState OF
                             o_udiErrorID := 103;
                         ELSIF io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.standstill THEN
                             o_udiErrorID := 104;
-                        ELSIF NOT _bDynOkY THEN
-                            o_udiErrorID := 105;
-                            _iState      := 90;
                         ELSE
                             _bHomedY     := FALSE;
                             o_bDone      := FALSE;
@@ -158683,7 +158693,6 @@ CASE o_udiErrorID OF
     102: out_ErrorString := '102: Once Z ekseni Home alinmalidir';
     103: out_ErrorString := '103: Eksenler enerjili (Power ON) degil - Home engellendi';
     104: out_ErrorString := '104: Eksen durgun (Standstill) degil - Home reddedildi';
-    105: out_ErrorString := '105: Gecersiz Home hiz veya ivme parametresi (&lt;= 0)';
     106: out_ErrorString := '106: Gecersiz GantryMode degeri (0, 1 veya 2 olmali)';
     107: out_ErrorString := '107: Birden fazla Home komutu ayni anda tetiklendi';
     108: out_ErrorString := '108: GantryHomeFB yanit vermedi (baglantiyi kontrol edin)';
@@ -158783,9 +158792,6 @@ VAR
     _bFaultZ           : BOOL;
     _bFaultX           : BOOL;
     _bFaultY           : BOOL;
-    _bDynOkZ           : BOOL;
-    _bDynOkX           : BOOL;
-    _bDynOkY           : BOOL;
     _bMovingZ          : BOOL;
     _bMovingX          : BOOL;
     _bMovingY          : BOOL;
@@ -158826,12 +158832,12 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">b3743faa-9806-48bb-913f-46c6b48956ae_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">845</Single>
+        <Single Name="UniqueIdGenerator" Type="string">822</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">d05e3f4e-bc81-4251-be58-e5fdb4aa63d9</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">d94406d3-5fdb-49d2-8a4b-082c2ce73e7a</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -158876,7 +158882,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">0e994467-11ba-4852-aaba-f44b200239b6</Single>
+                      <Single Type="System.Guid">26f9e9a5-ee2e-42af-9664-3a3da178d9c4</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -158889,7 +158895,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340493942090436</Single>
+        <Single Name="Timestamp" Type="long">639342305913067499</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -158904,8 +158910,8 @@ END_VAR</Single>
 //   5 : HOME    - Eksen referans (Homing) modu
 //   6 : MDI     - Manuel veri girisi (tek/kisa komut) modu
 //
-// YARDIMCI CALISMA MODLARI (Auto veya MDI modunda etkin)
-//   o_bMpgSim      : El carki simulasyonu (Auto/MDI calisirken degistirilemez)
+// YARDIMCI KONTROLLER (Yalnizca Auto veya MDI modunda anlik aktif/pasif; disinda OFF)
+//   o_bMpgSim      : El carki simulasyonu (Momentary: Auto/MDI calisirken de degisebilir)
 //   o_bSingleBlock : Tek satir calisma
 //
 // HATA / ENGELLEME KODLARI (o_udiErrorID / out_ErrorString)
@@ -158916,7 +158922,6 @@ END_VAR</Single>
 //   104 : MDI calisma aktifken mod degistirilemez
 //   105 : Home islemi aktifken mod degistirilemez
 //   106 : Harici kilit aktif - mod degistirilemez
-//   107 : Auto/MDI calisirken MPG Sim degistirilemez
 //   108 : Home alinmadan Auto/MDI moduna gecilemez
 // ============================================================================
 
@@ -159014,31 +159019,7 @@ i_bSelHome   := FALSE;
 i_bSelMDI    := FALSE;
 
 // ============================================================================
-// 3. YARDIMCI MODLAR (MPG Sim VE SingleBlock)
-// ============================================================================
-// MPG Sim sadece Auto veya MDI modunda ve program calismiyorken degistirilebilir
-IF (_iActiveMode = 1) OR (_iActiveMode = 6) THEN
-    IF i_bAuxMpgSim &lt;&gt; _bMpgSimState THEN
-        IF i_bAutoRunning OR i_bMdiRunning THEN
-            IF o_udiErrorID = 0 THEN
-                o_udiErrorID := 107;
-            END_IF;
-        ELSE
-            _bMpgSimState := i_bAuxMpgSim;
-            IF o_udiErrorID = 107 THEN
-                o_udiErrorID := 0;
-            END_IF;
-        END_IF;
-    END_IF;
-ELSE
-    _bMpgSimState := FALSE;
-    IF o_udiErrorID = 107 THEN
-        o_udiErrorID := 0;
-    END_IF;
-END_IF;
-
-// ============================================================================
-// 4. CIKISLARIN VE out_ErrorString METNININ GUNCELLENMESI (CASE)
+// 3. CIKISLARIN VE YARDIMCI KONTROLLERIN GUNCELLENMESI (CASE)
 // ============================================================================
 o_iActiveMode  := _iActiveMode;
 o_bAuto        := FALSE;
@@ -159059,7 +159040,11 @@ ELSE
     o_sActiveMode := 'NONE';
 END_CASE;
 
-o_bMpgSim         := _bMpgSimState AND (o_bAuto OR o_bMDI);
+// Yardimci kontroller: Momentary - yalnizca AUTO (1) veya MDI (6) modunda aktif olabilir, disinda OFF
+IF NOT (o_bAuto OR o_bMDI) THEN
+    i_bAuxMpgSim := FALSE;
+END_IF;
+o_bMpgSim         := i_bAuxMpgSim AND (o_bAuto OR o_bMDI);
 o_bSingleBlock    := i_bAuxSingleBlock AND (o_bAuto OR o_bMDI);
 o_bChangeRejected := (o_udiErrorID &lt;&gt; 0);
 o_bError          := (o_udiErrorID &lt;&gt; 0);
@@ -159072,7 +159057,6 @@ CASE o_udiErrorID OF
     104: out_ErrorString := '104: MDI calisma aktifken mod degistirilemez';
     105: out_ErrorString := '105: Home islemi aktifken mod degistirilemez';
     106: out_ErrorString := '106: Harici kilit aktif - mod degistirilemez';
-    107: out_ErrorString := '107: Auto/MDI calisirken MPG Sim degistirilemez';
     108: out_ErrorString := '108: Home alinmadan Auto/MDI moduna gecilemez';
 ELSE
     out_ErrorString := 'Bilinmeyen mod hatasi';
@@ -159092,9 +159076,9 @@ VAR_INPUT
     i_bSelHome         : BOOL; // Home (Referans) modu secim tetigi
     i_bSelMDI          : BOOL; // MDI (Manuel Veri Girisi) modu secim tetigi (i_bAllHomed = TRUE gerektirir)
 
-    // --- Yardimci Calisma Modlari ---
-    i_bAuxMpgSim       : BOOL; // Yardimci mod: MPG Sim (Auto/MDI icinde el carki simulasyonu)
-    i_bAuxSingleBlock  : BOOL; // Yardimci mod: SingleBlock (Auto/MDI icinde tek satir calisma)
+    // --- Yardimci Kontroller (Momentary: sadece Auto/MDI modunda etkin, disinda OFF) ---
+    i_bAuxMpgSim       : BOOL; // Yardimci kontrol: MPG Sim (Auto/MDI icinde el carki simulasyonu)
+    i_bAuxSingleBlock  : BOOL; // Yardimci kontrol: SingleBlock (Auto/MDI icinde tek satir calisma)
 
     // --- Mod Degisim Engelleme (Interlock) Girisleri ---
     i_bAllHomed        : BOOL; // Tum eksenler Home alindi (FALSE iken sadece Jog/IncJog/MPG/Home; Auto/MDI -&gt; JOG)
@@ -159117,8 +159101,8 @@ VAR_OUTPUT
     o_bMPG             : BOOL;   // MPG modu aktif
     o_bHome            : BOOL;   // Home modu aktif
     o_bMDI             : BOOL;   // MDI modu aktif
-    o_bMpgSim          : BOOL;   // Yardimci mod: MPG Sim aktif (Auto/MDI)
-    o_bSingleBlock     : BOOL;   // Yardimci mod: SingleBlock aktif (Auto/MDI)
+    o_bMpgSim          : BOOL;   // Yardimci kontrol: MPG Sim aktif (Auto/MDI)
+    o_bSingleBlock     : BOOL;   // Yardimci kontrol: SingleBlock aktif (Auto/MDI)
     o_bChangeRejected  : BOOL;   // Son mod degisim talebi engellendi
     o_bError           : BOOL;   // Hata / engelleme uyarisi aktif
     o_udiErrorID       : UDINT;  // Hata / engelleme kodu (0 = Hata yok)
@@ -159126,11 +159110,10 @@ VAR_OUTPUT
 END_VAR
 
 VAR
-    _iActiveMode       : INT  := 5;     // Varsayilan baslangic modu: 2 = JOG
+    _iActiveMode       : INT  := 5;     // Varsayilan baslangic modu: 5 = HOME
     _iReqMode          : INT  := 0;     // Talep edilen mod kodu (0 = talep yok)
     _iSelCount         : INT  := 0;     // Ayni cevrimde tetiklenen mod secim biti sayisi
     _iBlockCode        : INT  := 0;     // Mod gecisini engelleyen sebep kodu (CASE icin)
-    _bMpgSimState      : BOOL := FALSE; // MPG Sim kilitli yardimci durum
     _fbRtrigReset      : R_TRIG;
     _fbRtrigSelAuto    : R_TRIG;
     _fbRtrigSelJog     : R_TRIG;
@@ -159142,12 +159125,12 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">500c720b-b5a5-434c-b4b5-e096664a04a0_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">299</Single>
+        <Single Name="UniqueIdGenerator" Type="string">216</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">0e994467-11ba-4852-aaba-f44b200239b6</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">26f9e9a5-ee2e-42af-9664-3a3da178d9c4</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -159192,7 +159175,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+                      <Single Type="System.Guid">482465c9-53be-42fd-9298-c21480f50b52</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -159204,7 +159187,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340493957665138</Single>
+        <Single Name="Timestamp" Type="long">639342311790290205</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -159229,7 +159212,7 @@ END_TYPE</Single>
         </Single>
         <Single Name="UniqueIdGenerator" Type="string">15</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">482465c9-53be-42fd-9298-c21480f50b52</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -159274,7 +159257,7 @@ END_TYPE</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+                      <Single Type="System.Guid">482465c9-53be-42fd-9298-c21480f50b52</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -159287,7 +159270,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340493957586356</Single>
+        <Single Name="Timestamp" Type="long">639342311790164737</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -159317,7 +159300,7 @@ END_TYPE</Single>
 // ============================================================================
 
 // ============================================================================
-// 1. RESET KENARI, DEADMAN KILIDI VE PARAMETRE KONTROLU
+// 1. RESET KENARI, DEADMAN KILIDI VE CARPAN SECIMI
 // ============================================================================
 _fbRtrigReset(CLK := i_bReset);
 
@@ -159334,28 +159317,6 @@ CASE i_iMultSelect OF
 ELSE
     _bMultValid := FALSE;
 END_CASE;
-
-IF _lrActiveStep &lt;= 0.0 THEN
-    _bMultValid := FALSE;
-END_IF;
-
-_bDynamicsOk := (i_stConfig.lrMaxVel &gt; 0.0)
-            AND (i_stConfig.lrAcc &gt; 0.0)
-            AND (i_stConfig.lrDec &gt; 0.0)
-            AND (i_stConfig.lrStopDec &gt; 0.0)
-            AND (i_stConfig.lrJerk &gt;= 0.0);
-
-IF i_stConfig.lrStopDec &gt; 0.0 THEN
-    _lrStopDecSafe := i_stConfig.lrStopDec;
-ELSE
-    _lrStopDecSafe := 1000.0;
-END_IF;
-
-IF i_stConfig.tTimeout &gt; T#0MS THEN
-    _tTimeoutEff := i_stConfig.tTimeout;
-ELSE
-    _tTimeoutEff := T#5S;
-END_IF;
 
 // ============================================================================
 // 2. HEDEF EKSEN COZUMLEME (GANTRY YONLENDIRME + SLAVE KORUMASI)
@@ -159515,8 +159476,6 @@ CASE _iState OF
             o_udiErrorID := 106;
         ELSIF NOT _bMultValid THEN
             o_udiErrorID := 103;
-        ELSIF NOT _bDynamicsOk THEN
-            o_udiErrorID := 108;
         ELSIF _bSelFault THEN
             o_udiErrorID := 105;
         ELSIF NOT _bSelPowered THEN
@@ -159574,10 +159533,6 @@ CASE _iState OF
             _iState        := 90;
         ELSIF (NOT i_bEnable) OR (i_iMode &lt;&gt; 4) OR (i_iAxisSelect &lt;&gt; _iLatchedSelect) THEN
             _udiPendingError := 0;
-            _bRampStop       := TRUE;
-            _iState          := 70;
-        ELSIF NOT _bDynamicsOk THEN
-            _udiPendingError := 108;
             _bRampStop       := TRUE;
             _iState          := 70;
         ELSE
@@ -159738,7 +159693,7 @@ END_CASE;
 // ============================================================================
 // 5. ZAMANLAYICILAR, MpgRampFB, SMC_FollowPositionVelocity VE MC_Stop
 // ============================================================================
-_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
+_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := i_stConfig.tTimeout);
 _fbTonIdle   (IN := _bRunIdleCancel,                PT := T#150MS);
 
 // 5.1 Rampa hesaplayici (SMC_FollowPositionVelocity'den ONCE cagrilir)
@@ -159750,7 +159705,7 @@ _fbRamp(
     i_lrMaxVel  := i_stConfig.lrMaxVel,
     i_lrAcc     := i_stConfig.lrAcc,
     i_lrDec     := i_stConfig.lrDec,
-    i_lrStopDec := _lrStopDecSafe,
+    i_lrStopDec := i_stConfig.lrStopDec,
     i_lrDt      := _lrDt
 );
 
@@ -159762,11 +159717,11 @@ _fbFollow[4](Axis := io_AxisSlave,     bExecute := _abCmdFollow[4], fSetPosition
 _fbFollow[5](Axis := io_VirtualMaster, bExecute := _abCmdFollow[5], fSetPosition := _fbRamp.o_lrPos, fSetVelocity := _fbRamp.o_lrVel);
 
 // 5.3 MC_Stop (5 eksen dizisi - cikista Standstill'e cekme)
-_fbStop[1](Axis := io_AxisX,         Execute := _abCmdStop[1], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
-_fbStop[2](Axis := io_AxisY,         Execute := _abCmdStop[2], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
-_fbStop[3](Axis := io_AxisZ,         Execute := _abCmdStop[3], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
-_fbStop[4](Axis := io_AxisSlave,     Execute := _abCmdStop[4], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
-_fbStop[5](Axis := io_VirtualMaster, Execute := _abCmdStop[5], Deceleration := _lrStopDecSafe, Jerk := i_stConfig.lrJerk);
+_fbStop[1](Axis := io_AxisX,         Execute := _abCmdStop[1], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrJerk);
+_fbStop[2](Axis := io_AxisY,         Execute := _abCmdStop[2], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrJerk);
+_fbStop[3](Axis := io_AxisZ,         Execute := _abCmdStop[3], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrJerk);
+_fbStop[4](Axis := io_AxisSlave,     Execute := _abCmdStop[4], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrJerk);
+_fbStop[5](Axis := io_VirtualMaster, Execute := _abCmdStop[5], Deceleration := i_stConfig.lrStopDec, Jerk := i_stConfig.lrJerk);
 
 // ============================================================================
 // 6. CIKISLARIN VE out_ErrorString METNININ GUNCELLENMESI
@@ -159787,12 +159742,11 @@ CASE o_udiErrorID OF
     0:   out_ErrorString := 'Hata yok';
     101: out_ErrorString := '101: MPG modu (4) aktif degil - el carki engellendi';
     102: out_ErrorString := '102: Gecersiz eksen secimi (0=OFF, 1=X, 2=Y, 3=Z, 4=Slave, 5=Virtual)';
-    103: out_ErrorString := '103: Gecersiz MPG carpan secimi (1=x1, 2=x10, 3=x100) veya adim &lt;= 0';
+    103: out_ErrorString := '103: Gecersiz MPG carpan secimi (1=x1, 2=x10, 3=x100)';
     104: out_ErrorString := '104: Secili eksen enerjili degil (Power OFF)';
     105: out_ErrorString := '105: Secili eksende aktif surucu hatasi var';
     106: out_ErrorString := '106: Gantry aktifken Slave ekseni bagimsiz secilemez';
     107: out_ErrorString := '107: Secili eksen durgun (Standstill) degil';
-    108: out_ErrorString := '108: Gecersiz MPG hiz, ivme, jerk veya durus ivmesi ayari (&lt;= 0)';
     109: out_ErrorString := '109: Hata/Reset sonrasi devam etmek icin Enable (Deadman) birakin';
     110: out_ErrorString := '110: Secili eksen harici senkron (IN_SYNC) modda';
     201: out_ErrorString := '201: MPG takip blogu (SMC_FollowPositionVelocity) hatasi olustu';
@@ -159820,7 +159774,7 @@ END_VAR
 
 VAR_INPUT
     i_bEnable        : BOOL;         // Deadman / Enable butonu (zorunlu; birakilinca yumusak durur)
-    i_iMode          : INT   := 4;   // Aktif calisma modu (ModeControlFB.o_iActiveMode; 4 = MPG)
+    i_iMode          : INT   := 4;   // Aktif calisma modu (fbModeControl.o_iActiveMode; 4 = MPG)
     i_iAxisSelect    : INT   := 0;   // 0=OFF, 1=X, 2=Y, 3=Z, 4=Slave, 5=VirtualMaster
     i_iMultSelect    : INT   := 1;   // 1=x1 (0.01), 2=x10 (0.1), 3=x100 (1.0)
     i_diEncoderPos   : DINT;         // Modulden gelen ham sayisal enkoder verisi (1 tik = 1 pulse)
@@ -159872,10 +159826,7 @@ VAR_TEMP
     _bAxisInvalid      : BOOL;
     _bSlaveBlocked     : BOOL;
     _bMultValid        : BOOL;
-    _bDynamicsOk       : BOOL;
     _lrActiveStep      : LREAL;
-    _lrStopDecSafe     : LREAL;
-    _tTimeoutEff       : TIME;
     _lrDt              : LREAL;
     _diDelta           : DINT;
 
@@ -159907,12 +159858,12 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">1eeddb49-5674-4303-86a7-24e85ba99ac1_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">606</Single>
+        <Single Name="UniqueIdGenerator" Type="string">574</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">482465c9-53be-42fd-9298-c21480f50b52</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -159957,7 +159908,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+                      <Single Type="System.Guid">482465c9-53be-42fd-9298-c21480f50b52</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -159970,7 +159921,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340493957633500</Single>
+        <Single Name="Timestamp" Type="long">639342311790240120</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -160114,12 +160065,12 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">6a3f4b12-9d74-4e8b-a319-7c2d5e8f1042_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">167</Single>
+        <Single Name="UniqueIdGenerator" Type="string">130</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">ca2cbf30-3f8a-4f42-aa8f-555816ebc2e5</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">482465c9-53be-42fd-9298-c21480f50b52</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -160195,7 +160146,7 @@ Axis_VirtualMaster.fSWMaxJerk           := RetainGVL.stAxisDynamicLimits[4].SWMa
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639341037812796054</Single>
+        <Single Name="Timestamp" Type="long">639341059045571507</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -160207,6 +160158,7 @@ GVL.bAnyAxisBusy := fbAxisVirtual.o_bBusy OR fbAxisX.o_bBusy OR fbAxisY.o_bBusy
              OR MPG.fbMpg.o_bBusy OR fbAutoMotion.o_bBusy;
 
 fbMode(
+    i_bAuxMpgSim    := HMI.bMpgSim,
     i_bAllHomed     := HMI.bAllHomed,
     i_bAxisMoving   := GVL.bAnyAxisBusy,
     i_bAutoRunning  := fbAutoMotion.o_bBusy AND fbMode.o_bAuto,
@@ -160217,7 +160169,7 @@ fbMode(
             <Single Name="LineInfoPersistence" Type="string">91300b34-8aa0-4a4b-b617-a50a239ea79b_Impl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">43</Single>
+        <Single Name="UniqueIdGenerator" Type="string">59</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
       <Array Name="Path" Type="string">
@@ -160478,16 +160430,22 @@ MPG.fbMpg(
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340995218221477</Single>
+        <Single Name="Timestamp" Type="long">639341061276091772</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">fbAutoMotion(
+            <Single Name="TextBlobForSerialisation" Type="string">fbMpgSim(
+    i_bEnable        := fbMode.o_bMpgSim,
+    i_diEncoderPos   := Axis_Handwheel.diActPosition,
+    i_lrBaseOverride := RetainGVL.lrAutoOverride,
+    i_lrMaxSpeedPps  := 100.0
+);
+fbAutoMotion(
     i_bStart           := IO.bAutoStart,
     i_bHold            := IO.bAutoPause,
     i_bStop            := IO.bNcReset,
-    i_lrOverride       := RetainGVL.lrAutoOverride,
+    i_lrOverride       := fbMpgSim.o_lrOverride,
     i_iMode            := fbMode.o_iActiveMode,
     i_bAllHomed        := HMI.bAllHomed,
     i_iGantryMode      := RetainGVL.iGantryMode,
@@ -160512,7 +160470,7 @@ HMI.ActLine := fbAutoMotion.o_diActiveLine ;
             <Single Name="LineInfoPersistence" Type="string">3b35be0f-3e9e-4388-bf84-c10fb40ebe7e_Impl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">46</Single>
+        <Single Name="UniqueIdGenerator" Type="string">103</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
       <Array Name="Path" Type="string">
