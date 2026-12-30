@@ -64,6 +64,61 @@ END_TYPE</xhtml>
           </data>
         </addData>
       </dataType>
+      <dataType name="ST_SoftLimit">
+        <baseType>
+          <struct>
+            <variable name="bEnable">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="lrPosLimit">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1000.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrNegLimit">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="-0.1" />
+              </initialValue>
+            </variable>
+            <variable name="lrDeceleration">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="5000.0" />
+              </initialValue>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_SoftLimit :
+STRUCT
+    bEnable        : BOOL  := TRUE;   // Eksen software limit aktif/pasif
+    lrPosLimit     : LREAL := 1000.0; // Pozitif (+) yazilim limiti [mm]
+    lrNegLimit     : LREAL := -0.1;   // Negatif (-) yazilim limiti [mm]
+    lrDeceleration : LREAL := 5000.0; // Limit ihlalinde frenleme ivmesi [mm/s2]
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">8f31d2c4-7a6b-4e19-9c05-4d2e8a71b901</ObjectId>
+          </data>
+        </addData>
+      </dataType>
     </dataTypes>
     <pous />
   </types>
@@ -444,6 +499,100 @@ END_TYPE</xhtml>
             </array>
           </type>
         </variable>
+        <variable name="stAxisSoftLimits">
+          <type>
+            <array>
+              <dimension lower="0" upper="4" />
+              <baseType>
+                <derived name="ST_SoftLimit" />
+              </baseType>
+            </array>
+          </type>
+          <initialValue>
+            <arrayValue>
+              <value>
+                <structValue>
+                  <value member="bEnable">
+                    <simpleValue value="TRUE" />
+                  </value>
+                  <value member="lrPosLimit">
+                    <simpleValue value="3135.0" />
+                  </value>
+                  <value member="lrNegLimit">
+                    <simpleValue value="-0.1" />
+                  </value>
+                  <value member="lrDeceleration">
+                    <simpleValue value="5000.0" />
+                  </value>
+                </structValue>
+              </value>
+              <value>
+                <structValue>
+                  <value member="bEnable">
+                    <simpleValue value="TRUE" />
+                  </value>
+                  <value member="lrPosLimit">
+                    <simpleValue value="2200.0" />
+                  </value>
+                  <value member="lrNegLimit">
+                    <simpleValue value="-0.1" />
+                  </value>
+                  <value member="lrDeceleration">
+                    <simpleValue value="5000.0" />
+                  </value>
+                </structValue>
+              </value>
+              <value>
+                <structValue>
+                  <value member="bEnable">
+                    <simpleValue value="TRUE" />
+                  </value>
+                  <value member="lrPosLimit">
+                    <simpleValue value="0.1" />
+                  </value>
+                  <value member="lrNegLimit">
+                    <simpleValue value="-970.0" />
+                  </value>
+                  <value member="lrDeceleration">
+                    <simpleValue value="5000.0" />
+                  </value>
+                </structValue>
+              </value>
+              <value>
+                <structValue>
+                  <value member="bEnable">
+                    <simpleValue value="TRUE" />
+                  </value>
+                  <value member="lrPosLimit">
+                    <simpleValue value="2200.0" />
+                  </value>
+                  <value member="lrNegLimit">
+                    <simpleValue value="-0.1" />
+                  </value>
+                  <value member="lrDeceleration">
+                    <simpleValue value="5000.0" />
+                  </value>
+                </structValue>
+              </value>
+              <value>
+                <structValue>
+                  <value member="bEnable">
+                    <simpleValue value="TRUE" />
+                  </value>
+                  <value member="lrPosLimit">
+                    <simpleValue value="2200.0" />
+                  </value>
+                  <value member="lrNegLimit">
+                    <simpleValue value="-0.1" />
+                  </value>
+                  <value member="lrDeceleration">
+                    <simpleValue value="5000.0" />
+                  </value>
+                </structValue>
+              </value>
+            </arrayValue>
+          </initialValue>
+        </variable>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
             <Attributes xmlns="">
@@ -581,6 +730,15 @@ VAR_GLOBAL PERSISTENT RETAIN
 
     // Eksen Max Hiz-Rampa Limitleri
     stAxisDynamicLimits : ARRAY[0..4] OF ST_DynamicLimit;
+
+    // Eksen Yazilim Limitleri (ST_SoftLimit: 0=X, 1=Y1, 2=Z, 3=Y2/Slave, 4=Virtual)
+    stAxisSoftLimits : ARRAY[0..4] OF ST_SoftLimit := [
+        (bEnable := TRUE, lrPosLimit := 3135.0, lrNegLimit := -0.1,   lrDeceleration := 5000.0), // [0] Axis_X
+        (bEnable := TRUE, lrPosLimit := 2200.0, lrNegLimit := -0.1,   lrDeceleration := 5000.0), // [1] Axis_Y (Y1)
+        (bEnable := TRUE, lrPosLimit := 0.1,    lrNegLimit := -970.0, lrDeceleration := 5000.0), // [2] Axis_Z
+        (bEnable := TRUE, lrPosLimit := 2200.0, lrNegLimit := -0.1,   lrDeceleration := 5000.0), // [3] Axis_Slave (Y2)
+        (bEnable := TRUE, lrPosLimit := 2200.0, lrNegLimit := -0.1,   lrDeceleration := 5000.0)  // [4] Axis_VirtualMaster
+    ];
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
@@ -593,6 +751,7 @@ END_VAR</xhtml>
     <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
       <ProjectStructure xmlns="">
         <Object Name="ST_DynamicLimit" ObjectId="36ec6805-0730-4abf-9dc3-6671d08b0d37" />
+        <Object Name="ST_SoftLimit" ObjectId="8f31d2c4-7a6b-4e19-9c05-4d2e8a71b901" />
         <Object Name="RetainGVL" ObjectId="8048f93b-6ba2-426c-9442-7e6363a82335" />
       </ProjectStructure>
     </data>
