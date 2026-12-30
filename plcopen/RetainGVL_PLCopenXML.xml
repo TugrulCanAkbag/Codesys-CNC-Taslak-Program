@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-26T22:40:00" />
-  <contentHeader name="CodesysRetainGVL" modificationDateTime="2026-12-26T22:40:00">
+  <contentHeader name="CodesysRetainGVL" modificationDateTime="2026-12-30T19:15:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -116,6 +116,52 @@ END_TYPE</xhtml>
           </data>
           <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
             <ObjectId xmlns="">8f31d2c4-7a6b-4e19-9c05-4d2e8a71b901</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_WorkOffset">
+        <baseType>
+          <struct>
+            <variable name="lrX">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrY">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrZ">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_WorkOffset :
+STRUCT
+    lrX : LREAL := 0.0; // X ekseni is parcasi sifir noktasi [mm]
+    lrY : LREAL := 0.0; // Y ekseni is parcasi sifir noktasi [mm]
+    lrZ : LREAL := 0.0; // Z ekseni is parcasi sifir noktasi [mm]
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">1c1465a0-db95-4907-969b-32e3bf0451d8</ObjectId>
           </data>
         </addData>
       </dataType>
@@ -498,6 +544,90 @@ END_TYPE</xhtml>
               </baseType>
             </array>
           </type>
+          <initialValue>
+            <arrayValue>
+              <value>
+                <structValue>
+                  <value member="SWMaxVelocity">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxAcceleration">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxDeceleration">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxJerk">
+                    <simpleValue value="10000.0" />
+                  </value>
+                </structValue>
+              </value>
+              <value>
+                <structValue>
+                  <value member="SWMaxVelocity">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxAcceleration">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxDeceleration">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxJerk">
+                    <simpleValue value="10000.0" />
+                  </value>
+                </structValue>
+              </value>
+              <value>
+                <structValue>
+                  <value member="SWMaxVelocity">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxAcceleration">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxDeceleration">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxJerk">
+                    <simpleValue value="10000.0" />
+                  </value>
+                </structValue>
+              </value>
+              <value>
+                <structValue>
+                  <value member="SWMaxVelocity">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxAcceleration">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxDeceleration">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxJerk">
+                    <simpleValue value="10000.0" />
+                  </value>
+                </structValue>
+              </value>
+              <value>
+                <structValue>
+                  <value member="SWMaxVelocity">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxAcceleration">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxDeceleration">
+                    <simpleValue value="10000.0" />
+                  </value>
+                  <value member="SWMaxJerk">
+                    <simpleValue value="10000.0" />
+                  </value>
+                </structValue>
+              </value>
+            </arrayValue>
+          </initialValue>
         </variable>
         <variable name="stAxisSoftLimits">
           <type>
@@ -516,7 +646,7 @@ END_TYPE</xhtml>
                     <simpleValue value="TRUE" />
                   </value>
                   <value member="lrPosLimit">
-                    <simpleValue value="3135.0" />
+                    <simpleValue value="500.0" />
                   </value>
                   <value member="lrNegLimit">
                     <simpleValue value="-0.1" />
@@ -532,7 +662,7 @@ END_TYPE</xhtml>
                     <simpleValue value="TRUE" />
                   </value>
                   <value member="lrPosLimit">
-                    <simpleValue value="2200.0" />
+                    <simpleValue value="700.0" />
                   </value>
                   <value member="lrNegLimit">
                     <simpleValue value="-0.1" />
@@ -587,6 +717,72 @@ END_TYPE</xhtml>
                   </value>
                   <value member="lrDeceleration">
                     <simpleValue value="5000.0" />
+                  </value>
+                </structValue>
+              </value>
+            </arrayValue>
+          </initialValue>
+        </variable>
+        <variable name="stWorkOffset">
+          <type>
+            <array>
+              <dimension lower="1" upper="4" />
+              <baseType>
+                <derived name="ST_WorkOffset" />
+              </baseType>
+            </array>
+          </type>
+          <initialValue>
+            <arrayValue>
+              <value>
+                <structValue>
+                  <value member="lrX">
+                    <simpleValue value="0.0" />
+                  </value>
+                  <value member="lrY">
+                    <simpleValue value="0.0" />
+                  </value>
+                  <value member="lrZ">
+                    <simpleValue value="0.0" />
+                  </value>
+                </structValue>
+              </value>
+              <value>
+                <structValue>
+                  <value member="lrX">
+                    <simpleValue value="0.0" />
+                  </value>
+                  <value member="lrY">
+                    <simpleValue value="0.0" />
+                  </value>
+                  <value member="lrZ">
+                    <simpleValue value="0.0" />
+                  </value>
+                </structValue>
+              </value>
+              <value>
+                <structValue>
+                  <value member="lrX">
+                    <simpleValue value="0.0" />
+                  </value>
+                  <value member="lrY">
+                    <simpleValue value="0.0" />
+                  </value>
+                  <value member="lrZ">
+                    <simpleValue value="0.0" />
+                  </value>
+                </structValue>
+              </value>
+              <value>
+                <structValue>
+                  <value member="lrX">
+                    <simpleValue value="0.0" />
+                  </value>
+                  <value member="lrY">
+                    <simpleValue value="0.0" />
+                  </value>
+                  <value member="lrZ">
+                    <simpleValue value="0.0" />
                   </value>
                 </structValue>
               </value>
@@ -728,16 +924,30 @@ VAR_GLOBAL PERSISTENT RETAIN
     lrAutoOverride : LREAL := 1.0;
     NC_FileName    : STRING(120) := 'hhh.nc';
 
-    // Eksen Max Hiz-Rampa Limitleri
-    stAxisDynamicLimits : ARRAY[0..4] OF ST_DynamicLimit;
+    // Eksen Max Hiz-Rampa Limitleri (0=X, 1=Y, 2=Z, 3=Slave, 4=VirtualMaster)
+    stAxisDynamicLimits : ARRAY[0..4] OF ST_DynamicLimit := [
+        (SWMaxVelocity := 10000.0, SWMaxAcceleration := 10000.0, SWMaxDeceleration := 10000.0, SWMaxJerk := 10000.0), // [0] Axis_X
+        (SWMaxVelocity := 10000.0, SWMaxAcceleration := 10000.0, SWMaxDeceleration := 10000.0, SWMaxJerk := 10000.0), // [1] Axis_Y
+        (SWMaxVelocity := 10000.0, SWMaxAcceleration := 10000.0, SWMaxDeceleration := 10000.0, SWMaxJerk := 10000.0), // [2] Axis_Z
+        (SWMaxVelocity := 10000.0, SWMaxAcceleration := 10000.0, SWMaxDeceleration := 10000.0, SWMaxJerk := 10000.0), // [3] Axis_Slave
+        (SWMaxVelocity := 10000.0, SWMaxAcceleration := 10000.0, SWMaxDeceleration := 10000.0, SWMaxJerk := 10000.0)  // [4] Axis_VirtualMaster
+    ];
 
     // Eksen Yazilim Limitleri (ST_SoftLimit: 0=X, 1=Y1, 2=Z, 3=Y2/Slave, 4=Virtual)
     stAxisSoftLimits : ARRAY[0..4] OF ST_SoftLimit := [
-        (bEnable := TRUE, lrPosLimit := 3135.0, lrNegLimit := -0.1,   lrDeceleration := 5000.0), // [0] Axis_X
-        (bEnable := TRUE, lrPosLimit := 2200.0, lrNegLimit := -0.1,   lrDeceleration := 5000.0), // [1] Axis_Y (Y1)
+        (bEnable := TRUE, lrPosLimit := 500.0,  lrNegLimit := -0.1,   lrDeceleration := 5000.0), // [0] Axis_X
+        (bEnable := TRUE, lrPosLimit := 700.0,  lrNegLimit := -0.1,   lrDeceleration := 5000.0), // [1] Axis_Y
         (bEnable := TRUE, lrPosLimit := 0.1,    lrNegLimit := -970.0, lrDeceleration := 5000.0), // [2] Axis_Z
-        (bEnable := TRUE, lrPosLimit := 2200.0, lrNegLimit := -0.1,   lrDeceleration := 5000.0), // [3] Axis_Slave (Y2)
+        (bEnable := TRUE, lrPosLimit := 2200.0, lrNegLimit := -0.1,   lrDeceleration := 5000.0), // [3] Axis_Slave
         (bEnable := TRUE, lrPosLimit := 2200.0, lrNegLimit := -0.1,   lrDeceleration := 5000.0)  // [4] Axis_VirtualMaster
+    ];
+
+    // Is Parcasi Koordinat Offset Tablosu (1=G54, 2=G55, 3=G56, 4=G57)
+    stWorkOffset : ARRAY[1..4] OF ST_WorkOffset := [
+        (lrX := 0.0, lrY := 0.0, lrZ := 0.0), // [1] G54
+        (lrX := 0.0, lrY := 0.0, lrZ := 0.0), // [2] G55
+        (lrX := 0.0, lrY := 0.0, lrZ := 0.0), // [3] G56
+        (lrX := 0.0, lrY := 0.0, lrZ := 0.0)  // [4] G57
     ];
 END_VAR</xhtml>
             </InterfaceAsPlainText>
@@ -752,6 +962,7 @@ END_VAR</xhtml>
       <ProjectStructure xmlns="">
         <Object Name="ST_DynamicLimit" ObjectId="36ec6805-0730-4abf-9dc3-6671d08b0d37" />
         <Object Name="ST_SoftLimit" ObjectId="8f31d2c4-7a6b-4e19-9c05-4d2e8a71b901" />
+        <Object Name="ST_WorkOffset" ObjectId="1c1465a0-db95-4907-969b-32e3bf0451d8" />
         <Object Name="RetainGVL" ObjectId="8048f93b-6ba2-426c-9442-7e6363a82335" />
       </ProjectStructure>
     </data>

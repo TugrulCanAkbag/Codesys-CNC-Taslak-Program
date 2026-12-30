@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-27T21:40:00" />
-  <contentHeader name="CodesysAutoControl" modificationDateTime="2026-12-27T21:40:00">
+  <contentHeader name="CodesysAutoControl" modificationDateTime="2026-12-30T19:15:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -199,6 +199,24 @@ END_TYPE</xhtml>
             <variable name="i_stLimitZ">
               <type>
                 <derived name="ST_SoftLimit" />
+              </type>
+            </variable>
+            <variable name="i_bUseTokenMod">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="i_aTokenMod">
+              <type>
+                <array>
+                  <dimension lower="0" upper="15" />
+                  <baseType>
+                    <derived name="SMC_ITokenModifier" />
+                  </baseType>
+                </array>
               </type>
             </variable>
           </inputVars>
@@ -482,6 +500,16 @@ END_TYPE</xhtml>
                 <string length="20" />
               </type>
             </variable>
+            <variable name="_iModCnt">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="_iModIdx">
+              <type>
+                <INT />
+              </type>
+            </variable>
           </tempVars>
         </interface>
         <body>
@@ -580,6 +608,16 @@ CASE _iState OF
                 _piLimitMax.dY := i_stLimitY.lrPosLimit;
                 _piLimitMin.dZ := i_stLimitZ.lrNegLimit;
                 _piLimitMax.dZ := i_stLimitZ.lrPosLimit;
+
+                // Opsiyonel token modifier baglantisi (or. fbWorkOffsetMgr.o_aTokenMod)
+                _iModCnt := TO_INT(SIZEOF(_fbReadFile.aTokenModifier) / SIZEOF(_fbReadFile.aTokenModifier[0]));
+                FOR _iModIdx := 0 TO _iModCnt - 1 DO
+                    IF i_bUseTokenMod AND (_iModIdx &lt;= 15) AND_THEN (i_aTokenMod[_iModIdx] &lt;&gt; 0) THEN
+                        _fbReadFile.aTokenModifier[_iModIdx] := i_aTokenMod[_iModIdx];
+                    ELSE
+                        _fbReadFile.aTokenModifier[_iModIdx] := 0;
+                    END_IF;
+                END_FOR;
 
                 _iState := 10;
             END_IF;
@@ -918,6 +956,8 @@ VAR_INPUT
     i_stLimitX      : ST_SoftLimit;  // RetainGVL.stAxisSoftLimits[0] (X)
     i_stLimitY      : ST_SoftLimit;  // RetainGVL.stAxisSoftLimits[1] (Y)
     i_stLimitZ      : ST_SoftLimit;  // RetainGVL.stAxisSoftLimits[2] (Z)
+    i_bUseTokenMod  : BOOL := FALSE; // Opsiyonel: SMC_ITokenModifier kullan (or. G54..G57)
+    i_aTokenMod     : ARRAY[0..15] OF SMC_ITokenModifier; // Opsiyonel: fbWorkOffsetMgr.o_aTokenMod
 END_VAR
 
 VAR_OUTPUT
@@ -977,6 +1017,8 @@ VAR_TEMP
     _sErrDetail          : STRING(40);
     _poqForCheckVel      : POINTER TO SMC_OutQueue;
     _sLimitAxes          : STRING(20);
+    _iModCnt             : INT;
+    _iModIdx             : INT;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>

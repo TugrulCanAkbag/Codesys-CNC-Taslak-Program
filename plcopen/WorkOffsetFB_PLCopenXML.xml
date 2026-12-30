@@ -1,0 +1,964 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-30T19:15:00" />
+  <contentHeader name="CodesysWorkOffsetFB" modificationDateTime="2026-12-30T19:15:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation xmlns="" />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="fbWorkOffsetTokenMod" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bEnable">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="i_astWorkOffset">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <derived name="ST_WorkOffset" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="i_bReset">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_iActiveOffset">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="o_stActiveOffset">
+              <type>
+                <derived name="ST_WorkOffset" />
+              </type>
+            </variable>
+            <variable name="o_bError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_udiErrorID">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="out_ErrorString">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Hata yok'" />
+              </initialValue>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="_astOffsetLatched">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <derived name="ST_WorkOffset" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_bEnableLatched">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="_aInBuf">
+              <type>
+                <array>
+                  <dimension lower="0" upper="47" />
+                  <baseType>
+                    <derived name="SMC_Token" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_iInCount">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="_diLineNo">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="-1" />
+              </initialValue>
+            </variable>
+            <variable name="_aOutBuf">
+              <type>
+                <array>
+                  <dimension lower="0" upper="63" />
+                  <baseType>
+                    <derived name="SMC_Token" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_iOutHead">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="_iOutCount">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="_bDone">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_wErrorID">
+              <type>
+                <derived name="SMC_ERROR" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigReset">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_byG">
+              <type>
+                <BYTE />
+              </type>
+              <initialValue>
+                <simpleValue value="71" />
+              </initialValue>
+            </variable>
+            <variable name="_byX">
+              <type>
+                <BYTE />
+              </type>
+              <initialValue>
+                <simpleValue value="88" />
+              </initialValue>
+            </variable>
+            <variable name="_byY">
+              <type>
+                <BYTE />
+              </type>
+              <initialValue>
+                <simpleValue value="89" />
+              </initialValue>
+            </variable>
+            <variable name="_byZ">
+              <type>
+                <BYTE />
+              </type>
+              <initialValue>
+                <simpleValue value="90" />
+              </initialValue>
+            </variable>
+            <variable name="_byMinus">
+              <type>
+                <BYTE />
+              </type>
+              <initialValue>
+                <simpleValue value="45" />
+              </initialValue>
+            </variable>
+          </localVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/pouinheritance" handleUnknown="implementation">
+              <Inheritance xmlns="">
+                <Implements>SMC_ITokenModifier</Implements>
+              </Inheritance>
+            </data>
+          </addData>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// fbWorkOffsetTokenMod - Fanuc G54..G57 -> CODESYS G54 X.. Y.. Z.. Donusturucu
+// ============================================================================
+// SM3_CNC 4.16.0.0 SMC_ITokenModifier arayuzunu uygular.
+// SMC_ReadNcFile2 tarafindan dosya okunurken Start() ve Call() metotlari
+// uzerinden cagrilir; ana govde yalnizca girisleri gunceller ve hata resetler.
+//   G54 -> G54 X[stWorkOffset[1].lrX] Y[stWorkOffset[1].lrY] Z[stWorkOffset[1].lrZ]
+//   G55 -> G54 X[stWorkOffset[2].lrX] Y[stWorkOffset[2].lrY] Z[stWorkOffset[2].lrZ]
+//   G56 -> G54 X[stWorkOffset[3].lrX] Y[stWorkOffset[3].lrY] Z[stWorkOffset[3].lrZ]
+//   G57 -> G54 X[stWorkOffset[4].lrX] Y[stWorkOffset[4].lrY] Z[stWorkOffset[4].lrZ]
+//   G53 -> Degistirilmeden gecer (DCS -> MCS sifirlama), o_iActiveOffset := 0
+// ============================================================================
+
+_fbRtrigReset(CLK := i_bReset);
+IF _fbRtrigReset.Q AND o_bError THEN
+    _bError         := FALSE;
+    _wErrorID       := SMC_ERROR.SMC_NO_ERROR;
+    o_bError        := FALSE;
+    o_udiErrorID    := 0;
+    out_ErrorString := 'Hata yok';
+END_IF;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Start" ObjectId="4577864b-2614-42c5-88b4-c8ff205a0ef5">
+              <interface />
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// SMC_ReadNcFile2 her yeni dosya / alt program acilisinda Start() cagirir
+_astOffsetLatched := i_astWorkOffset;
+_bEnableLatched   := i_bEnable;
+
+_iInCount         := 0;
+_diLineNo         := -1;
+_iOutHead         := 0;
+_iOutCount        := 0;
+
+_bDone            := FALSE;
+_bError           := FALSE;
+_wErrorID         := SMC_ERROR.SMC_NO_ERROR;
+
+o_iActiveOffset      := 0;
+o_stActiveOffset.lrX := 0.0;
+o_stActiveOffset.lrY := 0.0;
+o_stActiveOffset.lrZ := 0.0;
+o_bError             := FALSE;
+o_udiErrorID         := 0;
+out_ErrorString      := 'Hata yok';</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                  <InterfaceAsPlainText xmlns="">
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD Start</xhtml>
+                  </InterfaceAsPlainText>
+                </data>
+              </addData>
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Call" ObjectId="6a4c9d69-83a9-4f6b-9621-25c007319dd9">
+              <interface>
+                <inOutVars>
+                  <variable name="tokensIn">
+                    <type>
+                      <derived name="SMC_TokenQueue" />
+                    </type>
+                  </variable>
+                  <variable name="tokensOut">
+                    <type>
+                      <derived name="SMC_TokenQueue" />
+                    </type>
+                  </variable>
+                  <variable name="errorPos">
+                    <type>
+                      <derived name="SMC_NC_SourcePosition" />
+                    </type>
+                  </variable>
+                </inOutVars>
+                <outputVars>
+                  <variable name="Done">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="Error">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="ErrorID">
+                    <type>
+                      <derived name="SMC_ERROR" />
+                    </type>
+                  </variable>
+                </outputVars>
+                <localVars>
+                  <variable name="_uiLoop">
+                    <type>
+                      <UINT />
+                    </type>
+                  </variable>
+                  <variable name="_pTok">
+                    <type>
+                      <pointer>
+                        <baseType>
+                          <derived name="SMC_Token" />
+                        </baseType>
+                      </pointer>
+                    </type>
+                  </variable>
+                  <variable name="_stTok">
+                    <type>
+                      <derived name="SMC_Token" />
+                    </type>
+                  </variable>
+                  <variable name="_bLineReady">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_k">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_pbyStr">
+                    <type>
+                      <pointer>
+                        <baseType>
+                          <BYTE />
+                        </baseType>
+                      </pointer>
+                    </type>
+                  </variable>
+                  <variable name="_iStrLen">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_lrNum">
+                    <type>
+                      <LREAL />
+                    </type>
+                  </variable>
+                  <variable name="_iFoundIdx">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iFoundPos">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_bFoundG53">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_bStandalone">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_stOff">
+                    <type>
+                      <derived name="ST_WorkOffset" />
+                    </type>
+                  </variable>
+                  <variable name="_stEmitPos">
+                    <type>
+                      <derived name="SMC_NC_SourcePosition" />
+                    </type>
+                  </variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// Onceki hata veya tamamlanma durumu kilitli ise dogrudan cik
+IF _bError THEN
+    Done    := FALSE;
+    Error   := TRUE;
+    ErrorID := _wErrorID;
+    RETURN;
+END_IF;
+
+IF _bDone THEN
+    Done    := TRUE;
+    Error   := FALSE;
+    ErrorID := SMC_ERROR.SMC_NO_ERROR;
+    RETURN;
+END_IF;
+
+// Passthrough modu (i_bEnable = FALSE): token'lari degistirmeden aktar
+IF NOT _bEnableLatched THEN
+    _uiLoop := 0;
+    WHILE (NOT tokensIn.IsEmpty()) AND (tokensOut.SpaceLeft() &gt; 0) AND (_uiLoop &lt; 64) DO
+        _uiLoop := _uiLoop + 1;
+        _pTok   := tokensIn.GetFromStart(0);
+        IF _pTok &lt;&gt; 0 THEN
+            _stTok := _pTok^;
+            IF tokensOut.Append(_stTok) THEN
+                tokensIn.RemoveFirst();
+            ELSE
+                EXIT;
+            END_IF;
+        ELSE
+            EXIT;
+        END_IF;
+    END_WHILE;
+
+    IF tokensIn.IsEmpty() AND tokensIn.EndOfData() THEN
+        tokensOut.SetEndOfData();
+        _bDone := TRUE;
+    END_IF;
+
+    Done    := _bDone;
+    Error   := FALSE;
+    ErrorID := SMC_ERROR.SMC_NO_ERROR;
+    RETURN;
+END_IF;
+
+// Aktif G54..G57 donusum dongusu (cagri basina en fazla 16 satir)
+_uiLoop := 0;
+WHILE (_uiLoop &lt; 16) AND (NOT _bDone) AND (NOT _bError) DO
+    _uiLoop := _uiLoop + 1;
+
+    // 1. Onceki satirdan kalan cikti tamponunu tokensOut kuyruguna bosalt
+    IF _iOutHead &lt; _iOutCount THEN
+        WHILE (_iOutHead &lt; _iOutCount) AND (tokensOut.SpaceLeft() &gt; 0) DO
+            IF tokensOut.Append(_aOutBuf[_iOutHead]) THEN
+                _iOutHead := _iOutHead + 1;
+            ELSE
+                EXIT;
+            END_IF;
+        END_WHILE;
+
+        IF _iOutHead &gt;= _iOutCount THEN
+            _iOutHead  := 0;
+            _iOutCount := 0;
+        ELSE
+            EXIT;
+        END_IF;
+    END_IF;
+
+    // 2. Ayni kaynak satirina (srcPos.diLine) ait tum token'lari _aInBuf icinde topla
+    _bLineReady := FALSE;
+    WHILE (NOT _bLineReady) AND (NOT _bDone) AND (NOT _bError) DO
+        IF tokensIn.IsEmpty() THEN
+            IF tokensIn.EndOfData() THEN
+                IF _iInCount &gt; 0 THEN
+                    _bLineReady := TRUE;
+                ELSE
+                    tokensOut.SetEndOfData();
+                    _bDone := TRUE;
+                END_IF;
+            ELSE
+                EXIT;
+            END_IF;
+        ELSE
+            _pTok := tokensIn.GetFromStart(0);
+            IF _pTok = 0 THEN
+                EXIT;
+            END_IF;
+
+            IF _iInCount = 0 THEN
+                _diLineNo  := _pTok^.srcPos.diLine;
+                _aInBuf[0] := _pTok^;
+                _iInCount  := 1;
+                tokensIn.RemoveFirst();
+            ELSIF _pTok^.srcPos.diLine = _diLineNo THEN
+                IF _iInCount &gt;= 48 THEN
+                    _bError         := TRUE;
+                    _wErrorID       := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
+                    errorPos        := _pTok^.srcPos;
+                    o_bError        := TRUE;
+                    o_udiErrorID    := 301;
+                    out_ErrorString := '301: WorkOffset satir tamponu asildi (max 48 token)';
+                ELSE
+                    _aInBuf[_iInCount] := _pTok^;
+                    _iInCount          := _iInCount + 1;
+                    tokensIn.RemoveFirst();
+                END_IF;
+            ELSE
+                // Yeni satir basladi; biriken satiri isle, bu token sonraki satira kalsin
+                _bLineReady := TRUE;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    IF NOT _bLineReady THEN
+        EXIT;
+    END_IF;
+
+    // 3. Satir icinde G54..G57 (1..4) veya G53 tara
+    _iFoundIdx := 0;
+    _iFoundPos := -1;
+    _bFoundG53 := FALSE;
+
+    FOR _k := 0 TO _iInCount - 2 DO
+        IF (_aInBuf[_k].tokenType = SMC_TOKENTYPE.identifier)
+           AND (_aInBuf[_k + 1].tokenType = SMC_TOKENTYPE.number) THEN
+            _aInBuf[_k].GetString(pbyString =&gt; _pbyStr, iSize =&gt; _iStrLen);
+            IF (_iStrLen = 1) AND (_pbyStr &lt;&gt; 0) THEN
+                IF (_pbyStr^ = 71) OR (_pbyStr^ = 103) THEN // 'G' veya 'g'
+                    _aInBuf[_k + 1].GetNumber(fNumber =&gt; _lrNum);
+                    IF ABS(_lrNum - 54.0) &lt; 0.0001 THEN
+                        _iFoundIdx := 1;
+                        _iFoundPos := _k;
+                    ELSIF ABS(_lrNum - 55.0) &lt; 0.0001 THEN
+                        _iFoundIdx := 2;
+                        _iFoundPos := _k;
+                    ELSIF ABS(_lrNum - 56.0) &lt; 0.0001 THEN
+                        _iFoundIdx := 3;
+                        _iFoundPos := _k;
+                    ELSIF ABS(_lrNum - 57.0) &lt; 0.0001 THEN
+                        _iFoundIdx := 4;
+                        _iFoundPos := _k;
+                    ELSIF ABS(_lrNum - 53.0) &lt; 0.0001 THEN
+                        _bFoundG53 := TRUE;
+                    END_IF;
+                END_IF;
+            END_IF;
+        END_IF;
+    END_FOR;
+
+    // 4. Satiri _aOutBuf tamponuna yaz
+    _iOutHead  := 0;
+    _iOutCount := 0;
+
+    IF _iFoundIdx = 0 THEN
+        // Normal satir veya G53: degistirmeden aktar
+        IF _bFoundG53 THEN
+            o_iActiveOffset      := 0;
+            o_stActiveOffset.lrX := 0.0;
+            o_stActiveOffset.lrY := 0.0;
+            o_stActiveOffset.lrZ := 0.0;
+        END_IF;
+
+        FOR _k := 0 TO _iInCount - 1 DO
+            _aOutBuf[_iOutCount] := _aInBuf[_k];
+            _iOutCount           := _iOutCount + 1;
+        END_FOR;
+    ELSE
+        // G54..G57 yakalandi: tablodan X/Y/Z degerlerini al
+        _stOff           := _astOffsetLatched[_iFoundIdx];
+        o_iActiveOffset  := _iFoundIdx;
+        o_stActiveOffset := _stOff;
+
+        // Satirda yalnizca [opsiyonel N-numarasi] + G54..G57 mi var?
+        _bStandalone := FALSE;
+        IF _iInCount = 2 THEN
+            _bStandalone := TRUE;
+        ELSIF (_iInCount = 4) AND (_iFoundPos = 2)
+              AND (_aInBuf[0].tokenType = SMC_TOKENTYPE.identifier)
+              AND (_aInBuf[1].tokenType = SMC_TOKENTYPE.number) THEN
+            _aInBuf[0].GetString(pbyString =&gt; _pbyStr, iSize =&gt; _iStrLen);
+            IF (_iStrLen = 1) AND (_pbyStr &lt;&gt; 0)
+               AND_THEN ((_pbyStr^ = 78) OR (_pbyStr^ = 110)) THEN // 'N' veya 'n'
+                _bStandalone := TRUE;
+            END_IF;
+        END_IF;
+
+        IF _bStandalone THEN
+            // Tek basina offset satiri: orijinal satir numarasini ve N kelimesini koru
+            IF _iFoundPos = 2 THEN
+                _aOutBuf[_iOutCount] := _aInBuf[0];
+                _iOutCount           := _iOutCount + 1;
+                _aOutBuf[_iOutCount] := _aInBuf[1];
+                _iOutCount           := _iOutCount + 1;
+            END_IF;
+            _stEmitPos := _aInBuf[_iFoundPos].srcPos;
+        ELSE
+            // Birlesik satir (or. N10 G54 G0 X100 Y50): once ayri sentetik G54 satiri uret
+            _stEmitPos.diLine   := -2;
+            _stEmitPos.diColumn := 0;
+            _stEmitPos.diLength := 1;
+        END_IF;
+
+        // G54 (CODESYS'te her zaman mutlak MCS ofseti)
+        _stTok.tokenType := SMC_TOKENTYPE.identifier;
+        _stTok.srcPos    := _stEmitPos;
+        _stTok.SetString(pbyString := ADR(_byG), iSize := 1);
+        _aOutBuf[_iOutCount] := _stTok;
+        _iOutCount           := _iOutCount + 1;
+
+        _stTok.tokenType := SMC_TOKENTYPE.number;
+        _stTok.srcPos    := _stEmitPos;
+        _stTok.SetNumber(fNumber := 54.0);
+        _aOutBuf[_iOutCount] := _stTok;
+        _iOutCount           := _iOutCount + 1;
+
+        // X ekseni ofset degeri (lrX)
+        _stTok.tokenType := SMC_TOKENTYPE.identifier;
+        _stTok.srcPos    := _stEmitPos;
+        _stTok.SetString(pbyString := ADR(_byX), iSize := 1);
+        _aOutBuf[_iOutCount] := _stTok;
+        _iOutCount           := _iOutCount + 1;
+
+        IF _stOff.lrX &lt; 0.0 THEN
+            _stTok.tokenType := SMC_TOKENTYPE.operator;
+            _stTok.srcPos    := _stEmitPos;
+            _stTok.SetString(pbyString := ADR(_byMinus), iSize := 1);
+            _aOutBuf[_iOutCount] := _stTok;
+            _iOutCount           := _iOutCount + 1;
+        END_IF;
+
+        _stTok.tokenType := SMC_TOKENTYPE.number;
+        _stTok.srcPos    := _stEmitPos;
+        _stTok.SetNumber(fNumber := ABS(_stOff.lrX));
+        _aOutBuf[_iOutCount] := _stTok;
+        _iOutCount           := _iOutCount + 1;
+
+        // Y ekseni ofset degeri (lrY)
+        _stTok.tokenType := SMC_TOKENTYPE.identifier;
+        _stTok.srcPos    := _stEmitPos;
+        _stTok.SetString(pbyString := ADR(_byY), iSize := 1);
+        _aOutBuf[_iOutCount] := _stTok;
+        _iOutCount           := _iOutCount + 1;
+
+        IF _stOff.lrY &lt; 0.0 THEN
+            _stTok.tokenType := SMC_TOKENTYPE.operator;
+            _stTok.srcPos    := _stEmitPos;
+            _stTok.SetString(pbyString := ADR(_byMinus), iSize := 1);
+            _aOutBuf[_iOutCount] := _stTok;
+            _iOutCount           := _iOutCount + 1;
+        END_IF;
+
+        _stTok.tokenType := SMC_TOKENTYPE.number;
+        _stTok.srcPos    := _stEmitPos;
+        _stTok.SetNumber(fNumber := ABS(_stOff.lrY));
+        _aOutBuf[_iOutCount] := _stTok;
+        _iOutCount           := _iOutCount + 1;
+
+        // Z ekseni ofset degeri (lrZ)
+        _stTok.tokenType := SMC_TOKENTYPE.identifier;
+        _stTok.srcPos    := _stEmitPos;
+        _stTok.SetString(pbyString := ADR(_byZ), iSize := 1);
+        _aOutBuf[_iOutCount] := _stTok;
+        _iOutCount           := _iOutCount + 1;
+
+        IF _stOff.lrZ &lt; 0.0 THEN
+            _stTok.tokenType := SMC_TOKENTYPE.operator;
+            _stTok.srcPos    := _stEmitPos;
+            _stTok.SetString(pbyString := ADR(_byMinus), iSize := 1);
+            _aOutBuf[_iOutCount] := _stTok;
+            _iOutCount           := _iOutCount + 1;
+        END_IF;
+
+        _stTok.tokenType := SMC_TOKENTYPE.number;
+        _stTok.srcPos    := _stEmitPos;
+        _stTok.SetNumber(fNumber := ABS(_stOff.lrZ));
+        _aOutBuf[_iOutCount] := _stTok;
+        _iOutCount           := _iOutCount + 1;
+
+        // Birlesik satirda G54..G57 disindaki kelimeleri orijinal satir numarasiyla ekle
+        IF NOT _bStandalone THEN
+            FOR _k := 0 TO _iInCount - 1 DO
+                IF (_k &lt;&gt; _iFoundPos) AND (_k &lt;&gt; (_iFoundPos + 1)) THEN
+                    _aOutBuf[_iOutCount] := _aInBuf[_k];
+                    _iOutCount           := _iOutCount + 1;
+                END_IF;
+            END_FOR;
+        END_IF;
+    END_IF;
+
+    _iInCount := 0;
+    _diLineNo := -1;
+
+    // 5. Uretilen satiri hemen tokensOut kuyruguna bosalt
+    WHILE (_iOutHead &lt; _iOutCount) AND (tokensOut.SpaceLeft() &gt; 0) DO
+        IF tokensOut.Append(_aOutBuf[_iOutHead]) THEN
+            _iOutHead := _iOutHead + 1;
+        ELSE
+            EXIT;
+        END_IF;
+    END_WHILE;
+
+    IF _iOutHead &gt;= _iOutCount THEN
+        _iOutHead  := 0;
+        _iOutCount := 0;
+    ELSE
+        EXIT;
+    END_IF;
+END_WHILE;
+
+Done    := _bDone;
+Error   := _bError;
+ErrorID := _wErrorID;</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                  <InterfaceAsPlainText xmlns="">
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD Call
+VAR_IN_OUT
+    tokensIn  : SMC_TokenQueue;
+    tokensOut : SMC_TokenQueue;
+    errorPos  : SMC_NC_SourcePosition;
+END_VAR
+VAR_OUTPUT
+    Done    : BOOL;
+    Error   : BOOL;
+    ErrorID : SMC_ERROR;
+END_VAR
+VAR
+    _uiLoop      : UINT;
+    _pTok        : POINTER TO SMC_Token;
+    _stTok       : SMC_Token;
+    _bLineReady  : BOOL;
+    _k           : INT;
+    _pbyStr      : POINTER TO BYTE;
+    _iStrLen     : INT;
+    _lrNum       : LREAL;
+    _iFoundIdx   : INT;
+    _iFoundPos   : INT;
+    _bFoundG53   : BOOL;
+    _bStandalone : BOOL;
+    _stOff       : ST_WorkOffset;
+    _stEmitPos   : SMC_NC_SourcePosition;
+END_VAR</xhtml>
+                  </InterfaceAsPlainText>
+                </data>
+              </addData>
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbWorkOffsetTokenMod IMPLEMENTS SMC_ITokenModifier
+VAR_INPUT
+    i_bEnable       : BOOL := TRUE;                  // TRUE = G54..G57 donusumu aktif, FALSE = passthrough
+    i_astWorkOffset : ARRAY[1..4] OF ST_WorkOffset;  // RetainGVL.stWorkOffset (1=G54, 2=G55, 3=G56, 4=G57)
+    i_bReset        : BOOL := FALSE;                 // Opsiyonel: bNcReset (hata teshisini temizler)
+END_VAR
+
+VAR_OUTPUT
+    o_iActiveOffset  : INT;                          // Son cozumlenen offset (0=MCS/G53, 1=G54..4=G57)
+    o_stActiveOffset : ST_WorkOffset;                // Son cozumlenen offsetin X/Y/Z degerleri
+    o_bError         : BOOL;                         // Hata aktif
+    o_udiErrorID     : UDINT;                        // Hata kodu (0=Yok, 301=Satir tamponu tasmasi)
+    out_ErrorString  : STRING := 'Hata yok';         // Hata kodunun okunabilir metin aciklamasi
+END_VAR
+
+VAR
+    _astOffsetLatched : ARRAY[1..4] OF ST_WorkOffset;
+    _bEnableLatched   : BOOL := TRUE;
+    _aInBuf           : ARRAY[0..47] OF SMC_Token;
+    _iInCount         : INT;
+    _diLineNo         : DINT := -1;
+    _aOutBuf          : ARRAY[0..63] OF SMC_Token;
+    _iOutHead         : INT;
+    _iOutCount        : INT;
+    _bDone            : BOOL;
+    _bError           : BOOL;
+    _wErrorID         : SMC_ERROR;
+    _fbRtrigReset     : R_TRIG;
+    _byG              : BYTE := 71;
+    _byX              : BYTE := 88;
+    _byY              : BYTE := 89;
+    _byZ              : BYTE := 90;
+    _byMinus          : BYTE := 45;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">ac4650f4-62f8-41c3-ab0d-eb2f9a9dc5b8</ObjectId>
+          </data>
+        </addData>
+      </pou>
+      <pou name="fbWorkOffsetMgr" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bEnable">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="i_astWorkOffset">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <derived name="ST_WorkOffset" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="i_bReset">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_aTokenMod">
+              <type>
+                <array>
+                  <dimension lower="0" upper="15" />
+                  <baseType>
+                    <derived name="SMC_ITokenModifier" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="o_iActiveOffset">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="o_stActiveOffset">
+              <type>
+                <derived name="ST_WorkOffset" />
+              </type>
+            </variable>
+            <variable name="o_bError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_udiErrorID">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="out_ErrorString">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Hata yok'" />
+              </initialValue>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="_aMod">
+              <type>
+                <array>
+                  <dimension lower="0" upper="15" />
+                  <baseType>
+                    <derived name="fbWorkOffsetTokenMod" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+          </localVars>
+          <tempVars>
+            <variable name="_i">
+              <type>
+                <INT />
+              </type>
+            </variable>
+          </tempVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// fbWorkOffsetMgr - G54..G57 Is Parcasi Ofset Yoneticisi (FileReadTask)
+// ============================================================================
+// SMC_ReadNcFile2.aTokenModifier icin gereken tum parser zinciri orneklerini
+// (ana program + alt program derinlikleri: 0..15) tek blokta yonetir.
+// AutoPath_PRG icinde fbFileRead'den hemen once cagrilir:
+//   fbWorkOffset(i_bEnable := TRUE, i_astWorkOffset := RetainGVL.stWorkOffset, i_bReset := IO.bNcReset);
+//   fbAutoPath(..., i_bUseTokenMod := TRUE, i_aTokenMod := fbWorkOffset.o_aTokenMod);
+// ============================================================================
+
+o_bError        := FALSE;
+o_udiErrorID    := 0;
+out_ErrorString := 'Hata yok';
+
+FOR _i := 0 TO 15 DO
+    _aMod[_i](
+        i_bEnable       := i_bEnable,
+        i_astWorkOffset := i_astWorkOffset,
+        i_bReset        := i_bReset
+    );
+    o_aTokenMod[_i] := _aMod[_i];
+
+    IF (NOT o_bError) AND _aMod[_i].o_bError THEN
+        o_bError        := TRUE;
+        o_udiErrorID    := _aMod[_i].o_udiErrorID;
+        out_ErrorString := _aMod[_i].out_ErrorString;
+    END_IF;
+END_FOR;
+
+// Ana program zincirinin (0) son cozumledigi ofset bilgisi
+o_iActiveOffset  := _aMod[0].o_iActiveOffset;
+o_stActiveOffset := _aMod[0].o_stActiveOffset;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbWorkOffsetMgr
+VAR_INPUT
+    i_bEnable       : BOOL := TRUE;                  // TRUE = G54..G57 donusumu aktif, FALSE = passthrough
+    i_astWorkOffset : ARRAY[1..4] OF ST_WorkOffset;  // RetainGVL.stWorkOffset (1=G54, 2=G55, 3=G56, 4=G57)
+    i_bReset        : BOOL := FALSE;                 // Opsiyonel: bNcReset (hata teshisini temizler)
+END_VAR
+
+VAR_OUTPUT
+    o_aTokenMod      : ARRAY[0..15] OF SMC_ITokenModifier; // fbFileRead.i_aTokenMod baglantisi
+    o_iActiveOffset  : INT;                                // Son cozumlenen offset (0=MCS/G53, 1=G54..4=G57)
+    o_stActiveOffset : ST_WorkOffset;                      // Son cozumlenen offsetin X/Y/Z degerleri
+    o_bError         : BOOL;                               // Hata aktif
+    o_udiErrorID     : UDINT;                              // Hata kodu (0=Yok, 301=Satir tamponu tasmasi)
+    out_ErrorString  : STRING := 'Hata yok';               // Hata kodunun okunabilir metin aciklamasi
+END_VAR
+
+VAR
+    _aMod : ARRAY[0..15] OF fbWorkOffsetTokenMod;
+END_VAR
+
+VAR_TEMP
+    _i : INT;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">d797da48-abdb-4ad4-ad1a-9175c48f44c1</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure xmlns="">
+        <Object Name="fbWorkOffsetTokenMod" ObjectId="ac4650f4-62f8-41c3-ab0d-eb2f9a9dc5b8">
+          <Object Name="Start" ObjectId="4577864b-2614-42c5-88b4-c8ff205a0ef5" />
+          <Object Name="Call" ObjectId="6a4c9d69-83a9-4f6b-9621-25c007319dd9" />
+        </Object>
+        <Object Name="fbWorkOffsetMgr" ObjectId="d797da48-abdb-4ad4-ad1a-9175c48f44c1" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
