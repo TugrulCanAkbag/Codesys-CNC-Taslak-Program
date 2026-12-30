@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-30T19:15:00" />
-  <contentHeader name="CodesysWorkOffsetFB" modificationDateTime="2026-12-30T19:15:00">
+  <contentHeader name="CodesysWorkOffsetFB" modificationDateTime="2026-12-30T21:15:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -127,7 +127,7 @@
             <variable name="_aOutBuf">
               <type>
                 <array>
-                  <dimension lower="0" upper="63" />
+                  <dimension lower="0" upper="95" />
                   <baseType>
                     <derived name="SMC_Token" />
                   </baseType>
@@ -143,6 +143,14 @@
               <type>
                 <INT />
               </type>
+            </variable>
+            <variable name="_diSynthLine">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="-2" />
+              </initialValue>
             </variable>
             <variable name="_bDone">
               <type>
@@ -216,7 +224,7 @@
         <body>
           <ST>
             <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
-// fbWorkOffsetTokenMod - Fanuc G54..G57 -> CODESYS G54 X.. Y.. Z.. Donusturucu
+// fbWorkOffsetTokenMod - Fanuc G54..G57 -> CODESYS G54 + Coklu-G Bolucu
 // ============================================================================
 // SM3_CNC 4.16.0.0 SMC_ITokenModifier arayuzunu uygular.
 // SMC_ReadNcFile2 tarafindan dosya okunurken Start() ve Call() metotlari
@@ -226,6 +234,8 @@
 //   G56 -> G54 X[stWorkOffset[3].lrX] Y[stWorkOffset[3].lrY] Z[stWorkOffset[3].lrZ]
 //   G57 -> G54 X[stWorkOffset[4].lrX] Y[stWorkOffset[4].lrY] Z[stWorkOffset[4].lrZ]
 //   G53 -> Degistirilmeden gecer (DCS -> MCS sifirlama), o_iActiveOffset := 0
+//   Tek satirda birden fazla G kodu varsa her G kodu ayri satira bolunur
+//   (or. G54 G90 G17 -> G54 X.. Y.. Z.. / G90 / G17).
 // ============================================================================
 
 _fbRtrigReset(CLK := i_bReset);
@@ -252,6 +262,7 @@ _iInCount         := 0;
 _diLineNo         := -1;
 _iOutHead         := 0;
 _iOutCount        := 0;
+_diSynthLine      := -2;
 
 _bDone            := FALSE;
 _bError           := FALSE;
@@ -361,14 +372,34 @@ out_ErrorString      := 'Hata yok';</xhtml>
                       <LREAL />
                     </type>
                   </variable>
-                  <variable name="_iFoundIdx">
+                  <variable name="_aGPos">
+                    <type>
+                      <array>
+                        <dimension lower="0" upper="15" />
+                        <baseType>
+                          <INT />
+                        </baseType>
+                      </array>
+                    </type>
+                  </variable>
+                  <variable name="_aGNum">
+                    <type>
+                      <array>
+                        <dimension lower="0" upper="15" />
+                        <baseType>
+                          <INT />
+                        </baseType>
+                      </array>
+                    </type>
+                  </variable>
+                  <variable name="_iGCount">
                     <type>
                       <INT />
                     </type>
                   </variable>
-                  <variable name="_iFoundPos">
+                  <variable name="_bHasWorkOffset">
                     <type>
-                      <INT />
+                      <BOOL />
                     </type>
                   </variable>
                   <variable name="_bFoundG53">
@@ -376,9 +407,39 @@ out_ErrorString      := 'Hata yok';</xhtml>
                       <BOOL />
                     </type>
                   </variable>
-                  <variable name="_bStandalone">
+                  <variable name="_iSeg">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iSegStart">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iSegEnd">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iOffIdx">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_bHasTail">
                     <type>
                       <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_bIsLastSub">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_iNeed">
+                    <type>
+                      <INT />
                     </type>
                   </variable>
                   <variable name="_stOff">
@@ -387,6 +448,11 @@ out_ErrorString      := 'Hata yok';</xhtml>
                     </type>
                   </variable>
                   <variable name="_stEmitPos">
+                    <type>
+                      <derived name="SMC_NC_SourcePosition" />
+                    </type>
+                  </variable>
+                  <variable name="_stTailPos">
                     <type>
                       <derived name="SMC_NC_SourcePosition" />
                     </type>
@@ -439,7 +505,7 @@ IF NOT _bEnableLatched THEN
     RETURN;
 END_IF;
 
-// Aktif G54..G57 donusum dongusu (cagri basina en fazla 16 satir)
+// Aktif G54..G57 ve coklu-G satiri bolme dongusu (cagri basina en fazla 16 satir)
 _uiLoop := 0;
 WHILE (_uiLoop &lt; 16) AND (NOT _bDone) AND (NOT _bError) DO
     _uiLoop := _uiLoop + 1;
@@ -511,10 +577,10 @@ WHILE (_uiLoop &lt; 16) AND (NOT _bDone) AND (NOT _bError) DO
         EXIT;
     END_IF;
 
-    // 3. Satir icinde G54..G57 (1..4) veya G53 tara
-    _iFoundIdx := 0;
-    _iFoundPos := -1;
-    _bFoundG53 := FALSE;
+    // 3. Satir icindeki tum G-kodlarini tara (G54..G57, G53 ve diger G komutlari)
+    _iGCount        := 0;
+    _bHasWorkOffset := FALSE;
+    _bFoundG53      := FALSE;
 
     FOR _k := 0 TO _iInCount - 2 DO
         IF (_aInBuf[_k].tokenType = SMC_TOKENTYPE.identifier)
@@ -522,33 +588,52 @@ WHILE (_uiLoop &lt; 16) AND (NOT _bDone) AND (NOT _bError) DO
             _aInBuf[_k].GetString(pbyString =&gt; _pbyStr, iSize =&gt; _iStrLen);
             IF (_iStrLen = 1) AND (_pbyStr &lt;&gt; 0) THEN
                 IF (_pbyStr^ = 71) OR (_pbyStr^ = 103) THEN // 'G' veya 'g'
+                    IF _iGCount &gt;= 16 THEN
+                        _bError         := TRUE;
+                        _wErrorID       := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
+                        errorPos        := _aInBuf[_k].srcPos;
+                        o_bError        := TRUE;
+                        o_udiErrorID    := 301;
+                        out_ErrorString := '301: WorkOffset satir G-kod limiti asildi (max 16)';
+                        EXIT;
+                    END_IF;
+
+                    _aGPos[_iGCount] := _k;
                     _aInBuf[_k + 1].GetNumber(fNumber =&gt; _lrNum);
                     IF ABS(_lrNum - 54.0) &lt; 0.0001 THEN
-                        _iFoundIdx := 1;
-                        _iFoundPos := _k;
+                        _aGNum[_iGCount] := 54;
+                        _bHasWorkOffset  := TRUE;
                     ELSIF ABS(_lrNum - 55.0) &lt; 0.0001 THEN
-                        _iFoundIdx := 2;
-                        _iFoundPos := _k;
+                        _aGNum[_iGCount] := 55;
+                        _bHasWorkOffset  := TRUE;
                     ELSIF ABS(_lrNum - 56.0) &lt; 0.0001 THEN
-                        _iFoundIdx := 3;
-                        _iFoundPos := _k;
+                        _aGNum[_iGCount] := 56;
+                        _bHasWorkOffset  := TRUE;
                     ELSIF ABS(_lrNum - 57.0) &lt; 0.0001 THEN
-                        _iFoundIdx := 4;
-                        _iFoundPos := _k;
+                        _aGNum[_iGCount] := 57;
+                        _bHasWorkOffset  := TRUE;
                     ELSIF ABS(_lrNum - 53.0) &lt; 0.0001 THEN
-                        _bFoundG53 := TRUE;
+                        _aGNum[_iGCount] := 53;
+                        _bFoundG53       := TRUE;
+                    ELSE
+                        _aGNum[_iGCount] := 0;
                     END_IF;
+                    _iGCount := _iGCount + 1;
                 END_IF;
             END_IF;
         END_IF;
     END_FOR;
 
+    IF _bError THEN
+        EXIT;
+    END_IF;
+
     // 4. Satiri _aOutBuf tamponuna yaz
     _iOutHead  := 0;
     _iOutCount := 0;
 
-    IF _iFoundIdx = 0 THEN
-        // Normal satir veya G53: degistirmeden aktar
+    IF (_iGCount &lt;= 1) AND (NOT _bHasWorkOffset) THEN
+        // Tek G-kodlu (G54..G57 disi) veya G-kodsuz normal satir: degistirmeden aktar
         IF _bFoundG53 THEN
             o_iActiveOffset      := 0;
             o_stActiveOffset.lrX := 0.0;
@@ -561,125 +646,217 @@ WHILE (_uiLoop &lt; 16) AND (NOT _bDone) AND (NOT _bError) DO
             _iOutCount           := _iOutCount + 1;
         END_FOR;
     ELSE
-        // G54..G57 yakalandi: tablodan X/Y/Z degerlerini al
-        _stOff           := _astOffsetLatched[_iFoundIdx];
-        o_iActiveOffset  := _iFoundIdx;
-        o_stActiveOffset := _stOff;
-
-        // Satirda yalnizca [opsiyonel N-numarasi] + G54..G57 mi var?
-        _bStandalone := FALSE;
-        IF _iInCount = 2 THEN
-            _bStandalone := TRUE;
-        ELSIF (_iInCount = 4) AND (_iFoundPos = 2)
-              AND (_aInBuf[0].tokenType = SMC_TOKENTYPE.identifier)
-              AND (_aInBuf[1].tokenType = SMC_TOKENTYPE.number) THEN
-            _aInBuf[0].GetString(pbyString =&gt; _pbyStr, iSize =&gt; _iStrLen);
-            IF (_iStrLen = 1) AND (_pbyStr &lt;&gt; 0)
-               AND_THEN ((_pbyStr^ = 78) OR (_pbyStr^ = 110)) THEN // 'N' veya 'n'
-                _bStandalone := TRUE;
+        // Coklu G-kodu ve/veya G54..G57 iceren satir: her G komutunu ayri satira bol
+        FOR _iSeg := 0 TO _iGCount - 1 DO
+            _iSegStart := _aGPos[_iSeg];
+            IF _iSeg &lt; (_iGCount - 1) THEN
+                _iSegEnd := _aGPos[_iSeg + 1] - 1;
+            ELSE
+                _iSegEnd := _iInCount - 1;
             END_IF;
-        END_IF;
 
-        IF _bStandalone THEN
-            // Tek basina offset satiri: orijinal satir numarasini ve N kelimesini koru
-            IF _iFoundPos = 2 THEN
-                _aOutBuf[_iOutCount] := _aInBuf[0];
+            IF (_aGNum[_iSeg] &gt;= 54) AND (_aGNum[_iSeg] &lt;= 57) THEN
+                // G54..G57 yakalandi: tablodan X/Y/Z degerlerini al ve G54 X.. Y.. Z.. uret
+                _iOffIdx         := _aGNum[_iSeg] - 53;
+                _stOff           := _astOffsetLatched[_iOffIdx];
+                o_iActiveOffset  := _iOffIdx;
+                o_stActiveOffset := _stOff;
+
+                _bHasTail   := (_iSegStart + 2) &lt;= _iSegEnd;
+                _bIsLastSub := (_iSeg = (_iGCount - 1)) AND (NOT _bHasTail);
+
+                _iNeed := 11;
+                IF _iSeg = 0 THEN
+                    _iNeed := _iNeed + _aGPos[0];
+                END_IF;
+                IF _bHasTail THEN
+                    _iNeed := _iNeed + (_iSegEnd - _iSegStart - 1);
+                END_IF;
+                IF (_iOutCount + _iNeed) &gt; 96 THEN
+                    _bError         := TRUE;
+                    _wErrorID       := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
+                    errorPos        := _aInBuf[_iSegStart].srcPos;
+                    o_bError        := TRUE;
+                    o_udiErrorID    := 301;
+                    out_ErrorString := '301: WorkOffset cikti tamponu asildi (max 96 token)';
+                    EXIT;
+                END_IF;
+
+                IF _bIsLastSub THEN
+                    _stEmitPos := _aInBuf[_iSegStart].srcPos;
+                ELSE
+                    _stEmitPos.diLine   := _diSynthLine;
+                    _stEmitPos.diColumn := 0;
+                    _stEmitPos.diLength := 1;
+                    _diSynthLine        := _diSynthLine - 1;
+                    IF _diSynthLine &lt; -1000000 THEN
+                        _diSynthLine := -2;
+                    END_IF;
+                END_IF;
+
+                // Ilk G komutundan onceki N-numarasi vb. oneki ilk alt satira bagla
+                IF _iSeg = 0 THEN
+                    FOR _k := 0 TO _aGPos[0] - 1 DO
+                        _stTok               := _aInBuf[_k];
+                        _stTok.srcPos.diLine := _stEmitPos.diLine;
+                        _aOutBuf[_iOutCount] := _stTok;
+                        _iOutCount           := _iOutCount + 1;
+                    END_FOR;
+                END_IF;
+
+                // G54 (CODESYS'te her zaman mutlak MCS ofseti)
+                _stTok.tokenType := SMC_TOKENTYPE.identifier;
+                _stTok.srcPos    := _stEmitPos;
+                _stTok.SetString(pbyString := ADR(_byG), iSize := 1);
+                _aOutBuf[_iOutCount] := _stTok;
                 _iOutCount           := _iOutCount + 1;
-                _aOutBuf[_iOutCount] := _aInBuf[1];
+
+                _stTok.tokenType := SMC_TOKENTYPE.number;
+                _stTok.srcPos    := _stEmitPos;
+                _stTok.SetNumber(fNumber := 54.0);
+                _aOutBuf[_iOutCount] := _stTok;
                 _iOutCount           := _iOutCount + 1;
-            END_IF;
-            _stEmitPos := _aInBuf[_iFoundPos].srcPos;
-        ELSE
-            // Birlesik satir (or. N10 G54 G0 X100 Y50): once ayri sentetik G54 satiri uret
-            _stEmitPos.diLine   := -2;
-            _stEmitPos.diColumn := 0;
-            _stEmitPos.diLength := 1;
-        END_IF;
 
-        // G54 (CODESYS'te her zaman mutlak MCS ofseti)
-        _stTok.tokenType := SMC_TOKENTYPE.identifier;
-        _stTok.srcPos    := _stEmitPos;
-        _stTok.SetString(pbyString := ADR(_byG), iSize := 1);
-        _aOutBuf[_iOutCount] := _stTok;
-        _iOutCount           := _iOutCount + 1;
+                // X ekseni ofset degeri (lrX)
+                _stTok.tokenType := SMC_TOKENTYPE.identifier;
+                _stTok.srcPos    := _stEmitPos;
+                _stTok.SetString(pbyString := ADR(_byX), iSize := 1);
+                _aOutBuf[_iOutCount] := _stTok;
+                _iOutCount           := _iOutCount + 1;
 
-        _stTok.tokenType := SMC_TOKENTYPE.number;
-        _stTok.srcPos    := _stEmitPos;
-        _stTok.SetNumber(fNumber := 54.0);
-        _aOutBuf[_iOutCount] := _stTok;
-        _iOutCount           := _iOutCount + 1;
-
-        // X ekseni ofset degeri (lrX)
-        _stTok.tokenType := SMC_TOKENTYPE.identifier;
-        _stTok.srcPos    := _stEmitPos;
-        _stTok.SetString(pbyString := ADR(_byX), iSize := 1);
-        _aOutBuf[_iOutCount] := _stTok;
-        _iOutCount           := _iOutCount + 1;
-
-        IF _stOff.lrX &lt; 0.0 THEN
-            _stTok.tokenType := SMC_TOKENTYPE.operator;
-            _stTok.srcPos    := _stEmitPos;
-            _stTok.SetString(pbyString := ADR(_byMinus), iSize := 1);
-            _aOutBuf[_iOutCount] := _stTok;
-            _iOutCount           := _iOutCount + 1;
-        END_IF;
-
-        _stTok.tokenType := SMC_TOKENTYPE.number;
-        _stTok.srcPos    := _stEmitPos;
-        _stTok.SetNumber(fNumber := ABS(_stOff.lrX));
-        _aOutBuf[_iOutCount] := _stTok;
-        _iOutCount           := _iOutCount + 1;
-
-        // Y ekseni ofset degeri (lrY)
-        _stTok.tokenType := SMC_TOKENTYPE.identifier;
-        _stTok.srcPos    := _stEmitPos;
-        _stTok.SetString(pbyString := ADR(_byY), iSize := 1);
-        _aOutBuf[_iOutCount] := _stTok;
-        _iOutCount           := _iOutCount + 1;
-
-        IF _stOff.lrY &lt; 0.0 THEN
-            _stTok.tokenType := SMC_TOKENTYPE.operator;
-            _stTok.srcPos    := _stEmitPos;
-            _stTok.SetString(pbyString := ADR(_byMinus), iSize := 1);
-            _aOutBuf[_iOutCount] := _stTok;
-            _iOutCount           := _iOutCount + 1;
-        END_IF;
-
-        _stTok.tokenType := SMC_TOKENTYPE.number;
-        _stTok.srcPos    := _stEmitPos;
-        _stTok.SetNumber(fNumber := ABS(_stOff.lrY));
-        _aOutBuf[_iOutCount] := _stTok;
-        _iOutCount           := _iOutCount + 1;
-
-        // Z ekseni ofset degeri (lrZ)
-        _stTok.tokenType := SMC_TOKENTYPE.identifier;
-        _stTok.srcPos    := _stEmitPos;
-        _stTok.SetString(pbyString := ADR(_byZ), iSize := 1);
-        _aOutBuf[_iOutCount] := _stTok;
-        _iOutCount           := _iOutCount + 1;
-
-        IF _stOff.lrZ &lt; 0.0 THEN
-            _stTok.tokenType := SMC_TOKENTYPE.operator;
-            _stTok.srcPos    := _stEmitPos;
-            _stTok.SetString(pbyString := ADR(_byMinus), iSize := 1);
-            _aOutBuf[_iOutCount] := _stTok;
-            _iOutCount           := _iOutCount + 1;
-        END_IF;
-
-        _stTok.tokenType := SMC_TOKENTYPE.number;
-        _stTok.srcPos    := _stEmitPos;
-        _stTok.SetNumber(fNumber := ABS(_stOff.lrZ));
-        _aOutBuf[_iOutCount] := _stTok;
-        _iOutCount           := _iOutCount + 1;
-
-        // Birlesik satirda G54..G57 disindaki kelimeleri orijinal satir numarasiyla ekle
-        IF NOT _bStandalone THEN
-            FOR _k := 0 TO _iInCount - 1 DO
-                IF (_k &lt;&gt; _iFoundPos) AND (_k &lt;&gt; (_iFoundPos + 1)) THEN
-                    _aOutBuf[_iOutCount] := _aInBuf[_k];
+                IF _stOff.lrX &lt; 0.0 THEN
+                    _stTok.tokenType := SMC_TOKENTYPE.operator;
+                    _stTok.srcPos    := _stEmitPos;
+                    _stTok.SetString(pbyString := ADR(_byMinus), iSize := 1);
+                    _aOutBuf[_iOutCount] := _stTok;
                     _iOutCount           := _iOutCount + 1;
                 END_IF;
-            END_FOR;
+
+                _stTok.tokenType := SMC_TOKENTYPE.number;
+                _stTok.srcPos    := _stEmitPos;
+                _stTok.SetNumber(fNumber := ABS(_stOff.lrX));
+                _aOutBuf[_iOutCount] := _stTok;
+                _iOutCount           := _iOutCount + 1;
+
+                // Y ekseni ofset degeri (lrY)
+                _stTok.tokenType := SMC_TOKENTYPE.identifier;
+                _stTok.srcPos    := _stEmitPos;
+                _stTok.SetString(pbyString := ADR(_byY), iSize := 1);
+                _aOutBuf[_iOutCount] := _stTok;
+                _iOutCount           := _iOutCount + 1;
+
+                IF _stOff.lrY &lt; 0.0 THEN
+                    _stTok.tokenType := SMC_TOKENTYPE.operator;
+                    _stTok.srcPos    := _stEmitPos;
+                    _stTok.SetString(pbyString := ADR(_byMinus), iSize := 1);
+                    _aOutBuf[_iOutCount] := _stTok;
+                    _iOutCount           := _iOutCount + 1;
+                END_IF;
+
+                _stTok.tokenType := SMC_TOKENTYPE.number;
+                _stTok.srcPos    := _stEmitPos;
+                _stTok.SetNumber(fNumber := ABS(_stOff.lrY));
+                _aOutBuf[_iOutCount] := _stTok;
+                _iOutCount           := _iOutCount + 1;
+
+                // Z ekseni ofset degeri (lrZ)
+                _stTok.tokenType := SMC_TOKENTYPE.identifier;
+                _stTok.srcPos    := _stEmitPos;
+                _stTok.SetString(pbyString := ADR(_byZ), iSize := 1);
+                _aOutBuf[_iOutCount] := _stTok;
+                _iOutCount           := _iOutCount + 1;
+
+                IF _stOff.lrZ &lt; 0.0 THEN
+                    _stTok.tokenType := SMC_TOKENTYPE.operator;
+                    _stTok.srcPos    := _stEmitPos;
+                    _stTok.SetString(pbyString := ADR(_byMinus), iSize := 1);
+                    _aOutBuf[_iOutCount] := _stTok;
+                    _iOutCount           := _iOutCount + 1;
+                END_IF;
+
+                _stTok.tokenType := SMC_TOKENTYPE.number;
+                _stTok.srcPos    := _stEmitPos;
+                _stTok.SetNumber(fNumber := ABS(_stOff.lrZ));
+                _aOutBuf[_iOutCount] := _stTok;
+                _iOutCount           := _iOutCount + 1;
+
+                // G54..G57 sonrasinda ayni bolumde kalan kelimeler varsa ayri alt satir olarak ekle
+                IF _bHasTail THEN
+                    IF _iSeg = (_iGCount - 1) THEN
+                        _stTailPos := _aInBuf[_iSegStart + 2].srcPos;
+                    ELSE
+                        _stTailPos.diLine   := _diSynthLine;
+                        _stTailPos.diColumn := 0;
+                        _stTailPos.diLength := 1;
+                        _diSynthLine        := _diSynthLine - 1;
+                        IF _diSynthLine &lt; -1000000 THEN
+                            _diSynthLine := -2;
+                        END_IF;
+                    END_IF;
+
+                    FOR _k := _iSegStart + 2 TO _iSegEnd DO
+                        _stTok               := _aInBuf[_k];
+                        _stTok.srcPos.diLine := _stTailPos.diLine;
+                        _aOutBuf[_iOutCount] := _stTok;
+                        _iOutCount           := _iOutCount + 1;
+                    END_FOR;
+                END_IF;
+            ELSE
+                // Diger G komutlari (G90, G17, G49, G53, G0 X.. vb.) kendi satirinda aktarilir
+                IF _aGNum[_iSeg] = 53 THEN
+                    o_iActiveOffset      := 0;
+                    o_stActiveOffset.lrX := 0.0;
+                    o_stActiveOffset.lrY := 0.0;
+                    o_stActiveOffset.lrZ := 0.0;
+                END_IF;
+
+                _iNeed := (_iSegEnd - _iSegStart) + 1;
+                IF _iSeg = 0 THEN
+                    _iNeed := _iNeed + _aGPos[0];
+                END_IF;
+                IF (_iOutCount + _iNeed) &gt; 96 THEN
+                    _bError         := TRUE;
+                    _wErrorID       := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
+                    errorPos        := _aInBuf[_iSegStart].srcPos;
+                    o_bError        := TRUE;
+                    o_udiErrorID    := 301;
+                    out_ErrorString := '301: WorkOffset cikti tamponu asildi (max 96 token)';
+                    EXIT;
+                END_IF;
+
+                _bIsLastSub := (_iSeg = (_iGCount - 1));
+                IF _bIsLastSub THEN
+                    _stEmitPos := _aInBuf[_iSegStart].srcPos;
+                ELSE
+                    _stEmitPos.diLine   := _diSynthLine;
+                    _stEmitPos.diColumn := 0;
+                    _stEmitPos.diLength := 1;
+                    _diSynthLine        := _diSynthLine - 1;
+                    IF _diSynthLine &lt; -1000000 THEN
+                        _diSynthLine := -2;
+                    END_IF;
+                END_IF;
+
+                IF _iSeg = 0 THEN
+                    FOR _k := 0 TO _aGPos[0] - 1 DO
+                        _stTok               := _aInBuf[_k];
+                        _stTok.srcPos.diLine := _stEmitPos.diLine;
+                        _aOutBuf[_iOutCount] := _stTok;
+                        _iOutCount           := _iOutCount + 1;
+                    END_FOR;
+                END_IF;
+
+                FOR _k := _iSegStart TO _iSegEnd DO
+                    _stTok               := _aInBuf[_k];
+                    _stTok.srcPos.diLine := _stEmitPos.diLine;
+                    _aOutBuf[_iOutCount] := _stTok;
+                    _iOutCount           := _iOutCount + 1;
+                END_FOR;
+            END_IF;
+        END_FOR;
+
+        IF _bError THEN
+            EXIT;
         END_IF;
     END_IF;
 
@@ -723,20 +900,29 @@ VAR_OUTPUT
     ErrorID : SMC_ERROR;
 END_VAR
 VAR
-    _uiLoop      : UINT;
-    _pTok        : POINTER TO SMC_Token;
-    _stTok       : SMC_Token;
-    _bLineReady  : BOOL;
-    _k           : INT;
-    _pbyStr      : POINTER TO BYTE;
-    _iStrLen     : INT;
-    _lrNum       : LREAL;
-    _iFoundIdx   : INT;
-    _iFoundPos   : INT;
-    _bFoundG53   : BOOL;
-    _bStandalone : BOOL;
-    _stOff       : ST_WorkOffset;
-    _stEmitPos   : SMC_NC_SourcePosition;
+    _uiLoop         : UINT;
+    _pTok           : POINTER TO SMC_Token;
+    _stTok          : SMC_Token;
+    _bLineReady     : BOOL;
+    _k              : INT;
+    _pbyStr         : POINTER TO BYTE;
+    _iStrLen        : INT;
+    _lrNum          : LREAL;
+    _aGPos          : ARRAY[0..15] OF INT;
+    _aGNum          : ARRAY[0..15] OF INT;
+    _iGCount        : INT;
+    _bHasWorkOffset : BOOL;
+    _bFoundG53      : BOOL;
+    _iSeg           : INT;
+    _iSegStart      : INT;
+    _iSegEnd        : INT;
+    _iOffIdx        : INT;
+    _bHasTail       : BOOL;
+    _bIsLastSub     : BOOL;
+    _iNeed          : INT;
+    _stOff          : ST_WorkOffset;
+    _stEmitPos      : SMC_NC_SourcePosition;
+    _stTailPos      : SMC_NC_SourcePosition;
 END_VAR</xhtml>
                   </InterfaceAsPlainText>
                 </data>
@@ -747,7 +933,7 @@ END_VAR</xhtml>
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbWorkOffsetTokenMod IMPLEMENTS SMC_ITokenModifier
 VAR_INPUT
-    i_bEnable       : BOOL := TRUE;                  // TRUE = G54..G57 donusumu aktif, FALSE = passthrough
+    i_bEnable       : BOOL := TRUE;                  // TRUE = G54..G57 ve coklu-G bolme aktif, FALSE = passthrough
     i_astWorkOffset : ARRAY[1..4] OF ST_WorkOffset;  // RetainGVL.stWorkOffset (1=G54, 2=G55, 3=G56, 4=G57)
     i_bReset        : BOOL := FALSE;                 // Opsiyonel: bNcReset (hata teshisini temizler)
 END_VAR
@@ -766,9 +952,10 @@ VAR
     _aInBuf           : ARRAY[0..47] OF SMC_Token;
     _iInCount         : INT;
     _diLineNo         : DINT := -1;
-    _aOutBuf          : ARRAY[0..63] OF SMC_Token;
+    _aOutBuf          : ARRAY[0..95] OF SMC_Token;
     _iOutHead         : INT;
     _iOutCount        : INT;
+    _diSynthLine      : DINT := -2;
     _bDone            : BOOL;
     _bError           : BOOL;
     _wErrorID         : SMC_ERROR;
