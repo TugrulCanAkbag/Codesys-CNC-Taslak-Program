@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-30T19:15:00" />
-  <contentHeader name="CodesysWorkOffsetFB" modificationDateTime="2026-12-30T21:45:00">
+  <contentHeader name="CodesysWorkOffsetFB" modificationDateTime="2026-12-30T21:55:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -188,6 +188,30 @@
                 <derived name="R_TRIG" />
               </type>
             </variable>
+            <variable name="_lrSpindleRpm">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="_bHasSpindleRpm">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_iActiveSpindleM">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
             <variable name="_byG">
               <type>
                 <BYTE />
@@ -244,6 +268,14 @@
                 <simpleValue value="75" />
               </initialValue>
             </variable>
+            <variable name="_byM">
+              <type>
+                <BYTE />
+              </type>
+              <initialValue>
+                <simpleValue value="77" />
+              </initialValue>
+            </variable>
             <variable name="_byT">
               <type>
                 <BYTE />
@@ -284,6 +316,7 @@
 //   G49 -> G43 I0 J0 K0 (takim boy telafisi iptali)
 //   G04 -> G04 P[ms] => G4 T[ms/1000] (or. P1000 -> T1.0, P10 -> T0.01), G04 X[sn] => G4 T[sn]
 //   F   -> i_bFeedMmPerMin=TRUE ise F[mm/dk] => F[mm/dk / 60] (mm/sn), FALSE ise aynen gecer
+//   S   -> M3 S18000 / S18000 M3 => M3 K18000 (M4 destekli, tek basina S modal hafizali)
 //   G53 -> Fanuc non-modal: yalnizca o satirdaki hareket MCS'de calisir,
 //          satir bitiminde son aktif G54..G57 sistemi otomatik geri yuklenir.
 //   Tek satirda birden fazla G kodu varsa her G kodu ayri satira bolunur.
@@ -315,6 +348,9 @@ _diLineNo         := -1;
 _iOutHead         := 0;
 _iOutCount        := 0;
 _diSynthLine      := -2;
+_lrSpindleRpm     := 0.0;
+_bHasSpindleRpm   := FALSE;
+_iActiveSpindleM  := 0;
 
 _bDone            := FALSE;
 _bError           := FALSE;
@@ -467,6 +503,56 @@ out_ErrorString      := 'Hata yok';</xhtml>
                   <variable name="_bFoundG53">
                     <type>
                       <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_bFoundS">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_iSPos">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_lrSVal">
+                    <type>
+                      <LREAL />
+                    </type>
+                  </variable>
+                  <variable name="_iLineSpindleM">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iSpindleMPos">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_bFoundK">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_bEmitSpindleCmd">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_iEmitSpindleM">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iWriteIdx">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iNEnd">
+                    <type>
+                      <INT />
                     </type>
                   </variable>
                   <variable name="_iSeg">
@@ -639,6 +725,172 @@ WHILE (_uiLoop &lt; 16) AND (NOT _bDone) AND (NOT _bError) DO
         EXIT;
     END_IF;
 
+    _iOutHead  := 0;
+    _iOutCount := 0;
+
+    // 2.5. Spindle (Fanuc S -> CODESYS M3/M4 K) on islemesi
+    _bFoundS         := FALSE;
+    _iSPos           := -1;
+    _lrSVal          := 0.0;
+    _iLineSpindleM   := 0;
+    _iSpindleMPos    := -1;
+    _bFoundK         := FALSE;
+    _bEmitSpindleCmd := FALSE;
+    _iEmitSpindleM   := 0;
+
+    FOR _k := 0 TO _iInCount - 2 DO
+        IF (_aInBuf[_k].tokenType = SMC_TOKENTYPE.identifier)
+           AND (_aInBuf[_k + 1].tokenType = SMC_TOKENTYPE.number) THEN
+            _aInBuf[_k].GetString(pbyString =&gt; _pbyStr, iSize =&gt; _iStrLen);
+            IF (_iStrLen = 1) AND (_pbyStr &lt;&gt; 0) THEN
+                IF (_pbyStr^ = 83) OR (_pbyStr^ = 115) THEN // 'S' veya 's'
+                    _aInBuf[_k + 1].GetNumber(fNumber =&gt; _lrSVal);
+                    _bFoundS := TRUE;
+                    _iSPos   := _k;
+                ELSIF (_pbyStr^ = 77) OR (_pbyStr^ = 109) THEN // 'M' veya 'm'
+                    _aInBuf[_k + 1].GetNumber(fNumber =&gt; _lrNum);
+                    IF ABS(_lrNum - 3.0) &lt; 0.0001 THEN
+                        _iLineSpindleM := 3;
+                        _iSpindleMPos  := _k;
+                    ELSIF ABS(_lrNum - 4.0) &lt; 0.0001 THEN
+                        _iLineSpindleM := 4;
+                        _iSpindleMPos  := _k;
+                    ELSIF ABS(_lrNum - 5.0) &lt; 0.0001 THEN
+                        _iLineSpindleM := 5;
+                        _iSpindleMPos  := _k;
+                    END_IF;
+                ELSIF (_pbyStr^ = 75) OR (_pbyStr^ = 107) THEN // 'K' veya 'k'
+                    _bFoundK := TRUE;
+                END_IF;
+            END_IF;
+        END_IF;
+    END_FOR;
+
+    IF _bFoundS THEN
+        _lrSpindleRpm   := _lrSVal;
+        _bHasSpindleRpm := TRUE;
+    END_IF;
+
+    IF _iLineSpindleM = 5 THEN
+        _iActiveSpindleM := 0;
+    ELSIF (_iLineSpindleM = 3) OR (_iLineSpindleM = 4) THEN
+        _iActiveSpindleM := _iLineSpindleM;
+        IF _bFoundS OR ((NOT _bFoundK) AND _bHasSpindleRpm) THEN
+            _bEmitSpindleCmd := TRUE;
+            _iEmitSpindleM   := _iLineSpindleM;
+        END_IF;
+    ELSIF _bFoundS THEN
+        IF (_iActiveSpindleM = 3) OR (_iActiveSpindleM = 4) THEN
+            _bEmitSpindleCmd := TRUE;
+            _iEmitSpindleM   := _iActiveSpindleM;
+        END_IF;
+    END_IF;
+
+    IF _bFoundS OR _bEmitSpindleCmd THEN
+        _stTailPos := _aInBuf[0].srcPos;
+        _iNEnd     := 0;
+        IF (_iInCount &gt;= 2)
+           AND (_aInBuf[0].tokenType = SMC_TOKENTYPE.identifier)
+           AND (_aInBuf[1].tokenType = SMC_TOKENTYPE.number) THEN
+            _aInBuf[0].GetString(pbyString =&gt; _pbyStr, iSize =&gt; _iStrLen);
+            IF (_iStrLen = 1) AND (_pbyStr &lt;&gt; 0)
+               AND_THEN ((_pbyStr^ = 78) OR (_pbyStr^ = 110)) THEN // 'N' veya 'n'
+                _iNEnd := 2;
+            END_IF;
+        END_IF;
+
+        // S[devir] ve (yeniden yazilacaksa) M3/M4 token ciftlerini satirdan ayikla
+        _iWriteIdx := _iNEnd;
+        _k         := _iNEnd;
+        WHILE _k &lt; _iInCount DO
+            IF _bFoundS AND (_k = _iSPos) THEN
+                _k := _k + 2;
+            ELSIF _bEmitSpindleCmd AND ((_iLineSpindleM = 3) OR (_iLineSpindleM = 4)) AND (_k = _iSpindleMPos) THEN
+                _k := _k + 2;
+            ELSE
+                IF _iWriteIdx &lt;&gt; _k THEN
+                    _aInBuf[_iWriteIdx] := _aInBuf[_k];
+                END_IF;
+                _iWriteIdx := _iWriteIdx + 1;
+                _k         := _k + 1;
+            END_IF;
+        END_WHILE;
+
+        IF _bEmitSpindleCmd THEN
+            // Satirda baska komut kalmadiysa orijinal satir no, kaldiysa ayri sentetik satir uret
+            IF _iWriteIdx = _iNEnd THEN
+                _stEmitPos := _stTailPos;
+            ELSE
+                _stEmitPos.diLine   := _diSynthLine;
+                _stEmitPos.diColumn := 0;
+                _stEmitPos.diLength := 1;
+                _diSynthLine        := _diSynthLine - 1;
+                IF _diSynthLine &lt; -1000000 THEN
+                    _diSynthLine := -2;
+                END_IF;
+            END_IF;
+
+            IF _iNEnd = 2 THEN
+                _stTok               := _aInBuf[0];
+                _stTok.srcPos.diLine := _stEmitPos.diLine;
+                _aOutBuf[_iOutCount] := _stTok;
+                _iOutCount           := _iOutCount + 1;
+
+                _stTok               := _aInBuf[1];
+                _stTok.srcPos.diLine := _stEmitPos.diLine;
+                _aOutBuf[_iOutCount] := _stTok;
+                _iOutCount           := _iOutCount + 1;
+            END_IF;
+
+            // M3 veya M4
+            _stTok.tokenType := SMC_TOKENTYPE.identifier;
+            _stTok.srcPos    := _stEmitPos;
+            _stTok.SetString(pbyString := ADR(_byM), iSize := 1);
+            _aOutBuf[_iOutCount] := _stTok;
+            _iOutCount           := _iOutCount + 1;
+
+            _stTok.tokenType := SMC_TOKENTYPE.number;
+            _stTok.srcPos    := _stEmitPos;
+            _stTok.SetNumber(fNumber := INT_TO_LREAL(_iEmitSpindleM));
+            _aOutBuf[_iOutCount] := _stTok;
+            _iOutCount           := _iOutCount + 1;
+
+            // K[devir]
+            _stTok.tokenType := SMC_TOKENTYPE.identifier;
+            _stTok.srcPos    := _stEmitPos;
+            _stTok.SetString(pbyString := ADR(_byK), iSize := 1);
+            _aOutBuf[_iOutCount] := _stTok;
+            _iOutCount           := _iOutCount + 1;
+
+            _stTok.tokenType := SMC_TOKENTYPE.number;
+            _stTok.srcPos    := _stEmitPos;
+            _stTok.SetNumber(fNumber := _lrSpindleRpm);
+            _aOutBuf[_iOutCount] := _stTok;
+            _iOutCount           := _iOutCount + 1;
+
+            IF _iWriteIdx = _iNEnd THEN
+                _iInCount := 0;
+            ELSE
+                IF _iNEnd &gt; 0 THEN
+                    FOR _k := _iNEnd TO _iWriteIdx - 1 DO
+                        _aInBuf[_k - _iNEnd] := _aInBuf[_k];
+                    END_FOR;
+                    _iInCount := _iWriteIdx - _iNEnd;
+                ELSE
+                    _iInCount := _iWriteIdx;
+                END_IF;
+            END_IF;
+        ELSE
+            // Yalnizca S ayiklandi (or. spindle kapaliyken S18000 veya M5 S0)
+            IF _iWriteIdx = _iNEnd THEN
+                _iInCount := 0;
+            ELSE
+                _iInCount := _iWriteIdx;
+            END_IF;
+        END_IF;
+    END_IF;
+
+    IF _iInCount &gt; 0 THEN
     // 3. Satir icindeki tum G-kodlarini tara (G54..G57, G49, G53, G04) ve F birimini olcekle
     _iGCount        := 0;
     _bHasWorkOffset := FALSE;
@@ -703,9 +955,6 @@ WHILE (_uiLoop &lt; 16) AND (NOT _bDone) AND (NOT _bError) DO
     END_IF;
 
     // 4. Satiri _aOutBuf tamponuna yaz
-    _iOutHead  := 0;
-    _iOutCount := 0;
-
     IF (_iGCount &lt;= 1) AND (NOT _bHasWorkOffset) AND (NOT _bHasG49) AND (NOT _bHasG04) AND (NOT _bFoundG53) THEN
         // Tek G-kodlu (G54..G57/G53/G49/G04 disi) veya G-kodsuz normal satir: aktar
         FOR _k := 0 TO _iInCount - 1 DO
@@ -1308,6 +1557,7 @@ WHILE (_uiLoop &lt; 16) AND (NOT _bDone) AND (NOT _bError) DO
             EXIT;
         END_IF;
     END_IF;
+    END_IF; // _iInCount &gt; 0
 
     _iInCount := 0;
     _diLineNo := -1;
@@ -1364,6 +1614,16 @@ VAR
     _bHasG49        : BOOL;
     _bHasG04        : BOOL;
     _bFoundG53      : BOOL;
+    _bFoundS        : BOOL;
+    _iSPos          : INT;
+    _lrSVal         : LREAL;
+    _iLineSpindleM  : INT;
+    _iSpindleMPos   : INT;
+    _bFoundK        : BOOL;
+    _bEmitSpindleCmd : BOOL;
+    _iEmitSpindleM  : INT;
+    _iWriteIdx      : INT;
+    _iNEnd          : INT;
     _iSeg           : INT;
     _iSegStart      : INT;
     _iSegEnd        : INT;
@@ -1384,7 +1644,7 @@ END_VAR</xhtml>
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbWorkOffsetTokenMod IMPLEMENTS SMC_ITokenModifier
 VAR_INPUT
-    i_bEnable       : BOOL := TRUE;                  // TRUE = G54..G57, G53, G49, G04, F ve coklu-G aktif, FALSE = passthrough
+    i_bEnable       : BOOL := TRUE;                  // TRUE = G54..G57, G53, G49, G04, F, S->K ve coklu-G aktif, FALSE = passthrough
     i_astWorkOffset : ARRAY[1..4] OF ST_WorkOffset;  // RetainGVL.stWorkOffset (1=G54, 2=G55, 3=G56, 4=G57)
     i_bFeedMmPerMin : BOOL := FALSE;                 // RetainGVL.bFeedMmPerMin (TRUE = F mm/dk -> mm/sn, FALSE = mm/sn)
     i_bReset        : BOOL := FALSE;                 // Opsiyonel: bNcReset (hata teshisini temizler)
@@ -1413,6 +1673,9 @@ VAR
     _bError               : BOOL;
     _wErrorID             : SMC_ERROR;
     _fbRtrigReset         : R_TRIG;
+    _lrSpindleRpm         : LREAL := 0.0;
+    _bHasSpindleRpm       : BOOL := FALSE;
+    _iActiveSpindleM      : INT := 0;
     _byG                  : BYTE := 71;
     _byX                  : BYTE := 88;
     _byY                  : BYTE := 89;
@@ -1420,6 +1683,7 @@ VAR
     _byI                  : BYTE := 73;
     _byJ                  : BYTE := 74;
     _byK                  : BYTE := 75;
+    _byM                  : BYTE := 77;
     _byT                  : BYTE := 84;
     _byMinus              : BYTE := 45;
 END_VAR</xhtml>
@@ -1575,7 +1839,7 @@ o_stActiveOffset := _aMod[0].o_stActiveOffset;</xhtml>
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbWorkOffsetMgr
 VAR_INPUT
-    i_bEnable       : BOOL := TRUE;                  // TRUE = G54..G57, G53, G49, G04, F ve coklu-G aktif, FALSE = passthrough
+    i_bEnable       : BOOL := TRUE;                  // TRUE = G54..G57, G53, G49, G04, F, S->K ve coklu-G aktif, FALSE = passthrough
     i_astWorkOffset : ARRAY[1..4] OF ST_WorkOffset;  // RetainGVL.stWorkOffset (1=G54, 2=G55, 3=G56, 4=G57)
     i_bFeedMmPerMin : BOOL := FALSE;                 // RetainGVL.bFeedMmPerMin (TRUE = F mm/dk -> mm/sn, FALSE = mm/sn)
     i_bReset        : BOOL := FALSE;                 // Opsiyonel: bNcReset (hata teshisini temizler)
