@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-31T21:10:00" />
+  <contentHeader name="CodesysMCodeControl" modificationDateTime="2026-12-31T21:10:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation xmlns="" />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="fbMCode" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bIpoMActive">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_wIpoM">
+              <type>
+                <WORD />
+              </type>
+            </variable>
+            <variable name="i_lrIpoK">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="i_lrIpoL">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="i_bMFinish">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bHold">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="i_bReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_bMActive">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bProgramStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_wM">
+              <type>
+                <WORD />
+              </type>
+            </variable>
+            <variable name="o_lrParamK">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="o_lrParamL">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="o_bAcknM">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_iState">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="o_bError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_udiErrorID">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="out_ErrorString">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Hata yok'" />
+              </initialValue>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="_iState">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_bIsM00">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_wLatchedM">
+              <type>
+                <WORD />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_lrLatchedK">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="_lrLatchedL">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="_fbRtrigStart">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// fbMCode - Fanuc M-Strobe / MFinish (FIN) El Sikisma Blogu (EtherCAT_Task)
+// ============================================================================
+// fbIpo'dan gelen kullanici M-kodlarini P7_MCode makine lojigine aktarir:
+//   - Ic ofset kodlari (M9054..M9059) fbIpo icinde otomatik onaylanir, buraya gelmez.
+//   - M0 / M00 (ic kod M9000): o_bMActive=TRUE, o_bProgramStop=TRUE, o_wM=0 verir
+//     ve yeni bir i_bStart (yukselen kenar) gelene kadar bekler.
+//   - Diger tum M-kodlari (M3, M4, M5, M6, M8, M30, ozel M-kodlari):
+//     o_bMActive=TRUE, o_wM, o_lrParamK, o_lrParamL verir ve i_bMFinish=TRUE
+//     gelene kadar suresiz bekler (tanimsiz M-kodunda guvenle durur).
+//   - Arka arkaya gelen M-kodlarinda (or. M5 -&gt; M30) cift onayi onlemek icin
+//     1 cevrimlik o_bAcknM sonrasi i_bMFinish=FALSE olana kadar yeni M-kodu almaz.
+//   - i_bReset (IO.bNcReset) veya fbIpo iptali ile her an temizce 0 (IDLE)'a doner.
+//
+// Durumlar (o_iState):
+//   0 = IDLE, 10 = WAIT_FINISH, 20 = ACKN_IPO, 30 = WAIT_FIN_OFF
+// ============================================================================
+
+_fbRtrigStart(CLK := i_bStart);
+
+// NcReset veya fbIpo M-kodu beklemeyi biraktiysa (Stop/Abort/Hata) hemen sifirla
+IF i_bReset OR ((_iState = 10) AND (NOT i_bIpoMActive)) THEN
+    _iState     := 0;
+    _bIsM00     := FALSE;
+    _wLatchedM  := WORD#0;
+    _lrLatchedK := 0.0;
+    _lrLatchedL := 0.0;
+END_IF;
+
+o_bMActive     := FALSE;
+o_bProgramStop := FALSE;
+o_wM           := WORD#0;
+o_lrParamK     := 0.0;
+o_lrParamL     := 0.0;
+o_bAcknM       := FALSE;
+
+CASE _iState OF
+
+    // ------------------------------------------------------------------------
+    // 0: IDLE - fbIpo'dan yeni kullanici M-kodu bekleniyor
+    // ------------------------------------------------------------------------
+    0:
+        IF i_bIpoMActive AND (NOT i_bReset) THEN
+            IF i_wIpoM = WORD#9000 THEN
+                // M0 / M00 (Program Stop): M9000 -&gt; o_wM = 0, tekrar Start bekler
+                _bIsM00    := TRUE;
+                _wLatchedM := WORD#0;
+            ELSE
+                _bIsM00    := FALSE;
+                _wLatchedM := i_wIpoM;
+            END_IF;
+            _lrLatchedK := i_lrIpoK;
+            _lrLatchedL := i_lrIpoL;
+            _iState     := 10;
+
+            // Ayni taramada P7_MCode'un hemen gorebilmesi icin cikislari ver
+            o_bMActive     := TRUE;
+            o_bProgramStop := _bIsM00;
+            o_wM           := _wLatchedM;
+            o_lrParamK     := _lrLatchedK;
+            o_lrParamL     := _lrLatchedL;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 10: WAIT_FINISH - M00 icin Start, diger tum M-kodlari icin i_bMFinish bekle
+    // ------------------------------------------------------------------------
+    10:
+        IF _bIsM00 THEN
+            // M0 / M00: Hold pasifken yeni bir Start (yukselen kenar) beklenir
+            IF (NOT i_bHold) AND _fbRtrigStart.Q THEN
+                _iState  := 20;
+                o_bAcknM := TRUE;
+            ELSE
+                o_bMActive     := TRUE;
+                o_bProgramStop := TRUE;
+                o_wM           := WORD#0;
+                o_lrParamK     := _lrLatchedK;
+                o_lrParamL     := _lrLatchedL;
+            END_IF;
+        ELSE
+            // Tum kullanici / ozel M-kodlari: i_bMFinish=TRUE olana kadar bekler
+            IF i_bMFinish THEN
+                _iState  := 20;
+                o_bAcknM := TRUE;
+            ELSE
+                o_bMActive     := TRUE;
+                o_bProgramStop := FALSE;
+                o_wM           := _wLatchedM;
+                o_lrParamK     := _lrLatchedK;
+                o_lrParamL     := _lrLatchedL;
+            END_IF;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 20: ACKN_IPO - 1 cevrim o_bAcknM gonderildi, simdi dusurulur
+    // ------------------------------------------------------------------------
+    20:
+        IF (NOT _bIsM00) AND i_bMFinish THEN
+            _iState := 30;
+        ELSE
+            _bIsM00     := FALSE;
+            _wLatchedM  := WORD#0;
+            _lrLatchedK := 0.0;
+            _lrLatchedL := 0.0;
+            _iState     := 0;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 30: WAIT_FIN_OFF - Arka arkaya M-kodlarinda cift onayi onlemek icin
+    //                    i_bMFinish'in FALSE olmasini bekle
+    // ------------------------------------------------------------------------
+    30:
+        IF NOT i_bMFinish THEN
+            _bIsM00     := FALSE;
+            _wLatchedM  := WORD#0;
+            _lrLatchedK := 0.0;
+            _lrLatchedL := 0.0;
+            _iState     := 0;
+        END_IF;
+
+ELSE
+    _iState := 0;
+END_CASE;
+
+o_iState        := _iState;
+o_bError        := FALSE;
+o_udiErrorID    := 0;
+out_ErrorString := 'Hata yok';</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbMCode
+VAR_INPUT
+    i_bIpoMActive : BOOL;          // fbAutoMotion.o_bMActive baglantisi
+    i_wIpoM       : WORD;          // fbAutoMotion.o_wM baglantisi (M9000 = M0/M00)
+    i_lrIpoK      : LREAL;         // fbAutoMotion.o_lrMK baglantisi (K parametresi - or. Spindle RPM)
+    i_lrIpoL      : LREAL;         // fbAutoMotion.o_lrML baglantisi (L parametresi)
+    i_bMFinish    : BOOL;          // P7_MCode makine lojiginden gelen M tamamlandi (FIN) sinyali
+    i_bStart      : BOOL;          // IO.bNcStart (M0/M00 program durdurmadan devam tetigi)
+    i_bHold       : BOOL := FALSE; // Opsiyonel: IO.bNcPause (Hold aktifken M00 devam etmez)
+    i_bReset      : BOOL;          // IO.bNcReset (bekleyen M-kodunu temizce iptal eder)
+END_VAR
+
+VAR_OUTPUT
+    o_bMActive      : BOOL;        // Kullanici M-kodu aktif (P7_MCode islem yapsin; M00'da da TRUE)
+    o_bProgramStop  : BOOL;        // TRUE = M0/M00 Program Stop aktif (tekrar Start bekleniyor)
+    o_wM            : WORD;        // Aktif M-kodu numarasi (M00 icin 0, digerleri 1..65532)
+    o_lrParamK      : LREAL;       // Aktif M-kodunun K parametresi (or. M3 S18000 -&gt; 18000.0)
+    o_lrParamL      : LREAL;       // Aktif M-kodunun L parametresi
+    o_bAcknM        : BOOL;        // fbAutoMotion.i_bAcknM baglantisi (1 cevrim onay)
+    o_iState        : INT;         // Durum makinesi (0=IDLE, 10=WAIT_FINISH, 20=ACKN_IPO, 30=WAIT_FIN_OFF)
+    o_bError        : BOOL;        // Hata aktif
+    o_udiErrorID    : UDINT;       // Hata kodu (0 = Hata yok)
+    out_ErrorString : STRING := 'Hata yok'; // Hata kodunun okunabilir metin aciklamasi
+END_VAR
+
+VAR
+    _iState       : INT   := 0;
+    _bIsM00       : BOOL  := FALSE;
+    _wLatchedM    : WORD  := 0;
+    _lrLatchedK   : LREAL := 0.0;
+    _lrLatchedL   : LREAL := 0.0;
+    _fbRtrigStart : R_TRIG;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">e4a1b902-7c35-4e81-b4d2-6f91c2a80101</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure xmlns="">
+        <Folder Name="MCodeControl">
+          <Object Name="fbMCode" ObjectId="e4a1b902-7c35-4e81-b4d2-6f91c2a80101" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

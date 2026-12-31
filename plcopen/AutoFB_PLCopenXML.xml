@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-27T21:40:00" />
-  <contentHeader name="CodesysAutoControl" modificationDateTime="2026-12-31T19:45:00">
+  <contentHeader name="CodesysAutoControl" modificationDateTime="2026-12-31T21:10:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -1113,6 +1113,14 @@ END_VAR</xhtml>
                 <derived name="ST_AutoConfig" />
               </type>
             </variable>
+            <variable name="i_bAcknM">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
           </inputVars>
           <outputVars>
             <variable name="o_bPathExecute">
@@ -1166,6 +1174,26 @@ END_VAR</xhtml>
             <variable name="o_iWorkOffset">
               <type>
                 <INT />
+              </type>
+            </variable>
+            <variable name="o_bMActive">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_wM">
+              <type>
+                <WORD />
+              </type>
+            </variable>
+            <variable name="o_lrMK">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="o_lrML">
+              <type>
+                <LREAL />
               </type>
             </variable>
             <variable name="o_bError">
@@ -1325,6 +1353,11 @@ END_VAR</xhtml>
             <variable name="_fbIpo">
               <type>
                 <derived name="SMC_Interpolator" />
+              </type>
+            </variable>
+            <variable name="_fbGetMParam">
+              <type>
+                <derived name="SMC_GetMParameters" />
               </type>
             </variable>
             <variable name="_fbCtrl">
@@ -1495,6 +1528,16 @@ END_VAR</xhtml>
               </type>
             </variable>
             <variable name="_bIpoHoldFreeze">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bIsInternalWorkOffsetM">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bIpoAcknM">
               <type>
                 <BOOL />
               </type>
@@ -2221,7 +2264,11 @@ END_CASE;
 _fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := i_stConfig.tTimeout);
 
 // 4.1 SMC_Interpolator (SMC_ControlAxisByPos'tan ONCE cagrilir)
-// Faz 1'de M-kod yoneticisi yok: bSuppressSystemMFunctions=TRUE ve wM otomatik onaylanir
+// Ic ofset senkron kodlari (M9054..M9059 -&gt; G54..G59) otomatik onaylanir;
+// diger tum M-kodlari harici fbMCode (i_bAcknM / MFinish) onayini bekler.
+_bIsInternalWorkOffsetM := (_fbIpo.wM &gt;= WORD#9054) AND (_fbIpo.wM &lt;= WORD#9059);
+_bIpoAcknM              := _bIsInternalWorkOffsetM OR i_bAcknM;
+
 _fbIpo(
     bExecute                  := _bIpoExec,
     poqDataIn                 := _poqIpoIn,
@@ -2233,7 +2280,7 @@ _fbIpo(
     dwIpoTime                 := _dwIpoTime,
     bAbort                    := _bIpoAbort,
     bSingleStep               := FALSE,
-    bAcknM                    := (_fbIpo.wM &lt;&gt; 0),
+    bAcknM                    := _bIpoAcknM,
     bQuick_Stop               := _bIpoQuickStop,
     dQuickDeceleration        := i_stConfig.lrStopDec,
     dJerkMax                  := i_stConfig.lrStopJerk,
@@ -2241,13 +2288,33 @@ _fbIpo(
     bSuppressSystemMFunctions := TRUE
 );
 
-// 4.1.1 Interpolator senkronlu aktif is parcasi ofseti (M9054..M9057 -&gt; G54..G57)
-// Look-Ahead sirasinda degil, yalnizca interpolator o satira geldiginde tetiklenir.
-IF ((_iState = 20) OR (_iState = 30)) AND (_fbIpo.wM &gt;= WORD#9054) AND (_fbIpo.wM &lt;= WORD#9057) THEN
-    o_iWorkOffset      := WORD_TO_INT(_fbIpo.wM - WORD#9053);
-    o_bWorkOffsetValid := TRUE;
-ELSE
-    o_bWorkOffsetValid := FALSE;
+// 4.1.1 Aktif M-kodunun K/L parametrelerini oku (SMC_Interpolator'dan hemen sonra)
+_fbGetMParam(
+    Interpolator := _fbIpo,
+    bEnable      := _bIpoExec
+);
+
+// 4.1.2 Interpolator senkronlu ofset (M9054..M9059) ve kullanici M-kodu ayirimi
+o_bWorkOffsetValid := FALSE;
+o_bMActive         := FALSE;
+o_wM               := WORD#0;
+o_lrMK             := 0.0;
+o_lrML             := 0.0;
+
+IF ((_iState = 20) OR (_iState = 30)) AND (_fbIpo.wM &lt;&gt; WORD#0) THEN
+    IF (_fbIpo.wM &gt;= WORD#9054) AND (_fbIpo.wM &lt;= WORD#9059) THEN
+        // G54..G59 senkron ofseti: yalnizca ofseti guncelle, fbMCode'a gonderme
+        o_iWorkOffset      := WORD_TO_INT(_fbIpo.wM - WORD#9053);
+        o_bWorkOffsetValid := TRUE;
+    ELSE
+        // Kullanici M-kodu (M3, M4, M5, M6, M8, M30, M9000=M00, ozel M-kodlari)
+        o_bMActive := TRUE;
+        o_wM       := _fbIpo.wM;
+        IF _fbGetMParam.bMActive THEN
+            o_lrMK := _fbGetMParam.dK;
+            o_lrML := _fbGetMParam.dL;
+        END_IF;
+    END_IF;
 END_IF;
 
 // 4.2 Aktif 3 eksen kanalina pozisyon ve enable yonlendir (1=X, 2=Y, 3=Z, 4=VirtualMaster)
@@ -2419,24 +2486,29 @@ VAR_INPUT
     i_sPathErrorString : STRING;        // Opsiyonel: fbFileRead.out_ErrorString (tek noktadan hata izleme)
     i_poqDataIn        : POINTER TO SMC_OutQueue; // fbFileRead.o_poqDataOut
     i_stConfig         : ST_AutoConfig; // RetainGVL.stAutoCfg
+    i_bAcknM           : BOOL := FALSE; // fbMCode.o_bAcknM baglantisi (kullanici M-kodu onayi)
 END_VAR
 
 VAR_OUTPUT
-    o_bPathExecute   : BOOL;          // fbFileRead.i_bExecute baglantisi
-    o_piStartPos     : SMC_POSINFO;   // fbFileRead.i_piStartPos baglantisi
-    o_bRunning       : BOOL;          // Program aktif calisiyor (o_iState = 20)
-    o_bHeld          : BOOL;          // Program Feed Hold beklemesinde (o_iState = 30)
-    o_bDone          : BOOL;          // Program basariyla tamamlandi
-    o_bBusy          : BOOL;          // Auto/MDI aktif/mesgul (fbMode ve bAnyAxisBusy)
-    o_diActiveLine   : DINT  := -1;   // Su an islenen gercek G-Code satir no (-1 = pasif)
+    o_bPathExecute     : BOOL;          // fbFileRead.i_bExecute baglantisi
+    o_piStartPos       : SMC_POSINFO;   // fbFileRead.i_piStartPos baglantisi
+    o_bRunning         : BOOL;          // Program aktif calisiyor (o_iState = 20)
+    o_bHeld            : BOOL;          // Program Feed Hold beklemesinde (o_iState = 30)
+    o_bDone            : BOOL;          // Program basariyla tamamlandi
+    o_bBusy            : BOOL;          // Auto/MDI aktif/mesgul (fbMode ve bAnyAxisBusy)
+    o_diActiveLine     : DINT  := -1;   // Su an islenen gercek G-Code satir no (-1 = pasif)
     o_lrPathVel        : LREAL;         // Anlik yol hizi [u/s]
-    o_bWorkOffsetValid : BOOL;          // 1 cevrimlik tetik: interpolator G54..G57 (M9054..M9057) isledi
-    o_iWorkOffset      : INT;           // Interpolator tarafindan islenen aktif ofset (1=G54..4=G57)
+    o_bWorkOffsetValid : BOOL;          // 1 cevrimlik tetik: interpolator G54..G59 (M9054..M9059) isledi
+    o_iWorkOffset      : INT;           // Interpolator tarafindan islenen aktif ofset (1=G54..6=G59)
+    o_bMActive         : BOOL;          // Kullanici M-kodu aktif (fbMCode.i_bIpoMActive)
+    o_wM               : WORD;          // Aktif kullanici M-kodu no (fbMCode.i_wIpoM; M9054..M9059 haric)
+    o_lrMK             : LREAL;         // Aktif M-kodunun K parametresi (or. M3 S18000 -&gt; 18000.0)
+    o_lrML             : LREAL;         // Aktif M-kodunun L parametresi
     o_bError           : BOOL;          // Hata aktif
-    o_udiErrorID     : UDINT;         // Hata/uyari kodu (0 = Hata yok)
-    o_wSmcErrorID    : SMC_ERROR;     // Ham SoftMotion SMC_ERROR kodu
-    out_ErrorString  : STRING;        // Hata/uyari kodunun okunabilir metin aciklamasi
-    o_iState         : INT;           // Durum makinesi adimi (0..90)
+    o_udiErrorID       : UDINT;         // Hata/uyari kodu (0 = Hata yok)
+    o_wSmcErrorID      : SMC_ERROR;     // Ham SoftMotion SMC_ERROR kodu
+    out_ErrorString    : STRING;        // Hata/uyari kodunun okunabilir metin aciklamasi
+    o_iState           : INT;           // Durum makinesi adimi (0..90)
 END_VAR
 
 VAR
@@ -2458,44 +2530,47 @@ VAR
     _fbTonTimeout    : TON;
 
     _fbIpo           : SMC_Interpolator;
+    _fbGetMParam     : SMC_GetMParameters;
     _fbCtrl          : ARRAY[1..4] OF SMC_ControlAxisByPos;
     _fbStop          : ARRAY[1..4] OF MC_Stop;
 END_VAR
 
 VAR_TEMP
-    _bEntry          : BOOL;
-    _iSlotX          : INT;
-    _iSlotY          : INT;
-    _iGantryUse      : INT;
-    _bGantryValid    : BOOL;
+    _bEntry                 : BOOL;
+    _iSlotX                 : INT;
+    _iSlotY                 : INT;
+    _iGantryUse             : INT;
+    _bGantryValid           : BOOL;
 
-    _bAllPowered     : BOOL;
-    _bAnyFault       : BOOL;
-    _bAllStandstill  : BOOL;
-    _bCheckStandstill: BOOL;
-    _bAxesVelZero    : BOOL;
-    _bAnyCtrlBusy    : BOOL;
-    _bAnyCtrlError   : BOOL;
-    _bAnyCtrlAborted : BOOL;
-    _bAnyStopIpo     : BOOL;
-    _bAllStopDone    : BOOL;
-    _bAnyStopError   : BOOL;
-    _bCanQuickStop   : BOOL;
-    _wCtrlErrID      : SMC_ERROR;
-    _lrCurPosX       : LREAL;
-    _lrCurPosY       : LREAL;
+    _bAllPowered            : BOOL;
+    _bAnyFault              : BOOL;
+    _bAllStandstill         : BOOL;
+    _bCheckStandstill       : BOOL;
+    _bAxesVelZero           : BOOL;
+    _bAnyCtrlBusy           : BOOL;
+    _bAnyCtrlError          : BOOL;
+    _bAnyCtrlAborted        : BOOL;
+    _bAnyStopIpo            : BOOL;
+    _bAllStopDone           : BOOL;
+    _bAnyStopError          : BOOL;
+    _bCanQuickStop          : BOOL;
+    _wCtrlErrID             : SMC_ERROR;
+    _lrCurPosX              : LREAL;
+    _lrCurPosY              : LREAL;
 
-    _lrOverrideEff   : LREAL;
-    _dwIpoTime       : DWORD;
-    _eVelMode        : SMC_INT_VELMODE;
+    _lrOverrideEff          : LREAL;
+    _dwIpoTime              : DWORD;
+    _eVelMode               : SMC_INT_VELMODE;
 
-    _bRunTimeout     : BOOL;
-    _bPathExec       : BOOL;
-    _bIpoExec        : BOOL;
-    _bIpoAbort       : BOOL;
-    _bIpoSlowStop    : BOOL;
-    _bIpoQuickStop   : BOOL;
-    _bIpoHoldFreeze  : BOOL;
+    _bRunTimeout            : BOOL;
+    _bPathExec              : BOOL;
+    _bIpoExec               : BOOL;
+    _bIpoAbort              : BOOL;
+    _bIpoSlowStop           : BOOL;
+    _bIpoQuickStop          : BOOL;
+    _bIpoHoldFreeze         : BOOL;
+    _bIsInternalWorkOffsetM : BOOL;
+    _bIpoAcknM              : BOOL;
     _poqIpoIn        : POINTER TO SMC_OutQueue;
     _bAllowCtrl      : BOOL;
     _bEnableCtrl     : BOOL;

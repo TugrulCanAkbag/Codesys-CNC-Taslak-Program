@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-30T19:15:00" />
-  <contentHeader name="CodesysWorkOffsetFB" modificationDateTime="2026-12-31T19:45:00">
+  <contentHeader name="CodesysWorkOffsetFB" modificationDateTime="2026-12-31T21:10:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -278,6 +278,14 @@
                 <simpleValue value="0" />
               </initialValue>
             </variable>
+            <variable name="_bSatirSonuM00">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
             <variable name="_byHarfG">
               <type>
                 <BYTE />
@@ -392,6 +400,7 @@
 // Her donusum kendi ayri alt metodunda izole edilmistir:
 //   mInitWorkOffset      : Program basinda RetainGVL.iActiveWorkOffset enjekte eder
 //   mSpindle_S_To_K      : M3/M4 S18000 / S18000 M3 -&gt; M3/M4 K18000 (M5 S0 dahil)
+//   mProgramStop_M00     : M0 / M00 -&gt; M9000 (fbMCode tekrar Start bekler)
 //   mFeed_MmMin_To_MmSec : i_bFeedMmPerMin=TRUE ise F[mm/dk] -&gt; F[mm/dk / 60]
 //   mOffset_G54_G57      : G54..G57 -&gt; G54 X.. Y.. Z.. + M9054..M9057 (senkron ofset)
 //   mToolCancel_G49      : G49 -&gt; G43 I0 J0 K0
@@ -443,6 +452,7 @@ _lrSonSatirNNo         := 0.0;
 _lrSpindleDevir        := 0.0;
 _bSpindleDevirVar      := FALSE;
 _iAktifSpindleYon      := 0;
+_bSatirSonuM00         := FALSE;
 
 _bTamamlandi          := FALSE;
 _bHata                := FALSE;
@@ -826,6 +836,12 @@ WHILE (_uiDongu &lt; 16) AND (NOT _bTamamlandi) AND (NOT _bHata) DO
             END_IF;
         END_IF;
 
+        // 3.2.5 Program durdurma (M0 / M00 -&gt; M9000) tespiti
+        _bSatirSonuM00 := FALSE;
+        IF _iGirisSayisi &gt; 0 THEN
+            mProgramStop_M00();
+        END_IF;
+
         // 3.3 Ilerleme birimi (F) ve G-kod donusumleri
         IF _iGirisSayisi &gt; 0 THEN
             mFeed_MmMin_To_MmSec();
@@ -987,6 +1003,35 @@ WHILE (_uiDongu &lt; 16) AND (NOT _bTamamlandi) AND (NOT _bHata) DO
                     EXIT;
                 END_IF;
             END_IF;
+        END_IF;
+
+        // 5.5 Satir sonu M0 / M00 -&gt; M9000 enjeksiyonu (tek basina veya G-kodlu satirda)
+        IF (NOT _bHata) AND _bSatirSonuM00 THEN
+            _bSatirSonuM00 := FALSE;
+            IF (_iCikisSayisi + 5) &gt; 96 THEN
+                _bHata          := TRUE;
+                _wHataKodu      := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
+                _stHataKonum    := _stSatirKonum;
+                errorPos        := _stHataKonum;
+                o_bError        := TRUE;
+                o_udiErrorID    := 301;
+                out_ErrorString := '301: WorkOffset cikti tamponu asildi (max 96 token)';
+                EXIT;
+            END_IF;
+
+            mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
+            _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+            _stToken.srcPos              := _stSatirKonum;
+            _stToken.SetString(pbyString := ADR(_byHarfM), iSize := 1);
+            _aCikisTampon[_iCikisSayisi] := _stToken;
+            _iCikisSayisi                := _iCikisSayisi + 1;
+
+            _stToken.tokenType           := SMC_TOKENTYPE.number;
+            _stToken.srcPos              := _stSatirKonum;
+            _stToken.SetNumber(fNumber   := 9000.0);
+            _aCikisTampon[_iCikisSayisi] := _stToken;
+            _iCikisSayisi                := _iCikisSayisi + 1;
         END_IF;
     END_IF;
 
@@ -1323,6 +1368,106 @@ VAR
     _iUretilecekM   : INT;
     _iYazmaIndeks   : INT;
     _stToken        : SMC_Token;
+END_VAR</xhtml>
+                  </InterfaceAsPlainText>
+                </data>
+              </addData>
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="mProgramStop_M00" ObjectId="950c6a21-f4b5-4798-b2da-e6b1094c3a11">
+              <interface>
+                <localVars>
+                  <variable name="_iIndeks">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iYazmaIndeks">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_pbyMetin">
+                    <type>
+                      <pointer>
+                        <baseType>
+                          <BYTE />
+                        </baseType>
+                      </pointer>
+                    </type>
+                  </variable>
+                  <variable name="_iMetinUzunluk">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_lrSayi">
+                    <type>
+                      <LREAL />
+                    </type>
+                  </variable>
+                  <variable name="_bM00Eslesme">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// mProgramStop_M00 - Fanuc M0 / M00 Program Durdurma Tespiti (-&gt; M9000)
+// ============================================================================
+// CODESYS SMC_Interpolator'da wM = 0 "M-kodu yok" anlamina geldiginden
+// M0 / M00 token ciftini satirdan ayiklar ve _bSatirSonuM00 bayragini kurar.
+// Call() satir sonunda N.. M9000 olarak uretir; fbMCode M9000 geldiginde
+// o_wM = 0, o_bProgramStop = TRUE verip yeni Start (i_bStart) bekler.
+// ============================================================================
+
+_iYazmaIndeks := 0;
+_iIndeks      := 0;
+WHILE _iIndeks &lt; _iGirisSayisi DO
+    _bM00Eslesme := FALSE;
+    IF ((_iIndeks + 1) &lt; _iGirisSayisi)
+       AND (_aGirisTampon[_iIndeks].tokenType = SMC_TOKENTYPE.identifier)
+       AND (_aGirisTampon[_iIndeks + 1].tokenType = SMC_TOKENTYPE.number) THEN
+        _aGirisTampon[_iIndeks].GetString(pbyString =&gt; _pbyMetin, iSize =&gt; _iMetinUzunluk);
+        IF (_iMetinUzunluk = 1) AND (_pbyMetin &lt;&gt; 0)
+           AND_THEN ((_pbyMetin^ = 77) OR (_pbyMetin^ = 109)) THEN // 'M' veya 'm'
+            _aGirisTampon[_iIndeks + 1].GetNumber(fNumber =&gt; _lrSayi);
+            IF ABS(_lrSayi) &lt; 0.0001 THEN
+                _bM00Eslesme := TRUE;
+            END_IF;
+        END_IF;
+    END_IF;
+
+    IF _bM00Eslesme THEN
+        _bSatirSonuM00 := TRUE;
+        _iIndeks       := _iIndeks + 2;
+    ELSE
+        IF _iYazmaIndeks &lt;&gt; _iIndeks THEN
+            _aGirisTampon[_iYazmaIndeks] := _aGirisTampon[_iIndeks];
+        END_IF;
+        _iYazmaIndeks := _iYazmaIndeks + 1;
+        _iIndeks      := _iIndeks + 1;
+    END_IF;
+END_WHILE;
+
+_iGirisSayisi := _iYazmaIndeks;</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                  <InterfaceAsPlainText xmlns="">
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD mProgramStop_M00
+VAR
+    _iIndeks       : INT;
+    _iYazmaIndeks  : INT;
+    _pbyMetin      : POINTER TO BYTE;
+    _iMetinUzunluk : INT;
+    _lrSayi        : LREAL;
+    _bM00Eslesme   : BOOL;
 END_VAR</xhtml>
                   </InterfaceAsPlainText>
                 </data>
@@ -2383,6 +2528,7 @@ VAR
     _lrSpindleDevir        : LREAL := 0.0;
     _bSpindleDevirVar      : BOOL := FALSE;
     _iAktifSpindleYon      : INT := 0;
+    _bSatirSonuM00         : BOOL := FALSE;
     _byHarfG               : BYTE := 71;
     _byHarfX               : BYTE := 88;
     _byHarfY               : BYTE := 89;
@@ -2618,6 +2764,7 @@ END_VAR</xhtml>
           <Object Name="Call" ObjectId="6a4c9d69-83a9-4f6b-9621-25c007319dd9" />
           <Object Name="mInitWorkOffset" ObjectId="930c6a21-f4b5-4798-b2da-e6b1094c3a09" />
           <Object Name="mSpindle_S_To_K" ObjectId="1b84e2a9-7c3d-4f10-9a52-6e3f81c4b201" />
+          <Object Name="mProgramStop_M00" ObjectId="950c6a21-f4b5-4798-b2da-e6b1094c3a11" />
           <Object Name="mFeed_MmMin_To_MmSec" ObjectId="2c95f3ba-8d4e-4021-8b63-7f4a92d5c302" />
           <Object Name="mOffset_G54_G57" ObjectId="3da604cb-9e5f-4132-9c74-805ba3e6d403" />
           <Object Name="mToolCancel_G49" ObjectId="4eb715dc-af60-4243-ad85-916cb4f7e504" />
