@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-26T22:40:00" />
-  <contentHeader name="CodesysRetainGVL" modificationDateTime="2026-12-31T11:25:00">
+  <contentHeader name="CodesysRetainGVL" modificationDateTime="2026-12-31T23:30:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -457,6 +457,9 @@ END_TYPE</xhtml>
               <value member="sProgramDir">
                 <simpleValue value="'_cnc/'" />
               </value>
+              <value member="sSubProgramDir">
+                <simpleValue value="'_cnc/Macros/'" />
+              </value>
               <value member="lrDefaultVelG1">
                 <simpleValue value="50.0" />
               </value>
@@ -805,6 +808,14 @@ END_TYPE</xhtml>
             <simpleValue value="0" />
           </initialValue>
         </variable>
+        <variable name="lrSpindleTargetRpm">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="0.0" />
+          </initialValue>
+        </variable>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
             <Attributes xmlns="">
@@ -913,24 +924,25 @@ VAR_GLOBAL PERSISTENT RETAIN
 
     // --- Otomatik Calisma (AUTO / G-Code) Ayarlari (ST_AutoConfig) ---
     stAutoCfg : ST_AutoConfig := (
-        sProgramDir     := '_cnc/', // G-Code program klasoru (orn. '_cnc/' veya '/PlcLogic/cnc/')
-        lrDefaultVelG1  := 50.0,    // G1 varsayilan ilerleme hizi [u/s]
-        lrDefaultAccG1  := 500.0,   // G1 varsayilan ivmelenme [u/s2]
-        lrDefaultDecG1  := 500.0,   // G1 varsayilan yavaslama [u/s2]
-        lrDefaultVelG0  := 100.0,   // G0 hizli konumlama hizi [u/s]
-        lrDefaultAccG0  := 500.0,   // G0 ivmelenme [u/s2]
-        lrDefaultDecG0  := 500.0,   // G0 yavaslama [u/s2]
-        lrMaxPathVel    := 150.0,   // X/Y/Z eksen maksimum yol hizi limiti [u/s]
-        lrMaxPathAccDec := 1000.0,  // X/Y/Z eksen maksimum yol ivme limiti [u/s2]
-        lrSmoothTol     := 0.05,    // SMC_SmoothMerge maksimum sapma toleransi [u]
-        lrEdgeDistance  := 1.0,     // SMC_SmoothPath kose yumusatma kesme mesafesi [u]
-        lrAngleTol      := 1.0,     // SMC_SmoothPath minimum kose aci toleransi [deg]
-        lrMinCurvRadius := 0.2,     // Minimum egrilik yaricapi [u]
-        lrStopDec       := 2000.0,  // Cycle Stop / hizli durus yavaslama ivmesi [u/s2]
-        lrStopJerk      := 20000.0, // Interpolator ve durus jerk limiti [u/s3]
-        uiPathMaxIter   := 30,      // FileReadTask tarama basina max dongu sayisi
-        tPathBudget     := T#5MS,   // FileReadTask tarama basina max sure butcesi
-        tTimeout        := T#5S     // Baslatma / durus / reset zaman asimi
+        sProgramDir     := '_cnc/',        // G-Code program klasoru (orn. '_cnc/' veya '/PlcLogic/cnc/')
+        sSubProgramDir  := '_cnc/Macros/', // Alt program / makro klasoru (o9100.cnc..o9151.cnc)
+        lrDefaultVelG1  := 50.0,           // G1 varsayilan ilerleme hizi [u/s]
+        lrDefaultAccG1  := 500.0,          // G1 varsayilan ivmelenme [u/s2]
+        lrDefaultDecG1  := 500.0,          // G1 varsayilan yavaslama [u/s2]
+        lrDefaultVelG0  := 100.0,          // G0 hizli konumlama hizi [u/s]
+        lrDefaultAccG0  := 500.0,          // G0 ivmelenme [u/s2]
+        lrDefaultDecG0  := 500.0,          // G0 yavaslama [u/s2]
+        lrMaxPathVel    := 150.0,          // X/Y/Z eksen maksimum yol hizi limiti [u/s]
+        lrMaxPathAccDec := 1000.0,         // X/Y/Z eksen maksimum yol ivme limiti [u/s2]
+        lrSmoothTol     := 0.05,           // SMC_SmoothMerge maksimum sapma toleransi [u]
+        lrEdgeDistance  := 1.0,            // SMC_SmoothPath kose yumusatma kesme mesafesi [u]
+        lrAngleTol      := 1.0,            // SMC_SmoothPath minimum kose aci toleransi [deg]
+        lrMinCurvRadius := 0.2,            // Minimum egrilik yaricapi [u]
+        lrStopDec       := 2000.0,         // Cycle Stop / hizli durus yavaslama ivmesi [u/s2]
+        lrStopJerk      := 20000.0,        // Interpolator ve durus jerk limiti [u/s3]
+        uiPathMaxIter   := 30,             // FileReadTask tarama basina max dongu sayisi
+        tPathBudget     := T#5MS,          // FileReadTask tarama basina max sure butcesi
+        tTimeout        := T#5S            // Baslatma / durus / reset zaman asimi
     );
 
     // MpgSimMaxSpeedPps
@@ -971,6 +983,9 @@ VAR_GLOBAL PERSISTENT RETAIN
 
     // Son Secili Is Parcasi Koordinat Sistemi (0=MCS, 1=G54, 2=G55, 3=G56, 4=G57)
     iActiveWorkOffset : INT := 0;
+
+    // Spindle Hedef Devri [RPM] (M3/M4 S.. ile guncellenir)
+    lrSpindleTargetRpm : LREAL := 0.0;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>

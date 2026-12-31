@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-27T21:40:00" />
-  <contentHeader name="CodesysAutoControl" modificationDateTime="2026-12-31T21:10:00">
+  <contentHeader name="CodesysAutoControl" modificationDateTime="2026-12-31T23:30:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -25,6 +25,11 @@
         <baseType>
           <struct>
             <variable name="sProgramDir">
+              <type>
+                <string length="120" />
+              </type>
+            </variable>
+            <variable name="sSubProgramDir">
               <type>
                 <string length="120" />
               </type>
@@ -121,7 +126,8 @@
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_AutoConfig :
 STRUCT
-    sProgramDir     : STRING(120); // G-Code program klasoru (orn. '/PlcLogic/cnc/' veya bos)
+    sProgramDir     : STRING(120); // G-Code program klasoru (orn. '_cnc/' veya bos)
+    sSubProgramDir  : STRING(120); // Alt program / makro klasoru (orn. '_cnc/Macros/')
     lrDefaultVelG1  : LREAL;       // G1 varsayilan ilerleme hizi [u/s] (F belirtilmezse)
     lrDefaultAccG1  : LREAL;       // G1 varsayilan ivmelenme [u/s2]
     lrDefaultDecG1  : LREAL;       // G1 varsayilan yavaslama [u/s2]
@@ -307,6 +313,16 @@ END_TYPE</xhtml>
             <variable name="_sFullPath">
               <type>
                 <string length="255" />
+              </type>
+            </variable>
+            <variable name="_aSubProgDirs">
+              <type>
+                <array>
+                  <dimension lower="0" upper="4" />
+                  <baseType>
+                    <string length="174" />
+                  </baseType>
+                </array>
               </type>
             </variable>
             <variable name="_piStartLatched">
@@ -510,6 +526,11 @@ END_TYPE</xhtml>
                 <INT />
               </type>
             </variable>
+            <variable name="_sSubDir">
+              <type>
+                <string length="174" />
+              </type>
+            </variable>
           </tempVars>
         </interface>
         <body>
@@ -588,6 +609,17 @@ CASE _iState OF
                 // Tam dosya yolunu olustur (sProgramDir + i_sFileName)
                 _sFullPath := CONCAT(i_stConfig.sProgramDir, i_sFileName);
 
+                // Alt program / makro arama klasorunu hazirla (sSubProgramDir)
+                _sSubDir := i_stConfig.sSubProgramDir;
+                IF (LEN(_sSubDir) &gt; 1) AND_THEN ((RIGHT(_sSubDir, 1) = '/') OR (RIGHT(_sSubDir, 1) = '\')) THEN
+                    _sSubDir := LEFT(_sSubDir, LEN(_sSubDir) - 1);
+                END_IF;
+                _aSubProgDirs[0] := _sSubDir;
+                _aSubProgDirs[1] := '';
+                _aSubProgDirs[2] := '';
+                _aSubProgDirs[3] := '';
+                _aSubProgDirs[4] := '';
+
                 // Baslangic pozisyonu ve 3 eksen (X, Y, Z) yumusatma toleransi kilitle
                 _piStartLatched := i_piStartPos;
                 _piMaxDiff.dX   := i_stConfig.lrSmoothTol;
@@ -649,7 +681,8 @@ CASE _iState OF
                 fDefaultVelFF   := i_stConfig.lrDefaultVelG0,
                 fDefaultAccelFF := i_stConfig.lrDefaultAccG0,
                 fDefaultDecelFF := ABS(i_stConfig.lrDefaultDecG0),
-                b3DMode         := TRUE
+                b3DMode         := TRUE,
+                aSubProgramDirs := _aSubProgDirs
             );
 
             IF _fbReadFile.bError THEN
@@ -979,6 +1012,7 @@ VAR
     _iState              : INT  := 0;
     _iPrevState          : INT  := -1;
     _sFullPath           : STRING(255);
+    _aSubProgDirs        : ARRAY[0..4] OF STRING(174);
     _piStartLatched      : SMC_POSINFO;
     _piMaxDiff           : SMC_POSINFO;
     _bCheckLimitsLatched : BOOL;
@@ -1020,6 +1054,7 @@ VAR_TEMP
     _sLimitAxes          : STRING(20);
     _iModCnt             : INT;
     _iModIdx             : INT;
+    _sSubDir             : STRING(174);
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
