@@ -28,7 +28,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340531507691811</Single>
+        <Single Name="Timestamp" Type="long">639343595281714465</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
         <Single Name="UniqueIdGenerator" Type="string">4204</Single>
@@ -2208,7 +2208,7 @@
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">5e75e904-21ee-4fee-bbbd-072c6112c31a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338852065391470</Single>
+        <Single Name="Timestamp" Type="long">639343595188554393</Single>
       </Single>
       <Single Name="Object" Type="{5e75e904-21ee-4fee-bbbd-072c6112c31a}" Method="IArchivable" />
       <Single Name="ParentSVNodeGuid" Type="System.Guid">4b4b7618-a4c5-4dc9-8135-04c085dad59a</Single>
@@ -2226,7 +2226,7 @@
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">5f45bce9-c7b4-4b94-8482-763979304dcb</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338852043980532</Single>
+        <Single Name="Timestamp" Type="long">639343595188594518</Single>
       </Single>
       <Single Name="Object" Type="{5f45bce9-c7b4-4b94-8482-763979304dcb}" Method="IArchivable" />
       <Single Name="ParentSVNodeGuid" Type="System.Guid">4b4b7618-a4c5-4dc9-8135-04c085dad59a</Single>
@@ -2244,7 +2244,7 @@
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">40b404f9-e5dc-42c6-907f-c89f4a517386</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid" />
-        <Single Name="Timestamp" Type="long">639338851878634187</Single>
+        <Single Name="Timestamp" Type="long">639343595188794735</Single>
       </Single>
       <Single Name="Object" Type="{40b404f9-e5dc-42c6-907f-c89f4a517386}" Method="IArchivable" />
       <Single Name="ParentSVNodeGuid" Type="System.Guid">4b4b7618-a4c5-4dc9-8135-04c085dad59a</Single>
@@ -2278,7 +2278,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339980601945962</Single>
+        <Single Name="Timestamp" Type="long">639343595183677552</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
         <Single Name="UniqueIdGenerator" Type="string">4234</Single>
@@ -4307,7 +4307,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338852040860513</Single>
+        <Single Name="Timestamp" Type="long">639343595188489304</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
         <Single Name="UniqueIdGenerator" Type="string">4188</Single>
@@ -6154,7 +6154,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">e9159722-55bc-49e5-8034-fbd278ef718f</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339789749573985</Single>
+        <Single Name="Timestamp" Type="long">639343595282029981</Single>
       </Single>
       <Single Name="Object" Type="{e9159722-55bc-49e5-8034-fbd278ef718f}" Method="IArchivable">
         <Single Name="VisibleInterfaceName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
@@ -6258,7 +6258,7 @@
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">2aa342d4-2f54-4fc8-90c4-403c67a29dc4</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338852067661466</Single>
+        <Single Name="Timestamp" Type="long">639343595188624531</Single>
       </Single>
       <Single Name="Object" Type="{2aa342d4-2f54-4fc8-90c4-403c67a29dc4}" Method="IArchivable">
         <Single Name="_filterType" Type="int">8</Single>
@@ -6279,7 +6279,7 @@
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">2aa342d4-2f54-4fc8-90c4-403c67a29dc4</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338852068111496</Single>
+        <Single Name="Timestamp" Type="long">639343595188634527</Single>
       </Single>
       <Single Name="Object" Type="{2aa342d4-2f54-4fc8-90c4-403c67a29dc4}" Method="IArchivable">
         <Single Name="_filterType" Type="int">16</Single>
@@ -6300,7 +6300,7 @@
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">2aa342d4-2f54-4fc8-90c4-403c67a29dc4</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338852068101471</Single>
+        <Single Name="Timestamp" Type="long">639343595188649597</Single>
       </Single>
       <Single Name="Object" Type="{2aa342d4-2f54-4fc8-90c4-403c67a29dc4}" Method="IArchivable">
         <Single Name="_filterType" Type="int">4</Single>
@@ -6321,7 +6321,7 @@
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">639b491f-5557-464c-af91-1471bac9f549</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338993956716126</Single>
+        <Single Name="Timestamp" Type="long">639343595189430487</Single>
       </Single>
       <Single Name="Object" Type="{639b491f-5557-464c-af91-1471bac9f549}" Method="IArchivable">
         <Single Name="DynamicMemory" Type="int">-1</Single>
@@ -6381,7 +6381,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339980600805960</Single>
+        <Single Name="Timestamp" Type="long">639343595175212411</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
         <Single Name="UniqueIdGenerator" Type="string">4184</Single>
@@ -7702,7 +7702,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340562018142371</Single>
+        <Single Name="Timestamp" Type="long">639343595176214510</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
         <Single Name="UniqueIdGenerator" Type="string">6870</Single>
@@ -37832,7 +37832,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339980601465960</Single>
+        <Single Name="Timestamp" Type="long">639343595182417048</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
         <Single Name="UniqueIdGenerator" Type="string">6658</Single>
@@ -67893,7 +67893,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339980601595965</Single>
+        <Single Name="Timestamp" Type="long">639343595183216808</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
         <Single Name="UniqueIdGenerator" Type="string">6658</Single>
@@ -97954,7 +97954,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339980601765976</Single>
+        <Single Name="Timestamp" Type="long">639343595184058346</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
         <Single Name="UniqueIdGenerator" Type="string">6658</Single>
@@ -128015,7 +128015,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339762678110737</Single>
+        <Single Name="Timestamp" Type="long">639343595281999977</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
         <Single Name="UniqueIdGenerator" Type="string">4154</Single>
@@ -128916,7 +128916,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">225bfe47-7336-4dbc-9419-4105a7c831fa</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339985177842570</Single>
+        <Single Name="Timestamp" Type="long">639343595282170248</Single>
       </Single>
       <Single Name="Object" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
         <Single Name="UniqueIdGenerator" Type="string">4134</Single>
@@ -129668,7 +129668,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340493495859264</Single>
+        <Single Name="Timestamp" Type="long">639343595189590794</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -129685,7 +129685,7 @@
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">85eccc1b-6dfc-4b37-9ca7-8f042ee7614d</Single>
-        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">2_FB</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -129710,7 +129710,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639343541363197031</Single>
+        <Single Name="Timestamp" Type="long">639343595189987850</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -129752,7 +129752,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340494019275752</Single>
+        <Single Name="Timestamp" Type="long">639343595191670518</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -129774,7 +129774,7 @@
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">adb5cb65-8e1d-4a00-b70a-375ea27582f3</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639342392469307290</Single>
+        <Single Name="Timestamp" Type="long">639343595281358990</Single>
       </Single>
       <Single Name="Object" Type="{adb5cb65-8e1d-4a00-b70a-375ea27582f3}" Method="IArchivable">
         <List2 Name="ParameterTable" />
@@ -130081,6 +130081,14 @@
           </Entry>
           <Entry>
             <Key>
+              <Single Type="string">System_VisuElems</Single>
+            </Key>
+            <Value>
+              <Single Type="string">VisuElems, 4.1.0.0 (System)</Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
               <Single Type="string">DL_MotionControl</Single>
             </Key>
             <Value>
@@ -130121,10 +130129,10 @@
           </Entry>
           <Entry>
             <Key>
-              <Single Type="string">VisuSymbols</Single>
+              <Single Type="string">FloatingPointUtils</Single>
             </Key>
             <Value>
-              <Single Type="string">VisuSymbols, 4.1.0.0 (System)</Single>
+              <Single Type="string">FloatingPointUtils, 3.5.17.0 (System)</Single>
             </Value>
           </Entry>
           <Entry>
@@ -130161,26 +130169,10 @@
           </Entry>
           <Entry>
             <Key>
-              <Single Type="string">System_VisuElemMeter</Single>
-            </Key>
-            <Value>
-              <Single Type="string">VisuElemMeter, 4.1.0.0 (System)</Single>
-            </Value>
-          </Entry>
-          <Entry>
-            <Key>
               <Single Type="string">Standard64</Single>
             </Key>
             <Value>
               <Single Type="string">Standard64, 3.5.20.0 (System)</Single>
-            </Value>
-          </Entry>
-          <Entry>
-            <Key>
-              <Single Type="string">dl_rotarycut</Single>
-            </Key>
-            <Value>
-              <Single Type="string">DL_RotaryCut, 1.0.2.6 (Delta Electronics Inc)</Single>
             </Value>
           </Entry>
           <Entry>
@@ -130217,6 +130209,14 @@
           </Entry>
           <Entry>
             <Key>
+              <Single Type="string">System_VisuElemsWinControls</Single>
+            </Key>
+            <Value>
+              <Single Type="string">VisuElemsWinControls, 4.1.0.0 (System)</Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
               <Single Type="string">System_VisuNativeControl</Single>
             </Key>
             <Value>
@@ -130233,10 +130233,10 @@
           </Entry>
           <Entry>
             <Key>
-              <Single Type="string">IoDrvEtherNetIPAdapter</Single>
+              <Single Type="string">dl_rotarycut</Single>
             </Key>
             <Value>
-              <Single Type="string">IoDrvEtherNetIPAdapter, 4.5.1.0 (3S - Smart Software Solutions GmbH)</Single>
+              <Single Type="string">DL_RotaryCut, 1.0.2.6 (Delta Electronics Inc)</Single>
             </Value>
           </Entry>
           <Entry>
@@ -130257,6 +130257,14 @@
           </Entry>
           <Entry>
             <Key>
+              <Single Type="string">Collections</Single>
+            </Key>
+            <Value>
+              <Single Type="string">Collections, 3.5.17.0 (System)</Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
               <Single Type="string">System_VisuElemsDateTime</Single>
             </Key>
             <Value>
@@ -130265,26 +130273,18 @@
           </Entry>
           <Entry>
             <Key>
-              <Single Type="string">System_VisuElemsWinControls</Single>
+              <Single Type="string">System_VisuElemMeter</Single>
             </Key>
             <Value>
-              <Single Type="string">VisuElemsWinControls, 4.1.0.0 (System)</Single>
+              <Single Type="string">VisuElemMeter, 4.1.0.0 (System)</Single>
             </Value>
           </Entry>
           <Entry>
             <Key>
-              <Single Type="string">System_VisuElemTextEditor</Single>
+              <Single Type="string">IoDrvEtherNetIPAdapter</Single>
             </Key>
             <Value>
-              <Single Type="string">VisuElemTextEditor, 4.1.0.0 (System)</Single>
-            </Value>
-          </Entry>
-          <Entry>
-            <Key>
-              <Single Type="string">System_VisuElemTrace</Single>
-            </Key>
-            <Value>
-              <Single Type="string">VisuElemTrace, 4.1.0.0 (System)</Single>
+              <Single Type="string">IoDrvEtherNetIPAdapter, 4.5.1.0 (3S - Smart Software Solutions GmbH)</Single>
             </Value>
           </Entry>
           <Entry>
@@ -130297,18 +130297,18 @@
           </Entry>
           <Entry>
             <Key>
-              <Single Type="string">DL_EthernetLib</Single>
+              <Single Type="string">CBML</Single>
             </Key>
             <Value>
-              <Single Type="string">DL_EthernetLib, 1.0.8.0 (Delta Electronics Inc)</Single>
+              <Single Type="string">Common Behaviour Model, 3.5.17.0 (3S - Smart Software Solutions GmbH)</Single>
             </Value>
           </Entry>
           <Entry>
             <Key>
-              <Single Type="string">FloatingPointUtils</Single>
+              <Single Type="string">System_VisuElemTrace</Single>
             </Key>
             <Value>
-              <Single Type="string">FloatingPointUtils, 3.5.17.0 (System)</Single>
+              <Single Type="string">VisuElemTrace, 4.1.0.0 (System)</Single>
             </Value>
           </Entry>
           <Entry>
@@ -130321,26 +130321,26 @@
           </Entry>
           <Entry>
             <Key>
-              <Single Type="string">System_VisuElems</Single>
+              <Single Type="string">VisuSymbols</Single>
             </Key>
             <Value>
-              <Single Type="string">VisuElems, 4.1.0.0 (System)</Single>
+              <Single Type="string">VisuSymbols, 4.1.0.0 (System)</Single>
             </Value>
           </Entry>
           <Entry>
             <Key>
-              <Single Type="string">Collections</Single>
+              <Single Type="string">DL_EthernetLib</Single>
             </Key>
             <Value>
-              <Single Type="string">Collections, 3.5.17.0 (System)</Single>
+              <Single Type="string">DL_EthernetLib, 1.0.8.0 (Delta Electronics Inc)</Single>
             </Value>
           </Entry>
           <Entry>
             <Key>
-              <Single Type="string">CBML</Single>
+              <Single Type="string">System_VisuElemTextEditor</Single>
             </Key>
             <Value>
-              <Single Type="string">Common Behaviour Model, 3.5.17.0 (3S - Smart Software Solutions GmbH)</Single>
+              <Single Type="string">VisuElemTextEditor, 4.1.0.0 (System)</Single>
             </Value>
           </Entry>
         </Dictionary>
@@ -130356,33 +130356,33 @@
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">0c8b59fe-95be-4232-be31-62bcf8483dc0</Single>
+        <Single Name="Guid" Type="System.Guid">16245a65-859a-414b-b225-d9d82cbb83a9</Single>
         <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">Task configuration</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">ae1de277-a207-4a28-9efb-456c06bd52f3</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639338993956876173</Single>
+        <Single Name="Timestamp" Type="long">639343595281494148</Single>
       </Single>
       <Single Name="Object" Type="{ae1de277-a207-4a28-9efb-456c06bd52f3}" Method="IArchivable">
         <List Name="TaskConfigurationList" Type="{75fc8bb3-c744-4e99-b6eb-bb2796e19500}" />
         <List Name="SystemEventList" Type="{7be1d5a4-d68c-4bc6-a7e5-e42a0ab42a09}" />
         <Null Name="ExternalEventList" />
-        <Single Name="enum_guid" Type="System.Guid">11722515-3afd-56e1-956d-0d4703d9d763</Single>
-        <Single Name="jitter_distribution_guid" Type="System.Guid">59789cc7-7881-5b89-adfc-4a6d9efb4095</Single>
-        <Single Name="task_struct_guid" Type="System.Guid">e490ddf4-8d25-55e6-b5a5-8ec263edee49</Single>
-        <Single Name="task_config_info_guid" Type="System.Guid">9aabafaf-0f84-5424-831e-b95b9cddc57a</Single>
-        <Single Name="task_global_vars_guid" Type="System.Guid">aa38c19b-1d81-5a8c-9ead-35d39d2f61cb</Single>
-        <Single Name="setup_call_pou_guid" Type="System.Guid">3fb4d14a-610d-505a-b2cd-7611c3716953</Single>
-        <Single Name="sys_setup_pou_guid" Type="System.Guid">4726cac1-5cf7-5781-b8a3-b1203415e7b9</Single>
-        <Single Name="profiler_global_vars_guid" Type="System.Guid">11407e76-8111-5c0e-a529-0a609bfe495d</Single>
-        <Single Name="profiler_init_code_guid" Type="System.Guid">7d28433c-6550-5f44-b6ba-3688fe230e8b</Single>
-        <Single Name="profiler_cycle_code_guid" Type="System.Guid">0e9ab8ff-edf7-51ef-b432-d0c47abe41dc</Single>
-        <Single Name="profiler_fb_guid" Type="System.Guid">4d4e0b3f-2202-5d74-bf47-305d476ca1ea</Single>
-        <Single Name="profiler_method_reset_guid" Type="System.Guid">4b67714b-045e-5234-af4d-3f047e7017d0</Single>
-        <Single Name="profiler_method_starttiming_guid" Type="System.Guid">5218411e-6899-542f-9d4b-6dbc026e0f3a</Single>
-        <Single Name="profiler_method_stoptiming_guid" Type="System.Guid">6a7b1977-4afa-5792-82bf-87d138e14a4c</Single>
-        <Single Name="profiler_iectaskgetprofiling_guid" Type="System.Guid">c838033d-5e56-5479-9d50-8324350ecc9c</Single>
+        <Single Name="enum_guid" Type="System.Guid">7e6d16d9-adf7-597f-a85e-703a9bd6cfc0</Single>
+        <Single Name="jitter_distribution_guid" Type="System.Guid">0109e1f2-42ca-5995-816c-1be90bab91cd</Single>
+        <Single Name="task_struct_guid" Type="System.Guid">826dbd22-e594-5329-8a4e-6ae78c9d1b1b</Single>
+        <Single Name="task_config_info_guid" Type="System.Guid">888f43ed-ae67-5b6c-9c89-8f369da6f5bf</Single>
+        <Single Name="task_global_vars_guid" Type="System.Guid">e358801a-af32-5dc1-903d-27d2517d50c2</Single>
+        <Single Name="setup_call_pou_guid" Type="System.Guid">56a693f7-0140-5514-87bc-c0d243ae3f7a</Single>
+        <Single Name="sys_setup_pou_guid" Type="System.Guid">54b5d380-5096-5bb3-bdbe-de3b2d99000c</Single>
+        <Single Name="profiler_global_vars_guid" Type="System.Guid">1b4dbec6-bbbc-55a2-89ed-e148cb667f61</Single>
+        <Single Name="profiler_init_code_guid" Type="System.Guid">59235070-350d-5cd8-a5bd-be9baa5c1964</Single>
+        <Single Name="profiler_cycle_code_guid" Type="System.Guid">870c3066-db77-5acf-8b60-fc4145d98df2</Single>
+        <Single Name="profiler_fb_guid" Type="System.Guid">83707890-69a0-5983-a20b-25f575b01e11</Single>
+        <Single Name="profiler_method_reset_guid" Type="System.Guid">8a37ce1d-9da1-536a-966b-62e8bbf62e4b</Single>
+        <Single Name="profiler_method_starttiming_guid" Type="System.Guid">111b9d17-4a80-5592-b58f-d2612897b0d3</Single>
+        <Single Name="profiler_method_stoptiming_guid" Type="System.Guid">00150289-be9b-5877-a90f-241d0fab5b99</Single>
+        <Single Name="profiler_iectaskgetprofiling_guid" Type="System.Guid">1174777e-78b5-551b-b307-f2d89ad9926d</Single>
         <Null Name="alSysEventList" />
         <List2 Name="alTaskGroups">
           <Single Type="{609a42d4-f974-4041-8548-f80e229ca5ed}" Method="IArchivable">
@@ -130392,12 +130392,12 @@
             <Single Name="Editable" Type="bool">False</Single>
           </Single>
         </List2>
-        <Single Name="sysevents_global_vars_guid" Type="System.Guid">10d93157-c0f5-5d64-8be6-1314ac1f4362</Single>
-        <Single Name="sysevents_functionsblock_guid" Type="System.Guid">dbcac043-a71e-5ab5-8f85-c5be8fab8456</Single>
-        <Single Name="sysevents_fbinit_method_guid" Type="System.Guid">7ab89806-32be-5337-b901-e3ab05767668</Single>
-        <Single Name="sysevents_fbexit_method_guid" Type="System.Guid">5a6261ec-0374-51ba-8aa9-6fb67e54a5b1</Single>
-        <Single Name="sysevents_eventcallback_method_guid" Type="System.Guid">3463f5c3-28dc-5f02-80da-7eddeb244f15</Single>
-        <Single Name="sysevents_resetget_property_guid" Type="System.Guid">93395f9b-280e-57a9-97e0-a48b70d3f3cf</Single>
+        <Single Name="sysevents_global_vars_guid" Type="System.Guid">2b5731e3-1aab-5736-bc89-71b55043ae12</Single>
+        <Single Name="sysevents_functionsblock_guid" Type="System.Guid">d18f3dcc-304c-5a3f-9666-c59a2db14c33</Single>
+        <Single Name="sysevents_fbinit_method_guid" Type="System.Guid">621ca5ee-ea73-533b-897b-5209b1af0f69</Single>
+        <Single Name="sysevents_fbexit_method_guid" Type="System.Guid">8a0fb99b-ef97-5c06-b1e6-541fb9e80261</Single>
+        <Single Name="sysevents_eventcallback_method_guid" Type="System.Guid">ba351fbd-3c5b-5c40-beba-cb2d35b5128c</Single>
+        <Single Name="sysevents_resetget_property_guid" Type="System.Guid">b67f388d-3c4b-521e-bdfa-2819244190b3</Single>
         <Array Name="parent_tasks" Type="System.Guid" />
         <Single Name="device_app" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
       </Single>
@@ -130418,7 +130418,7 @@
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f7aa3620-8073-4c91-b6ec-86ed9eb60303</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639342632556118993</Single>
+        <Single Name="Timestamp" Type="long">639343595192121804</Single>
       </Single>
       <Single Name="Object" Type="{f7aa3620-8073-4c91-b6ec-86ed9eb60303}" Method="IArchivable">
         <Dictionary Type="System.Collections.Hashtable" Name="TraceDataConfig" />
@@ -131593,7 +131593,7 @@
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f7aa3620-8073-4c91-b6ec-86ed9eb60303</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639343463493971715</Single>
+        <Single Name="Timestamp" Type="long">639343595192176903</Single>
       </Single>
       <Single Name="Object" Type="{f7aa3620-8073-4c91-b6ec-86ed9eb60303}" Method="IArchivable">
         <Dictionary Type="System.Collections.Hashtable" Name="TraceDataConfig" />
@@ -132631,7 +132631,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">085766fd-043e-4545-8e8d-d651d56d5d3b</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340562018317421</Single>
+        <Single Name="Timestamp" Type="long">639343595182046066</Single>
       </Single>
       <Single Name="Object" Type="{085766fd-043e-4545-8e8d-d651d56d5d3b}" Method="IArchivable">
         <Single Name="Device" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
@@ -137893,7 +137893,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">085766fd-043e-4545-8e8d-d651d56d5d3b</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339070988101354</Single>
+        <Single Name="Timestamp" Type="long">639343595182765203</Single>
       </Single>
       <Single Name="Object" Type="{085766fd-043e-4545-8e8d-d651d56d5d3b}" Method="IArchivable">
         <Single Name="Device" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
@@ -143137,7 +143137,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">085766fd-043e-4545-8e8d-d651d56d5d3b</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339071013983612</Single>
+        <Single Name="Timestamp" Type="long">639343595183530527</Single>
       </Single>
       <Single Name="Object" Type="{085766fd-043e-4545-8e8d-d651d56d5d3b}" Method="IArchivable">
         <Single Name="Device" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
@@ -148381,7 +148381,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">085766fd-043e-4545-8e8d-d651d56d5d3b</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339071058951673</Single>
+        <Single Name="Timestamp" Type="long">639343595184338712</Single>
       </Single>
       <Single Name="Object" Type="{085766fd-043e-4545-8e8d-d651d56d5d3b}" Method="IArchivable">
         <Single Name="Device" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
@@ -153631,7 +153631,7 @@
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340493013929216</Single>
+        <Single Name="Timestamp" Type="long">639343595189745945</Single>
       </Single>
       <Single Name="Object" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -153689,7 +153689,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340487644644683</Single>
+        <Single Name="Timestamp" Type="long">639343595189777630</Single>
       </Single>
       <Single Name="Object" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -153745,7 +153745,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343565005875989</Single>
+        <Single Name="Timestamp" Type="long">639343595189807638</Single>
       </Single>
       <Single Name="Object" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -153834,7 +153834,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342632645445361</Single>
+        <Single Name="Timestamp" Type="long">639343613298680968</Single>
       </Single>
       <Single Name="Object" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -153852,6 +153852,9 @@ VAR_GLOBAL
     bNcPause     : BOOL;
 	bNcReset     : BOOL;
 	
+	
+	in_SpindleSpeedReach ,  MCoil_SpindleFWD, MCoil_SpindleREV, MCoil_SpindleReset,
+	in_SpindleZeroSpeed : BOOL ;
 	
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">d0810bf7-ff3a-48de-a939-4129839ecc07_Decl_LineIds</Single>
@@ -153901,7 +153904,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340493142199479</Single>
+        <Single Name="Timestamp" Type="long">639343595189862708</Single>
       </Single>
       <Single Name="Object" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -153977,7 +153980,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343515793172992</Single>
+        <Single Name="Timestamp" Type="long">639343603482489662</Single>
       </Single>
       <Single Name="Object" Type="{261bd6e6-249c-4232-bb6f-84c2fbeef430}" Method="IArchivable">
         <Null Name="persvarlist" />
@@ -154141,6 +154144,10 @@ VAR_GLOBAL PERSISTENT RETAIN
 
     // Son Secili Is Parcasi Koordinat Sistemi (0=MCS, 1=G54, 2=G55, 3=G56, 4=G57)
     iActiveWorkOffset : INT ;
+	
+	//Spindle Set RPM
+	lrSpindleTargetRpm : LREAL ; 
+	
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">8048f93b-6ba2-426c-9442-7e6363a82335_Decl_LineIds</Single>
           </Single>
@@ -154170,7 +154177,7 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">63a7677a-b895-4697-8070-e2dae887cdd5</Single>
+        <Single Name="Guid" Type="System.Guid">3eae3e9e-7e1b-4f81-ae4c-890573d261fe</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">AutoControl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
@@ -154196,7 +154203,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639343541444504834</Single>
+        <Single Name="Timestamp" Type="long">639343596581901502</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -154214,7 +154221,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">fe8622ee-8bbd-447e-a5b5-3539f4808f94</Single>
-        <Single Name="ParentGuid" Type="System.Guid">85eccc1b-6dfc-4b37-9ca7-8f042ee7614d</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">AxisControl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -154239,7 +154246,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639343541363757187</Single>
+        <Single Name="Timestamp" Type="long">639343595190532340</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -154257,7 +154264,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">e6ce0740-e122-4be8-8638-2fac4a3a8c6e</Single>
-        <Single Name="ParentGuid" Type="System.Guid">85eccc1b-6dfc-4b37-9ca7-8f042ee7614d</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">Gantry</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -154282,7 +154289,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639343541363687013</Single>
+        <Single Name="Timestamp" Type="long">639343595190647437</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -154300,7 +154307,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">d94406d3-5fdb-49d2-8a4b-082c2ce73e7a</Single>
-        <Single Name="ParentGuid" Type="System.Guid">85eccc1b-6dfc-4b37-9ca7-8f042ee7614d</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">Home</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -154325,7 +154332,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639343541363347041</Single>
+        <Single Name="Timestamp" Type="long">639343595190789016</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -154343,7 +154350,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">4dc771cf-d118-4723-a251-5cd7f622274e</Single>
-        <Single Name="ParentGuid" Type="System.Guid">85eccc1b-6dfc-4b37-9ca7-8f042ee7614d</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">Limits</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -154368,7 +154375,50 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639343541363317042</Single>
+        <Single Name="Timestamp" Type="long">639343595190934222</Single>
+      </Single>
+      <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
+        <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">85eccc1b-6dfc-4b37-9ca7-8f042ee7614d</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">2_FB</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">7c47c496-5bfb-499b-9111-abbae0e110fe</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="Name" Type="string">MCodeControl</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">829a18f2-c514-4f6e-9634-1df173429203</Single>
+            </Key>
+            <Value>
+              <Single Type="{829a18f2-c514-4f6e-9634-1df173429203}" Method="IArchivable">
+                <Dictionary Type="{fa2ee218-a39b-4b6d-b249-49dbddbd168a}" Name="ParentObjects">
+                  <Entry>
+                    <Key>
+                      <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+                    </Key>
+                    <Value>
+                      <Single Type="System.Guid">85eccc1b-6dfc-4b37-9ca7-8f042ee7614d</Single>
+                    </Value>
+                  </Entry>
+                </Dictionary>
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639343595887284896</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -154386,7 +154436,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">26f9e9a5-ee2e-42af-9664-3a3da178d9c4</Single>
-        <Single Name="ParentGuid" Type="System.Guid">85eccc1b-6dfc-4b37-9ca7-8f042ee7614d</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">ModeControl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -154411,7 +154461,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639343541363287031</Single>
+        <Single Name="Timestamp" Type="long">639343595190999308</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -154429,7 +154479,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">482465c9-53be-42fd-9298-c21480f50b52</Single>
-        <Single Name="ParentGuid" Type="System.Guid">85eccc1b-6dfc-4b37-9ca7-8f042ee7614d</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">MpgControl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -154454,7 +154504,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639343541363207038</Single>
+        <Single Name="Timestamp" Type="long">639343595191054390</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -154472,7 +154522,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">f5d40eb7-3505-416f-9e98-bf53d4c8e013</Single>
-        <Single Name="ParentGuid" Type="System.Guid">85eccc1b-6dfc-4b37-9ca7-8f042ee7614d</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">WorkOffset G54-G59</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -154497,7 +154547,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639343541363417035</Single>
+        <Single Name="Timestamp" Type="long">639343595191229824</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -154543,7 +154593,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343565165812120</Single>
+        <Single Name="Timestamp" Type="long">639343595191700515</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -154639,7 +154689,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541326000460</Single>
+        <Single Name="Timestamp" Type="long">639343647468189032</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -154651,6 +154701,7 @@ P2_AxisControl();
 P4_Home();
 P5_Mpg();
 P6_Auto();
+P7_MCode();
 P3_Gantry();</Single>
             <Single Name="LineInfoPersistence" Type="string">ddcb1b88-2495-403e-9f31-21f33997b195_Impl_LineIds</Single>
           </Single>
@@ -154668,11 +154719,17 @@ VAR
     fbAxisSlave    	: fbAxisControl;       
     fbAutoMotion   	: fbIpo;	
 	fbAutoMpgSim  	: fbMpgSim;
+	
+	fbAutoMCode     : fbMCode;
+    bMFinish        : BOOL;
+	
+	tonMDelay : TON;
+	
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">ddcb1b88-2495-403e-9f31-21f33997b195_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">539</Single>
+        <Single Name="UniqueIdGenerator" Type="string">552</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
@@ -154690,12 +154747,12 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">71e861eb-88e3-4bd6-a44c-11b87bf61931</Single>
-        <Single Name="ParentGuid" Type="System.Guid">0c8b59fe-95be-4232-be31-62bcf8483dc0</Single>
+        <Single Name="ParentGuid" Type="System.Guid">16245a65-859a-414b-b225-d9d82cbb83a9</Single>
         <Single Name="Name" Type="string">EtherCAT_Task</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">98a2708a-9b18-4f31-82ed-a1465b24fa2d</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639339980601865960</Single>
+        <Single Name="Timestamp" Type="long">639343595281654335</Single>
       </Single>
       <Single Name="Object" Type="{98a2708a-9b18-4f31-82ed-a1465b24fa2d}" Method="IArchivable">
         <Single Name="AllowEmpty" Type="bool">True</Single>
@@ -154731,11 +154788,11 @@ END_VAR</Single>
         <Single Name="Implicit" Type="bool">False</Single>
         <Single Name="WithinSPSTimeSlicing" Type="bool">True</Single>
         <Single Name="Core" Type="int">-1</Single>
-        <Single Name="Core2" Type="int">-1</Single>
+        <Single Name="Core2" Type="int">-2</Single>
         <Single Name="TaskGroup" Type="string">IEC-Tasks</Single>
         <Single Name="SynchTask" Type="string"></Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">0c8b59fe-95be-4232-be31-62bcf8483dc0</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">16245a65-859a-414b-b225-d9d82cbb83a9</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -154748,12 +154805,12 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">a0a962f6-0241-48df-ac2c-d803eb186556</Single>
-        <Single Name="ParentGuid" Type="System.Guid">0c8b59fe-95be-4232-be31-62bcf8483dc0</Single>
+        <Single Name="ParentGuid" Type="System.Guid">16245a65-859a-414b-b225-d9d82cbb83a9</Single>
         <Single Name="Name" Type="string">FileReadTask</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">98a2708a-9b18-4f31-82ed-a1465b24fa2d</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340161429770581</Single>
+        <Single Name="Timestamp" Type="long">639343595281684466</Single>
       </Single>
       <Single Name="Object" Type="{98a2708a-9b18-4f31-82ed-a1465b24fa2d}" Method="IArchivable">
         <Single Name="AllowEmpty" Type="bool">False</Single>
@@ -154793,7 +154850,7 @@ END_VAR</Single>
         <Single Name="TaskGroup" Type="string">IEC-Tasks</Single>
         <Single Name="SynchTask" Type="string"></Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">0c8b59fe-95be-4232-be31-62bcf8483dc0</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">16245a65-859a-414b-b225-d9d82cbb83a9</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -154806,12 +154863,12 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">0464af8e-ba80-409e-ba6d-3ccf1bc53b90</Single>
-        <Single Name="ParentGuid" Type="System.Guid">0c8b59fe-95be-4232-be31-62bcf8483dc0</Single>
+        <Single Name="ParentGuid" Type="System.Guid">16245a65-859a-414b-b225-d9d82cbb83a9</Single>
         <Single Name="Name" Type="string">MainTask</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">98a2708a-9b18-4f31-82ed-a1465b24fa2d</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639340161279667860</Single>
+        <Single Name="Timestamp" Type="long">639343595292948004</Single>
       </Single>
       <Single Name="Object" Type="{98a2708a-9b18-4f31-82ed-a1465b24fa2d}" Method="IArchivable">
         <Single Name="AllowEmpty" Type="bool">True</Single>
@@ -154842,11 +154899,11 @@ END_VAR</Single>
         <Single Name="Implicit" Type="bool">False</Single>
         <Single Name="WithinSPSTimeSlicing" Type="bool">True</Single>
         <Single Name="Core" Type="int">-1</Single>
-        <Single Name="Core2" Type="int">-1</Single>
+        <Single Name="Core2" Type="int">-2</Single>
         <Single Name="TaskGroup" Type="string">IEC-Tasks</Single>
         <Single Name="SynchTask" Type="string"></Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">0c8b59fe-95be-4232-be31-62bcf8483dc0</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">16245a65-859a-414b-b225-d9d82cbb83a9</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -154890,7 +154947,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">63a7677a-b895-4697-8070-e2dae887cdd5</Single>
+                      <Single Type="System.Guid">3eae3e9e-7e1b-4f81-ae4c-890573d261fe</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -154902,7 +154959,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541444772649</Single>
+        <Single Name="Timestamp" Type="long">639343596582154947</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -154934,7 +154991,7 @@ END_TYPE</Single>
         </Single>
         <Single Name="UniqueIdGenerator" Type="string">22</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">63a7677a-b895-4697-8070-e2dae887cdd5</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3eae3e9e-7e1b-4f81-ae4c-890573d261fe</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -154979,7 +155036,7 @@ END_TYPE</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">63a7677a-b895-4697-8070-e2dae887cdd5</Single>
+                      <Single Type="System.Guid">3eae3e9e-7e1b-4f81-ae4c-890573d261fe</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -154992,7 +155049,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541444604877</Single>
+        <Single Name="Timestamp" Type="long">639343596581966631</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -155513,7 +155570,7 @@ END_VAR</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">63a7677a-b895-4697-8070-e2dae887cdd5</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3eae3e9e-7e1b-4f81-ae4c-890573d261fe</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -155558,7 +155615,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">63a7677a-b895-4697-8070-e2dae887cdd5</Single>
+                      <Single Type="System.Guid">3eae3e9e-7e1b-4f81-ae4c-890573d261fe</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -155571,7 +155628,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541444684851</Single>
+        <Single Name="Timestamp" Type="long">639343596582049788</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -156241,7 +156298,11 @@ END_CASE;
 _fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := i_stConfig.tTimeout);
 
 // 4.1 SMC_Interpolator (SMC_ControlAxisByPos'tan ONCE cagrilir)
-// Faz 1'de M-kod yoneticisi yok: bSuppressSystemMFunctions=TRUE ve wM otomatik onaylanir
+// Ic ofset senkron kodlari (M9054..M9059 -&gt; G54..G59) otomatik onaylanir;
+// diger tum M-kodlari harici fbMCode (i_bAcknM / MFinish) onayini bekler.
+_bIsInternalWorkOffsetM := (_fbIpo.wM &gt;= WORD#9054) AND (_fbIpo.wM &lt;= WORD#9059);
+_bIpoAcknM              := _bIsInternalWorkOffsetM OR i_bAcknM;
+
 _fbIpo(
     bExecute                  := _bIpoExec,
     poqDataIn                 := _poqIpoIn,
@@ -156253,7 +156314,7 @@ _fbIpo(
     dwIpoTime                 := _dwIpoTime,
     bAbort                    := _bIpoAbort,
     bSingleStep               := FALSE,
-    bAcknM                    := (_fbIpo.wM &lt;&gt; 0),
+    bAcknM                    := _bIpoAcknM,
     bQuick_Stop               := _bIpoQuickStop,
     dQuickDeceleration        := i_stConfig.lrStopDec,
     dJerkMax                  := i_stConfig.lrStopJerk,
@@ -156261,13 +156322,33 @@ _fbIpo(
     bSuppressSystemMFunctions := TRUE
 );
 
-// 4.1.1 Interpolator senkronlu aktif is parcasi ofseti (M9054..M9057 -&gt; G54..G57)
-// Look-Ahead sirasinda degil, yalnizca interpolator o satira geldiginde tetiklenir.
-IF ((_iState = 20) OR (_iState = 30)) AND (_fbIpo.wM &gt;= WORD#9054) AND (_fbIpo.wM &lt;= WORD#9057) THEN
-    o_iWorkOffset      := WORD_TO_INT(_fbIpo.wM - WORD#9053);
-    o_bWorkOffsetValid := TRUE;
-ELSE
-    o_bWorkOffsetValid := FALSE;
+// 4.1.1 Aktif M-kodunun K/L parametrelerini oku (SMC_Interpolator'dan hemen sonra)
+_fbGetMParam(
+    Interpolator := _fbIpo,
+    bEnable      := _bIpoExec
+);
+
+// 4.1.2 Interpolator senkronlu ofset (M9054..M9059) ve kullanici M-kodu ayirimi
+o_bWorkOffsetValid := FALSE;
+o_bMActive         := FALSE;
+o_wM               := WORD#0;
+o_lrMK             := 0.0;
+o_lrML             := 0.0;
+
+IF ((_iState = 20) OR (_iState = 30)) AND (_fbIpo.wM &lt;&gt; WORD#0) THEN
+    IF (_fbIpo.wM &gt;= WORD#9054) AND (_fbIpo.wM &lt;= WORD#9059) THEN
+        // G54..G59 senkron ofseti: yalnizca ofseti guncelle, fbMCode'a gonderme
+        o_iWorkOffset      := WORD_TO_INT(_fbIpo.wM - WORD#9053);
+        o_bWorkOffsetValid := TRUE;
+    ELSE
+        // Kullanici M-kodu (M3, M4, M5, M6, M8, M30, M9000=M00, ozel M-kodlari)
+        o_bMActive := TRUE;
+        o_wM       := _fbIpo.wM;
+        IF _fbGetMParam.bMActive THEN
+            o_lrMK := _fbGetMParam.dK;
+            o_lrML := _fbGetMParam.dL;
+        END_IF;
+    END_IF;
 END_IF;
 
 // 4.2 Aktif 3 eksen kanalina pozisyon ve enable yonlendir (1=X, 2=Y, 3=Z, 4=VirtualMaster)
@@ -156439,24 +156520,29 @@ VAR_INPUT
     i_sPathErrorString : STRING;        // Opsiyonel: fbFileRead.out_ErrorString (tek noktadan hata izleme)
     i_poqDataIn        : POINTER TO SMC_OutQueue; // fbFileRead.o_poqDataOut
     i_stConfig         : ST_AutoConfig; // RetainGVL.stAutoCfg
+    i_bAcknM           : BOOL := FALSE; // fbMCode.o_bAcknM baglantisi (kullanici M-kodu onayi)
 END_VAR
 
 VAR_OUTPUT
-    o_bPathExecute   : BOOL;          // fbFileRead.i_bExecute baglantisi
-    o_piStartPos     : SMC_POSINFO;   // fbFileRead.i_piStartPos baglantisi
-    o_bRunning       : BOOL;          // Program aktif calisiyor (o_iState = 20)
-    o_bHeld          : BOOL;          // Program Feed Hold beklemesinde (o_iState = 30)
-    o_bDone          : BOOL;          // Program basariyla tamamlandi
-    o_bBusy          : BOOL;          // Auto/MDI aktif/mesgul (fbMode ve bAnyAxisBusy)
-    o_diActiveLine   : DINT  := -1;   // Su an islenen gercek G-Code satir no (-1 = pasif)
+    o_bPathExecute     : BOOL;          // fbFileRead.i_bExecute baglantisi
+    o_piStartPos       : SMC_POSINFO;   // fbFileRead.i_piStartPos baglantisi
+    o_bRunning         : BOOL;          // Program aktif calisiyor (o_iState = 20)
+    o_bHeld            : BOOL;          // Program Feed Hold beklemesinde (o_iState = 30)
+    o_bDone            : BOOL;          // Program basariyla tamamlandi
+    o_bBusy            : BOOL;          // Auto/MDI aktif/mesgul (fbMode ve bAnyAxisBusy)
+    o_diActiveLine     : DINT  := -1;   // Su an islenen gercek G-Code satir no (-1 = pasif)
     o_lrPathVel        : LREAL;         // Anlik yol hizi [u/s]
-    o_bWorkOffsetValid : BOOL;          // 1 cevrimlik tetik: interpolator G54..G57 (M9054..M9057) isledi
-    o_iWorkOffset      : INT;           // Interpolator tarafindan islenen aktif ofset (1=G54..4=G57)
+    o_bWorkOffsetValid : BOOL;          // 1 cevrimlik tetik: interpolator G54..G59 (M9054..M9059) isledi
+    o_iWorkOffset      : INT;           // Interpolator tarafindan islenen aktif ofset (1=G54..6=G59)
+    o_bMActive         : BOOL;          // Kullanici M-kodu aktif (fbMCode.i_bIpoMActive)
+    o_wM               : WORD;          // Aktif kullanici M-kodu no (fbMCode.i_wIpoM; M9054..M9059 haric)
+    o_lrMK             : LREAL;         // Aktif M-kodunun K parametresi (or. M3 S18000 -&gt; 18000.0)
+    o_lrML             : LREAL;         // Aktif M-kodunun L parametresi
     o_bError           : BOOL;          // Hata aktif
-    o_udiErrorID     : UDINT;         // Hata/uyari kodu (0 = Hata yok)
-    o_wSmcErrorID    : SMC_ERROR;     // Ham SoftMotion SMC_ERROR kodu
-    out_ErrorString  : STRING;        // Hata/uyari kodunun okunabilir metin aciklamasi
-    o_iState         : INT;           // Durum makinesi adimi (0..90)
+    o_udiErrorID       : UDINT;         // Hata/uyari kodu (0 = Hata yok)
+    o_wSmcErrorID      : SMC_ERROR;     // Ham SoftMotion SMC_ERROR kodu
+    out_ErrorString    : STRING;        // Hata/uyari kodunun okunabilir metin aciklamasi
+    o_iState           : INT;           // Durum makinesi adimi (0..90)
 END_VAR
 
 VAR
@@ -156478,44 +156564,47 @@ VAR
     _fbTonTimeout    : TON;
 
     _fbIpo           : SMC_Interpolator;
+    _fbGetMParam     : SMC_GetMParameters;
     _fbCtrl          : ARRAY[1..4] OF SMC_ControlAxisByPos;
     _fbStop          : ARRAY[1..4] OF MC_Stop;
 END_VAR
 
 VAR_TEMP
-    _bEntry          : BOOL;
-    _iSlotX          : INT;
-    _iSlotY          : INT;
-    _iGantryUse      : INT;
-    _bGantryValid    : BOOL;
+    _bEntry                 : BOOL;
+    _iSlotX                 : INT;
+    _iSlotY                 : INT;
+    _iGantryUse             : INT;
+    _bGantryValid           : BOOL;
 
-    _bAllPowered     : BOOL;
-    _bAnyFault       : BOOL;
-    _bAllStandstill  : BOOL;
-    _bCheckStandstill: BOOL;
-    _bAxesVelZero    : BOOL;
-    _bAnyCtrlBusy    : BOOL;
-    _bAnyCtrlError   : BOOL;
-    _bAnyCtrlAborted : BOOL;
-    _bAnyStopIpo     : BOOL;
-    _bAllStopDone    : BOOL;
-    _bAnyStopError   : BOOL;
-    _bCanQuickStop   : BOOL;
-    _wCtrlErrID      : SMC_ERROR;
-    _lrCurPosX       : LREAL;
-    _lrCurPosY       : LREAL;
+    _bAllPowered            : BOOL;
+    _bAnyFault              : BOOL;
+    _bAllStandstill         : BOOL;
+    _bCheckStandstill       : BOOL;
+    _bAxesVelZero           : BOOL;
+    _bAnyCtrlBusy           : BOOL;
+    _bAnyCtrlError          : BOOL;
+    _bAnyCtrlAborted        : BOOL;
+    _bAnyStopIpo            : BOOL;
+    _bAllStopDone           : BOOL;
+    _bAnyStopError          : BOOL;
+    _bCanQuickStop          : BOOL;
+    _wCtrlErrID             : SMC_ERROR;
+    _lrCurPosX              : LREAL;
+    _lrCurPosY              : LREAL;
 
-    _lrOverrideEff   : LREAL;
-    _dwIpoTime       : DWORD;
-    _eVelMode        : SMC_INT_VELMODE;
+    _lrOverrideEff          : LREAL;
+    _dwIpoTime              : DWORD;
+    _eVelMode               : SMC_INT_VELMODE;
 
-    _bRunTimeout     : BOOL;
-    _bPathExec       : BOOL;
-    _bIpoExec        : BOOL;
-    _bIpoAbort       : BOOL;
-    _bIpoSlowStop    : BOOL;
-    _bIpoQuickStop   : BOOL;
-    _bIpoHoldFreeze  : BOOL;
+    _bRunTimeout            : BOOL;
+    _bPathExec              : BOOL;
+    _bIpoExec               : BOOL;
+    _bIpoAbort              : BOOL;
+    _bIpoSlowStop           : BOOL;
+    _bIpoQuickStop          : BOOL;
+    _bIpoHoldFreeze         : BOOL;
+    _bIsInternalWorkOffsetM : BOOL;
+    _bIpoAcknM              : BOOL;
     _poqIpoIn        : POINTER TO SMC_OutQueue;
     _bAllowCtrl      : BOOL;
     _bEnableCtrl     : BOOL;
@@ -156527,12 +156616,12 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">a3c7e903-4b28-4d62-9f11-8c3e5a7b2003_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">942</Single>
+        <Single Name="UniqueIdGenerator" Type="string">974</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">63a7677a-b895-4697-8070-e2dae887cdd5</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3eae3e9e-7e1b-4f81-ae4c-890573d261fe</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -156577,7 +156666,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">63a7677a-b895-4697-8070-e2dae887cdd5</Single>
+                      <Single Type="System.Guid">3eae3e9e-7e1b-4f81-ae4c-890573d261fe</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -156590,7 +156679,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541444734905</Single>
+        <Single Name="Timestamp" Type="long">639343596582089765</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -156685,7 +156774,7 @@ END_VAR</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">63a7677a-b895-4697-8070-e2dae887cdd5</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3eae3e9e-7e1b-4f81-ae4c-890573d261fe</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -156699,7 +156788,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">b2c3d4e5-2101-4e10-8b01-200000000001</Single>
-        <Single Name="ParentGuid" Type="System.Guid">fe8622ee-8bbd-447e-a5b5-3539f4808f94</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">ST_AxisConfig</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -156742,7 +156831,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363767190</Single>
+        <Single Name="Timestamp" Type="long">639343595190637457</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -156777,7 +156866,7 @@ END_TYPE</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">b2c3d4e5-2102-4e10-8b02-200000000002</Single>
-        <Single Name="ParentGuid" Type="System.Guid">fe8622ee-8bbd-447e-a5b5-3539f4808f94</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">fbAxisControl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -156821,7 +156910,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363787187</Single>
+        <Single Name="Timestamp" Type="long">639343595190617458</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -157617,7 +157706,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">a1b2c3d4-1101-4e10-8a01-100000000001</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e6ce0740-e122-4be8-8638-2fac4a3a8c6e</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">E_GantryState</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -157660,7 +157749,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363707182</Single>
+        <Single Name="Timestamp" Type="long">639343595190668516</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -157700,7 +157789,7 @@ END_TYPE</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">a1b2c3d4-1102-4e10-8a02-100000000002</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e6ce0740-e122-4be8-8638-2fac4a3a8c6e</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">ST_GantryConfig</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -157743,7 +157832,7 @@ END_TYPE</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363717197</Single>
+        <Single Name="Timestamp" Type="long">639343595190748501</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -157792,7 +157881,7 @@ END_TYPE</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">a1b2c3d4-1103-4e10-8a03-100000000003</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e6ce0740-e122-4be8-8638-2fac4a3a8c6e</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">fbGantry</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -157836,7 +157925,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363747191</Single>
+        <Single Name="Timestamp" Type="long">639343595190718511</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -158568,7 +158657,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">706d4593-a97f-42f3-bb93-21c16d78e3cd</Single>
-        <Single Name="ParentGuid" Type="System.Guid">d94406d3-5fdb-49d2-8a4b-082c2ce73e7a</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">ST_HomeConfig</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -158611,7 +158700,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363377038</Single>
+        <Single Name="Timestamp" Type="long">639343595190924230</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -158651,7 +158740,7 @@ END_TYPE</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">5514e318-7fdd-42be-92a0-466bf8ebcebc</Single>
-        <Single Name="ParentGuid" Type="System.Guid">d94406d3-5fdb-49d2-8a4b-082c2ce73e7a</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">fbGantryHome</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -158695,7 +158784,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363367023</Single>
+        <Single Name="Timestamp" Type="long">639343595190839043</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -159144,7 +159233,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">b3743faa-9806-48bb-913f-46c6b48956ae</Single>
-        <Single Name="ParentGuid" Type="System.Guid">d94406d3-5fdb-49d2-8a4b-082c2ce73e7a</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">fbHome</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -159188,7 +159277,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363407038</Single>
+        <Single Name="Timestamp" Type="long">639343595190904229</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -160043,7 +160132,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">36ec6805-0730-4abf-9dc3-6671d08b0d37</Single>
-        <Single Name="ParentGuid" Type="System.Guid">4dc771cf-d118-4723-a251-5cd7f622274e</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">ST_DynamicLimit</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -160086,7 +160175,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363327037</Single>
+        <Single Name="Timestamp" Type="long">639343595190959280</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -160118,7 +160207,7 @@ END_TYPE</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">8f31d2c4-7a6b-4e19-9c05-4d2e8a71b901</Single>
-        <Single Name="ParentGuid" Type="System.Guid">4dc771cf-d118-4723-a251-5cd7f622274e</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">ST_SoftLimit</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -160161,7 +160250,7 @@ END_TYPE</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363337041</Single>
+        <Single Name="Timestamp" Type="long">639343595190979303</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -160192,8 +160281,246 @@ END_TYPE</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">e4a1b902-7c35-4e81-b4d2-6f91c2a80101</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
+        <Single Name="Name" Type="string">fbMCode</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">24568a24-c491-472c-a21f-ee5d33859fab</Single>
+            </Key>
+            <Value>
+              <Single Type="{24568a24-c491-472c-a21f-ee5d33859fab}" Method="IArchivable">
+                <Single Name="MemoryReserveForOnlineChange" Type="int">0</Single>
+                <Single Name="ExcludeFromBuild" Type="bool">False</Single>
+                <Single Name="External" Type="bool">False</Single>
+                <Single Name="EnableSystemCall" Type="bool">False</Single>
+                <Single Name="CompilerDefines" Type="string"></Single>
+                <Single Name="LinkAlways" Type="bool">False</Single>
+                <Array Name="Undefines" Type="string" />
+              </Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">829a18f2-c514-4f6e-9634-1df173429203</Single>
+            </Key>
+            <Value>
+              <Single Type="{829a18f2-c514-4f6e-9634-1df173429203}" Method="IArchivable">
+                <Dictionary Type="{fa2ee218-a39b-4b6d-b249-49dbddbd168a}" Name="ParentObjects">
+                  <Entry>
+                    <Key>
+                      <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+                    </Key>
+                    <Value>
+                      <Single Type="System.Guid">7c47c496-5bfb-499b-9111-abbae0e110fe</Single>
+                    </Value>
+                  </Entry>
+                </Dictionary>
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">6f9dac99-8de1-4efc-8465-68ac443b7d08</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+          <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639343595887655332</Single>
+      </Single>
+      <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
+        <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
+        <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">// ============================================================================
+// fbMCode - Fanuc M-Strobe / MFinish (FIN) El Sikisma Blogu (EtherCAT_Task)
+// ============================================================================
+// fbIpo'dan gelen kullanici M-kodlarini P7_MCode makine lojigine aktarir:
+//   - Ic ofset kodlari (M9054..M9059) fbIpo icinde otomatik onaylanir, buraya gelmez.
+//   - M0 / M00 (ic kod M9000): o_bMActive=TRUE, o_bProgramStop=TRUE, o_wM=0 verir
+//     ve yeni bir i_bStart (yukselen kenar) gelene kadar bekler.
+//   - Diger tum M-kodlari (M3, M4, M5, M6, M8, M30, ozel M-kodlari):
+//     o_bMActive=TRUE, o_wM, o_lrParamK, o_lrParamL verir ve i_bMFinish=TRUE
+//     gelene kadar suresiz bekler (tanimsiz M-kodunda guvenle durur).
+//   - Arka arkaya gelen M-kodlarinda (or. M5 -&gt; M30) cift onayi onlemek icin
+//     1 cevrimlik o_bAcknM sonrasi i_bMFinish=FALSE olana kadar yeni M-kodu almaz.
+//   - i_bReset (IO.bNcReset) veya fbIpo iptali ile her an temizce 0 (IDLE)'a doner.
+//
+// Durumlar (o_iState):
+//   0 = IDLE, 10 = WAIT_FINISH, 20 = ACKN_IPO, 30 = WAIT_FIN_OFF
+// ============================================================================
+
+_fbRtrigStart(CLK := i_bStart);
+
+// NcReset veya fbIpo M-kodu beklemeyi biraktiysa (Stop/Abort/Hata) hemen sifirla
+IF i_bReset OR ((_iState = 10) AND (NOT i_bIpoMActive)) THEN
+    _iState     := 0;
+    _bIsM00     := FALSE;
+    _wLatchedM  := WORD#0;
+    _lrLatchedK := 0.0;
+    _lrLatchedL := 0.0;
+END_IF;
+
+o_bMActive     := FALSE;
+o_bProgramStop := FALSE;
+o_wM           := WORD#0;
+o_lrParamK     := 0.0;
+o_lrParamL     := 0.0;
+o_bAcknM       := FALSE;
+
+CASE _iState OF
+
+    // ------------------------------------------------------------------------
+    // 0: IDLE - fbIpo'dan yeni kullanici M-kodu bekleniyor
+    // ------------------------------------------------------------------------
+    0:
+        IF i_bIpoMActive AND (NOT i_bReset) THEN
+            IF i_wIpoM = WORD#9000 THEN
+                // M0 / M00 (Program Stop): M9000 -&gt; o_wM = 0, tekrar Start bekler
+                _bIsM00    := TRUE;
+                _wLatchedM := WORD#0;
+            ELSE
+                _bIsM00    := FALSE;
+                _wLatchedM := i_wIpoM;
+            END_IF;
+            _lrLatchedK := i_lrIpoK;
+            _lrLatchedL := i_lrIpoL;
+            _iState     := 10;
+
+            // Ayni taramada P7_MCode'un hemen gorebilmesi icin cikislari ver
+            o_bMActive     := TRUE;
+            o_bProgramStop := _bIsM00;
+            o_wM           := _wLatchedM;
+            o_lrParamK     := _lrLatchedK;
+            o_lrParamL     := _lrLatchedL;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 10: WAIT_FINISH - M00 icin Start, diger tum M-kodlari icin i_bMFinish bekle
+    // ------------------------------------------------------------------------
+    10:
+        IF _bIsM00 THEN
+            // M0 / M00: Hold pasifken yeni bir Start (yukselen kenar) beklenir
+            IF (NOT i_bHold) AND _fbRtrigStart.Q THEN
+                _iState  := 20;
+                o_bAcknM := TRUE;
+            ELSE
+                o_bMActive     := TRUE;
+                o_bProgramStop := TRUE;
+                o_wM           := WORD#0;
+                o_lrParamK     := _lrLatchedK;
+                o_lrParamL     := _lrLatchedL;
+            END_IF;
+        ELSE
+            // Tum kullanici / ozel M-kodlari: i_bMFinish=TRUE olana kadar bekler
+            IF i_bMFinish THEN
+                _iState  := 20;
+                o_bAcknM := TRUE;
+            ELSE
+                o_bMActive     := TRUE;
+                o_bProgramStop := FALSE;
+                o_wM           := _wLatchedM;
+                o_lrParamK     := _lrLatchedK;
+                o_lrParamL     := _lrLatchedL;
+            END_IF;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 20: ACKN_IPO - 1 cevrim o_bAcknM gonderildi, simdi dusurulur
+    // ------------------------------------------------------------------------
+    20:
+        IF (NOT _bIsM00) AND i_bMFinish THEN
+            _iState := 30;
+        ELSE
+            _bIsM00     := FALSE;
+            _wLatchedM  := WORD#0;
+            _lrLatchedK := 0.0;
+            _lrLatchedL := 0.0;
+            _iState     := 0;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 30: WAIT_FIN_OFF - Arka arkaya M-kodlarinda cift onayi onlemek icin
+    //                    i_bMFinish'in FALSE olmasini bekle
+    // ------------------------------------------------------------------------
+    30:
+        IF NOT i_bMFinish THEN
+            _bIsM00     := FALSE;
+            _wLatchedM  := WORD#0;
+            _lrLatchedK := 0.0;
+            _lrLatchedL := 0.0;
+            _iState     := 0;
+        END_IF;
+
+ELSE
+    _iState := 0;
+END_CASE;
+
+o_iState        := _iState;
+o_bError        := FALSE;
+o_udiErrorID    := 0;
+out_ErrorString := 'Hata yok';</Single>
+            <Single Name="LineInfoPersistence" Type="string">e4a1b902-7c35-4e81-b4d2-6f91c2a80101_Impl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">FUNCTION_BLOCK fbMCode
+VAR_INPUT
+    i_bIpoMActive : BOOL;          // fbAutoMotion.o_bMActive baglantisi
+    i_wIpoM       : WORD;          // fbAutoMotion.o_wM baglantisi (M9000 = M0/M00)
+    i_lrIpoK      : LREAL;         // fbAutoMotion.o_lrMK baglantisi (K parametresi - or. Spindle RPM)
+    i_lrIpoL      : LREAL;         // fbAutoMotion.o_lrML baglantisi (L parametresi)
+    i_bMFinish    : BOOL;          // P7_MCode makine lojiginden gelen M tamamlandi (FIN) sinyali
+    i_bStart      : BOOL;          // IO.bNcStart (M0/M00 program durdurmadan devam tetigi)
+    i_bHold       : BOOL := FALSE; // Opsiyonel: IO.bNcPause (Hold aktifken M00 devam etmez)
+    i_bReset      : BOOL;          // IO.bNcReset (bekleyen M-kodunu temizce iptal eder)
+END_VAR
+
+VAR_OUTPUT
+    o_bMActive      : BOOL;        // Kullanici M-kodu aktif (P7_MCode islem yapsin; M00'da da TRUE)
+    o_bProgramStop  : BOOL;        // TRUE = M0/M00 Program Stop aktif (tekrar Start bekleniyor)
+    o_wM            : WORD;        // Aktif M-kodu numarasi (M00 icin 0, digerleri 1..65532)
+    o_lrParamK      : LREAL;       // Aktif M-kodunun K parametresi (or. M3 S18000 -&gt; 18000.0)
+    o_lrParamL      : LREAL;       // Aktif M-kodunun L parametresi
+    o_bAcknM        : BOOL;        // fbAutoMotion.i_bAcknM baglantisi (1 cevrim onay)
+    o_iState        : INT;         // Durum makinesi (0=IDLE, 10=WAIT_FINISH, 20=ACKN_IPO, 30=WAIT_FIN_OFF)
+    o_bError        : BOOL;        // Hata aktif
+    o_udiErrorID    : UDINT;       // Hata kodu (0 = Hata yok)
+    out_ErrorString : STRING := 'Hata yok'; // Hata kodunun okunabilir metin aciklamasi
+END_VAR
+
+VAR
+    _iState       : INT   := 0;
+    _bIsM00       : BOOL  := FALSE;
+    _wLatchedM    : WORD  := 0;
+    _lrLatchedK   : LREAL := 0.0;
+    _lrLatchedL   : LREAL := 0.0;
+    _fbRtrigStart : R_TRIG;
+END_VAR</Single>
+            <Single Name="LineInfoPersistence" Type="string">e4a1b902-7c35-4e81-b4d2-6f91c2a80101_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">161</Single>
+        <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
+        <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
+        <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">7c47c496-5bfb-499b-9111-abbae0e110fe</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">2_FB</Single>
+        <Single Type="string">MCodeControl</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">500c720b-b5a5-434c-b4b5-e096664a04a0</Single>
-        <Single Name="ParentGuid" Type="System.Guid">26f9e9a5-ee2e-42af-9664-3a3da178d9c4</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">fbModeControl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -160237,7 +160564,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363307040</Single>
+        <Single Name="Timestamp" Type="long">639343595191039342</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -160493,7 +160820,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">28ee0dce-2826-42a3-90de-8f3ac81dcafa</Single>
-        <Single Name="ParentGuid" Type="System.Guid">482465c9-53be-42fd-9298-c21480f50b52</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">ST_MpgConfig</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -160536,7 +160863,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363267042</Single>
+        <Single Name="Timestamp" Type="long">639343595191184711</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -160575,7 +160902,7 @@ END_TYPE</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">1eeddb49-5674-4303-86a7-24e85ba99ac1</Single>
-        <Single Name="ParentGuid" Type="System.Guid">482465c9-53be-42fd-9298-c21480f50b52</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">fbMPG</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -160619,7 +160946,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363237043</Single>
+        <Single Name="Timestamp" Type="long">639343595191114480</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -161226,7 +161553,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">6a3f4b12-9d74-4e8b-a319-7c2d5e8f1042</Single>
-        <Single Name="ParentGuid" Type="System.Guid">482465c9-53be-42fd-9298-c21480f50b52</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">fbMpgRamp</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -161270,7 +161597,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363277044</Single>
+        <Single Name="Timestamp" Type="long">639343595191149520</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -161433,7 +161760,7 @@ END_VAR</Single>
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">1c1465a0-db95-4907-969b-32e3bf0451d8</Single>
-        <Single Name="ParentGuid" Type="System.Guid">f5d40eb7-3505-416f-9e98-bf53d4c8e013</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">ST_WorkOffset</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -161476,7 +161803,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343541363427038</Single>
+        <Single Name="Timestamp" Type="long">639343595191650506</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -161551,7 +161878,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003302261</Single>
+        <Single Name="Timestamp" Type="long">639343596728897430</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -161711,7 +162038,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003362251</Single>
+        <Single Name="Timestamp" Type="long">639343596728962603</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -161724,6 +162051,7 @@ END_VAR</Single>
 // Her donusum kendi ayri alt metodunda izole edilmistir:
 //   mInitWorkOffset      : Program basinda RetainGVL.iActiveWorkOffset enjekte eder
 //   mSpindle_S_To_K      : M3/M4 S18000 / S18000 M3 -&gt; M3/M4 K18000 (M5 S0 dahil)
+//   mProgramStop_M00     : M0 / M00 -&gt; M9000 (fbMCode tekrar Start bekler)
 //   mFeed_MmMin_To_MmSec : i_bFeedMmPerMin=TRUE ise F[mm/dk] -&gt; F[mm/dk / 60]
 //   mOffset_G54_G57      : G54..G57 -&gt; G54 X.. Y.. Z.. + M9054..M9057 (senkron ofset)
 //   mToolCancel_G49      : G49 -&gt; G43 I0 J0 K0
@@ -161790,6 +162118,7 @@ VAR
     _lrSpindleDevir        : LREAL := 0.0;
     _bSpindleDevirVar      : BOOL := FALSE;
     _iAktifSpindleYon      : INT := 0;
+    _bSatirSonuM00         : BOOL := FALSE;
     _byHarfG               : BYTE := 71;
     _byHarfX               : BYTE := 88;
     _byHarfY               : BYTE := 89;
@@ -161806,7 +162135,7 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">ac4650f4-62f8-41c3-ab0d-eb2f9a9dc5b8_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">81</Single>
+        <Single Name="UniqueIdGenerator" Type="string">83</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
@@ -161832,7 +162161,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342553811491592</Single>
+        <Single Name="Timestamp" Type="long">639343595191765603</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -161925,7 +162254,7 @@ END_IF;</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342633095696561</Single>
+        <Single Name="Timestamp" Type="long">639343595191785641</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -161987,7 +162316,7 @@ fbMode(
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340493387182596</Single>
+        <Single Name="Timestamp" Type="long">639343595191795641</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -162033,7 +162362,7 @@ fbAxisSlave(i_bPower := HMI.bPowerAll, i_bReset := IO.bNcReset, i_iMode := fbMod
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340508481466909</Single>
+        <Single Name="Timestamp" Type="long">639343595191815654</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -162125,7 +162454,7 @@ END_CASE;</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340563049054968</Single>
+        <Single Name="Timestamp" Type="long">639343595191825652</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -162177,7 +162506,7 @@ Gantry.fbHome(
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639340493387267790</Single>
+        <Single Name="Timestamp" Type="long">639343595191835643</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -162225,7 +162554,7 @@ MPG.fbMpg(
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343566167178023</Single>
+        <Single Name="Timestamp" Type="long">639343602552029072</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -162248,6 +162577,7 @@ fbAutoMotion(
     i_bStart           := IO.bNcStart,
     i_bHold            := IO.bNcPause,
     i_bStop            := IO.bNcReset,
+	i_bAcknM           := fbAutoMCode.o_bAcknM,
     i_lrOverride       := fbAutoMpgSim.o_lrOverride,
     i_iMode            := fbMode.o_iActiveMode,
     i_bAllHomed        := HMI.bAllHomed,
@@ -162272,11 +162602,99 @@ HMI.ActLine := fbAutoMotion.o_diActiveLine;
 IF fbAutoMotion.o_bWorkOffsetValid THEN
     RetainGVL.iActiveWorkOffset := fbAutoMotion.o_iWorkOffset;
 END_IF;
-</Single>
+
+
+
+	</Single>
             <Single Name="LineInfoPersistence" Type="string">3b35be0f-3e9e-4388-bf84-c10fb40ebe7e_Impl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">140</Single>
+        <Single Name="UniqueIdGenerator" Type="string">145</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">3_PRG</Single>
+        <Single Type="string">Motion_PRG</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">9846775e-77af-43c4-af53-79f936e5004c</Single>
+        <Single Name="ParentGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
+        <Single Name="Name" Type="string">P7_MCode</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">8ac092e5-3128-4e26-9e7e-11016c6684f2</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639343651188997592</Single>
+      </Single>
+      <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
+        <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">fbAutoMCode(
+    i_bIpoMActive := fbAutoMotion.o_bMActive,
+    i_wIpoM       := fbAutoMotion.o_wM,
+    i_lrIpoK      := fbAutoMotion.o_lrMK,
+    i_lrIpoL      := fbAutoMotion.o_lrML,
+    i_bMFinish    := bMFinish,
+    i_bStart      := IO.bNcStart,
+    i_bHold       := IO.bNcPause,
+    i_bReset      := IO.bNcReset
+);
+
+tonMDelay(
+    IN := fbAutoMCode.o_bMActive,
+    PT := T#50MS
+);
+
+IF fbAutoMCode.o_bMActive THEN
+    CASE fbAutoMCode.o_wM OF
+        0:  // M00 Program Stop: fbAutoMCode yeni IO.bNcStart bekler
+            bMFinish := FALSE;
+
+        3:  // M03 Spindle CW
+            IF fbAutoMCode.o_lrParamK &lt;&gt; 0.0 THEN
+                RetainGVL.lrSpindleTargetRpm := fbAutoMCode.o_lrParamK;
+            END_IF;
+            IO.MCoil_SpindleFWD := TRUE;
+            IO.MCoil_SpindleREV := FALSE;
+            bMFinish            := tonMDelay.Q AND IO.in_SpindleSpeedReach;
+
+        4:  // M04 Spindle CCW
+            IF fbAutoMCode.o_lrParamK &lt;&gt; 0.0 THEN
+                RetainGVL.lrSpindleTargetRpm := fbAutoMCode.o_lrParamK;
+            END_IF;
+            IO.MCoil_SpindleFWD := FALSE;
+            IO.MCoil_SpindleREV := TRUE;
+            bMFinish            := tonMDelay.Q AND IO.in_SpindleSpeedReach;
+
+        5:  // M05 Spindle Stop
+            IO.MCoil_SpindleFWD := FALSE;
+            IO.MCoil_SpindleREV := FALSE;
+            bMFinish            := tonMDelay.Q AND IO.in_SpindleZeroSpeed;
+
+        30: // M30 Program Sonu
+            IO.MCoil_SpindleFWD := FALSE;
+            IO.MCoil_SpindleREV := FALSE;
+            bMFinish            := tonMDelay.Q AND IO.in_SpindleZeroSpeed;
+
+        ELSE // Tanimsiz M-kodu: bMFinish gelmez, sistem guvenle bekler
+            bMFinish := FALSE;
+    END_CASE;
+ELSE
+    // M-kodu bittiginde (o_bMActive = FALSE) bMFinish burada sifirlanir
+    bMFinish := FALSE;
+END_IF;</Single>
+            <Single Name="LineInfoPersistence" Type="string">9846775e-77af-43c4-af53-79f936e5004c_Impl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">254</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
       <Array Name="Path" Type="string">
@@ -162317,7 +162735,7 @@ END_IF;
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003442255</Single>
+        <Single Name="Timestamp" Type="long">639343596729172987</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -162513,6 +162931,12 @@ WHILE (_uiDongu &lt; 16) AND (NOT _bTamamlandi) AND (NOT _bHata) DO
             END_IF;
         END_IF;
 
+        // 3.2.5 Program durdurma (M0 / M00 -&gt; M9000) tespiti
+        _bSatirSonuM00 := FALSE;
+        IF _iGirisSayisi &gt; 0 THEN
+            mProgramStop_M00();
+        END_IF;
+
         // 3.3 Ilerleme birimi (F) ve G-kod donusumleri
         IF _iGirisSayisi &gt; 0 THEN
             mFeed_MmMin_To_MmSec();
@@ -162675,6 +163099,35 @@ WHILE (_uiDongu &lt; 16) AND (NOT _bTamamlandi) AND (NOT _bHata) DO
                 END_IF;
             END_IF;
         END_IF;
+
+        // 5.5 Satir sonu M0 / M00 -&gt; M9000 enjeksiyonu (tek basina veya G-kodlu satirda)
+        IF (NOT _bHata) AND _bSatirSonuM00 THEN
+            _bSatirSonuM00 := FALSE;
+            IF (_iCikisSayisi + 5) &gt; 96 THEN
+                _bHata          := TRUE;
+                _wHataKodu      := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
+                _stHataKonum    := _stSatirKonum;
+                errorPos        := _stHataKonum;
+                o_bError        := TRUE;
+                o_udiErrorID    := 301;
+                out_ErrorString := '301: WorkOffset cikti tamponu asildi (max 96 token)';
+                EXIT;
+            END_IF;
+
+            mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
+            _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+            _stToken.srcPos              := _stSatirKonum;
+            _stToken.SetString(pbyString := ADR(_byHarfM), iSize := 1);
+            _aCikisTampon[_iCikisSayisi] := _stToken;
+            _iCikisSayisi                := _iCikisSayisi + 1;
+
+            _stToken.tokenType           := SMC_TOKENTYPE.number;
+            _stToken.srcPos              := _stSatirKonum;
+            _stToken.SetNumber(fNumber   := 9000.0);
+            _aCikisTampon[_iCikisSayisi] := _stToken;
+            _iCikisSayisi                := _iCikisSayisi + 1;
+        END_IF;
     END_IF;
 
     _iGirisSayisi := 0;
@@ -162784,7 +163237,7 @@ END_VAR
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003692252</Single>
+        <Single Name="Timestamp" Type="long">639343596729353316</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -162938,7 +163391,7 @@ END_VAR
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003542262</Single>
+        <Single Name="Timestamp" Type="long">639343596729248083</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -163022,7 +163475,7 @@ END_VAR
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003462428</Single>
+        <Single Name="Timestamp" Type="long">639343596729192986</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -163095,7 +163548,7 @@ END_IF;</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003652253</Single>
+        <Single Name="Timestamp" Type="long">639343596729333201</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -163212,7 +163665,7 @@ END_VAR
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003582252</Single>
+        <Single Name="Timestamp" Type="long">639343596729268140</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -163355,7 +163808,7 @@ END_VAR
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003722254</Single>
+        <Single Name="Timestamp" Type="long">639343596729363350</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -163427,6 +163880,109 @@ END_VAR
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">950c6a21-f4b5-4798-b2da-e6b1094c3a11</Single>
+        <Single Name="ParentGuid" Type="System.Guid">ac4650f4-62f8-41c3-ab0d-eb2f9a9dc5b8</Single>
+        <Single Name="Name" Type="string">mProgramStop_M00</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">24568a24-c491-472c-a21f-ee5d33859fab</Single>
+            </Key>
+            <Value>
+              <Single Type="{24568a24-c491-472c-a21f-ee5d33859fab}" Method="IArchivable">
+                <Single Name="MemoryReserveForOnlineChange" Type="int">0</Single>
+                <Single Name="ExcludeFromBuild" Type="bool">False</Single>
+                <Single Name="External" Type="bool">False</Single>
+                <Single Name="EnableSystemCall" Type="bool">False</Single>
+                <Single Name="CompilerDefines" Type="string"></Single>
+                <Single Name="LinkAlways" Type="bool">False</Single>
+                <Array Name="Undefines" Type="string" />
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+          <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639343596729232986</Single>
+      </Single>
+      <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
+        <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">// ============================================================================
+// mProgramStop_M00 - Fanuc M0 / M00 Program Durdurma Tespiti (-&gt; M9000)
+// ============================================================================
+// CODESYS SMC_Interpolator'da wM = 0 "M-kodu yok" anlamina geldiginden
+// M0 / M00 token ciftini satirdan ayiklar ve _bSatirSonuM00 bayragini kurar.
+// Call() satir sonunda N.. M9000 olarak uretir; fbMCode M9000 geldiginde
+// o_wM = 0, o_bProgramStop = TRUE verip yeni Start (i_bStart) bekler.
+// ============================================================================
+
+_iYazmaIndeks := 0;
+_iIndeks      := 0;
+WHILE _iIndeks &lt; _iGirisSayisi DO
+    _bM00Eslesme := FALSE;
+    IF ((_iIndeks + 1) &lt; _iGirisSayisi)
+       AND (_aGirisTampon[_iIndeks].tokenType = SMC_TOKENTYPE.identifier)
+       AND (_aGirisTampon[_iIndeks + 1].tokenType = SMC_TOKENTYPE.number) THEN
+        _aGirisTampon[_iIndeks].GetString(pbyString =&gt; _pbyMetin, iSize =&gt; _iMetinUzunluk);
+        IF (_iMetinUzunluk = 1) AND (_pbyMetin &lt;&gt; 0)
+           AND_THEN ((_pbyMetin^ = 77) OR (_pbyMetin^ = 109)) THEN // 'M' veya 'm'
+            _aGirisTampon[_iIndeks + 1].GetNumber(fNumber =&gt; _lrSayi);
+            IF ABS(_lrSayi) &lt; 0.0001 THEN
+                _bM00Eslesme := TRUE;
+            END_IF;
+        END_IF;
+    END_IF;
+
+    IF _bM00Eslesme THEN
+        _bSatirSonuM00 := TRUE;
+        _iIndeks       := _iIndeks + 2;
+    ELSE
+        IF _iYazmaIndeks &lt;&gt; _iIndeks THEN
+            _aGirisTampon[_iYazmaIndeks] := _aGirisTampon[_iIndeks];
+        END_IF;
+        _iYazmaIndeks := _iYazmaIndeks + 1;
+        _iIndeks      := _iIndeks + 1;
+    END_IF;
+END_WHILE;
+
+_iGirisSayisi := _iYazmaIndeks;</Single>
+            <Single Name="LineInfoPersistence" Type="string">950c6a21-f4b5-4798-b2da-e6b1094c3a11_Impl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">METHOD mProgramStop_M00
+VAR
+	_iIndeks: INT;
+	_iYazmaIndeks: INT;
+	_pbyMetin: POINTER TO BYTE;
+	_iMetinUzunluk: INT;
+	_lrSayi: LREAL;
+	_bM00Eslesme: BOOL;
+END_VAR
+</Single>
+            <Single Name="LineInfoPersistence" Type="string">950c6a21-f4b5-4798-b2da-e6b1094c3a11_Decl_LineIds</Single>
+          </Single>
+        </Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">ac4650f4-62f8-41c3-ab0d-eb2f9a9dc5b8</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">2_FB</Single>
+        <Single Type="string">WorkOffset G54-G59</Single>
+        <Single Type="string">fbWorkOffsetTokenMod</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">1b84e2a9-7c3d-4f10-9a52-6e3f81c4b201</Single>
         <Single Name="ParentGuid" Type="System.Guid">ac4650f4-62f8-41c3-ab0d-eb2f9a9dc5b8</Single>
         <Single Name="Name" Type="string">mSpindle_S_To_K</Single>
@@ -163453,7 +164009,7 @@ END_VAR
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003492271</Single>
+        <Single Name="Timestamp" Type="long">639343596729212984</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -163655,7 +164211,7 @@ END_VAR
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003612258</Single>
+        <Single Name="Timestamp" Type="long">639343596729308141</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -163817,7 +164373,7 @@ END_VAR
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003768546</Single>
+        <Single Name="Timestamp" Type="long">639343596729413313</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -163961,7 +164517,7 @@ END_VAR
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003742433</Single>
+        <Single Name="Timestamp" Type="long">639343596729393319</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -164052,7 +164608,7 @@ END_VAR
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542003402258</Single>
+        <Single Name="Timestamp" Type="long">639343596729047775</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -164082,6 +164638,7 @@ _lrSonSatirNNo         := 0.0;
 _lrSpindleDevir        := 0.0;
 _bSpindleDevirVar      := FALSE;
 _iAktifSpindleYon      := 0;
+_bSatirSonuM00         := FALSE;
 
 _bTamamlandi          := FALSE;
 _bHata                := FALSE;
