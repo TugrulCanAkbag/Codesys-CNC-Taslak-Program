@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-30T19:15:00" />
-  <contentHeader name="CodesysWorkOffsetFB" modificationDateTime="2026-12-31T18:05:00">
+  <contentHeader name="CodesysWorkOffsetFB" modificationDateTime="2026-12-31T19:45:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -393,7 +393,7 @@
 //   mInitWorkOffset      : Program basinda RetainGVL.iActiveWorkOffset enjekte eder
 //   mSpindle_S_To_K      : M3/M4 S18000 / S18000 M3 -&gt; M3/M4 K18000 (M5 S0 dahil)
 //   mFeed_MmMin_To_MmSec : i_bFeedMmPerMin=TRUE ise F[mm/dk] -&gt; F[mm/dk / 60]
-//   mOffset_G54_G57      : G54..G57 -&gt; G54 X.. Y.. Z.. (RetainGVL.stWorkOffset)
+//   mOffset_G54_G57      : G54..G57 -&gt; G54 X.. Y.. Z.. + M9054..M9057 (senkron ofset)
 //   mToolCancel_G49      : G49 -&gt; G43 I0 J0 K0
 //   mMachineCoord_G53    : Non-modal G53 (satir sonunda aktif G54..G57 geri yuklenir)
 //   mDwell_G04           : G04 P[ms] -&gt; G4 T[ms/1000], G04 X[sn] -&gt; G4 T[sn]
@@ -1461,6 +1461,11 @@ END_VAR</xhtml>
                       <derived name="ST_WorkOffset" />
                     </type>
                   </variable>
+                  <variable name="_stToken">
+                    <type>
+                      <derived name="SMC_Token" />
+                    </type>
+                  </variable>
                 </localVars>
               </interface>
               <body>
@@ -1468,10 +1473,12 @@ END_VAR</xhtml>
                   <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
 // mOffset_G54_G57 - Fanuc G54..G57 Is Parcasi Ofset Donusumu
 // ============================================================================
-//   G54 -&gt; N.. G54 X[stWorkOffset[1].lrX] Y[stWorkOffset[1].lrY] Z[stWorkOffset[1].lrZ]
-//   G55 -&gt; N.. G54 X[stWorkOffset[2].lrX] Y[stWorkOffset[2].lrY] Z[stWorkOffset[2].lrZ]
-//   G56 -&gt; N.. G54 X[stWorkOffset[3].lrX] Y[stWorkOffset[3].lrY] Z[stWorkOffset[3].lrZ]
-//   G57 -&gt; N.. G54 X[stWorkOffset[4].lrX] Y[stWorkOffset[4].lrY] Z[stWorkOffset[4].lrZ]
+//   G54 -&gt; N.. G54 X[stWorkOffset[1].lrX] Y[..lrY] Z[..lrZ] + N.. M9054
+//   G55 -&gt; N.. G54 X[stWorkOffset[2].lrX] Y[..lrY] Z[..lrZ] + N.. M9055
+//   G56 -&gt; N.. G54 X[stWorkOffset[3].lrX] Y[..lrY] Z[..lrZ] + N.. M9056
+//   G57 -&gt; N.. G54 X[stWorkOffset[4].lrX] Y[..lrY] Z[..lrZ] + N.. M9057
+// M9054..M9057 interpolator gercekten bu satira geldiginde fbIpo tarafindan
+// okunur; boylece Look-Ahead RetainGVL.iActiveWorkOffset'i erken degistirmez.
 // ============================================================================
 
 _iOfsetNo            := i_iGNum - 53;
@@ -1481,7 +1488,7 @@ o_stActiveOffset     := _stSeciliOfset;
 o_udiOffsetChangeSeq := o_udiOffsetChangeSeq + 1;
 
 _bDevamVar     := (i_iSegStart + 2) &lt;= i_iSegEnd;
-_iGerekliToken := 14;
+_iGerekliToken := 19;
 IF i_iSeg = 0 THEN
     _iGerekliToken := _iGerekliToken + i_iFirstGPos;
 END_IF;
@@ -1511,6 +1518,21 @@ END_IF;
 // G54 X.. Y.. Z.. token'larini yaz
 mWriteG54XYZ(i_stOff := _stSeciliOfset, i_stEmitPos := _stSatirKonum);
 
+// Interpolator senkronlu aktif ofset bildirimi (M9054=G54 .. M9057=G57)
+mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
+_stToken.tokenType           := SMC_TOKENTYPE.identifier;
+_stToken.srcPos              := _stSatirKonum;
+_stToken.SetString(pbyString := ADR(_byHarfM), iSize := 1);
+_aCikisTampon[_iCikisSayisi] := _stToken;
+_iCikisSayisi                := _iCikisSayisi + 1;
+
+_stToken.tokenType           := SMC_TOKENTYPE.number;
+_stToken.srcPos              := _stSatirKonum;
+_stToken.SetNumber(fNumber   := INT_TO_LREAL(9053 + _iOfsetNo));
+_aCikisTampon[_iCikisSayisi] := _stToken;
+_iCikisSayisi                := _iCikisSayisi + 1;
+
 // G54..G57 sonrasinda ayni bolumde kalan kelimeler varsa ayri alt cumle olarak ekle
 IF _bDevamVar THEN
     mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
@@ -1539,6 +1561,7 @@ VAR
     _bDevamVar     : BOOL;
     _iGerekliToken : INT;
     _stSeciliOfset : ST_WorkOffset;
+    _stToken       : SMC_Token;
 END_VAR</xhtml>
                   </InterfaceAsPlainText>
                 </data>
@@ -2476,16 +2499,6 @@ END_VAR</xhtml>
                 </array>
               </type>
             </variable>
-            <variable name="_aSonDegisimNo">
-              <type>
-                <array>
-                  <dimension lower="0" upper="15" />
-                  <baseType>
-                    <UDINT />
-                  </baseType>
-                </array>
-              </type>
-            </variable>
           </localVars>
           <tempVars>
             <variable name="_iSayac">
@@ -2502,8 +2515,13 @@ END_VAR</xhtml>
 // ============================================================================
 // SMC_ReadNcFile2.aTokenModifier icin gereken tum parser zinciri orneklerini
 // (ana program + alt program derinlikleri: 0..15) tek blokta yonetir.
-// G-Code icinde G54..G57 okundugunda io_iActiveWorkOffset (RetainGVL) otomatik
-// guncellenir; sonraki Auto/MDI calismasi son secili koordinat sistemiyle baslar.
+// Look-Ahead sirasinda io_iActiveWorkOffset (RetainGVL) DEGISTIRILMEZ:
+//   - mOffset_G54_G57 her G54..G57 icin M9054..M9057 enjekte eder.
+//   - fbIpo (EtherCAT_Task) interpolator gercekten o satira geldiginde
+//     o_bWorkOffsetValid / o_iWorkOffset uzerinden RetainGVL.iActiveWorkOffset'i
+//     gunceller. Boylece NcReset aninda yalnizca gercekten islenen ofset kalir.
+//   - Yeni program baslarken io_iActiveWorkOffset okunarak mInitWorkOffset ile
+//     son aktif koordinat sistemi otomatik yuklenir.
 // AutoPath_PRG icinde fbFileRead'den hemen once cagrilir:
 //   fbWorkOffset(
 //       i_bEnable            := TRUE,
@@ -2520,14 +2538,6 @@ o_udiErrorID    := 0;
 out_ErrorString := 'Hata yok';
 
 FOR _iSayac := 0 TO 15 DO
-    // G-Code icinde yeni G54..G57 cozumlendiyse RetainGVL.iActiveWorkOffset guncelle
-    IF _aDonusturucu[_iSayac].o_udiOffsetChangeSeq &lt;&gt; _aSonDegisimNo[_iSayac] THEN
-        _aSonDegisimNo[_iSayac] := _aDonusturucu[_iSayac].o_udiOffsetChangeSeq;
-        IF (_aDonusturucu[_iSayac].o_iActiveOffset &gt;= 1) AND (_aDonusturucu[_iSayac].o_iActiveOffset &lt;= 4) THEN
-            io_iActiveWorkOffset := _aDonusturucu[_iSayac].o_iActiveOffset;
-        END_IF;
-    END_IF;
-
     _aDonusturucu[_iSayac](
         i_bEnable        := i_bEnable,
         i_astWorkOffset  := i_astWorkOffset,
@@ -2578,12 +2588,11 @@ VAR_OUTPUT
 END_VAR
 
 VAR_IN_OUT
-    io_iActiveWorkOffset : INT; // RetainGVL.iActiveWorkOffset (son secili WCS: 0=MCS, 1=G54..4=G57)
+    io_iActiveWorkOffset : INT; // RetainGVL.iActiveWorkOffset (yalnizca okunur; fbIpo M9054..M9057 ile gunceller)
 END_VAR
 
 VAR
     _aDonusturucu  : ARRAY[0..15] OF fbWorkOffsetTokenMod;
-    _aSonDegisimNo : ARRAY[0..15] OF UDINT;
 END_VAR
 
 VAR_TEMP

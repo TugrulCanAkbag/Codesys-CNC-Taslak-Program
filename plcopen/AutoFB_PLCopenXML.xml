@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-27T21:40:00" />
-  <contentHeader name="CodesysAutoControl" modificationDateTime="2026-12-30T19:15:00">
+  <contentHeader name="CodesysAutoControl" modificationDateTime="2026-12-31T19:45:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -132,7 +132,7 @@ STRUCT
     lrMaxPathAccDec : LREAL;       // X/Y/Z eksen maksimum yol ivme limiti [u/s2]
     lrSmoothTol     : LREAL;       // SMC_SmoothMerge maksimum yol sapma toleransi [u]
     lrEdgeDistance  : LREAL;       // SMC_SmoothPath kose yumusatma kesme mesafesi [u]
-    lrAngleTol      : LREAL;       // SMC_SmoothPath minimum kose aci toleransi [deg]
+    lrAngleTol      : LREAL;       // SMC_SmoothPath ve SMC_CheckVelocities kose aci toleransi [deg]
     lrMinCurvRadius : LREAL;       // Minimum egrilik yaricapi [u]
     lrStopDec       : LREAL;       // Cycle Stop / hizli durus yavaslama ivmesi [u/s2]
     lrStopJerk      : LREAL;       // Interpolator ve durus jerk limiti [u/s3]
@@ -785,7 +785,8 @@ CASE _iState OF
             _fbCheckVel(
                 bExecute  := TRUE,
                 bAbort    := FALSE,
-                poqDataIn := _poqForCheckVel
+                poqDataIn := _poqForCheckVel,
+                dAngleTol := i_stConfig.lrAngleTol
             );
 
             IF _fbCheckVel.bError THEN
@@ -1155,6 +1156,16 @@ END_VAR</xhtml>
             <variable name="o_lrPathVel">
               <type>
                 <LREAL />
+              </type>
+            </variable>
+            <variable name="o_bWorkOffsetValid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_iWorkOffset">
+              <type>
+                <INT />
               </type>
             </variable>
             <variable name="o_bError">
@@ -2230,6 +2241,15 @@ _fbIpo(
     bSuppressSystemMFunctions := TRUE
 );
 
+// 4.1.1 Interpolator senkronlu aktif is parcasi ofseti (M9054..M9057 -&gt; G54..G57)
+// Look-Ahead sirasinda degil, yalnizca interpolator o satira geldiginde tetiklenir.
+IF ((_iState = 20) OR (_iState = 30)) AND (_fbIpo.wM &gt;= WORD#9054) AND (_fbIpo.wM &lt;= WORD#9057) THEN
+    o_iWorkOffset      := WORD_TO_INT(_fbIpo.wM - WORD#9053);
+    o_bWorkOffsetValid := TRUE;
+ELSE
+    o_bWorkOffsetValid := FALSE;
+END_IF;
+
 // 4.2 Aktif 3 eksen kanalina pozisyon ve enable yonlendir (1=X, 2=Y, 3=Z, 4=VirtualMaster)
 // _bEnableCtrl = FALSE iken her eksene anlik kendi fSetPosition degeri ve IPO_WAIT verilir:
 // SMC_ControlAxisByPos asla 0.0 veya IPO_INIT sicramasi gormez (SM3_CNC 4.16 SM-5355 korumasi).
@@ -2409,8 +2429,10 @@ VAR_OUTPUT
     o_bDone          : BOOL;          // Program basariyla tamamlandi
     o_bBusy          : BOOL;          // Auto/MDI aktif/mesgul (fbMode ve bAnyAxisBusy)
     o_diActiveLine   : DINT  := -1;   // Su an islenen gercek G-Code satir no (-1 = pasif)
-    o_lrPathVel      : LREAL;         // Anlik yol hizi [u/s]
-    o_bError         : BOOL;          // Hata aktif
+    o_lrPathVel        : LREAL;         // Anlik yol hizi [u/s]
+    o_bWorkOffsetValid : BOOL;          // 1 cevrimlik tetik: interpolator G54..G57 (M9054..M9057) isledi
+    o_iWorkOffset      : INT;           // Interpolator tarafindan islenen aktif ofset (1=G54..4=G57)
+    o_bError           : BOOL;          // Hata aktif
     o_udiErrorID     : UDINT;         // Hata/uyari kodu (0 = Hata yok)
     o_wSmcErrorID    : SMC_ERROR;     // Ham SoftMotion SMC_ERROR kodu
     out_ErrorString  : STRING;        // Hata/uyari kodunun okunabilir metin aciklamasi
