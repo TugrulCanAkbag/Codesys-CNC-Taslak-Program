@@ -153745,7 +153745,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639342632053583414</Single>
+        <Single Name="Timestamp" Type="long">639343565005875989</Single>
       </Single>
       <Single Name="Object" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -153782,6 +153782,9 @@ VAR_GLOBAL
 	SelectAuxMode_MPGSim : BOOL ;		ActivatedAuxMode_MPGSim 		: BOOL ;
 	SelectAuxMode_SingleBlock : BOOL ;  ActivatedAuxMode_SingleBlock    : BOOL ;
 										ActivatedMode_String    		: STRING ;
+										
+	bWorkOffsetError       : BOOL;
+    sWorkOffsetErrorString : STRING;
 	
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">05e123e6-80e8-4760-b00f-1ff94a63e502_Decl_LineIds</Single>
@@ -154540,7 +154543,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343441075196973</Single>
+        <Single Name="Timestamp" Type="long">639343565165812120</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -154557,7 +154560,9 @@ fbWorkOffset(
     i_astWorkOffset      := RetainGVL.stWorkOffset,
     io_iActiveWorkOffset := RetainGVL.iActiveWorkOffset,
     i_bFeedMmPerMin      := RetainGVL.bFeedMmPerMin,
-    i_bReset             := IO.bNcReset
+    i_bReset             := IO.bNcReset,
+    o_bError             =&gt; HMI.bWorkOffsetError,
+    out_ErrorString      =&gt; HMI.sWorkOffsetErrorString
 );
 
 fbAutoPath(
@@ -154588,7 +154593,7 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">aa9e69f0-e056-4f3c-a4b1-fbf415e13e4e_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">187</Single>
+        <Single Name="UniqueIdGenerator" Type="string">231</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
@@ -162220,7 +162225,7 @@ MPG.fbMpg(
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343542162810452</Single>
+        <Single Name="Timestamp" Type="long">639343566167178023</Single>
       </Single>
       <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -162231,6 +162236,14 @@ MPG.fbMpg(
     i_lrBaseOverride := RetainGVL.lrAutoOverride,
     i_lrMaxSpeedPps  := RetainGVL.lrMpgSimMaxSpeed
 );
+
+// WorkOffset (301) hatasi varsa sAutoErrorString'de dogrudan 301 mesajini goster
+IF HMI.bWorkOffsetError THEN
+    fbAutoMotion.i_sPathErrorString := HMI.sWorkOffsetErrorString;
+ELSE
+    fbAutoMotion.i_sPathErrorString := AutoPath_PRG.fbAutoPath.out_ErrorString;
+END_IF;
+
 fbAutoMotion(
     i_bStart           := IO.bNcStart,
     i_bHold            := IO.bNcPause,
@@ -162244,7 +162257,6 @@ fbAutoMotion(
     i_bPathReady       := AutoPath_PRG.fbAutoPath.o_bReady,
     i_bPathActive      := AutoPath_PRG.fbAutoPath.o_bActive,
     i_bPathError       := AutoPath_PRG.fbAutoPath.o_bError,
-    i_sPathErrorString := AutoPath_PRG.fbAutoPath.out_ErrorString,
     i_poqDataIn        := AutoPath_PRG.fbAutoPath.o_poqDataOut,
     i_stConfig         := RetainGVL.stAutoCfg,
     io_AxisX           := Axis_X,
@@ -162264,7 +162276,7 @@ END_IF;
             <Single Name="LineInfoPersistence" Type="string">3b35be0f-3e9e-4388-bf84-c10fb40ebe7e_Impl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">107</Single>
+        <Single Name="UniqueIdGenerator" Type="string">140</Single>
       </Single>
       <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
       <Array Name="Path" Type="string">
