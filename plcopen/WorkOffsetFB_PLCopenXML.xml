@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-30T19:15:00" />
-  <contentHeader name="CodesysWorkOffsetFB" modificationDateTime="2026-12-31T11:02:00">
+  <contentHeader name="CodesysWorkOffsetFB" modificationDateTime="2026-12-31T11:25:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -43,6 +43,22 @@
                 </array>
               </type>
             </variable>
+            <variable name="i_iInitOffset">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="i_bUseInitOffset">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
             <variable name="i_bFeedMmPerMin">
               <type>
                 <BOOL />
@@ -70,6 +86,14 @@
               <type>
                 <derived name="ST_WorkOffset" />
               </type>
+            </variable>
+            <variable name="o_udiOffsetChangeSeq">
+              <type>
+                <UDINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
             </variable>
             <variable name="o_bError">
               <type>
@@ -110,6 +134,22 @@
               </initialValue>
             </variable>
             <variable name="_bKilitliIlerlemeMmDk">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_iBaslangicOfset">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_bBaslangicOfsetGonder">
               <type>
                 <BOOL />
               </type>
@@ -313,6 +353,7 @@
 // ============================================================================
 // SM3_CNC 4.16.0.0 SMC_ITokenModifier arayuzunu uygular.
 // Her donusum kendi ayri alt metodunda izole edilmistir:
+//   mInitWorkOffset      : Program basinda RetainGVL.iActiveWorkOffset enjekte eder
 //   mSpindle_S_To_K      : M3/M4 S18000 / S18000 M3 -&gt; M3/M4 K18000 (M5 S0 dahil)
 //   mFeed_MmMin_To_MmSec : i_bFeedMmPerMin=TRUE ise F[mm/dk] -&gt; F[mm/dk / 60]
 //   mOffset_G54_G57      : G54..G57 -&gt; G54 X.. Y.. Z.. (RetainGVL.stWorkOffset)
@@ -344,6 +385,13 @@ _astKilitliOfset      := i_astWorkOffset;
 _bKilitliAktif        := i_bEnable;
 _bKilitliIlerlemeMmDk := i_bFeedMmPerMin;
 
+IF (i_iInitOffset &gt;= 1) AND (i_iInitOffset &lt;= 4) THEN
+    _iBaslangicOfset := i_iInitOffset;
+ELSE
+    _iBaslangicOfset := 0;
+END_IF;
+_bBaslangicOfsetGonder := i_bUseInitOffset AND (_iBaslangicOfset &gt;= 1) AND (_iBaslangicOfset &lt;= 4);
+
 _iGirisSayisi         := 0;
 _diSatirNo            := -1;
 _iCikisBasi           := 0;
@@ -357,10 +405,14 @@ _bTamamlandi          := FALSE;
 _bHata                := FALSE;
 _wHataKodu            := SMC_ERROR.SMC_NO_ERROR;
 
-o_iActiveOffset       := 0;
-o_stActiveOffset.lrX  := 0.0;
-o_stActiveOffset.lrY  := 0.0;
-o_stActiveOffset.lrZ  := 0.0;
+o_iActiveOffset       := _iBaslangicOfset;
+IF (_iBaslangicOfset &gt;= 1) AND (_iBaslangicOfset &lt;= 4) THEN
+    o_stActiveOffset := _astKilitliOfset[_iBaslangicOfset];
+ELSE
+    o_stActiveOffset.lrX := 0.0;
+    o_stActiveOffset.lrY := 0.0;
+    o_stActiveOffset.lrZ := 0.0;
+END_IF;
 o_bError              := FALSE;
 o_udiErrorID          := 0;
 out_ErrorString       := 'Hata yok';</xhtml>
@@ -649,7 +701,8 @@ WHILE (_uiDongu &lt; 16) AND (NOT _bTamamlandi) AND (NOT _bHata) DO
     _iCikisBasi   := 0;
     _iCikisSayisi := 0;
 
-    // 3. Spindle (S -&gt; K) ve ilerleme birimi (F mm/dk -&gt; mm/sn) donusumleri
+    // 3. Program basi son aktif ofset enjeksiyonu, Spindle (S -&gt; K) ve ilerleme birimi (F)
+    mInitWorkOffset();
     mSpindle_S_To_K();
 
     IF _iGirisSayisi &gt; 0 THEN
@@ -867,6 +920,57 @@ VAR
     _iDilimBas     : INT;
     _iDilimSon     : INT;
     _stCikisKonum  : SMC_NC_SourcePosition;
+END_VAR</xhtml>
+                  </InterfaceAsPlainText>
+                </data>
+              </addData>
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="mInitWorkOffset" ObjectId="930c6a21-f4b5-4798-b2da-e6b1094c3a09">
+              <interface>
+                <localVars>
+                  <variable name="_stCikisKonum">
+                    <type>
+                      <derived name="SMC_NC_SourcePosition" />
+                    </type>
+                  </variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// mInitWorkOffset - Program Basinda Son Aktif Is Parcasi Ofsetini Enjekte Et
+// ============================================================================
+// RetainGVL.iActiveWorkOffset 1..4 (G54..G57) ise ana programin ilk satirindan
+// hemen once otomatik G54 X.. Y.. Z.. uretir. 0 (MCS) ise hicbir sey eklemez.
+// ============================================================================
+
+IF NOT _bBaslangicOfsetGonder THEN
+    RETURN;
+END_IF;
+
+_bBaslangicOfsetGonder := FALSE;
+
+IF (_iBaslangicOfset &gt;= 1) AND (_iBaslangicOfset &lt;= 4) THEN
+    _stCikisKonum.diLine   := _diSanalSatirNo;
+    _stCikisKonum.diColumn := 0;
+    _stCikisKonum.diLength := 1;
+    _diSanalSatirNo        := _diSanalSatirNo - 1;
+    IF _diSanalSatirNo &lt; -1000000 THEN
+        _diSanalSatirNo := -2;
+    END_IF;
+
+    mWriteG54XYZ(i_stOff := _astKilitliOfset[_iBaslangicOfset], i_stEmitPos := _stCikisKonum);
+END_IF;</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                  <InterfaceAsPlainText xmlns="">
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD mInitWorkOffset
+VAR
+    _stCikisKonum : SMC_NC_SourcePosition;
 END_VAR</xhtml>
                   </InterfaceAsPlainText>
                 </data>
@@ -1336,10 +1440,11 @@ END_VAR</xhtml>
 //   G57 -&gt; G54 X[stWorkOffset[4].lrX] Y[stWorkOffset[4].lrY] Z[stWorkOffset[4].lrZ]
 // ============================================================================
 
-_iOfsetNo        := i_iGNum - 53;
-_stSeciliOfset   := _astKilitliOfset[_iOfsetNo];
-o_iActiveOffset  := _iOfsetNo;
-o_stActiveOffset := _stSeciliOfset;
+_iOfsetNo            := i_iGNum - 53;
+_stSeciliOfset       := _astKilitliOfset[_iOfsetNo];
+o_iActiveOffset      := _iOfsetNo;
+o_stActiveOffset     := _stSeciliOfset;
+o_udiOffsetChangeSeq := o_udiOffsetChangeSeq + 1;
 
 _bDevamVar     := (i_iSegStart + 2) &lt;= i_iSegEnd;
 _bSonAltSatir  := (i_iSeg = (i_iGCount - 1)) AND (NOT _bDevamVar);
@@ -2203,7 +2308,7 @@ END_VAR</xhtml>
                   <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
 // mWriteG54XYZ - Ortak Yardimci: G54 X[lrX] Y[lrY] Z[lrZ] Token Yazici
 // ============================================================================
-// Hem mOffset_G54_G57 hem de G53 satir sonu geri yukleme tarafindan kullanilir.
+// mInitWorkOffset, mOffset_G54_G57 ve G53 satir sonu geri yuklemede kullanilir.
 // ============================================================================
 
 // G54
@@ -2303,49 +2408,54 @@ END_VAR</xhtml>
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbWorkOffsetTokenMod IMPLEMENTS SMC_ITokenModifier
 VAR_INPUT
-    i_bEnable       : BOOL := TRUE; // TRUE = Fanuc -&gt; CODESYS donusumleri aktif, FALSE = passthrough
-    i_astWorkOffset : ARRAY[1..4] OF ST_WorkOffset; // RetainGVL.stWorkOffset (1=G54, 2=G55, 3=G56, 4=G57)
-    i_bFeedMmPerMin : BOOL := FALSE; // RetainGVL.bFeedMmPerMin (TRUE = F mm/dk -&gt; mm/sn, FALSE = mm/sn)
-    i_bReset        : BOOL := FALSE; // Opsiyonel: bNcReset (hata teshisini temizler)
+    i_bEnable        : BOOL := TRUE; // TRUE = Fanuc -&gt; CODESYS donusumleri aktif, FALSE = passthrough
+    i_astWorkOffset  : ARRAY[1..4] OF ST_WorkOffset; // RetainGVL.stWorkOffset (1=G54, 2=G55, 3=G56, 4=G57)
+    i_iInitOffset    : INT := 0; // Program basinda uygulanacak son aktif ofset (0=MCS, 1=G54..4=G57)
+    i_bUseInitOffset : BOOL := FALSE; // TRUE = ana program ilk satirdan once i_iInitOffset enjekte et
+    i_bFeedMmPerMin  : BOOL := FALSE; // RetainGVL.bFeedMmPerMin (TRUE = F mm/dk -&gt; mm/sn, FALSE = mm/sn)
+    i_bReset         : BOOL := FALSE; // Opsiyonel: bNcReset (hata teshisini temizler)
 END_VAR
 
 VAR_OUTPUT
-    o_iActiveOffset  : INT; // Son cozumlenen offset (0=MCS/G53, 1=G54..4=G57)
-    o_stActiveOffset : ST_WorkOffset; // Son cozumlenen offsetin X/Y/Z degerleri
-    o_bError         : BOOL; // Hata aktif
-    o_udiErrorID     : UDINT; // Hata kodu (0=Yok, 301=Satir tamponu tasmasi)
-    out_ErrorString  : STRING := 'Hata yok'; // Hata kodunun okunabilir metin aciklamasi
+    o_iActiveOffset      : INT; // Son cozumlenen offset (0=MCS/G53, 1=G54..4=G57)
+    o_stActiveOffset     : ST_WorkOffset; // Son cozumlenen offsetin X/Y/Z degerleri
+    o_udiOffsetChangeSeq : UDINT := 0; // G-Code icinde G54..G57 okundukca artan degisim sayaci
+    o_bError             : BOOL; // Hata aktif
+    o_udiErrorID         : UDINT; // Hata kodu (0=Yok, 301=Satir tamponu tasmasi)
+    out_ErrorString      : STRING := 'Hata yok'; // Hata kodunun okunabilir metin aciklamasi
 END_VAR
 
 VAR
-    _astKilitliOfset      : ARRAY[1..4] OF ST_WorkOffset;
-    _bKilitliAktif        : BOOL := TRUE;
-    _bKilitliIlerlemeMmDk : BOOL := FALSE;
-    _aGirisTampon         : ARRAY[0..47] OF SMC_Token;
-    _iGirisSayisi         : INT;
-    _diSatirNo            : DINT := -1;
-    _aCikisTampon         : ARRAY[0..95] OF SMC_Token;
-    _iCikisBasi           : INT;
-    _iCikisSayisi         : INT;
-    _diSanalSatirNo       : DINT := -2;
-    _bTamamlandi          : BOOL;
-    _bHata                : BOOL;
-    _wHataKodu            : SMC_ERROR;
-    _stHataKonum          : SMC_NC_SourcePosition;
-    _fbResetKenar         : R_TRIG;
-    _lrSpindleDevir       : LREAL := 0.0;
-    _bSpindleDevirVar     : BOOL := FALSE;
-    _iAktifSpindleYon     : INT := 0;
-    _byHarfG              : BYTE := 71;
-    _byHarfX              : BYTE := 88;
-    _byHarfY              : BYTE := 89;
-    _byHarfZ              : BYTE := 90;
-    _byHarfI              : BYTE := 73;
-    _byHarfJ              : BYTE := 74;
-    _byHarfK              : BYTE := 75;
-    _byHarfM              : BYTE := 77;
-    _byHarfT              : BYTE := 84;
-    _byEksi               : BYTE := 45;
+    _astKilitliOfset       : ARRAY[1..4] OF ST_WorkOffset;
+    _bKilitliAktif         : BOOL := TRUE;
+    _bKilitliIlerlemeMmDk  : BOOL := FALSE;
+    _iBaslangicOfset       : INT := 0;
+    _bBaslangicOfsetGonder : BOOL := FALSE;
+    _aGirisTampon          : ARRAY[0..47] OF SMC_Token;
+    _iGirisSayisi          : INT;
+    _diSatirNo             : DINT := -1;
+    _aCikisTampon          : ARRAY[0..95] OF SMC_Token;
+    _iCikisBasi            : INT;
+    _iCikisSayisi          : INT;
+    _diSanalSatirNo        : DINT := -2;
+    _bTamamlandi           : BOOL;
+    _bHata                 : BOOL;
+    _wHataKodu             : SMC_ERROR;
+    _stHataKonum           : SMC_NC_SourcePosition;
+    _fbResetKenar          : R_TRIG;
+    _lrSpindleDevir        : LREAL := 0.0;
+    _bSpindleDevirVar      : BOOL := FALSE;
+    _iAktifSpindleYon      : INT := 0;
+    _byHarfG               : BYTE := 71;
+    _byHarfX               : BYTE := 88;
+    _byHarfY               : BYTE := 89;
+    _byHarfZ               : BYTE := 90;
+    _byHarfI               : BYTE := 73;
+    _byHarfJ               : BYTE := 74;
+    _byHarfK               : BYTE := 75;
+    _byHarfM               : BYTE := 77;
+    _byHarfT               : BYTE := 84;
+    _byEksi                : BYTE := 45;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
@@ -2432,6 +2542,13 @@ END_VAR</xhtml>
               </initialValue>
             </variable>
           </outputVars>
+          <inOutVars>
+            <variable name="io_iActiveWorkOffset">
+              <type>
+                <INT />
+              </type>
+            </variable>
+          </inOutVars>
           <localVars>
             <variable name="_aDonusturucu">
               <type>
@@ -2439,6 +2556,16 @@ END_VAR</xhtml>
                   <dimension lower="0" upper="15" />
                   <baseType>
                     <derived name="fbWorkOffsetTokenMod" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_aSonDegisimNo">
+              <type>
+                <array>
+                  <dimension lower="0" upper="15" />
+                  <baseType>
+                    <UDINT />
                   </baseType>
                 </array>
               </type>
@@ -2459,12 +2586,15 @@ END_VAR</xhtml>
 // ============================================================================
 // SMC_ReadNcFile2.aTokenModifier icin gereken tum parser zinciri orneklerini
 // (ana program + alt program derinlikleri: 0..15) tek blokta yonetir.
+// G-Code icinde G54..G57 okundugunda io_iActiveWorkOffset (RetainGVL) otomatik
+// guncellenir; sonraki Auto/MDI calismasi son secili koordinat sistemiyle baslar.
 // AutoPath_PRG icinde fbFileRead'den hemen once cagrilir:
 //   fbWorkOffset(
-//       i_bEnable       := TRUE,
-//       i_astWorkOffset := RetainGVL.stWorkOffset,
-//       i_bFeedMmPerMin := RetainGVL.bFeedMmPerMin,
-//       i_bReset        := IO.bNcReset
+//       i_bEnable            := TRUE,
+//       i_astWorkOffset      := RetainGVL.stWorkOffset,
+//       io_iActiveWorkOffset := RetainGVL.iActiveWorkOffset,
+//       i_bFeedMmPerMin      := RetainGVL.bFeedMmPerMin,
+//       i_bReset             := IO.bNcReset
 //   );
 //   fbAutoPath(..., i_bUseTokenMod := TRUE, i_aTokenMod := fbWorkOffset.o_aTokenMod);
 // ============================================================================
@@ -2474,11 +2604,21 @@ o_udiErrorID    := 0;
 out_ErrorString := 'Hata yok';
 
 FOR _iSayac := 0 TO 15 DO
+    // G-Code icinde yeni G54..G57 cozumlendiyse RetainGVL.iActiveWorkOffset guncelle
+    IF _aDonusturucu[_iSayac].o_udiOffsetChangeSeq &lt;&gt; _aSonDegisimNo[_iSayac] THEN
+        _aSonDegisimNo[_iSayac] := _aDonusturucu[_iSayac].o_udiOffsetChangeSeq;
+        IF (_aDonusturucu[_iSayac].o_iActiveOffset &gt;= 1) AND (_aDonusturucu[_iSayac].o_iActiveOffset &lt;= 4) THEN
+            io_iActiveWorkOffset := _aDonusturucu[_iSayac].o_iActiveOffset;
+        END_IF;
+    END_IF;
+
     _aDonusturucu[_iSayac](
-        i_bEnable       := i_bEnable,
-        i_astWorkOffset := i_astWorkOffset,
-        i_bFeedMmPerMin := i_bFeedMmPerMin,
-        i_bReset        := i_bReset
+        i_bEnable        := i_bEnable,
+        i_astWorkOffset  := i_astWorkOffset,
+        i_iInitOffset    := io_iActiveWorkOffset,
+        i_bUseInitOffset := (_iSayac = 0),
+        i_bFeedMmPerMin  := i_bFeedMmPerMin,
+        i_bReset         := i_bReset
     );
     o_aTokenMod[_iSayac] := _aDonusturucu[_iSayac];
 
@@ -2489,9 +2629,16 @@ FOR _iSayac := 0 TO 15 DO
     END_IF;
 END_FOR;
 
-// Ana program zincirinin (0) son cozumledigi ofset bilgisi
-o_iActiveOffset  := _aDonusturucu[0].o_iActiveOffset;
-o_stActiveOffset := _aDonusturucu[0].o_stActiveOffset;</xhtml>
+// Cikislar her zaman guncel RetainGVL.iActiveWorkOffset ve tablo degerini yansitir
+IF (io_iActiveWorkOffset &gt;= 1) AND (io_iActiveWorkOffset &lt;= 4) THEN
+    o_iActiveOffset  := io_iActiveWorkOffset;
+    o_stActiveOffset := i_astWorkOffset[io_iActiveWorkOffset];
+ELSE
+    o_iActiveOffset      := 0;
+    o_stActiveOffset.lrX := 0.0;
+    o_stActiveOffset.lrY := 0.0;
+    o_stActiveOffset.lrZ := 0.0;
+END_IF;</xhtml>
           </ST>
         </body>
         <addData>
@@ -2507,15 +2654,20 @@ END_VAR
 
 VAR_OUTPUT
     o_aTokenMod      : ARRAY[0..15] OF SMC_ITokenModifier; // fbFileRead.i_aTokenMod baglantisi
-    o_iActiveOffset  : INT; // Son cozumlenen offset (0=MCS/G53, 1=G54..4=G57)
-    o_stActiveOffset : ST_WorkOffset; // Son cozumlenen offsetin X/Y/Z degerleri
+    o_iActiveOffset  : INT; // Aktif ofset no (0=MCS, 1=G54..4=G57)
+    o_stActiveOffset : ST_WorkOffset; // Aktif ofsetin X/Y/Z degerleri
     o_bError         : BOOL; // Hata aktif
     o_udiErrorID     : UDINT; // Hata kodu (0=Yok, 301=Satir tamponu tasmasi)
     out_ErrorString  : STRING := 'Hata yok'; // Hata kodunun okunabilir metin aciklamasi
 END_VAR
 
+VAR_IN_OUT
+    io_iActiveWorkOffset : INT; // RetainGVL.iActiveWorkOffset (son secili WCS: 0=MCS, 1=G54..4=G57)
+END_VAR
+
 VAR
-    _aDonusturucu : ARRAY[0..15] OF fbWorkOffsetTokenMod;
+    _aDonusturucu  : ARRAY[0..15] OF fbWorkOffsetTokenMod;
+    _aSonDegisimNo : ARRAY[0..15] OF UDINT;
 END_VAR
 
 VAR_TEMP
@@ -2539,6 +2691,7 @@ END_VAR</xhtml>
         <Object Name="fbWorkOffsetTokenMod" ObjectId="ac4650f4-62f8-41c3-ab0d-eb2f9a9dc5b8">
           <Object Name="Start" ObjectId="4577864b-2614-42c5-88b4-c8ff205a0ef5" />
           <Object Name="Call" ObjectId="6a4c9d69-83a9-4f6b-9621-25c007319dd9" />
+          <Object Name="mInitWorkOffset" ObjectId="930c6a21-f4b5-4798-b2da-e6b1094c3a09" />
           <Object Name="mSpindle_S_To_K" ObjectId="1b84e2a9-7c3d-4f10-9a52-6e3f81c4b201" />
           <Object Name="mFeed_MmMin_To_MmSec" ObjectId="2c95f3ba-8d4e-4021-8b63-7f4a92d5c302" />
           <Object Name="mOffset_G54_G57" ObjectId="3da604cb-9e5f-4132-9c74-805ba3e6d403" />

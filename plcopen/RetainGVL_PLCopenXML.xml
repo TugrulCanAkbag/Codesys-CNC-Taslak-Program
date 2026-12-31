@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-26T22:40:00" />
-  <contentHeader name="CodesysRetainGVL" modificationDateTime="2026-12-30T21:45:00">
+  <contentHeader name="CodesysRetainGVL" modificationDateTime="2026-12-31T11:25:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -797,6 +797,14 @@ END_TYPE</xhtml>
             <simpleValue value="FALSE" />
           </initialValue>
         </variable>
+        <variable name="iActiveWorkOffset">
+          <type>
+            <INT />
+          </type>
+          <initialValue>
+            <simpleValue value="0" />
+          </initialValue>
+        </variable>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
             <Attributes xmlns="">
@@ -960,6 +968,9 @@ VAR_GLOBAL PERSISTENT RETAIN
 
     // G-Code F Ilerleme Hizi Birimi (TRUE = mm/dk -> F/60 mm/sn, FALSE = mm/sn)
     bFeedMmPerMin : BOOL := FALSE;
+
+    // Son Secili Is Parcasi Koordinat Sistemi (0=MCS, 1=G54, 2=G55, 3=G56, 4=G57)
+    iActiveWorkOffset : INT := 0;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
