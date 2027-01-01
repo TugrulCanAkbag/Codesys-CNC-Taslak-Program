@@ -1,0 +1,809 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2027-01-01T17:00:00" />
+  <contentHeader name="CodesysSystemAlarmFB" modificationDateTime="2027-01-01T17:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation xmlns="" />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name="ST_SystemAlarms">
+        <baseType>
+          <struct>
+            <variable name="bAnyAlarm">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="iActiveCount">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="bAxisX">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sAxisX">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bAxisY">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sAxisY">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bAxisZ">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sAxisZ">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bAxisSlave">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sAxisSlave">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bAxisVirtual">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sAxisVirtual">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bMode">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sMode">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bMpg">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sMpg">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bGantry">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sGantry">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bGantryHome">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sGantryHome">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bHome">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sHome">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bAutoMotion">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sAutoMotion">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bAutoMpgSim">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sAutoMpgSim">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bAutoMCode">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sAutoMCode">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bFileRead">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sFileRead">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bWorkOffset">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sWorkOffset">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bToolMgr">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sToolMgr">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+            <variable name="bCncStatus">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sCncStatus">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_SystemAlarms :
+STRUCT
+    // --- Genel Ozet ---
+    bAnyAlarm    : BOOL   := FALSE;       // Sistemde en az 1 aktif alarm var
+    iActiveCount : INT    := 0;           // Ayni anda aktif toplam alarm sayisi
+
+    // --- Eksen Kontrol Alarmlari (fbAxisControl) ---
+    bAxisX       : BOOL   := FALSE;
+    sAxisX       : STRING := 'Alarm Yok';
+    bAxisY       : BOOL   := FALSE;
+    sAxisY       : STRING := 'Alarm Yok';
+    bAxisZ       : BOOL   := FALSE;
+    sAxisZ       : STRING := 'Alarm Yok';
+    bAxisSlave   : BOOL   := FALSE;
+    sAxisSlave   : STRING := 'Alarm Yok';
+    bAxisVirtual : BOOL   := FALSE;
+    sAxisVirtual : STRING := 'Alarm Yok';
+
+    // --- Mod ve Manuel Hareket Alarmlari ---
+    bMode        : BOOL   := FALSE;
+    sMode        : STRING := 'Alarm Yok';
+    bMpg         : BOOL   := FALSE;
+    sMpg         : STRING := 'Alarm Yok';
+
+    // --- Gantry ve Home Alarmlari ---
+    bGantry      : BOOL   := FALSE;
+    sGantry      : STRING := 'Alarm Yok';
+    bGantryHome  : BOOL   := FALSE;
+    sGantryHome  : STRING := 'Alarm Yok';
+    bHome        : BOOL   := FALSE;
+    sHome        : STRING := 'Alarm Yok';
+
+    // --- Auto / CNC Calisma Alarmlari ---
+    bAutoMotion  : BOOL   := FALSE;
+    sAutoMotion  : STRING := 'Alarm Yok';
+    bAutoMpgSim  : BOOL   := FALSE;
+    sAutoMpgSim  : STRING := 'Alarm Yok';
+    bAutoMCode   : BOOL   := FALSE;
+    sAutoMCode   : STRING := 'Alarm Yok';
+    bFileRead    : BOOL   := FALSE;
+    sFileRead    : STRING := 'Alarm Yok';
+    bWorkOffset  : BOOL   := FALSE;
+    sWorkOffset  : STRING := 'Alarm Yok';
+    bToolMgr     : BOOL   := FALSE;
+    sToolMgr     : STRING := 'Alarm Yok';
+    bCncStatus   : BOOL   := FALSE;
+    sCncStatus   : STRING := 'Alarm Yok';
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">f1a2b3c4-9101-4e10-9a01-900000000001</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
+    <pous>
+      <pou name="fbSystemAlarm" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bAxisXErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sAxisXErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bAxisYErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sAxisYErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bAxisZErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sAxisZErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bAxisSlaveErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sAxisSlaveErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bAxisVirtualErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sAxisVirtualErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bModeErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sModeErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bMpgErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sMpgErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bGantryErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sGantryErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bGantryHomeErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sGantryHomeErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bHomeErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sHomeErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bAutoMotionErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sAutoMotionErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bAutoMpgSimErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sAutoMpgSimErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bAutoMCodeErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sAutoMCodeErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bFileReadErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_udiFileReadErrID">
+              <type>
+                <UDINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="i_sFileReadErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bWorkOffsetErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sWorkOffsetErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bToolMgrErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sToolMgrErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+            <variable name="i_bCncStatusErr">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sCncStatusErr">
+              <type>
+                <string />
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_stAlarms">
+              <type>
+                <derived name="ST_SystemAlarms" />
+              </type>
+            </variable>
+            <variable name="o_bAnyAlarm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_iActiveAlarmCount">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="o_bError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_udiErrorID">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="out_ErrorString">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Hata yok'" />
+              </initialValue>
+            </variable>
+          </outputVars>
+          <tempVars>
+            <variable name="_iAktifSayisi">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="_bDosyaOkumaHata">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </tempVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// fbSystemAlarm - Tum CNC Alt Sistemlerinin Bagimsiz Alarm Toplayici Blogu
+// ============================================================================
+// Her alt sistem kendi BOOL + STRING kanalina yazilir; bir alarm digerini ezmez.
+// Alarm aktif degilse ilgili STRING alani 'Alarm Yok' olur.
+// ============================================================================
+_iAktifSayisi    := 0;
+_bDosyaOkumaHata := i_bFileReadErr OR (i_udiFileReadErrID &lt;&gt; 0);
+
+// 1. Eksen Kontrol Alarmlari (5 eksen)
+mKanalGuncelle(i_bHata := i_bAxisXErr,       i_sHataMetni := i_sAxisXErr,       io_bAlarm := o_stAlarms.bAxisX,       io_sAlarmMetni := o_stAlarms.sAxisX,       io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bAxisYErr,       i_sHataMetni := i_sAxisYErr,       io_bAlarm := o_stAlarms.bAxisY,       io_sAlarmMetni := o_stAlarms.sAxisY,       io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bAxisZErr,       i_sHataMetni := i_sAxisZErr,       io_bAlarm := o_stAlarms.bAxisZ,       io_sAlarmMetni := o_stAlarms.sAxisZ,       io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bAxisSlaveErr,   i_sHataMetni := i_sAxisSlaveErr,   io_bAlarm := o_stAlarms.bAxisSlave,   io_sAlarmMetni := o_stAlarms.sAxisSlave,   io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bAxisVirtualErr, i_sHataMetni := i_sAxisVirtualErr, io_bAlarm := o_stAlarms.bAxisVirtual, io_sAlarmMetni := o_stAlarms.sAxisVirtual, io_iAktifSayisi := _iAktifSayisi);
+
+// 2. Mod ve Manuel Hareket Alarmlari
+mKanalGuncelle(i_bHata := i_bModeErr,        i_sHataMetni := i_sModeErr,        io_bAlarm := o_stAlarms.bMode,        io_sAlarmMetni := o_stAlarms.sMode,        io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bMpgErr,         i_sHataMetni := i_sMpgErr,         io_bAlarm := o_stAlarms.bMpg,         io_sAlarmMetni := o_stAlarms.sMpg,         io_iAktifSayisi := _iAktifSayisi);
+
+// 3. Gantry ve Home Alarmlari
+mKanalGuncelle(i_bHata := i_bGantryErr,      i_sHataMetni := i_sGantryErr,      io_bAlarm := o_stAlarms.bGantry,      io_sAlarmMetni := o_stAlarms.sGantry,      io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bGantryHomeErr,  i_sHataMetni := i_sGantryHomeErr,  io_bAlarm := o_stAlarms.bGantryHome,  io_sAlarmMetni := o_stAlarms.sGantryHome,  io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bHomeErr,        i_sHataMetni := i_sHomeErr,        io_bAlarm := o_stAlarms.bHome,        io_sAlarmMetni := o_stAlarms.sHome,        io_iAktifSayisi := _iAktifSayisi);
+
+// 4. Auto / CNC Calisma Alarmlari
+mKanalGuncelle(i_bHata := i_bAutoMotionErr,  i_sHataMetni := i_sAutoMotionErr,  io_bAlarm := o_stAlarms.bAutoMotion,  io_sAlarmMetni := o_stAlarms.sAutoMotion,  io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bAutoMpgSimErr,  i_sHataMetni := i_sAutoMpgSimErr,  io_bAlarm := o_stAlarms.bAutoMpgSim,  io_sAlarmMetni := o_stAlarms.sAutoMpgSim,  io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bAutoMCodeErr,   i_sHataMetni := i_sAutoMCodeErr,   io_bAlarm := o_stAlarms.bAutoMCode,   io_sAlarmMetni := o_stAlarms.sAutoMCode,   io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := _bDosyaOkumaHata,  i_sHataMetni := i_sFileReadErr,    io_bAlarm := o_stAlarms.bFileRead,    io_sAlarmMetni := o_stAlarms.sFileRead,    io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bWorkOffsetErr,  i_sHataMetni := i_sWorkOffsetErr,  io_bAlarm := o_stAlarms.bWorkOffset,  io_sAlarmMetni := o_stAlarms.sWorkOffset,  io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bToolMgrErr,     i_sHataMetni := i_sToolMgrErr,     io_bAlarm := o_stAlarms.bToolMgr,     io_sAlarmMetni := o_stAlarms.sToolMgr,     io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bCncStatusErr,   i_sHataMetni := i_sCncStatusErr,   io_bAlarm := o_stAlarms.bCncStatus,   io_sAlarmMetni := o_stAlarms.sCncStatus,   io_iAktifSayisi := _iAktifSayisi);
+
+// 5. Ozet ve Standart Blok Cikislari
+o_stAlarms.iActiveCount := _iAktifSayisi;
+o_stAlarms.bAnyAlarm    := (_iAktifSayisi &gt; 0);
+o_iActiveAlarmCount     := _iAktifSayisi;
+o_bAnyAlarm             := o_stAlarms.bAnyAlarm;
+
+o_bError        := FALSE;
+o_udiErrorID    := 0;
+out_ErrorString := 'Hata yok';</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="mKanalGuncelle" ObjectId="f1a2b3c4-9103-4e10-9a03-900000000003">
+              <interface>
+                <inputVars>
+                  <variable name="i_bHata">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="i_sHataMetni">
+                    <type>
+                      <string />
+                    </type>
+                  </variable>
+                </inputVars>
+                <inOutVars>
+                  <variable name="io_bAlarm">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="io_sAlarmMetni">
+                    <type>
+                      <string />
+                    </type>
+                  </variable>
+                  <variable name="io_iAktifSayisi">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                </inOutVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// Tek alarm kanalini guncelle: hata yoksa 'Alarm Yok', varsa aciklamayi yaz
+IF i_bHata THEN
+    io_bAlarm := TRUE;
+    IF (LEN(i_sHataMetni) &gt; 0) AND (i_sHataMetni &lt;&gt; 'Hata yok') THEN
+        io_sAlarmMetni := i_sHataMetni;
+    ELSE
+        io_sAlarmMetni := 'Alarm aktif';
+    END_IF;
+    io_iAktifSayisi := io_iAktifSayisi + 1;
+ELSE
+    io_bAlarm      := FALSE;
+    io_sAlarmMetni := 'Alarm Yok';
+END_IF;</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                  <InterfaceAsPlainText xmlns="">
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD mKanalGuncelle
+VAR_INPUT
+    i_bHata      : BOOL;
+    i_sHataMetni : STRING;
+END_VAR
+VAR_IN_OUT
+    io_bAlarm       : BOOL;
+    io_sAlarmMetni  : STRING;
+    io_iAktifSayisi : INT;
+END_VAR</xhtml>
+                  </InterfaceAsPlainText>
+                </data>
+              </addData>
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbSystemAlarm
+VAR_INPUT
+    // --- Eksen Kontrol (fbAxisControl) ---
+    i_bAxisXErr        : BOOL;
+    i_sAxisXErr        : STRING;
+    i_bAxisYErr        : BOOL;
+    i_sAxisYErr        : STRING;
+    i_bAxisZErr        : BOOL;
+    i_sAxisZErr        : STRING;
+    i_bAxisSlaveErr    : BOOL;
+    i_sAxisSlaveErr    : STRING;
+    i_bAxisVirtualErr  : BOOL;
+    i_sAxisVirtualErr  : STRING;
+
+    // --- Mod ve Manuel Hareket ---
+    i_bModeErr         : BOOL;
+    i_sModeErr         : STRING;
+    i_bMpgErr          : BOOL;
+    i_sMpgErr          : STRING;
+
+    // --- Gantry ve Home ---
+    i_bGantryErr       : BOOL;
+    i_sGantryErr       : STRING;
+    i_bGantryHomeErr   : BOOL;
+    i_sGantryHomeErr   : STRING;
+    i_bHomeErr         : BOOL;
+    i_sHomeErr         : STRING;
+
+    // --- Auto / CNC Calisma ---
+    i_bAutoMotionErr   : BOOL;
+    i_sAutoMotionErr   : STRING;
+    i_bAutoMpgSimErr   : BOOL;
+    i_sAutoMpgSimErr   : STRING;
+    i_bAutoMCodeErr    : BOOL;
+    i_sAutoMCodeErr    : STRING;
+    i_bFileReadErr     : BOOL;
+    i_udiFileReadErrID : UDINT := 0; // fbFileRead.o_udiErrorID (IDLE'da korunan hata teshisi icin)
+    i_sFileReadErr     : STRING;
+    i_bWorkOffsetErr   : BOOL;
+    i_sWorkOffsetErr   : STRING;
+    i_bToolMgrErr      : BOOL;
+    i_sToolMgrErr      : STRING;
+    i_bCncStatusErr    : BOOL;
+    i_sCncStatusErr    : STRING;
+END_VAR
+
+VAR_OUTPUT
+    o_stAlarms          : ST_SystemAlarms; // Tum alt sistemlerin ayri BOOL + STRING alarm tablosu
+    o_bAnyAlarm         : BOOL;            // Sistemde en az 1 aktif alarm var
+    o_iActiveAlarmCount : INT;             // Ayni anda aktif toplam alarm sayisi
+    o_bError            : BOOL;            // Blok ic hatasi (her zaman FALSE)
+    o_udiErrorID        : UDINT;           // Blok ic hata kodu (0)
+    out_ErrorString     : STRING := 'Hata yok';
+END_VAR
+
+VAR_TEMP
+    _iAktifSayisi    : INT;
+    _bDosyaOkumaHata : BOOL;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">f1a2b3c4-9102-4e10-9a02-900000000002</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure xmlns="">
+        <Folder Name="SystemAlarm">
+          <Object Name="ST_SystemAlarms" ObjectId="f1a2b3c4-9101-4e10-9a01-900000000001" />
+          <Object Name="fbSystemAlarm" ObjectId="f1a2b3c4-9102-4e10-9a02-900000000002">
+            <Object Name="mKanalGuncelle" ObjectId="f1a2b3c4-9103-4e10-9a03-900000000003" />
+          </Object>
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

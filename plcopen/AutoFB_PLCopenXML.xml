@@ -1278,6 +1278,14 @@ END_VAR</xhtml>
                 <derived name="SMC_ERROR" />
               </type>
             </variable>
+            <variable name="o_diErrorLine">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
             <variable name="out_ErrorString">
               <type>
                 <string />
@@ -1392,6 +1400,54 @@ END_VAR</xhtml>
                 <simpleValue value="0" />
               </initialValue>
             </variable>
+            <variable name="_sFaultAxis">
+              <type>
+                <string length="16" />
+              </type>
+              <initialValue>
+                <simpleValue value="''" />
+              </initialValue>
+            </variable>
+            <variable name="_sFaultDir">
+              <type>
+                <string length="2" />
+              </type>
+              <initialValue>
+                <simpleValue value="''" />
+              </initialValue>
+            </variable>
+            <variable name="_iFaultKind">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iFaultSlotLatched">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iFaultMacroNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_dwFaultDrvID">
+              <type>
+                <DWORD />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
             <variable name="_piLatchedStart">
               <type>
                 <derived name="SMC_POSINFO" />
@@ -1469,6 +1525,16 @@ END_VAR</xhtml>
                   <dimension lower="1" upper="4" />
                   <baseType>
                     <derived name="MC_Stop" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_fbReadAxisErr">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <derived name="MC_ReadAxisError" />
                   </baseType>
                 </array>
               </type>
@@ -1563,6 +1629,96 @@ END_VAR</xhtml>
             <variable name="_wCtrlErrID">
               <type>
                 <derived name="SMC_ERROR" />
+              </type>
+            </variable>
+            <variable name="_bCaptureFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_iFaultSlot">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="_abSlotPowered">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_abSlotFault">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_alrSlotPos">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <LREAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_alrSlotVel">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <LREAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_alrSlotPosLim">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <LREAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_alrSlotNegLim">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <LREAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_adwSlotDrvErr">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <DWORD />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_sLineTag">
+              <type>
+                <string length="24" />
+              </type>
+            </variable>
+            <variable name="_sAxisTag">
+              <type>
+                <string length="24" />
               </type>
             </variable>
             <variable name="_lrCurPosX">
@@ -1765,6 +1921,59 @@ END_IF;
 // 2. GANTRY EKSEN YONLENDIRME VE EKSEN DURUMLARININ OKUNMASI
 // ============================================================================
 // Slot indeksleri: 1=Axis_X, 2=Axis_Y, 3=Axis_Z, 4=Axis_VirtualMaster
+_fbReadAxisErr[1](Axis := io_AxisX,         Enable := TRUE);
+_fbReadAxisErr[2](Axis := io_AxisY,         Enable := TRUE);
+_fbReadAxisErr[3](Axis := io_AxisZ,         Enable := TRUE);
+_fbReadAxisErr[4](Axis := io_VirtualMaster, Enable := TRUE);
+
+_abSlotPowered[1] := io_AxisX.bRegulatorRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+_abSlotFault[1]   := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
+_alrSlotPos[1]    := io_AxisX.fSetPosition;
+_alrSlotVel[1]    := io_AxisX.fSetVelocity;
+_alrSlotPosLim[1] := io_AxisX.fSWLimitPositive;
+_alrSlotNegLim[1] := io_AxisX.fSWLimitNegative;
+IF _fbReadAxisErr[1].AxisErrorID &lt;&gt; 0 THEN
+    _adwSlotDrvErr[1] := _fbReadAxisErr[1].AxisErrorID;
+ELSE
+    _adwSlotDrvErr[1] := io_AxisX.dwErrorID;
+END_IF;
+
+_abSlotPowered[2] := io_AxisY.bRegulatorRealState AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+_abSlotFault[2]   := io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
+_alrSlotPos[2]    := io_AxisY.fSetPosition;
+_alrSlotVel[2]    := io_AxisY.fSetVelocity;
+_alrSlotPosLim[2] := io_AxisY.fSWLimitPositive;
+_alrSlotNegLim[2] := io_AxisY.fSWLimitNegative;
+IF _fbReadAxisErr[2].AxisErrorID &lt;&gt; 0 THEN
+    _adwSlotDrvErr[2] := _fbReadAxisErr[2].AxisErrorID;
+ELSE
+    _adwSlotDrvErr[2] := io_AxisY.dwErrorID;
+END_IF;
+
+_abSlotPowered[3] := io_AxisZ.bRegulatorRealState AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+_abSlotFault[3]   := io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
+_alrSlotPos[3]    := io_AxisZ.fSetPosition;
+_alrSlotVel[3]    := io_AxisZ.fSetVelocity;
+_alrSlotPosLim[3] := io_AxisZ.fSWLimitPositive;
+_alrSlotNegLim[3] := io_AxisZ.fSWLimitNegative;
+IF _fbReadAxisErr[3].AxisErrorID &lt;&gt; 0 THEN
+    _adwSlotDrvErr[3] := _fbReadAxisErr[3].AxisErrorID;
+ELSE
+    _adwSlotDrvErr[3] := io_AxisZ.dwErrorID;
+END_IF;
+
+_abSlotPowered[4] := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+_abSlotFault[4]   := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
+_alrSlotPos[4]    := io_VirtualMaster.fSetPosition;
+_alrSlotVel[4]    := io_VirtualMaster.fSetVelocity;
+_alrSlotPosLim[4] := io_VirtualMaster.fSWLimitPositive;
+_alrSlotNegLim[4] := io_VirtualMaster.fSWLimitNegative;
+IF _fbReadAxisErr[4].AxisErrorID &lt;&gt; 0 THEN
+    _adwSlotDrvErr[4] := _fbReadAxisErr[4].AxisErrorID;
+ELSE
+    _adwSlotDrvErr[4] := io_VirtualMaster.dwErrorID;
+END_IF;
+
 IF _iState = 0 THEN
     _iGantryUse := i_iGantryMode;
 ELSE
@@ -1777,53 +1986,35 @@ CASE _iGantryUse OF
         _iSlotX := 1;
         _iSlotY := 2;
     1:
-        _iSlotX := 4; // X+Slave Gantry -> VirtualMaster
+        _iSlotX := 4; // X+Slave Gantry -&gt; VirtualMaster
         _iSlotY := 2;
     2:
         _iSlotX := 1;
-        _iSlotY := 4; // Y+Slave Gantry -> VirtualMaster
+        _iSlotY := 4; // Y+Slave Gantry -&gt; VirtualMaster
 ELSE
     _bGantryValid := FALSE;
     _iSlotX       := 1;
     _iSlotY       := 2;
 END_CASE;
 
-// Aktif X ve Y kanallarinin durumunu ve pozisyonunu oku
+// Aktif X, Y ve Z kanallarinin durumunu ve pozisyonunu oku
+_bAllPowered  := _abSlotPowered[_iSlotX] AND _abSlotPowered[_iSlotY] AND _abSlotPowered[3];
+_bAnyFault    := _abSlotFault[_iSlotX]   OR  _abSlotFault[_iSlotY]   OR  _abSlotFault[3];
+_bAxesVelZero := (ABS(_alrSlotVel[_iSlotX]) &lt;= 0.05)
+             AND (ABS(_alrSlotVel[_iSlotY]) &lt;= 0.05)
+             AND (ABS(_alrSlotVel[3])       &lt;= 0.05);
+_lrCurPosX    := _alrSlotPos[_iSlotX];
+_lrCurPosY    := _alrSlotPos[_iSlotY];
+
 CASE _iSlotX OF
-    1:
-        _bAllPowered    := io_AxisX.bRegulatorRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-        _bAnyFault      := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
-        _bAllStandstill := (io_AxisX.nAxisState = SMC_AXIS_STATE.standstill);
-        _bAxesVelZero   := (ABS(io_AxisX.fSetVelocity) &lt;= 0.05);
-        _lrCurPosX      := io_AxisX.fSetPosition;
-    4:
-        _bAllPowered    := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-        _bAnyFault      := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
-        _bAllStandstill := (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
-        _bAxesVelZero   := (ABS(io_VirtualMaster.fSetVelocity) &lt;= 0.05);
-        _lrCurPosX      := io_VirtualMaster.fSetPosition;
+    1: _bAllStandstill := (io_AxisX.nAxisState = SMC_AXIS_STATE.standstill);
+    4: _bAllStandstill := (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
 END_CASE;
-
 CASE _iSlotY OF
-    2:
-        _bAllPowered    := _bAllPowered AND io_AxisY.bRegulatorRealState AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-        _bAnyFault      := _bAnyFault OR io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
-        _bAllStandstill := _bAllStandstill AND (io_AxisY.nAxisState = SMC_AXIS_STATE.standstill);
-        _bAxesVelZero   := _bAxesVelZero AND (ABS(io_AxisY.fSetVelocity) &lt;= 0.05);
-        _lrCurPosY      := io_AxisY.fSetPosition;
-    4:
-        _bAllPowered    := _bAllPowered AND io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-        _bAnyFault      := _bAnyFault OR io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
-        _bAllStandstill := _bAllStandstill AND (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
-        _bAxesVelZero   := _bAxesVelZero AND (ABS(io_VirtualMaster.fSetVelocity) &lt;= 0.05);
-        _lrCurPosY      := io_VirtualMaster.fSetPosition;
+    2: _bAllStandstill := _bAllStandstill AND (io_AxisY.nAxisState = SMC_AXIS_STATE.standstill);
+    4: _bAllStandstill := _bAllStandstill AND (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
 END_CASE;
-
-// Z ekseni her zaman dogrudan kontrol edilir
-_bAllPowered    := _bAllPowered AND io_AxisZ.bRegulatorRealState AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-_bAnyFault      := _bAnyFault OR io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
 _bAllStandstill := _bAllStandstill AND (io_AxisZ.nAxisState = SMC_AXIS_STATE.standstill);
-_bAxesVelZero   := _bAxesVelZero AND (ABS(io_AxisZ.fSetVelocity) &lt;= 0.05);
 
 // Gantry kaybinda VirtualMaster fbGantry tarafindan durdurulur; diger aktif eksenler kontrol edilir
 IF _bGantryLostStop THEN
@@ -1869,8 +2060,9 @@ _bCanQuickStop := (NOT _bAnyFault)
 // ============================================================================
 // 3. DURUM MAKINESI (CASE)
 // ============================================================================
-_bEntry     := (_iState &lt;&gt; _iPrevState);
-_iPrevState := _iState;
+_bEntry        := (_iState &lt;&gt; _iPrevState);
+_iPrevState    := _iState;
+_bCaptureFault := FALSE;
 
 CASE _iState OF
 
@@ -1889,9 +2081,16 @@ CASE _iState OF
         _piLatchedStart.dZ := io_AxisZ.fSetPosition;
 
         IF _fbRtrigReset.Q THEN
-            o_udiErrorID  := 0;
-            o_wSmcErrorID := SMC_ERROR.SMC_NO_ERROR;
-            _bProgramDone := FALSE;
+            o_udiErrorID       := 0;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bProgramDone      := FALSE;
         END_IF;
 
         IF _fbRtrigStart.Q THEN
@@ -1920,6 +2119,13 @@ CASE _iState OF
                 // Tum on kontroller gecti: fbFileRead'i baslat
                 o_udiErrorID       := 0;
                 o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+                o_diErrorLine      := 0;
+                _sFaultAxis        := '';
+                _sFaultDir         := '';
+                _iFaultKind        := 0;
+                _iFaultSlotLatched := 0;
+                _iFaultMacroNo     := 0;
+                _dwFaultDrvID      := 0;
                 _iLatchedGantry    := i_iGantryMode;
                 _iLatchedMode      := i_iMode;
                 _bGantryRouted     := (i_iGantryMode = 1) OR (i_iGantryMode = 2);
@@ -1942,17 +2148,26 @@ CASE _iState OF
 
         IF i_bReset THEN
             // NcReset en ust oncelik: hatasiz iptal et ve fbFileRead'i sifirla
-            _bGantryRouted   := FALSE;
-            _bGantryLostStop := FALSE;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
-            _iState          := 75;
+            _bGantryRouted     := FALSE;
+            _bGantryLostStop   := FALSE;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bStartLockout     := i_bStart;
+            _iState            := 75;
         ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
             _udiPendingError := 204;
+            _bCaptureFault   := TRUE;
             _iState          := 75;
         ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
             _udiPendingError := 203;
+            _bCaptureFault   := TRUE;
             _iState          := 75;
         ELSIF i_bPathError THEN
             _udiPendingError := 201;
@@ -1979,11 +2194,18 @@ CASE _iState OF
         IF i_bReset THEN
             // NcReset: eksenler saglikliysa once 70'te bQuick_Stop ile yol ustunde frenle,
             // ariza / enerji kesintisi / Gantry kaybi varsa dogrudan 72'de eksenleri birak
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
-            _bIpoQuickStop   := TRUE;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            _bStartLockout     := i_bStart;
+            _bIpoQuickStop     := TRUE;
             IF _bCanQuickStop THEN
                 _iState := 70;
             ELSE
@@ -1998,28 +2220,33 @@ CASE _iState OF
             _bIpoHoldFreeze  := TRUE;
             _bGantryLostStop := TRUE;
             _udiPendingError := 204;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             _udiPendingError := 203;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF (NOT _bEntry) AND _fbIpo.bError THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             o_wSmcErrorID    := _fbIpo.wErrorID;
             _udiPendingError := 202;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF (NOT _bEntry) AND _bAnyCtrlError THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             o_wSmcErrorID    := _wCtrlErrID;
             _udiPendingError := 205;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF (NOT _bEntry) AND _bAnyCtrlAborted THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             _udiPendingError := 207;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF i_bPathError THEN
             _bIpoQuickStop   := TRUE;
@@ -2056,11 +2283,18 @@ CASE _iState OF
         _poqIpoIn     := i_poqDataIn;
 
         IF i_bReset THEN
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
-            _bIpoQuickStop   := TRUE;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            _bStartLockout     := i_bStart;
+            _bIpoQuickStop     := TRUE;
             IF _bCanQuickStop THEN
                 _iState := 70;
             ELSE
@@ -2074,28 +2308,33 @@ CASE _iState OF
             _bIpoHoldFreeze  := TRUE;
             _bGantryLostStop := TRUE;
             _udiPendingError := 204;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             _udiPendingError := 203;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF _fbIpo.bError THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             o_wSmcErrorID    := _fbIpo.wErrorID;
             _udiPendingError := 202;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF _bAnyCtrlError THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             o_wSmcErrorID    := _wCtrlErrID;
             _udiPendingError := 205;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF _bAnyCtrlAborted THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             _udiPendingError := 207;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF i_bPathError THEN
             _bIpoQuickStop   := TRUE;
@@ -2133,10 +2372,17 @@ CASE _iState OF
 
         // NcReset bu adimda aktifse iptal bayragini koru; eksenler saglikliysa bQuick_Stop bitene kadar bekle
         IF i_bReset THEN
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            _bStartLockout     := i_bStart;
         END_IF;
 
         IF _bGantryRouted AND (NOT i_bGantryActive) THEN
@@ -2144,12 +2390,14 @@ CASE _iState OF
             _bGantryLostStop := TRUE;
             IF NOT _bResetCancel THEN
                 _udiPendingError := 204;
+                _bCaptureFault   := TRUE;
             END_IF;
             _iState := 72;
         ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
             _bIpoHoldFreeze := TRUE;
             IF (NOT _bResetCancel) AND (_udiPendingError = 0) THEN
                 _udiPendingError := 203;
+                _bCaptureFault   := TRUE;
             END_IF;
             _iState := 72;
         ELSIF _fbIpo.bError OR _bAnyCtrlError OR _bAnyCtrlAborted THEN
@@ -2165,6 +2413,7 @@ CASE _iState OF
                 ELSE
                     _udiPendingError := 207;
                 END_IF;
+                _bCaptureFault := TRUE;
             END_IF;
             _iState := 72;
         ELSIF _fbIpo.bDone OR (NOT _fbIpo.bBusy)
@@ -2196,12 +2445,19 @@ CASE _iState OF
         _poqIpoIn       := i_poqDataIn;
 
         IF i_bReset THEN
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _bGantryRouted   := FALSE;
-            _bGantryLostStop := FALSE;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bGantryRouted     := FALSE;
+            _bGantryLostStop   := FALSE;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            _bStartLockout     := i_bStart;
         ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
             _bGantryLostStop := TRUE;
             IF _udiPendingError = 0 THEN
@@ -2239,13 +2495,20 @@ CASE _iState OF
         _poqIpoIn       := i_poqDataIn;
 
         IF i_bReset THEN
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _bGantryRouted   := FALSE;
-            _bGantryLostStop := FALSE;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
-            _iState          := 74;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bGantryRouted     := FALSE;
+            _bGantryLostStop   := FALSE;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            _bStartLockout     := i_bStart;
+            _iState            := 74;
         ELSIF _bGantryRouted AND (NOT i_bGantryActive) AND (NOT _bGantryLostStop) THEN
             _bGantryLostStop := TRUE;
             IF _udiPendingError = 0 THEN
@@ -2281,12 +2544,19 @@ CASE _iState OF
         _poqIpoIn    := 0;
 
         IF i_bReset THEN
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _bGantryRouted   := FALSE;
-            _bGantryLostStop := FALSE;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bGantryRouted     := FALSE;
+            _bGantryLostStop   := FALSE;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            _bStartLockout     := i_bStart;
         END_IF;
 
         IF (NOT _bEntry) AND (NOT _fbIpo.bBusy)
@@ -2310,10 +2580,17 @@ CASE _iState OF
         _poqIpoIn    := 0;
 
         IF i_bReset THEN
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _udiPendingError := 0;
-            _bResetCancel    := TRUE;
-            _bStartLockout   := i_bStart;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _udiPendingError   := 0;
+            _bResetCancel      := TRUE;
+            _bStartLockout     := i_bStart;
         END_IF;
 
         IF (NOT _bEntry) AND i_bPathReady AND (NOT i_bPathActive) THEN
@@ -2351,20 +2628,129 @@ CASE _iState OF
         _poqIpoIn  := 0;
 
         IF _fbRtrigReset.Q THEN
-            o_udiErrorID     := 0;
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _udiPendingError := 0;
-            _bGantryRouted   := FALSE;
-            _bGantryLostStop := FALSE;
-            _bResetCancel    := FALSE;
-            _bProgramDone    := FALSE;
-            _bStartLockout   := i_bStart;
-            _iState          := 0;
+            o_udiErrorID       := 0;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _udiPendingError   := 0;
+            _bGantryRouted     := FALSE;
+            _bGantryLostStop   := FALSE;
+            _bResetCancel      := FALSE;
+            _bProgramDone      := FALSE;
+            _bStartLockout     := i_bStart;
+            _iState            := 0;
         END_IF;
 
 ELSE
     _iState := 0;
 END_CASE;
+
+// ============================================================================
+// 3.1 HATA ANINDA SATIR NO, AKTIF MAKRO, ARIZALI EKSEN VE LIMIT YONU TESHISI
+// ============================================================================
+IF _bCaptureFault THEN
+    IF _fbIpo.iActObjectSourceNo &gt;= 0 THEN
+        o_diErrorLine := _fbIpo.iActObjectSourceNo + 1;
+    END_IF;
+    IF _iMacroDepth &gt; 0 THEN
+        _iFaultMacroNo := _aiMacroStack[_iMacroDepth - 1];
+    ELSE
+        _iFaultMacroNo := 0;
+    END_IF;
+
+    // Arizali aktif kanali tespit et (once eksen/ctrl hatasi, sonra enerji kesintisi)
+    _iFaultSlot := 0;
+    IF _abSlotFault[_iSlotX] OR _fbCtrl[_iSlotX].bError THEN
+        _iFaultSlot := _iSlotX;
+    ELSIF _abSlotFault[_iSlotY] OR _fbCtrl[_iSlotY].bError THEN
+        _iFaultSlot := _iSlotY;
+    ELSIF _abSlotFault[3] OR _fbCtrl[3].bError THEN
+        _iFaultSlot := 3;
+    ELSIF NOT _abSlotPowered[_iSlotX] THEN
+        _iFaultSlot := _iSlotX;
+    ELSIF NOT _abSlotPowered[_iSlotY] THEN
+        _iFaultSlot := _iSlotY;
+    ELSIF NOT _abSlotPowered[3] THEN
+        _iFaultSlot := 3;
+    END_IF;
+
+    _iFaultSlotLatched := _iFaultSlot;
+    IF _iFaultSlot &gt; 0 THEN
+        IF _iFaultSlot = _iSlotX THEN
+            _sFaultAxis := 'X';
+        ELSIF _iFaultSlot = _iSlotY THEN
+            _sFaultAxis := 'Y';
+        ELSE
+            _sFaultAxis := 'Z';
+        END_IF;
+
+        IF _fbCtrl[_iFaultSlot].bError THEN
+            o_wSmcErrorID := _fbCtrl[_iFaultSlot].iErrorID;
+        END_IF;
+        _dwFaultDrvID := _adwSlotDrvErr[_iFaultSlot];
+
+        IF _fbReadAxisErr[_iFaultSlot].SWEndSwitchActive
+        OR (_fbCtrl[_iFaultSlot].bError AND (_fbCtrl[_iFaultSlot].iErrorID = SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED)) THEN
+            _iFaultKind := 1;
+            IF o_wSmcErrorID = SMC_ERROR.SMC_NO_ERROR THEN
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+            END_IF;
+            IF ABS(_alrSlotVel[_iFaultSlot]) &gt; 0.001 THEN
+                IF _alrSlotVel[_iFaultSlot] &gt; 0.0 THEN
+                    _sFaultDir := '+';
+                ELSE
+                    _sFaultDir := '-';
+                END_IF;
+            ELSIF ABS(_alrSlotPosLim[_iFaultSlot] - _alrSlotPos[_iFaultSlot])
+               &lt;= ABS(_alrSlotPos[_iFaultSlot] - _alrSlotNegLim[_iFaultSlot]) THEN
+                _sFaultDir := '+';
+            ELSE
+                _sFaultDir := '-';
+            END_IF;
+            IF _udiPendingError = 205 THEN
+                _udiPendingError := 203;
+            END_IF;
+        ELSIF _fbCtrl[_iFaultSlot].bError AND (_fbCtrl[_iFaultSlot].iErrorID = SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED) THEN
+            _iFaultKind := 2;
+            IF _alrSlotVel[_iFaultSlot] &gt; 0.001 THEN
+                _sFaultDir := '+';
+            ELSIF _alrSlotVel[_iFaultSlot] &lt; -0.001 THEN
+                _sFaultDir := '-';
+            ELSE
+                _sFaultDir := '';
+            END_IF;
+            IF _udiPendingError = 205 THEN
+                _udiPendingError := 203;
+            END_IF;
+        ELSIF (NOT _abSlotPowered[_iFaultSlot]) AND (NOT _abSlotFault[_iFaultSlot]) THEN
+            _iFaultKind := 3;
+            _sFaultDir  := '';
+        ELSE
+            _iFaultKind := 4;
+            _sFaultDir  := '';
+        END_IF;
+    END_IF;
+END_IF;
+
+// Gecikmeli SWEndSwitchActive yukseltmesi (hata yakalama cevriminden 1 cevrim sonra gelirse)
+IF (_iFaultKind = 4) AND (_iFaultSlotLatched &gt;= 1) AND (_iFaultSlotLatched &lt;= 4)
+AND _fbReadAxisErr[_iFaultSlotLatched].SWEndSwitchActive THEN
+    _iFaultKind := 1;
+    IF o_wSmcErrorID = SMC_ERROR.SMC_NO_ERROR THEN
+        o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+    END_IF;
+    IF ABS(_alrSlotPosLim[_iFaultSlotLatched] - _alrSlotPos[_iFaultSlotLatched])
+    &lt;= ABS(_alrSlotPos[_iFaultSlotLatched] - _alrSlotNegLim[_iFaultSlotLatched]) THEN
+        _sFaultDir := '+';
+    ELSE
+        _sFaultDir := '-';
+    END_IF;
+END_IF;
 
 // ============================================================================
 // 4. ZAMANLAYICI, SMC_Interpolator, SMC_ControlAxisByPos VE MC_Stop
@@ -2568,6 +2954,20 @@ END_IF;
 o_lrPathVel    := _fbIpo.dVel;
 o_bError       := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0) OR i_bPathError;
 
+_sLineTag := '';
+IF o_diErrorLine &gt; 0 THEN
+    IF _iFaultMacroNo &gt;= 9100 THEN
+        _sLineTag := CONCAT(CONCAT(CONCAT(' [o', INT_TO_STRING(_iFaultMacroNo)), ' L='), CONCAT(DINT_TO_STRING(o_diErrorLine), ']'));
+    ELSE
+        _sLineTag := CONCAT(CONCAT(' [L=', DINT_TO_STRING(o_diErrorLine)), ']');
+    END_IF;
+END_IF;
+
+_sAxisTag := '';
+IF LEN(_sFaultAxis) &gt; 0 THEN
+    _sAxisTag := CONCAT(CONCAT(CONCAT(' (', _sFaultAxis), _sFaultDir), ')');
+END_IF;
+
 CASE o_udiErrorID OF
     0:
         IF i_bPathError AND (LEN(i_sPathErrorString) &gt; 0) AND (i_sPathErrorString &lt;&gt; 'Hata yok') THEN
@@ -2600,20 +3000,35 @@ CASE o_udiErrorID OF
         END_IF;
     202:
         IF o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR THEN
-            out_ErrorString := CONCAT(CONCAT('202: Interpolator hatasi [SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID))), ']');
+            out_ErrorString := CONCAT(CONCAT('202: Interpolator hatasi SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID))), _sLineTag);
         ELSE
-            out_ErrorString := '202: Interpolator (SMC_Interpolator) hatasi olustu';
+            out_ErrorString := CONCAT('202: Interpolator hatasi olustu', _sLineTag);
         END_IF;
-    203: out_ErrorString := '203: Auto calisma sirasinda eksen hatasi veya enerji kesintisi';
-    204: out_ErrorString := '204: Auto sirasinda Gantry kuplaji bozuldu - hareket durduruldu';
+    203:
+        CASE _iFaultKind OF
+            1: out_ErrorString := CONCAT(CONCAT('203: Yazilim limiti asildi', _sAxisTag), _sLineTag);
+            2: out_ErrorString := CONCAT(CONCAT('203: Donanim limiti asildi', _sAxisTag), _sLineTag);
+            3: out_ErrorString := CONCAT(CONCAT('203: Eksen enerjisi kesildi', _sAxisTag), _sLineTag);
+            4:
+                IF o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR THEN
+                    out_ErrorString := CONCAT(CONCAT(CONCAT('203: Eksen hatasi', _sAxisTag), CONCAT(' SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID)))), _sLineTag);
+                ELSIF _dwFaultDrvID &lt;&gt; 0 THEN
+                    out_ErrorString := CONCAT(CONCAT(CONCAT('203: Eksen hatasi', _sAxisTag), CONCAT(' Drv=', DWORD_TO_STRING(_dwFaultDrvID))), _sLineTag);
+                ELSE
+                    out_ErrorString := CONCAT(CONCAT('203: Eksen hatasi', _sAxisTag), _sLineTag);
+                END_IF;
+        ELSE
+            out_ErrorString := CONCAT('203: Auto sirasinda eksen hatasi veya enerji kesintisi', _sLineTag);
+        END_CASE;
+    204: out_ErrorString := CONCAT('204: Auto sirasinda Gantry kuplaji bozuldu', _sLineTag);
     205:
         IF o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR THEN
-            out_ErrorString := CONCAT(CONCAT('205: ControlAxisByPos hatasi [SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID))), ']');
+            out_ErrorString := CONCAT(CONCAT(CONCAT('205: ControlAxisByPos hatasi', _sAxisTag), CONCAT(' SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID)))), _sLineTag);
         ELSE
-            out_ErrorString := '205: Eksen surme (SMC_ControlAxisByPos) hatasi olustu';
+            out_ErrorString := CONCAT(CONCAT('205: ControlAxisByPos hatasi', _sAxisTag), _sLineTag);
         END_IF;
     206: out_ErrorString := '206: Auto baslatma, durus veya reset zaman asimi (tTimeout)';
-    207: out_ErrorString := '207: Auto hareketi harici bir komut tarafindan kesildi';
+    207: out_ErrorString := CONCAT('207: Auto hareketi harici komutla kesildi', _sLineTag);
 ELSE
     out_ErrorString := 'Bilinmeyen AutoMotion hatasi';
 END_CASE;</xhtml>
@@ -2670,25 +3085,32 @@ VAR_OUTPUT
     o_bError           : BOOL;          // Hata aktif
     o_udiErrorID       : UDINT;         // Hata/uyari kodu (0 = Hata yok)
     o_wSmcErrorID      : SMC_ERROR;     // Ham SoftMotion SMC_ERROR kodu
+    o_diErrorLine      : DINT  := 0;    // Hata aninda kilitlenen 1-bazli G-Code satir no (0 = yok)
     out_ErrorString    : STRING;        // Hata/uyari kodunun okunabilir metin aciklamasi
     o_iState           : INT;           // Durum makinesi adimi (0..90)
 END_VAR
 
 VAR
-    _iState              : INT   := 0;
-    _iPrevState          : INT   := -1;
-    _iLatchedGantry      : INT   := 0;
-    _iLatchedMode        : INT   := 1;
-    _bGantryRouted       : BOOL  := FALSE;
-    _bGantryLostStop     : BOOL  := FALSE;
-    _bStartLockout       : BOOL  := FALSE;
-    _bProgramDone        : BOOL  := FALSE;
-    _bResetCancel        : BOOL  := FALSE;
-    _udiPendingError     : UDINT := 0;
+    _iState              : INT        := 0;
+    _iPrevState          : INT        := -1;
+    _iLatchedGantry      : INT        := 0;
+    _iLatchedMode        : INT        := 1;
+    _bGantryRouted       : BOOL       := FALSE;
+    _bGantryLostStop     : BOOL       := FALSE;
+    _bStartLockout       : BOOL       := FALSE;
+    _bProgramDone        : BOOL       := FALSE;
+    _bResetCancel        : BOOL       := FALSE;
+    _udiPendingError     : UDINT      := 0;
+    _sFaultAxis          : STRING(16) := '';
+    _sFaultDir           : STRING(2)  := '';
+    _iFaultKind          : INT        := 0;
+    _iFaultSlotLatched   : INT        := 0;
+    _iFaultMacroNo       : INT        := 0;
+    _dwFaultDrvID        : DWORD      := 0;
     _piLatchedStart      : SMC_POSINFO;
     _aiMacroStack        : ARRAY[0..15] OF INT;
-    _iMacroDepth         : INT   := 0;
-    _bInternalMProcessed : BOOL  := FALSE;
+    _iMacroDepth         : INT        := 0;
+    _bInternalMProcessed : BOOL       := FALSE;
 
     _fbRtrigStart        : R_TRIG;
     _fbRtrigStop         : R_TRIG;
@@ -2699,6 +3121,7 @@ VAR
     _fbGetMParam         : SMC_GetMParameters;
     _fbCtrl              : ARRAY[1..4] OF SMC_ControlAxisByPos;
     _fbStop              : ARRAY[1..4] OF MC_Stop;
+    _fbReadAxisErr       : ARRAY[1..4] OF MC_ReadAxisError;
 END_VAR
 
 VAR_TEMP
@@ -2721,6 +3144,17 @@ VAR_TEMP
     _bAnyStopError          : BOOL;
     _bCanQuickStop          : BOOL;
     _wCtrlErrID             : SMC_ERROR;
+    _bCaptureFault          : BOOL;
+    _iFaultSlot             : INT;
+    _abSlotPowered          : ARRAY[1..4] OF BOOL;
+    _abSlotFault            : ARRAY[1..4] OF BOOL;
+    _alrSlotPos             : ARRAY[1..4] OF LREAL;
+    _alrSlotVel             : ARRAY[1..4] OF LREAL;
+    _alrSlotPosLim          : ARRAY[1..4] OF LREAL;
+    _alrSlotNegLim          : ARRAY[1..4] OF LREAL;
+    _adwSlotDrvErr          : ARRAY[1..4] OF DWORD;
+    _sLineTag               : STRING(24);
+    _sAxisTag               : STRING(24);
     _lrCurPosX              : LREAL;
     _lrCurPosY              : LREAL;
 

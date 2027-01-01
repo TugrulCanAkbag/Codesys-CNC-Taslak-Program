@@ -218,6 +218,16 @@ END_TYPE</xhtml>
                 <DWORD />
               </type>
             </variable>
+            <variable name="o_bSwLimitError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_wSmcErrorID">
+              <type>
+                <derived name="SMC_ERROR" />
+              </type>
+            </variable>
             <variable name="o_iState">
               <type>
                 <INT />
@@ -321,6 +331,27 @@ END_TYPE</xhtml>
               <initialValue>
                 <simpleValue value="5000.0" />
               </initialValue>
+            </variable>
+            <variable name="_iFaultKind">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_sFaultDir">
+              <type>
+                <string length="2" />
+              </type>
+              <initialValue>
+                <simpleValue value="''" />
+              </initialValue>
+            </variable>
+            <variable name="_wMoveErrID">
+              <type>
+                <derived name="SMC_ERROR" />
+              </type>
             </variable>
             <variable name="_bAxisFault">
               <type>
@@ -435,6 +466,11 @@ END_TYPE</xhtml>
                 <derived name="TON" />
               </type>
             </variable>
+            <variable name="_fbReadAxisErr">
+              <type>
+                <derived name="MC_ReadAxisError" />
+              </type>
+            </variable>
             <variable name="_fbPower">
               <type>
                 <derived name="MC_Power" />
@@ -527,6 +563,19 @@ _fbRtrigMoveAbs(CLK := i_bMoveAbs);
 _fbRtrigMoveRel(CLK := i_bMoveRel);
 _fbRtrigSetPos(CLK  := i_bSetPos);
 
+_fbReadAxisErr(Axis := io_Axis, Enable := TRUE);
+
+_wMoveErrID := SMC_ERROR.SMC_NO_ERROR;
+IF _fbJog.Error THEN
+    _wMoveErrID := _fbJog.ErrorId;
+ELSIF _fbInch.Error THEN
+    _wMoveErrID := _fbInch.ErrorId;
+ELSIF _fbMoveAbs.Error THEN
+    _wMoveErrID := _fbMoveAbs.ErrorID;
+ELSIF _fbMoveRel.Error THEN
+    _wMoveErrID := _fbMoveRel.ErrorID;
+END_IF;
+
 _bAxisFault  := io_Axis.bError OR (io_Axis.nAxisState = SMC_AXIS_STATE.errorstop);
 _bPowered    := _fbPower.Status AND (io_Axis.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
 _bStandstill := (io_Axis.nAxisState = SMC_AXIS_STATE.standstill);
@@ -541,13 +590,46 @@ IF _bAxisFault AND (_iState &lt;&gt; 80) AND (_iState &lt;&gt; 90) THEN
     IF o_udiErrorID = 0 THEN
         o_udiErrorID := 201;
     END_IF;
+    IF _fbReadAxisErr.SWEndSwitchActive OR (_wMoveErrID = SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED) THEN
+        _iFaultKind   := 1;
+        o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+        IF ABS(io_Axis.fSetVelocity) &gt; 0.001 THEN
+            IF io_Axis.fSetVelocity &gt; 0.0 THEN
+                _sFaultDir := '+';
+            ELSE
+                _sFaultDir := '-';
+            END_IF;
+        ELSIF ABS(io_Axis.fSWLimitPositive - io_Axis.fSetPosition)
+           &lt;= ABS(io_Axis.fSetPosition - io_Axis.fSWLimitNegative) THEN
+            _sFaultDir := '+';
+        ELSE
+            _sFaultDir := '-';
+        END_IF;
+    ELSIF _wMoveErrID = SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED THEN
+        _iFaultKind   := 2;
+        o_wSmcErrorID := SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED;
+        IF io_Axis.fSetVelocity &gt; 0.001 THEN
+            _sFaultDir := '+';
+        ELSIF io_Axis.fSetVelocity &lt; -0.001 THEN
+            _sFaultDir := '-';
+        ELSE
+            _sFaultDir := '';
+        END_IF;
+    ELSE
+        _iFaultKind   := 0;
+        _sFaultDir    := '';
+        o_wSmcErrorID := _wMoveErrID;
+    END_IF;
     _iState := 90;
 END_IF;
 
 // Reset yukselen kenari: hatayi sil, eksen arizaliysa MC_Reset adimina (80) gec
 IF _fbRtrigReset.Q THEN
-    o_bDone      := FALSE;
-    o_udiErrorID := 0;
+    o_bDone       := FALSE;
+    o_udiErrorID  := 0;
+    o_wSmcErrorID := SMC_ERROR.SMC_NO_ERROR;
+    _iFaultKind   := 0;
+    _sFaultDir    := '';
     IF _bAxisFault THEN
         _iState := 80;
     ELSIF _bInSync THEN
@@ -809,10 +891,23 @@ CASE _iState OF
             _lrActiveStopJerk := i_stConfig.lrJerk;
             _iState           := 70;
         ELSIF (NOT _bEntry) AND (_fbJog.Error OR _fbJog.CommandAborted) THEN
-            _bCmdJogPos  := FALSE;
-            _bCmdJogNeg  := FALSE;
-            o_udiErrorID := 302;
-            _iState      := 90;
+            _bCmdJogPos := FALSE;
+            _bCmdJogNeg := FALSE;
+            IF _fbJog.Error AND (_fbJog.ErrorId = SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+                _iFaultKind   := 1;
+                IF i_bJogPos THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSIF _fbJog.Error AND (_fbJog.ErrorId = SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED;
+                _iFaultKind   := 2;
+                IF i_bJogPos THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSE
+                o_udiErrorID  := 302;
+                o_wSmcErrorID := _fbJog.ErrorId;
+            END_IF;
+            _iState := 90;
         ELSIF (NOT _bCmdJogPos) AND (NOT _bCmdJogNeg) AND (NOT _fbJog.Busy) AND _bStandstill THEN
             _iState := 20;
         END_IF;
@@ -852,8 +947,21 @@ CASE _iState OF
         ELSIF (NOT _bEntry) AND (_fbInch.Error OR _fbInch.CommandAborted) THEN
             _bCmdInchPos := FALSE;
             _bCmdInchNeg := FALSE;
-            o_udiErrorID := 308;
-            _iState      := 90;
+            IF _fbInch.Error AND (_fbInch.ErrorId = SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+                _iFaultKind   := 1;
+                IF i_bJogPos THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSIF _fbInch.Error AND (_fbInch.ErrorId = SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED;
+                _iFaultKind   := 2;
+                IF i_bJogPos THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSE
+                o_udiErrorID  := 308;
+                o_wSmcErrorID := _fbInch.ErrorId;
+            END_IF;
+            _iState := 90;
         ELSIF (NOT i_bJogPos) AND (NOT i_bJogNeg) AND (NOT _fbInch.Busy) AND _bStandstill THEN
             _iState := 20;
         ELSIF (NOT _bEntry) AND (_bCmdInchPos OR _bCmdInchNeg) AND (NOT _fbInch.Busy) AND _bStandstill THEN
@@ -890,8 +998,21 @@ CASE _iState OF
             _iState           := 70;
         ELSIF (NOT _bEntry) AND (_fbMoveAbs.Error OR _fbMoveAbs.CommandAborted) THEN
             _bCmdMoveAbs := FALSE;
-            o_udiErrorID := 303;
-            _iState      := 90;
+            IF _fbMoveAbs.Error AND (_fbMoveAbs.ErrorID = SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+                _iFaultKind   := 1;
+                IF _lrCmdTarget &gt;= io_Axis.fSetPosition THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSIF _fbMoveAbs.Error AND (_fbMoveAbs.ErrorID = SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED;
+                _iFaultKind   := 2;
+                IF _lrCmdTarget &gt;= io_Axis.fSetPosition THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSE
+                o_udiErrorID  := 303;
+                o_wSmcErrorID := _fbMoveAbs.ErrorID;
+            END_IF;
+            _iState := 90;
         ELSIF (NOT _bEntry) AND _fbMoveAbs.Done AND _bStandstill THEN
             _bCmdMoveAbs := FALSE;
             o_bDone      := TRUE;
@@ -928,8 +1049,21 @@ CASE _iState OF
             _iState           := 70;
         ELSIF (NOT _bEntry) AND (_fbMoveRel.Error OR _fbMoveRel.CommandAborted) THEN
             _bCmdMoveRel := FALSE;
-            o_udiErrorID := 304;
-            _iState      := 90;
+            IF _fbMoveRel.Error AND (_fbMoveRel.ErrorID = SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+                _iFaultKind   := 1;
+                IF _lrCmdDist &gt;= 0.0 THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSIF _fbMoveRel.Error AND (_fbMoveRel.ErrorID = SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED;
+                _iFaultKind   := 2;
+                IF _lrCmdDist &gt;= 0.0 THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSE
+                o_udiErrorID  := 304;
+                o_wSmcErrorID := _fbMoveRel.ErrorID;
+            END_IF;
+            _iState := 90;
         ELSIF (NOT _bEntry) AND _fbMoveRel.Done AND _bStandstill THEN
             _bCmdMoveRel := FALSE;
             o_bDone      := TRUE;
@@ -1029,7 +1163,16 @@ CASE _iState OF
     // ------------------------------------------------------------------------
     90:
         // Reset yukselen kenari bolum 2'den adim 80 / 10 / 0'a yonlendirir
-        ;
+        IF (_iFaultKind = 0) AND _fbReadAxisErr.SWEndSwitchActive THEN
+            _iFaultKind   := 1;
+            o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+            IF ABS(io_Axis.fSWLimitPositive - io_Axis.fSetPosition)
+            &lt;= ABS(io_Axis.fSetPosition - io_Axis.fSWLimitNegative) THEN
+                _sFaultDir := '+';
+            ELSE
+                _sFaultDir := '-';
+            END_IF;
+        END_IF;
 
 END_CASE;
 
@@ -1129,7 +1272,12 @@ o_bError        := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0);
 o_bBusy         := (_iState = 10) OR (_iState = 30) OR (_iState = 35) OR (_iState = 40)
                 OR (_iState = 50) OR (_iState = 60) OR (_iState = 70)
                 OR (_iState = 75) OR (_iState = 80);
-o_dwAxisErrorID := io_Axis.dwErrorID;
+IF _fbReadAxisErr.AxisErrorID &lt;&gt; 0 THEN
+    o_dwAxisErrorID := _fbReadAxisErr.AxisErrorID;
+ELSE
+    o_dwAxisErrorID := io_Axis.dwErrorID;
+END_IF;
+o_bSwLimitError := (_iState = 90) AND (_iFaultKind = 1);
 o_lrActPos      := io_Axis.fActPosition;
 o_lrActVel      := io_Axis.fActVelocity;
 
@@ -1141,7 +1289,29 @@ CASE o_udiErrorID OF
     104: out_ErrorString := '104: Eksen senkron (Gantry) modunda - bagimsiz hareket engellendi';
     105: out_ErrorString := '105: Reset/Hata sonrasi Jog kilitli - Jog bitini FALSE yapin';
     106: out_ErrorString := '106: Aktif modda Jog/IncJog izni yok (Jog veya IncJog secin)';
-    201: out_ErrorString := '201: Eksen / surucu hatasi (bError / errorstop)';
+    201:
+        CASE _iFaultKind OF
+            1:
+                IF LEN(_sFaultDir) &gt; 0 THEN
+                    out_ErrorString := CONCAT(CONCAT('201: Yazilim limiti asildi (', _sFaultDir), ')');
+                ELSE
+                    out_ErrorString := '201: Yazilim limiti asildi';
+                END_IF;
+            2:
+                IF LEN(_sFaultDir) &gt; 0 THEN
+                    out_ErrorString := CONCAT(CONCAT('201: Donanim limiti asildi (', _sFaultDir), ')');
+                ELSE
+                    out_ErrorString := '201: Donanim limiti asildi';
+                END_IF;
+        ELSE
+            IF o_dwAxisErrorID &lt;&gt; 0 THEN
+                out_ErrorString := CONCAT(CONCAT('201: Eksen / surucu hatasi [Drv=', DWORD_TO_STRING(o_dwAxisErrorID)), ']');
+            ELSIF o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR THEN
+                out_ErrorString := CONCAT(CONCAT('201: Eksen hatasi [SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID))), ']');
+            ELSE
+                out_ErrorString := '201: Eksen / surucu hatasi (bError / errorstop)';
+            END_IF;
+        END_CASE;
     202: out_ErrorString := '202: Calisma aninda eksen enerjisi (Power) dustu';
     301: out_ErrorString := '301: MC_Power fonksiyon blogu hatasi';
     302: out_ErrorString := '302: MC_Jog hareket hatasi veya CommandAborted';
@@ -1187,7 +1357,9 @@ VAR_OUTPUT
     o_bError         : BOOL;          // Hata aktif
     o_udiErrorID     : UDINT;         // Hata kodu (0 = Hata yok)
     out_ErrorString  : STRING;        // Hata kodunun okunabilir metin aciklamasi
-    o_dwAxisErrorID  : DWORD;         // SoftMotion / surucu hata kodu (io_Axis.dwErrorID)
+    o_dwAxisErrorID  : DWORD;         // SoftMotion / surucu hata kodu (MC_ReadAxisError / io_Axis.dwErrorID)
+    o_bSwLimitError  : BOOL;          // Eksen yazilim limiti asildi (SWEndSwitchActive)
+    o_wSmcErrorID    : SMC_ERROR;     // SoftMotion SMC_ERROR kodu (SW/HW limit veya hareket FB hatasi)
     o_iState         : INT;           // Durum makinesi adimi (0..90)
     o_lrActPos       : LREAL;         // Anlik eksen pozisyonu
     o_lrActVel       : LREAL;         // Anlik eksen hizi
@@ -1199,23 +1371,26 @@ END_VAR
 
 VAR
     // --- Durum Makinesi Degiskenleri ---
-    _iState           : INT   := 0;
-    _iPrevState       : INT   := -1;
-    _bEntry           : BOOL  := FALSE;
-    _iCmdSelect       : INT   := 0;
-    _lrCmdTarget      : LREAL := 0.0;
-    _lrCmdDist        : LREAL := 0.0;
-    _lrCmdVel         : LREAL := 50.0;
-    _lrCmdInchDist    : LREAL := 1.0;
-    _lrActiveStopDec  : LREAL := 2000.0;
-    _lrActiveStopJerk : LREAL := 5000.0;
+    _iState           : INT       := 0;
+    _iPrevState       : INT       := -1;
+    _bEntry           : BOOL      := FALSE;
+    _iCmdSelect       : INT       := 0;
+    _lrCmdTarget      : LREAL     := 0.0;
+    _lrCmdDist        : LREAL     := 0.0;
+    _lrCmdVel         : LREAL     := 50.0;
+    _lrCmdInchDist    : LREAL     := 1.0;
+    _lrActiveStopDec  : LREAL     := 2000.0;
+    _lrActiveStopJerk : LREAL     := 5000.0;
+    _iFaultKind       : INT       := 0;
+    _sFaultDir        : STRING(2) := '';
+    _wMoveErrID       : SMC_ERROR;
 
     // --- Anlik Durum Bayraklari ---
     _bAxisFault       : BOOL;
     _bPowered         : BOOL;
     _bStandstill      : BOOL;
     _bInSync          : BOOL;
-    _bJogLockout      : BOOL  := FALSE; // Reset/Hata/Durus sonrasi Jog bitleri birakilana kadar kilit
+    _bJogLockout      : BOOL      := FALSE; // Reset/Hata/Durus sonrasi Jog bitleri birakilana kadar kilit
     _bReqJog          : BOOL;
     _bAnyMoveReq      : BOOL;
     _bRunTimeout      : BOOL;
@@ -1238,6 +1413,7 @@ VAR
     _fbRtrigSetPos    : R_TRIG;
     _fbTonTimeout     : TON;
 
+    _fbReadAxisErr    : MC_ReadAxisError;
     _fbPower          : MC_Power;
     _fbReset          : MC_Reset;
     _fbStop           : MC_Stop;
