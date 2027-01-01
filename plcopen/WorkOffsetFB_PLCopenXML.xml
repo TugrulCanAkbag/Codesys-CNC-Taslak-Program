@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-30T19:15:00" />
-  <contentHeader name="CodesysWorkOffsetFB" modificationDateTime="2026-12-31T23:30:00">
+  <contentHeader name="CodesysWorkOffsetFB" modificationDateTime="2027-01-01T16:00:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -32,6 +32,14 @@
                 <simpleValue value="0" />
               </initialValue>
             </variable>
+            <variable name="iAktifHNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
             <variable name="aiAktifMakro">
               <type>
                 <array>
@@ -50,6 +58,7 @@
               <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_TokenModOrtak :
 STRUCT
     iAktifOfset  : INT := 0;            // Parser derinlikleri arasi aktif ofset (0=MCS, 1=G54..4=G57)
+    iAktifHNo    : INT := 0;            // Parser derinlikleri arasi aktif H (0=G49, +1..+30=G43, -1..-30=G44)
     aiAktifMakro : ARRAY[0..15] OF INT; // Derinlik bazli aktif makro cagri yigini (or. 9100..9151)
 END_STRUCT
 END_TYPE</xhtml>
@@ -83,7 +92,25 @@ END_TYPE</xhtml>
                 </array>
               </type>
             </variable>
+            <variable name="i_alrToolLength">
+              <type>
+                <array>
+                  <dimension lower="1" upper="30" />
+                  <baseType>
+                    <LREAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
             <variable name="i_iInitOffset">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="i_iInitHNo">
               <type>
                 <INT />
               </type>
@@ -144,6 +171,14 @@ END_TYPE</xhtml>
                 <derived name="ST_WorkOffset" />
               </type>
             </variable>
+            <variable name="o_iActiveHNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
             <variable name="o_udiOffsetChangeSeq">
               <type>
                 <UDINT />
@@ -182,6 +217,16 @@ END_TYPE</xhtml>
                 </array>
               </type>
             </variable>
+            <variable name="_alrKilitliTakimBoy">
+              <type>
+                <array>
+                  <dimension lower="1" upper="30" />
+                  <baseType>
+                    <LREAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
             <variable name="_bKilitliAktif">
               <type>
                 <BOOL />
@@ -204,6 +249,38 @@ END_TYPE</xhtml>
               </type>
               <initialValue>
                 <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iBaslangicHNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iAktifHNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_lrAktifHDeger">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="_iSatirHNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="-1" />
               </initialValue>
             </variable>
             <variable name="_bBaslangicOfsetGonder">
@@ -585,14 +662,16 @@ END_TYPE</xhtml>
 // SM3_CNC 4.16.0.0 SMC_ITokenModifier arayuzunu uygular.
 // Her donusum kendi ayri alt metodunda izole edilmistir:
 //   mSubProgramBaslik    : Alt program O9xxx -&gt; SUBPROGRAM O9xxx{}, % temizleme, NC2 basliklar
-//   mInitWorkOffset      : Program basinda RetainGVL.iActiveWorkOffset enjekte eder
+//   mInitWorkOffset      : Program basinda RetainGVL.iActiveWorkOffset + iActiveHNo enjekte eder
 //   mSpindle_S_To_K      : M3/M4 S18000 / S18000 M3 -&gt; M3/M4 K18000 (M5 S0 dahil)
 //   mProgramStop_M00     : M0 / M00 -&gt; M9000 (fbMCode tekrar Start bekler)
 //   mMakroCagri_G_M      : G100..G149 -&gt; O9100..O9149{}, M6 T&lt;n&gt; -&gt; O9150{}, M7 T&lt;n&gt; -&gt; O9151{}, M99 -&gt; RETURN
 //   mFeed_MmMin_To_MmSec : i_bFeedMmPerMin=TRUE ise F[mm/dk] -&gt; F[mm/dk / 60]
-//   mOffset_G54_G57      : G54..G57 -&gt; G54 X.. Y.. Z.. + M9054..M9057 (senkron ofset)
-//   mToolCancel_G49      : G49 -&gt; G43 I0 J0 K0
-//   mMachineCoord_G53    : Non-modal G53 (satir sonunda aktif G54..G57 geri yuklenir)
+//   mTakimBoyuTara_H     : G43/G44 satirinda H0..H30 kelimesini dogrular ve ayiklar (hata 305)
+//   mOffset_G54_G57      : G54..G57 -&gt; G54 X.. Y.. Z[offZ+H] + M9054..M9057 (senkron ofset)
+//   mToolLen_G43_G44     : G43/G44 H&lt;n&gt; -&gt; G54 X.. Y.. Z[offZ+/-H] + M9200..M9280 (senkron H)
+//   mToolCancel_G49      : G49 -&gt; G54 X.. Y.. Z[offZ] + M9200 (senkron H iptali)
+//   mMachineCoord_G53    : Non-modal G53 (satir sonunda aktif G54..G57 + H geri yuklenir)
 //   mDwell_G04           : G04 P[ms] -&gt; G4 T[ms/1000], G04 X[sn] -&gt; G4 T[sn]
 //   mPassOtherG          : Coklu-G satirinda diger G komutlarinin aktarimi
 //   mWriteSatirBasi      : Ortak '/' ve N[numara] cumle baslangic token yazici
@@ -626,6 +705,7 @@ END_IF;</xhtml>
                 <ST>
                   <xhtml xmlns="http://www.w3.org/1999/xhtml">// SMC_ReadNcFile2 her yeni dosya / alt program acilisinda Start() cagirir
 _astKilitliOfset      := i_astWorkOffset;
+_alrKilitliTakimBoy   := i_alrToolLength;
 _bKilitliAktif        := i_bEnable;
 _bKilitliIlerlemeMmDk := i_bFeedMmPerMin;
 
@@ -635,10 +715,17 @@ ELSE
     _iBaslangicOfset := 0;
 END_IF;
 
-// Derinlikler arasi ortak aktif ofset ve makro cagri yiginini senkronla
+IF (i_iInitHNo &gt;= -30) AND (i_iInitHNo &lt;= 30) THEN
+    _iBaslangicHNo := i_iInitHNo;
+ELSE
+    _iBaslangicHNo := 0;
+END_IF;
+
+// Derinlikler arasi ortak aktif ofset, H boy telafisi ve makro cagri yiginini senkronla
 IF i_pShared &lt;&gt; 0 THEN
     IF i_iDepth = 0 THEN
         i_pShared^.iAktifOfset := _iBaslangicOfset;
+        i_pShared^.iAktifHNo   := _iBaslangicHNo;
         FOR _iSayac := 0 TO 15 DO
             i_pShared^.aiAktifMakro[_iSayac] := 0;
         END_FOR;
@@ -648,13 +735,27 @@ IF i_pShared &lt;&gt; 0 THEN
         ELSE
             _iBaslangicOfset := 0;
         END_IF;
+        IF (i_pShared^.iAktifHNo &gt;= -30) AND (i_pShared^.iAktifHNo &lt;= 30) THEN
+            _iBaslangicHNo := i_pShared^.iAktifHNo;
+        ELSE
+            _iBaslangicHNo := 0;
+        END_IF;
         FOR _iSayac := i_iDepth TO 15 DO
             i_pShared^.aiAktifMakro[_iSayac] := 0;
         END_FOR;
     END_IF;
 END_IF;
 
-_bBaslangicOfsetGonder := i_bUseInitOffset AND (_iBaslangicOfset &gt;= 1) AND (_iBaslangicOfset &lt;= 4);
+_iAktifHNo := _iBaslangicHNo;
+IF (_iAktifHNo &gt;= 1) AND (_iAktifHNo &lt;= 30) THEN
+    _lrAktifHDeger := _alrKilitliTakimBoy[_iAktifHNo];
+ELSIF (_iAktifHNo &lt;= -1) AND (_iAktifHNo &gt;= -30) THEN
+    _lrAktifHDeger := -_alrKilitliTakimBoy[-_iAktifHNo];
+ELSE
+    _lrAktifHDeger := 0.0;
+END_IF;
+
+_bBaslangicOfsetGonder := i_bUseInitOffset AND ((_iBaslangicOfset &lt;&gt; 0) OR (_iBaslangicHNo &lt;&gt; 0));
 
 _iGirisSayisi             := 0;
 _diSatirNo                := -1;
@@ -678,6 +779,7 @@ _bSatirSonuM99            := FALSE;
 _bBaslikIslendi           := FALSE;
 _bFanucAltProgAcik        := FALSE;
 _bMakroCagriGonderildi    := FALSE;
+_iSatirHNo                := -1;
 
 _bTamamlandi          := FALSE;
 _bHata                := FALSE;
@@ -691,6 +793,7 @@ ELSE
     o_stActiveOffset.lrY := 0.0;
     o_stActiveOffset.lrZ := 0.0;
 END_IF;
+o_iActiveHNo          := _iAktifHNo;
 o_bError              := FALSE;
 o_udiErrorID          := 0;
 out_ErrorString       := 'Hata yok';</xhtml>
@@ -844,6 +947,11 @@ END_VAR</xhtml>
                       <BOOL />
                     </type>
                   </variable>
+                  <variable name="_bG43G44Var">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
                   <variable name="_bG04Var">
                     <type>
                       <BOOL />
@@ -852,6 +960,11 @@ END_VAR</xhtml>
                   <variable name="_bG53Var">
                     <type>
                       <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_stG53GeriOfset">
+                    <type>
+                      <derived name="ST_WorkOffset" />
                     </type>
                   </variable>
                   <variable name="_iDilim">
@@ -1095,16 +1208,24 @@ WHILE (_uiDongu &lt; 16) AND (NOT _bTamamlandi) AND (NOT _bHata) DO
             END_IF;
         END_IF;
 
-        // 3.3 Ilerleme birimi (F) ve G-kod donusumleri
+        // 3.3 Ilerleme birimi (F), takim boy telafisi H taramasi ve G-kod donusumleri
         IF _iGirisSayisi &gt; 0 THEN
             mFeed_MmMin_To_MmSec();
 
-            // 4. Satirdaki G komutlarini tara (G54..G57, G49, G53, G04 ve digerleri)
-            _iGSayisi  := 0;
-            _bOfsetVar := FALSE;
-            _bG49Var   := FALSE;
-            _bG04Var   := FALSE;
-            _bG53Var   := FALSE;
+            _iSatirHNo := -1;
+            mTakimBoyuTara_H();
+            IF _bHata THEN
+                errorPos := _stHataKonum;
+                EXIT;
+            END_IF;
+
+            // 4. Satirdaki G komutlarini tara (G54..G57, G43, G44, G49, G53, G04 ve digerleri)
+            _iGSayisi   := 0;
+            _bOfsetVar  := FALSE;
+            _bG49Var    := FALSE;
+            _bG43G44Var := FALSE;
+            _bG04Var    := FALSE;
+            _bG53Var    := FALSE;
 
             FOR _iIndeks := 0 TO _iGirisSayisi - 2 DO
                 IF (_aGirisTampon[_iIndeks].tokenType = SMC_TOKENTYPE.identifier)
@@ -1137,6 +1258,12 @@ WHILE (_uiDongu &lt; 16) AND (NOT _bTamamlandi) AND (NOT _bHata) DO
                         ELSIF ABS(_lrSayi - 57.0) &lt; 0.0001 THEN
                             _aGKodNo[_iGSayisi] := 57;
                             _bOfsetVar          := TRUE;
+                        ELSIF ABS(_lrSayi - 43.0) &lt; 0.0001 THEN
+                            _aGKodNo[_iGSayisi] := 43;
+                            _bG43G44Var         := TRUE;
+                        ELSIF ABS(_lrSayi - 44.0) &lt; 0.0001 THEN
+                            _aGKodNo[_iGSayisi] := 44;
+                            _bG43G44Var         := TRUE;
                         ELSIF ABS(_lrSayi - 49.0) &lt; 0.0001 THEN
                             _aGKodNo[_iGSayisi] := 49;
                             _bG49Var            := TRUE;
@@ -1159,7 +1286,7 @@ WHILE (_uiDongu &lt; 16) AND (NOT _bTamamlandi) AND (NOT _bHata) DO
             END_IF;
 
             // 5. Satiri _aCikisTampon tamponuna yaz (her cumle N-kelimesiyle baslar)
-            IF (_iGSayisi &lt;= 1) AND (NOT _bOfsetVar) AND (NOT _bG49Var) AND (NOT _bG04Var) AND (NOT _bG53Var) THEN
+            IF (_iGSayisi &lt;= 1) AND (NOT _bOfsetVar) AND (NOT _bG43G44Var) AND (NOT _bG49Var) AND (NOT _bG04Var) AND (NOT _bG53Var) THEN
                 IF (_iCikisSayisi + _iGirisSayisi + 3) &gt; 96 THEN
                     _bHata          := TRUE;
                     _wHataKodu      := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
@@ -1194,13 +1321,24 @@ WHILE (_uiDongu &lt; 16) AND (NOT _bTamamlandi) AND (NOT _bHata) DO
                             i_iGCount    := _iGSayisi,
                             i_iFirstGPos := _aGKonum[0]
                         );
+                    ELSIF (_aGKodNo[_iDilim] = 43) OR (_aGKodNo[_iDilim] = 44) THEN
+                        mToolLen_G43_G44(
+                            i_iGNum       := _aGKodNo[_iDilim],
+                            i_iSeg        := _iDilim,
+                            i_iSegStart   := _iDilimBas,
+                            i_iSegEnd     := _iDilimSon,
+                            i_iGCount     := _iGSayisi,
+                            i_iFirstGPos  := _aGKonum[0],
+                            i_bG53Satirda := _bG53Var
+                        );
                     ELSIF _aGKodNo[_iDilim] = 49 THEN
                         mToolCancel_G49(
-                            i_iSeg       := _iDilim,
-                            i_iSegStart  := _iDilimBas,
-                            i_iSegEnd    := _iDilimSon,
-                            i_iGCount    := _iGSayisi,
-                            i_iFirstGPos := _aGKonum[0]
+                            i_iSeg        := _iDilim,
+                            i_iSegStart   := _iDilimBas,
+                            i_iSegEnd     := _iDilimSon,
+                            i_iGCount     := _iGSayisi,
+                            i_iFirstGPos  := _aGKonum[0],
+                            i_bG53Satirda := _bG53Var
                         );
                     ELSIF _aGKodNo[_iDilim] = 53 THEN
                         mMachineCoord_G53(
@@ -1234,7 +1372,7 @@ WHILE (_uiDongu &lt; 16) AND (NOT _bTamamlandi) AND (NOT _bHata) DO
                     END_IF;
                 END_FOR;
 
-                // Non-modal Fanuc G53: satir bitiminde son aktif G54..G57 sistemini geri yukle
+                // Non-modal Fanuc G53: satir bitiminde son aktif G54..G57 + G43/G44 H sistemini geri yukle
                 IF (NOT _bHata) AND _bG53Var AND (NOT _bOfsetVar) THEN
                     IF i_pShared &lt;&gt; 0 THEN
                         IF (i_pShared^.iAktifOfset &gt;= 1) AND (i_pShared^.iAktifOfset &lt;= 4) THEN
@@ -1246,9 +1384,24 @@ WHILE (_uiDongu &lt; 16) AND (NOT _bTamamlandi) AND (NOT _bHata) DO
                             o_stActiveOffset.lrY := 0.0;
                             o_stActiveOffset.lrZ := 0.0;
                         END_IF;
+
+                        IF (i_pShared^.iAktifHNo &gt;= -30) AND (i_pShared^.iAktifHNo &lt;= 30) THEN
+                            _iAktifHNo := i_pShared^.iAktifHNo;
+                        ELSE
+                            _iAktifHNo := 0;
+                        END_IF;
                     END_IF;
 
-                    IF (o_iActiveOffset &gt;= 1) AND (o_iActiveOffset &lt;= 4) THEN
+                    IF (_iAktifHNo &gt;= 1) AND (_iAktifHNo &lt;= 30) THEN
+                        _lrAktifHDeger := _alrKilitliTakimBoy[_iAktifHNo];
+                    ELSIF (_iAktifHNo &lt;= -1) AND (_iAktifHNo &gt;= -30) THEN
+                        _lrAktifHDeger := -_alrKilitliTakimBoy[-_iAktifHNo];
+                    ELSE
+                        _lrAktifHDeger := 0.0;
+                    END_IF;
+                    o_iActiveHNo := _iAktifHNo;
+
+                    IF ((o_iActiveOffset &gt;= 1) AND (o_iActiveOffset &lt;= 4)) OR (_iAktifHNo &lt;&gt; 0) THEN
                         IF (_iCikisSayisi + 14) &gt; 96 THEN
                             _bHata          := TRUE;
                             _wHataKodu      := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
@@ -1258,8 +1411,10 @@ WHILE (_uiDongu &lt; 16) AND (NOT _bTamamlandi) AND (NOT _bHata) DO
                             o_udiErrorID    := 301;
                             out_ErrorString := '301: WorkOffset cikti tamponu asildi (max 96 token)';
                         ELSE
+                            _stG53GeriOfset     := o_stActiveOffset;
+                            _stG53GeriOfset.lrZ := _stG53GeriOfset.lrZ + _lrAktifHDeger;
                             mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
-                            mWriteG54XYZ(i_stOff := o_stActiveOffset, i_stEmitPos := _stSatirKonum);
+                            mWriteG54XYZ(i_stOff := _stG53GeriOfset, i_stEmitPos := _stSatirKonum);
                         END_IF;
                     END_IF;
                 END_IF;
@@ -1402,8 +1557,10 @@ VAR
     _iGSayisi          : INT;
     _bOfsetVar         : BOOL;
     _bG49Var           : BOOL;
+    _bG43G44Var        : BOOL;
     _bG04Var           : BOOL;
     _bG53Var           : BOOL;
+    _stG53GeriOfset    : ST_WorkOffset;
     _iDilim            : INT;
     _iDilimBas         : INT;
     _iDilimSon         : INT;
@@ -1784,14 +1941,22 @@ END_VAR</xhtml>
           </data>
           <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
             <Method name="mInitWorkOffset" ObjectId="930c6a21-f4b5-4798-b2da-e6b1094c3a09">
-              <interface />
+              <interface>
+                <localVars>
+                  <variable name="_stInitOfset">
+                    <type>
+                      <derived name="ST_WorkOffset" />
+                    </type>
+                  </variable>
+                </localVars>
+              </interface>
               <body>
                 <ST>
                   <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
-// mInitWorkOffset - Program Basinda Son Aktif Is Parcasi Ofsetini Enjekte Et
+// mInitWorkOffset - Program Basinda Son Aktif Ofset ve H Boy Telafisi Enjeksiyonu
 // ============================================================================
-// RetainGVL.iActiveWorkOffset 1..4 (G54..G57) ise ana programin ilk satirindan
-// hemen once otomatik N0 G54 X.. Y.. Z.. uretir. 0 (MCS) ise hicbir sey eklemez.
+// RetainGVL.iActiveWorkOffset (1..4) veya RetainGVL.iActiveHNo (-30..30, &lt;&gt;0)
+// aktifse ana programin ilk satirindan hemen once N0 G54 X.. Y.. Z[offZ+H] uretir.
 // ============================================================================
 
 IF NOT _bBaslangicOfsetGonder THEN
@@ -1800,16 +1965,27 @@ END_IF;
 
 _bBaslangicOfsetGonder := FALSE;
 
-IF (_iBaslangicOfset &gt;= 1) AND (_iBaslangicOfset &lt;= 4) THEN
+IF ((_iBaslangicOfset &gt;= 1) AND (_iBaslangicOfset &lt;= 4)) OR (_iBaslangicHNo &lt;&gt; 0) THEN
+    IF (_iBaslangicOfset &gt;= 1) AND (_iBaslangicOfset &lt;= 4) THEN
+        _stInitOfset := _astKilitliOfset[_iBaslangicOfset];
+    ELSE
+        _stInitOfset.lrX := 0.0;
+        _stInitOfset.lrY := 0.0;
+        _stInitOfset.lrZ := 0.0;
+    END_IF;
+    _stInitOfset.lrZ := _stInitOfset.lrZ + _lrAktifHDeger;
     mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := FALSE, i_lrNNo := 0.0);
-    mWriteG54XYZ(i_stOff := _astKilitliOfset[_iBaslangicOfset], i_stEmitPos := _stSatirKonum);
+    mWriteG54XYZ(i_stOff := _stInitOfset, i_stEmitPos := _stSatirKonum);
 END_IF;</xhtml>
                 </ST>
               </body>
               <addData>
                 <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
                   <InterfaceAsPlainText xmlns="">
-                    <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD mInitWorkOffset</xhtml>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD mInitWorkOffset
+VAR
+    _stInitOfset : ST_WorkOffset;
+END_VAR</xhtml>
                   </InterfaceAsPlainText>
                 </data>
               </addData>
@@ -2546,6 +2722,231 @@ END_VAR</xhtml>
             </Method>
           </data>
           <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="mTakimBoyuTara_H" ObjectId="8390a3a6-aacc-47dc-9c3f-061c844ac297">
+              <interface>
+                <localVars>
+                  <variable name="_iIndeks">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iYazmaIndeks">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_pbyMetin">
+                    <type>
+                      <pointer>
+                        <baseType>
+                          <BYTE />
+                        </baseType>
+                      </pointer>
+                    </type>
+                  </variable>
+                  <variable name="_iMetinUzunluk">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_lrSayi">
+                    <type>
+                      <LREAL />
+                    </type>
+                  </variable>
+                  <variable name="_iG43Sayisi">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iG44Sayisi">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_bG49Var">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_bHBulundu">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_iHKonum">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iHNo">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// mTakimBoyuTara_H - G43 / G44 Satirinda Fanuc H0..H30 Tarama ve Ayiklama
+// ============================================================================
+// Yalnizca ayni satirda G43 veya G44 varsa calisir; diger satirlardaki H
+// (CODESYS yol anahtari) kelimelerine dokunmaz.
+//   - Ayni satirda cakisan/cift G43, G44, G49 varsa -&gt; Hata 305
+//   - H eksik, cift, negatif, ondalikli veya &gt; 30 ise -&gt; Hata 305
+//   - Gecerli H&lt;n&gt; (0..30) _iSatirHNo'ya kaydedilir ve H+&lt;n&gt; token cifti
+//     G-kod dilimlemesinden once _aGirisTampon icinden ayiklanir.
+//     Boylece G43 G0 Z50 H1, G0 G43 H1 Z50, G43 Z50 H1, G43 H1 tum siralar calisir.
+// ============================================================================
+
+_iG43Sayisi := 0;
+_iG44Sayisi := 0;
+_bG49Var    := FALSE;
+
+FOR _iIndeks := 0 TO _iGirisSayisi - 2 DO
+    IF (_aGirisTampon[_iIndeks].tokenType = SMC_TOKENTYPE.identifier)
+       AND (_aGirisTampon[_iIndeks + 1].tokenType = SMC_TOKENTYPE.number) THEN
+        _aGirisTampon[_iIndeks].GetString(pbyString =&gt; _pbyMetin, iSize =&gt; _iMetinUzunluk);
+        IF (_iMetinUzunluk = 1) AND (_pbyMetin &lt;&gt; 0)
+           AND_THEN ((_pbyMetin^ = 71) OR (_pbyMetin^ = 103)) THEN // 'G' veya 'g'
+            _aGirisTampon[_iIndeks + 1].GetNumber(fNumber =&gt; _lrSayi);
+            IF ABS(_lrSayi - 43.0) &lt; 0.0001 THEN
+                _iG43Sayisi := _iG43Sayisi + 1;
+            ELSIF ABS(_lrSayi - 44.0) &lt; 0.0001 THEN
+                _iG44Sayisi := _iG44Sayisi + 1;
+            ELSIF ABS(_lrSayi - 49.0) &lt; 0.0001 THEN
+                _bG49Var := TRUE;
+            END_IF;
+        END_IF;
+    END_IF;
+END_FOR;
+
+IF (_iG43Sayisi = 0) AND (_iG44Sayisi = 0) THEN
+    RETURN;
+END_IF;
+
+IF (_iG43Sayisi &gt; 1) OR (_iG44Sayisi &gt; 1) OR ((_iG43Sayisi &gt; 0) AND (_iG44Sayisi &gt; 0)) OR _bG49Var THEN
+    _bHata          := TRUE;
+    _wHataKodu      := SMC_ERROR.SMC_DEC_INVALID_SYNTAX;
+    _stHataKonum    := _stSatirKonum;
+    o_bError        := TRUE;
+    o_udiErrorID    := 305;
+    out_ErrorString := '305: Ayni satirda cakisan G43/G44/G49 kullanimi';
+    RETURN;
+END_IF;
+
+_bHBulundu := FALSE;
+_iHKonum   := -1;
+_iHNo      := -1;
+
+FOR _iIndeks := 0 TO _iGirisSayisi - 1 DO
+    IF _aGirisTampon[_iIndeks].tokenType = SMC_TOKENTYPE.identifier THEN
+        _aGirisTampon[_iIndeks].GetString(pbyString =&gt; _pbyMetin, iSize =&gt; _iMetinUzunluk);
+        IF (_iMetinUzunluk = 1) AND (_pbyMetin &lt;&gt; 0)
+           AND_THEN ((_pbyMetin^ = 72) OR (_pbyMetin^ = 104)) THEN // 'H' veya 'h'
+            IF _bHBulundu THEN
+                _bHata          := TRUE;
+                _wHataKodu      := SMC_ERROR.SMC_DEC_INVALID_SYNTAX;
+                _stHataKonum    := _aGirisTampon[_iIndeks].srcPos;
+                o_bError        := TRUE;
+                o_udiErrorID    := 305;
+                out_ErrorString := '305: G43/G44 satirinda birden fazla H kodu kullanilamaz';
+                RETURN;
+            END_IF;
+
+            IF ((_iIndeks + 1) &lt; _iGirisSayisi)
+               AND (_aGirisTampon[_iIndeks + 1].tokenType = SMC_TOKENTYPE.number) THEN
+                _aGirisTampon[_iIndeks + 1].GetNumber(fNumber =&gt; _lrSayi);
+                IF (_lrSayi &gt;= 0.0) AND (_lrSayi &lt;= 30.0) THEN
+                    _iHNo := LREAL_TO_INT(_lrSayi);
+                    IF ABS(_lrSayi - INT_TO_LREAL(_iHNo)) &lt; 0.0001 THEN
+                        _bHBulundu := TRUE;
+                        _iHKonum   := _iIndeks;
+                    ELSE
+                        _bHata          := TRUE;
+                        _wHataKodu      := SMC_ERROR.SMC_DEC_INVALID_SYNTAX;
+                        _stHataKonum    := _aGirisTampon[_iIndeks].srcPos;
+                        o_bError        := TRUE;
+                        o_udiErrorID    := 305;
+                        out_ErrorString := '305: G43/G44 icin H numarasi 0..30 tam sayi olmalidir';
+                        RETURN;
+                    END_IF;
+                ELSE
+                    _bHata          := TRUE;
+                    _wHataKodu      := SMC_ERROR.SMC_DEC_INVALID_SYNTAX;
+                    _stHataKonum    := _aGirisTampon[_iIndeks].srcPos;
+                    o_bError        := TRUE;
+                    o_udiErrorID    := 305;
+                    out_ErrorString := '305: G43/G44 icin H numarasi 0..30 araliginda olmalidir';
+                    RETURN;
+                END_IF;
+            ELSE
+                _bHata          := TRUE;
+                _wHataKodu      := SMC_ERROR.SMC_DEC_INVALID_SYNTAX;
+                _stHataKonum    := _aGirisTampon[_iIndeks].srcPos;
+                o_bError        := TRUE;
+                o_udiErrorID    := 305;
+                out_ErrorString := '305: G43/G44 satirinda gecerli H0..H30 eksik veya hatali';
+                RETURN;
+            END_IF;
+        END_IF;
+    END_IF;
+END_FOR;
+
+IF NOT _bHBulundu THEN
+    _bHata          := TRUE;
+    _wHataKodu      := SMC_ERROR.SMC_DEC_INVALID_SYNTAX;
+    _stHataKonum    := _stSatirKonum;
+    o_bError        := TRUE;
+    o_udiErrorID    := 305;
+    out_ErrorString := '305: G43/G44 satirinda H0..H30 kodu eksik';
+    RETURN;
+END_IF;
+
+_iSatirHNo := _iHNo;
+
+// H&lt;n&gt; token ciftini _aGirisTampon icinden ayikla
+_iYazmaIndeks := 0;
+_iIndeks      := 0;
+WHILE _iIndeks &lt; _iGirisSayisi DO
+    IF _iIndeks = _iHKonum THEN
+        _iIndeks := _iIndeks + 2;
+    ELSE
+        IF _iYazmaIndeks &lt;&gt; _iIndeks THEN
+            _aGirisTampon[_iYazmaIndeks] := _aGirisTampon[_iIndeks];
+        END_IF;
+        _iYazmaIndeks := _iYazmaIndeks + 1;
+        _iIndeks      := _iIndeks + 1;
+    END_IF;
+END_WHILE;
+
+_iGirisSayisi := _iYazmaIndeks;</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                  <InterfaceAsPlainText xmlns="">
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD mTakimBoyuTara_H
+VAR
+    _iIndeks       : INT;
+    _iYazmaIndeks  : INT;
+    _pbyMetin      : POINTER TO BYTE;
+    _iMetinUzunluk : INT;
+    _lrSayi        : LREAL;
+    _iG43Sayisi    : INT;
+    _iG44Sayisi    : INT;
+    _bG49Var       : BOOL;
+    _bHBulundu     : BOOL;
+    _iHKonum       : INT;
+    _iHNo          : INT;
+END_VAR</xhtml>
+                  </InterfaceAsPlainText>
+                </data>
+              </addData>
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
             <Method name="mOffset_G54_G57" ObjectId="3da604cb-9e5f-4132-9c74-805ba3e6d403">
               <interface>
                 <inputVars>
@@ -2618,12 +3019,13 @@ END_VAR</xhtml>
                   <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
 // mOffset_G54_G57 - Fanuc G54..G57 Is Parcasi Ofset Donusumu
 // ============================================================================
-//   G54 -&gt; N.. G54 X[stWorkOffset[1].lrX] Y[..lrY] Z[..lrZ] + N.. M9054
-//   G55 -&gt; N.. G54 X[stWorkOffset[2].lrX] Y[..lrY] Z[..lrZ] + N.. M9055
-//   G56 -&gt; N.. G54 X[stWorkOffset[3].lrX] Y[..lrY] Z[..lrZ] + N.. M9056
-//   G57 -&gt; N.. G54 X[stWorkOffset[4].lrX] Y[..lrY] Z[..lrZ] + N.. M9057
+//   G54 -&gt; N.. G54 X[stWorkOffset[1].lrX] Y[..lrY] Z[..lrZ + H] + N.. M9054
+//   G55 -&gt; N.. G54 X[stWorkOffset[2].lrX] Y[..lrY] Z[..lrZ + H] + N.. M9055
+//   G56 -&gt; N.. G54 X[stWorkOffset[3].lrX] Y[..lrY] Z[..lrZ + H] + N.. M9056
+//   G57 -&gt; N.. G54 X[stWorkOffset[4].lrX] Y[..lrY] Z[..lrZ + H] + N.. M9057
 // M9054..M9057 interpolator gercekten bu satira geldiginde fbIpo tarafindan
 // okunur; boylece Look-Ahead RetainGVL.iActiveWorkOffset'i erken degistirmez.
+// Aktif G43/G44 H telafisi varsa Z ofsetine otomatik olarak eklenir.
 // ============================================================================
 
 _iOfsetNo            := i_iGNum - 53;
@@ -2633,7 +3035,22 @@ o_stActiveOffset     := _stSeciliOfset;
 o_udiOffsetChangeSeq := o_udiOffsetChangeSeq + 1;
 IF i_pShared &lt;&gt; 0 THEN
     i_pShared^.iAktifOfset := _iOfsetNo;
+    IF (i_pShared^.iAktifHNo &gt;= -30) AND (i_pShared^.iAktifHNo &lt;= 30) THEN
+        _iAktifHNo := i_pShared^.iAktifHNo;
+    ELSE
+        _iAktifHNo := 0;
+    END_IF;
 END_IF;
+
+IF (_iAktifHNo &gt;= 1) AND (_iAktifHNo &lt;= 30) THEN
+    _lrAktifHDeger := _alrKilitliTakimBoy[_iAktifHNo];
+ELSIF (_iAktifHNo &lt;= -1) AND (_iAktifHNo &gt;= -30) THEN
+    _lrAktifHDeger := -_alrKilitliTakimBoy[-_iAktifHNo];
+ELSE
+    _lrAktifHDeger := 0.0;
+END_IF;
+o_iActiveHNo       := _iAktifHNo;
+_stSeciliOfset.lrZ := _stSeciliOfset.lrZ + _lrAktifHDeger;
 
 _bDevamVar     := (i_iSegStart + 2) &lt;= i_iSegEnd;
 _iGerekliToken := 19;
@@ -2663,7 +3080,7 @@ IF i_iSeg = 0 THEN
     END_FOR;
 END_IF;
 
-// G54 X.. Y.. Z.. token'larini yaz
+// G54 X.. Y.. Z[offZ + H] token'larini yaz
 mWriteG54XYZ(i_stOff := _stSeciliOfset, i_stEmitPos := _stSatirKonum);
 
 // Interpolator senkronlu aktif ofset bildirimi (M9054=G54 .. M9057=G57)
@@ -2717,6 +3134,223 @@ END_VAR</xhtml>
             </Method>
           </data>
           <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="mToolLen_G43_G44" ObjectId="a3f4f127-fdaf-4c58-9c56-94215307d42e">
+              <interface>
+                <inputVars>
+                  <variable name="i_iGNum">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="i_iSeg">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="i_iSegStart">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="i_iSegEnd">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="i_iGCount">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="i_iFirstGPos">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="i_bG53Satirda">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                </inputVars>
+                <localVars>
+                  <variable name="_iIndeks">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iSenkronM">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_bOncekiKelimeVar">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_bDevamVar">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_iGerekliToken">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_stToplamOfset">
+                    <type>
+                      <derived name="ST_WorkOffset" />
+                    </type>
+                  </variable>
+                  <variable name="_stToken">
+                    <type>
+                      <derived name="SMC_Token" />
+                    </type>
+                  </variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// mToolLen_G43_G44 - Fanuc G43 H&lt;n&gt; (+boy) / G44 H&lt;n&gt; (-boy) Boy Telafisi
+// ============================================================================
+// Takim boy telafisini aktif is parcasi ofseti (G54..G57) ile birlestirerek
+// CODESYS G54 X.. Y.. Z[offZ +/- alrToolLength[n]] ofsetine donusturur.
+//   - SMC_CheckForLimits Look-Ahead Z yazilim limitini H dahil dogru kontrol eder.
+//   - Interpolator senkronu icin M9200 (H0), M9201..M9230 (G43) veya M9251..M9280 (G44)
+//     uretilir; fbIpo bu satira gelince RetainGVL.iActiveHNo'yu gunceller.
+//   - Ayni satirda G53 varsa (i_bG53Satirda=TRUE) ara G54 yazilmaz; G53 hareketi
+//     saf MCS'de calisir ve satir sonunda yeni ofset+H Call() icinde yuklenir.
+// ============================================================================
+
+IF i_pShared &lt;&gt; 0 THEN
+    IF (i_pShared^.iAktifOfset &gt;= 1) AND (i_pShared^.iAktifOfset &lt;= 4) THEN
+        o_iActiveOffset  := i_pShared^.iAktifOfset;
+        o_stActiveOffset := _astKilitliOfset[o_iActiveOffset];
+    ELSE
+        o_iActiveOffset      := 0;
+        o_stActiveOffset.lrX := 0.0;
+        o_stActiveOffset.lrY := 0.0;
+        o_stActiveOffset.lrZ := 0.0;
+    END_IF;
+END_IF;
+
+IF _iSatirHNo = 0 THEN
+    _iAktifHNo     := 0;
+    _lrAktifHDeger := 0.0;
+    _iSenkronM     := 9200;
+ELSIF i_iGNum = 43 THEN
+    _iAktifHNo     := _iSatirHNo;
+    _lrAktifHDeger := _alrKilitliTakimBoy[_iSatirHNo];
+    _iSenkronM     := 9200 + _iSatirHNo;
+ELSE
+    _iAktifHNo     := -_iSatirHNo;
+    _lrAktifHDeger := -_alrKilitliTakimBoy[_iSatirHNo];
+    _iSenkronM     := 9250 + _iSatirHNo;
+END_IF;
+
+o_iActiveHNo := _iAktifHNo;
+IF i_pShared &lt;&gt; 0 THEN
+    i_pShared^.iAktifHNo := _iAktifHNo;
+END_IF;
+
+_stToplamOfset     := o_stActiveOffset;
+_stToplamOfset.lrZ := _stToplamOfset.lrZ + _lrAktifHDeger;
+
+_bOncekiKelimeVar := (i_iSeg = 0) AND (i_iFirstGPos &gt; 0);
+_bDevamVar        := (i_iSegStart + 2) &lt;= i_iSegEnd;
+IF i_bG53Satirda THEN
+    _iGerekliToken := 5;
+ELSE
+    _iGerekliToken := 19;
+END_IF;
+IF _bOncekiKelimeVar OR _bDevamVar THEN
+    _iGerekliToken := _iGerekliToken + 3;
+    IF _bOncekiKelimeVar THEN
+        _iGerekliToken := _iGerekliToken + i_iFirstGPos;
+    END_IF;
+    IF _bDevamVar THEN
+        _iGerekliToken := _iGerekliToken + (i_iSegEnd - i_iSegStart - 1);
+    END_IF;
+END_IF;
+IF (_iCikisSayisi + _iGerekliToken) &gt; 96 THEN
+    _bHata          := TRUE;
+    _wHataKodu      := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
+    _stHataKonum    := _stSatirKonum;
+    o_bError        := TRUE;
+    o_udiErrorID    := 301;
+    out_ErrorString := '301: WorkOffset cikti tamponu asildi (max 96 token)';
+    RETURN;
+END_IF;
+
+IF NOT i_bG53Satirda THEN
+    mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+    mWriteG54XYZ(i_stOff := _stToplamOfset, i_stEmitPos := _stSatirKonum);
+END_IF;
+
+// Interpolator senkronlu aktif H bildirimi (M9200=Iptal, M9201..M9230=G43, M9251..M9280=G44)
+mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
+_stToken.tokenType           := SMC_TOKENTYPE.identifier;
+_stToken.srcPos              := _stSatirKonum;
+_stToken.SetString(pbyString := ADR(_byHarfM), iSize := 1);
+_aCikisTampon[_iCikisSayisi] := _stToken;
+_iCikisSayisi                := _iCikisSayisi + 1;
+
+_stToken.tokenType           := SMC_TOKENTYPE.number;
+_stToken.srcPos              := _stSatirKonum;
+_stToken.SetNumber(fNumber   := INT_TO_LREAL(_iSenkronM));
+_aCikisTampon[_iCikisSayisi] := _stToken;
+_iCikisSayisi                := _iCikisSayisi + 1;
+
+// Ayni bolumde kalan kelimeler (or. G43 H1 Z20 veya Z20 G43 H1) ayri alt cumle olarak eklenir
+IF _bOncekiKelimeVar OR _bDevamVar THEN
+    mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+    IF _bOncekiKelimeVar THEN
+        FOR _iIndeks := 0 TO i_iFirstGPos - 1 DO
+            _aCikisTampon[_iCikisSayisi] := _aGirisTampon[_iIndeks];
+            _iCikisSayisi                := _iCikisSayisi + 1;
+        END_FOR;
+    END_IF;
+    IF _bDevamVar THEN
+        FOR _iIndeks := i_iSegStart + 2 TO i_iSegEnd DO
+            _aCikisTampon[_iCikisSayisi] := _aGirisTampon[_iIndeks];
+            _iCikisSayisi                := _iCikisSayisi + 1;
+        END_FOR;
+    END_IF;
+END_IF;</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                  <InterfaceAsPlainText xmlns="">
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD mToolLen_G43_G44
+VAR_INPUT
+    i_iGNum       : INT;
+    i_iSeg        : INT;
+    i_iSegStart   : INT;
+    i_iSegEnd     : INT;
+    i_iGCount     : INT;
+    i_iFirstGPos  : INT;
+    i_bG53Satirda : BOOL;
+END_VAR
+VAR
+    _iIndeks          : INT;
+    _iSenkronM        : INT;
+    _bOncekiKelimeVar : BOOL;
+    _bDevamVar        : BOOL;
+    _iGerekliToken    : INT;
+    _stToplamOfset    : ST_WorkOffset;
+    _stToken          : SMC_Token;
+END_VAR</xhtml>
+                  </InterfaceAsPlainText>
+                </data>
+              </addData>
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
             <Method name="mToolCancel_G49" ObjectId="4eb715dc-af60-4243-ad85-916cb4f7e504">
               <interface>
                 <inputVars>
@@ -2745,11 +3379,21 @@ END_VAR</xhtml>
                       <INT />
                     </type>
                   </variable>
+                  <variable name="i_bG53Satirda">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
                 </inputVars>
                 <localVars>
                   <variable name="_iIndeks">
                     <type>
                       <INT />
+                    </type>
+                  </variable>
+                  <variable name="_bOncekiKelimeVar">
+                    <type>
+                      <BOOL />
                     </type>
                   </variable>
                   <variable name="_bDevamVar">
@@ -2772,19 +3416,45 @@ END_VAR</xhtml>
               <body>
                 <ST>
                   <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
-// mToolCancel_G49 - Fanuc G49 -&gt; CODESYS G43 I0 J0 K0 Donusumu
+// mToolCancel_G49 - Fanuc G49 Takim Boy Telafisi Iptali (H=0 + M9200)
 // ============================================================================
-// Takim boy telafisi iptalini CODESYS formatina cevirir.
-// Ayni bolumde kalan kelimeler varsa (or. G49 Z0) ayri alt cumleye aktarilir.
+// Aktif H telafisini iptal eder ve (satirda G53 yoksa) CODESYS G54 ofsetini
+// saf is parcasi ofsetine (H = 0.0) dondurur. Interpolator senkronu icin M9200
+// uretilir; fbIpo bu satira geldiginde RetainGVL.iActiveHNo := 0 yapar.
 // ============================================================================
 
-_bDevamVar     := (i_iSegStart + 2) &lt;= i_iSegEnd;
-_iGerekliToken := 11;
-IF i_iSeg = 0 THEN
-    _iGerekliToken := _iGerekliToken + i_iFirstGPos;
+IF i_pShared &lt;&gt; 0 THEN
+    IF (i_pShared^.iAktifOfset &gt;= 1) AND (i_pShared^.iAktifOfset &lt;= 4) THEN
+        o_iActiveOffset  := i_pShared^.iAktifOfset;
+        o_stActiveOffset := _astKilitliOfset[o_iActiveOffset];
+    ELSE
+        o_iActiveOffset      := 0;
+        o_stActiveOffset.lrX := 0.0;
+        o_stActiveOffset.lrY := 0.0;
+        o_stActiveOffset.lrZ := 0.0;
+    END_IF;
+    i_pShared^.iAktifHNo := 0;
 END_IF;
-IF _bDevamVar THEN
-    _iGerekliToken := _iGerekliToken + 3 + (i_iSegEnd - i_iSegStart - 1);
+
+_iAktifHNo     := 0;
+_lrAktifHDeger := 0.0;
+o_iActiveHNo   := 0;
+
+_bOncekiKelimeVar := (i_iSeg = 0) AND (i_iFirstGPos &gt; 0);
+_bDevamVar        := (i_iSegStart + 2) &lt;= i_iSegEnd;
+IF i_bG53Satirda THEN
+    _iGerekliToken := 5;
+ELSE
+    _iGerekliToken := 19;
+END_IF;
+IF _bOncekiKelimeVar OR _bDevamVar THEN
+    _iGerekliToken := _iGerekliToken + 3;
+    IF _bOncekiKelimeVar THEN
+        _iGerekliToken := _iGerekliToken + i_iFirstGPos;
+    END_IF;
+    IF _bDevamVar THEN
+        _iGerekliToken := _iGerekliToken + (i_iSegEnd - i_iSegStart - 1);
+    END_IF;
 END_IF;
 IF (_iCikisSayisi + _iGerekliToken) &gt; 96 THEN
     _bHata          := TRUE;
@@ -2796,73 +3466,40 @@ IF (_iCikisSayisi + _iGerekliToken) &gt; 96 THEN
     RETURN;
 END_IF;
 
-mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
-
-IF i_iSeg = 0 THEN
-    FOR _iIndeks := 0 TO i_iFirstGPos - 1 DO
-        _aCikisTampon[_iCikisSayisi] := _aGirisTampon[_iIndeks];
-        _iCikisSayisi                := _iCikisSayisi + 1;
-    END_FOR;
+IF NOT i_bG53Satirda THEN
+    mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+    mWriteG54XYZ(i_stOff := o_stActiveOffset, i_stEmitPos := _stSatirKonum);
 END_IF;
 
-// G43
+// Interpolator senkronlu H iptal bildirimi (M9200 -&gt; RetainGVL.iActiveHNo := 0)
+mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
 _stToken.tokenType           := SMC_TOKENTYPE.identifier;
 _stToken.srcPos              := _stSatirKonum;
-_stToken.SetString(pbyString := ADR(_byHarfG), iSize := 1);
+_stToken.SetString(pbyString := ADR(_byHarfM), iSize := 1);
 _aCikisTampon[_iCikisSayisi] := _stToken;
 _iCikisSayisi                := _iCikisSayisi + 1;
 
 _stToken.tokenType           := SMC_TOKENTYPE.number;
 _stToken.srcPos              := _stSatirKonum;
-_stToken.SetNumber(fNumber   := 43.0);
+_stToken.SetNumber(fNumber   := 9200.0);
 _aCikisTampon[_iCikisSayisi] := _stToken;
 _iCikisSayisi                := _iCikisSayisi + 1;
 
-// I0
-_stToken.tokenType           := SMC_TOKENTYPE.identifier;
-_stToken.srcPos              := _stSatirKonum;
-_stToken.SetString(pbyString := ADR(_byHarfI), iSize := 1);
-_aCikisTampon[_iCikisSayisi] := _stToken;
-_iCikisSayisi                := _iCikisSayisi + 1;
-
-_stToken.tokenType           := SMC_TOKENTYPE.number;
-_stToken.srcPos              := _stSatirKonum;
-_stToken.SetNumber(fNumber   := 0.0);
-_aCikisTampon[_iCikisSayisi] := _stToken;
-_iCikisSayisi                := _iCikisSayisi + 1;
-
-// J0
-_stToken.tokenType           := SMC_TOKENTYPE.identifier;
-_stToken.srcPos              := _stSatirKonum;
-_stToken.SetString(pbyString := ADR(_byHarfJ), iSize := 1);
-_aCikisTampon[_iCikisSayisi] := _stToken;
-_iCikisSayisi                := _iCikisSayisi + 1;
-
-_stToken.tokenType           := SMC_TOKENTYPE.number;
-_stToken.srcPos              := _stSatirKonum;
-_stToken.SetNumber(fNumber   := 0.0);
-_aCikisTampon[_iCikisSayisi] := _stToken;
-_iCikisSayisi                := _iCikisSayisi + 1;
-
-// K0
-_stToken.tokenType           := SMC_TOKENTYPE.identifier;
-_stToken.srcPos              := _stSatirKonum;
-_stToken.SetString(pbyString := ADR(_byHarfK), iSize := 1);
-_aCikisTampon[_iCikisSayisi] := _stToken;
-_iCikisSayisi                := _iCikisSayisi + 1;
-
-_stToken.tokenType           := SMC_TOKENTYPE.number;
-_stToken.srcPos              := _stSatirKonum;
-_stToken.SetNumber(fNumber   := 0.0);
-_aCikisTampon[_iCikisSayisi] := _stToken;
-_iCikisSayisi                := _iCikisSayisi + 1;
-
-IF _bDevamVar THEN
+IF _bOncekiKelimeVar OR _bDevamVar THEN
     mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
-    FOR _iIndeks := i_iSegStart + 2 TO i_iSegEnd DO
-        _aCikisTampon[_iCikisSayisi] := _aGirisTampon[_iIndeks];
-        _iCikisSayisi                := _iCikisSayisi + 1;
-    END_FOR;
+    IF _bOncekiKelimeVar THEN
+        FOR _iIndeks := 0 TO i_iFirstGPos - 1 DO
+            _aCikisTampon[_iCikisSayisi] := _aGirisTampon[_iIndeks];
+            _iCikisSayisi                := _iCikisSayisi + 1;
+        END_FOR;
+    END_IF;
+    IF _bDevamVar THEN
+        FOR _iIndeks := i_iSegStart + 2 TO i_iSegEnd DO
+            _aCikisTampon[_iCikisSayisi] := _aGirisTampon[_iIndeks];
+            _iCikisSayisi                := _iCikisSayisi + 1;
+        END_FOR;
+    END_IF;
 END_IF;</xhtml>
                 </ST>
               </body>
@@ -2871,17 +3508,19 @@ END_IF;</xhtml>
                   <InterfaceAsPlainText xmlns="">
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD mToolCancel_G49
 VAR_INPUT
-    i_iSeg       : INT;
-    i_iSegStart  : INT;
-    i_iSegEnd    : INT;
-    i_iGCount    : INT;
-    i_iFirstGPos : INT;
+    i_iSeg        : INT;
+    i_iSegStart   : INT;
+    i_iSegEnd     : INT;
+    i_iGCount     : INT;
+    i_iFirstGPos  : INT;
+    i_bG53Satirda : BOOL;
 END_VAR
 VAR
-    _iIndeks       : INT;
-    _bDevamVar     : BOOL;
-    _iGerekliToken : INT;
-    _stToken       : SMC_Token;
+    _iIndeks          : INT;
+    _bOncekiKelimeVar : BOOL;
+    _bDevamVar        : BOOL;
+    _iGerekliToken    : INT;
+    _stToken          : SMC_Token;
 END_VAR</xhtml>
                   </InterfaceAsPlainText>
                 </data>
@@ -3827,28 +4466,36 @@ END_VAR</xhtml>
 VAR_INPUT
     i_bEnable        : BOOL := TRUE; // TRUE = Fanuc -&gt; CODESYS donusumleri aktif, FALSE = passthrough
     i_astWorkOffset  : ARRAY[1..4] OF ST_WorkOffset; // RetainGVL.stWorkOffset (1=G54, 2=G55, 3=G56, 4=G57)
+    i_alrToolLength  : ARRAY[1..30] OF LREAL; // RetainGVL.alrToolLength [mm] (G43/G44 H1..H30)
     i_iInitOffset    : INT := 0; // Program basinda uygulanacak son aktif ofset (0=MCS, 1=G54..4=G57)
-    i_bUseInitOffset : BOOL := FALSE; // TRUE = ana program ilk satirdan once i_iInitOffset enjekte et
+    i_iInitHNo       : INT := 0; // Program basinda uygulanacak son aktif H (0=G49, +1..+30=G43, -1..-30=G44)
+    i_bUseInitOffset : BOOL := FALSE; // TRUE = ana program ilk satirdan once i_iInitOffset + i_iInitHNo enjekte et
     i_bFeedMmPerMin  : BOOL := FALSE; // RetainGVL.bFeedMmPerMin (TRUE = F mm/dk -&gt; mm/sn, FALSE = mm/sn)
     i_iDepth         : INT := 0; // Parser derinligi (0 = ana program, 1..15 = alt program / makro)
-    i_pShared        : POINTER TO ST_TokenModOrtak; // Derinlikler arasi ortak ofset/makro durumu
+    i_pShared        : POINTER TO ST_TokenModOrtak; // Derinlikler arasi ortak ofset/H/makro durumu
     i_bReset         : BOOL := FALSE; // Opsiyonel: bNcReset (hata teshisini temizler)
 END_VAR
 
 VAR_OUTPUT
     o_iActiveOffset      : INT; // Son cozumlenen offset (0=MCS/G53, 1=G54..4=G57)
     o_stActiveOffset     : ST_WorkOffset; // Son cozumlenen offsetin X/Y/Z degerleri
+    o_iActiveHNo         : INT := 0; // Son cozumlenen H (0=G49, +1..+30=G43, -1..-30=G44)
     o_udiOffsetChangeSeq : UDINT := 0; // G-Code icinde G54..G57 okundukca artan degisim sayaci
     o_bError             : BOOL; // Hata aktif
-    o_udiErrorID         : UDINT; // Hata kodu (0=Yok, 301=Tampon tasmasi, 302=Makro ozyineleme, 303=M6/M7 takim no eksik/gecersiz)
+    o_udiErrorID         : UDINT; // Hata kodu (0=Yok, 301=Tampon, 302=Ozyineleme, 303=M6/M7 T, 305=G43/G44 H)
     out_ErrorString      : STRING := 'Hata yok'; // Hata kodunun okunabilir metin aciklamasi
 END_VAR
 
 VAR
     _astKilitliOfset       : ARRAY[1..4] OF ST_WorkOffset;
+    _alrKilitliTakimBoy    : ARRAY[1..30] OF LREAL;
     _bKilitliAktif         : BOOL := TRUE;
     _bKilitliIlerlemeMmDk  : BOOL := FALSE;
     _iBaslangicOfset       : INT := 0;
+    _iBaslangicHNo         : INT := 0;
+    _iAktifHNo             : INT := 0;
+    _lrAktifHDeger         : LREAL := 0.0;
+    _iSatirHNo             : INT := -1;
     _bBaslangicOfsetGonder : BOOL := FALSE;
     _aGirisTampon          : ARRAY[0..47] OF SMC_Token;
     _iGirisSayisi          : INT;
@@ -3926,6 +4573,24 @@ END_VAR</xhtml>
                 </array>
               </type>
             </variable>
+            <variable name="i_alrToolLength">
+              <type>
+                <array>
+                  <dimension lower="1" upper="30" />
+                  <baseType>
+                    <LREAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="i_iActiveHNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
             <variable name="i_bFeedMmPerMin">
               <type>
                 <BOOL />
@@ -3963,6 +4628,14 @@ END_VAR</xhtml>
               <type>
                 <derived name="ST_WorkOffset" />
               </type>
+            </variable>
+            <variable name="o_iActiveHNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
             </variable>
             <variable name="o_bError">
               <type>
@@ -4018,22 +4691,25 @@ END_VAR</xhtml>
         <body>
           <ST>
             <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
-// fbWorkOffsetMgr - G54..G57 / Fanuc G-Code Donusturucu Yoneticisi (FileReadTask)
+// fbWorkOffsetMgr - G54..G57 / G43..G49 / Fanuc G-Code Donusturucu (FileReadTask)
 // ============================================================================
 // SMC_ReadNcFile2.aTokenModifier icin gereken tum parser zinciri orneklerini
 // (ana program + alt program derinlikleri: 0..15) tek blokta yonetir.
-// Derinlikler arasi ortak durum (_stOrtak: aktif ofset ve makro cagri yigini)
-// tum _aDonusturucu[0..15] orneklerine i_pShared ile paylastirilir:
+// Derinlikler arasi ortak durum (_stOrtak: aktif ofset, H boy telafisi ve makro
+// cagri yigini) tum _aDonusturucu[0..15] orneklerine i_pShared ile paylastirilir:
+//   - G54..G57 + G43/G44 H&lt;n&gt; + G49 -&gt; G54 X.. Y.. Z[offZ +/- H] + M9054..M9057 / M9200..M9280
 //   - G100..G149 -&gt; O9100..O9149{}, M6 T&lt;n&gt; -&gt; O9150{}, M7 T&lt;n&gt; -&gt; O9151{}
 //   - M6/M7 icin ayni satirda gecerli T&lt;n&gt; zorunludur (yoksa hata 303);
-//     O9150 icinde M6 ve O9151 icinde M7 gercek M kodu olarak gecer.
-//   - Look-Ahead sirasinda io_iActiveWorkOffset (RetainGVL) DEGISTIRILMEZ;
-//     fbIpo M9054..M9057 geldiginde gercek aktif ofseti gunceller.
+//     G43/G44 icin ayni satirda gecerli H0..H30 zorunludur (yoksa hata 305).
+//   - Look-Ahead sirasinda RetainGVL.iActiveWorkOffset ve iActiveHNo DEGISTIRILMEZ;
+//     fbIpo M9054..M9057 ve M9200..M9280 geldiginde gercek aktif degerleri gunceller.
 // AutoPath_PRG icinde fbFileRead'den hemen once cagrilir:
 //   fbWorkOffset(
 //       i_bEnable            := TRUE,
 //       i_astWorkOffset      := RetainGVL.stWorkOffset,
 //       io_iActiveWorkOffset := RetainGVL.iActiveWorkOffset,
+//       i_alrToolLength      := RetainGVL.alrToolLength,
+//       i_iActiveHNo         := RetainGVL.iActiveHNo,
 //       i_bFeedMmPerMin      := RetainGVL.bFeedMmPerMin,
 //       i_bReset             := IO.bNcReset
 //   );
@@ -4048,7 +4724,9 @@ FOR _iSayac := 0 TO 15 DO
     _aDonusturucu[_iSayac](
         i_bEnable        := i_bEnable,
         i_astWorkOffset  := i_astWorkOffset,
+        i_alrToolLength  := i_alrToolLength,
         i_iInitOffset    := io_iActiveWorkOffset,
+        i_iInitHNo       := i_iActiveHNo,
         i_bUseInitOffset := (_iSayac = 0),
         i_bFeedMmPerMin  := i_bFeedMmPerMin,
         i_iDepth         := _iSayac,
@@ -4064,7 +4742,7 @@ FOR _iSayac := 0 TO 15 DO
     END_IF;
 END_FOR;
 
-// Cikislar her zaman guncel RetainGVL.iActiveWorkOffset ve tablo degerini yansitir
+// Cikislar her zaman guncel RetainGVL.iActiveWorkOffset, iActiveHNo ve tablo degerini yansitir
 IF (io_iActiveWorkOffset &gt;= 1) AND (io_iActiveWorkOffset &lt;= 4) THEN
     o_iActiveOffset  := io_iActiveWorkOffset;
     o_stActiveOffset := i_astWorkOffset[io_iActiveWorkOffset];
@@ -4073,6 +4751,12 @@ ELSE
     o_stActiveOffset.lrX := 0.0;
     o_stActiveOffset.lrY := 0.0;
     o_stActiveOffset.lrZ := 0.0;
+END_IF;
+
+IF (i_iActiveHNo &gt;= -30) AND (i_iActiveHNo &lt;= 30) THEN
+    o_iActiveHNo := i_iActiveHNo;
+ELSE
+    o_iActiveHNo := 0;
 END_IF;</xhtml>
           </ST>
         </body>
@@ -4083,6 +4767,8 @@ END_IF;</xhtml>
 VAR_INPUT
     i_bEnable       : BOOL := TRUE; // TRUE = Fanuc -&gt; CODESYS donusumleri aktif, FALSE = passthrough
     i_astWorkOffset : ARRAY[1..4] OF ST_WorkOffset; // RetainGVL.stWorkOffset (1=G54, 2=G55, 3=G56, 4=G57)
+    i_alrToolLength : ARRAY[1..30] OF LREAL; // RetainGVL.alrToolLength [mm] (G43/G44 H1..H30)
+    i_iActiveHNo    : INT := 0; // RetainGVL.iActiveHNo (0=G49, +1..+30=G43, -1..-30=G44; yalnizca okunur)
     i_bFeedMmPerMin : BOOL := FALSE; // RetainGVL.bFeedMmPerMin (TRUE = F mm/dk -&gt; mm/sn, FALSE = mm/sn)
     i_bReset        : BOOL := FALSE; // Opsiyonel: bNcReset (hata teshisini temizler)
 END_VAR
@@ -4091,8 +4777,9 @@ VAR_OUTPUT
     o_aTokenMod      : ARRAY[0..15] OF SMC_ITokenModifier; // fbFileRead.i_aTokenMod baglantisi
     o_iActiveOffset  : INT; // Aktif ofset no (0=MCS, 1=G54..4=G57)
     o_stActiveOffset : ST_WorkOffset; // Aktif ofsetin X/Y/Z degerleri
+    o_iActiveHNo     : INT := 0; // Aktif H telafi no (0=G49, +1..+30=G43, -1..-30=G44)
     o_bError         : BOOL; // Hata aktif
-    o_udiErrorID     : UDINT; // Hata kodu (0=Yok, 301=Tampon tasmasi, 302=Makro ozyineleme, 303=M6/M7 takim no eksik/gecersiz)
+    o_udiErrorID     : UDINT; // Hata kodu (0=Yok, 301=Tampon, 302=Ozyineleme, 303=M6/M7 T, 305=G43/G44 H)
     out_ErrorString  : STRING := 'Hata yok'; // Hata kodunun okunabilir metin aciklamasi
 END_VAR
 
@@ -4133,7 +4820,9 @@ END_VAR</xhtml>
           <Object Name="mProgramStop_M00" ObjectId="950c6a21-f4b5-4798-b2da-e6b1094c3a11" />
           <Object Name="mMakroCagri_G_M" ObjectId="970c6a21-f4b5-4798-b2da-e6b1094c3a13" />
           <Object Name="mFeed_MmMin_To_MmSec" ObjectId="2c95f3ba-8d4e-4021-8b63-7f4a92d5c302" />
+          <Object Name="mTakimBoyuTara_H" ObjectId="8390a3a6-aacc-47dc-9c3f-061c844ac297" />
           <Object Name="mOffset_G54_G57" ObjectId="3da604cb-9e5f-4132-9c74-805ba3e6d403" />
+          <Object Name="mToolLen_G43_G44" ObjectId="a3f4f127-fdaf-4c58-9c56-94215307d42e" />
           <Object Name="mToolCancel_G49" ObjectId="4eb715dc-af60-4243-ad85-916cb4f7e504" />
           <Object Name="mMachineCoord_G53" ObjectId="5fc826ed-b071-4354-be96-a27dc508f605" />
           <Object Name="mDwell_G04" ObjectId="60d937fe-c182-4465-8fa7-b38ed6190706" />

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-27T21:40:00" />
-  <contentHeader name="CodesysAutoControl" modificationDateTime="2026-12-31T23:30:00">
+  <contentHeader name="CodesysAutoControl" modificationDateTime="2027-01-01T16:00:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -1222,6 +1222,19 @@ END_VAR</xhtml>
                 <INT />
               </type>
             </variable>
+            <variable name="o_bHOffsetValid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_iActiveHNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
             <variable name="o_iActiveMacroNo">
               <type>
                 <INT />
@@ -1613,6 +1626,11 @@ END_VAR</xhtml>
               </type>
             </variable>
             <variable name="_bIsInternalWorkOffsetM">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bIsInternalHOffsetM">
               <type>
                 <BOOL />
               </type>
@@ -2354,10 +2372,14 @@ END_CASE;
 _fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := i_stConfig.tTimeout);
 
 // 4.1 SMC_Interpolator (SMC_ControlAxisByPos'tan ONCE cagrilir)
-// Ic ofset senkron kodlari (M9054..M9059 -&gt; G54..G59) ve ic makro senkron
-// kodlari (M9100..M9151 giris, M9199 cikis) otomatik onaylanir;
+// Ic ofset senkron kodlari (M9054..M9059 -&gt; G54..G59), ic H boy telafisi senkron
+// kodlari (M9200=G49, M9201..M9230=G43 H1..H30, M9251..M9280=G44 H1..H30) ve ic
+// makro senkron kodlari (M9100..M9151 giris, M9199 cikis) otomatik onaylanir;
 // diger tum M-kodlari harici fbMCode (i_bAcknM / MFinish) onayini bekler.
 _bIsInternalWorkOffsetM := (_fbIpo.wM &gt;= WORD#9054) AND (_fbIpo.wM &lt;= WORD#9059);
+_bIsInternalHOffsetM    := (_fbIpo.wM = WORD#9200)
+                           OR ((_fbIpo.wM &gt;= WORD#9201) AND (_fbIpo.wM &lt;= WORD#9230))
+                           OR ((_fbIpo.wM &gt;= WORD#9251) AND (_fbIpo.wM &lt;= WORD#9280));
 _bIsInternalMacroM      := ((_fbIpo.wM &gt;= WORD#9100) AND (_fbIpo.wM &lt;= WORD#9151))
                            OR (_fbIpo.wM = WORD#9199);
 _bAcknInternalMacro     := _bIsInternalMacroM AND (_iState = 20)
@@ -2365,7 +2387,7 @@ _bAcknInternalMacro     := _bIsInternalMacroM AND (_iState = 20)
 IF _bAcknInternalMacro OR (_fbIpo.wM = WORD#0) THEN
     _bInternalMProcessed := FALSE;
 END_IF;
-_bIpoAcknM              := _bIsInternalWorkOffsetM OR _bAcknInternalMacro OR i_bAcknM;
+_bIpoAcknM              := _bIsInternalWorkOffsetM OR _bIsInternalHOffsetM OR _bAcknInternalMacro OR i_bAcknM;
 
 _fbIpo(
     bExecute                  := _bIpoExec,
@@ -2392,8 +2414,9 @@ _fbGetMParam(
     bEnable      := _bIpoExec
 );
 
-// 4.1.2 Interpolator senkronlu ofset (M9054..M9059), makro (M9100..M9151/M9199) ve kullanici M-kodu ayirimi
+// 4.1.2 Interpolator senkronlu ofset (M9054..M9059), H telafi (M9200..M9280), makro ve kullanici M-kodu ayirimi
 o_bWorkOffsetValid := FALSE;
+o_bHOffsetValid    := FALSE;
 o_bMActive         := FALSE;
 o_wM               := WORD#0;
 o_lrMK             := 0.0;
@@ -2409,6 +2432,18 @@ IF ((_iState = 20) OR (_iState = 30)) AND (_fbIpo.wM &lt;&gt; WORD#0) THEN
         // G54..G59 senkron ofseti: yalnizca ofseti guncelle, fbMCode'a gonderme
         o_iWorkOffset      := WORD_TO_INT(_fbIpo.wM - WORD#9053);
         o_bWorkOffsetValid := TRUE;
+    ELSIF _fbIpo.wM = WORD#9200 THEN
+        // G49 / G43 H0 / G44 H0 senkron iptal: yalnizca H durumunu sifirla, fbMCode'a gonderme
+        o_iActiveHNo    := 0;
+        o_bHOffsetValid := TRUE;
+    ELSIF (_fbIpo.wM &gt;= WORD#9201) AND (_fbIpo.wM &lt;= WORD#9230) THEN
+        // G43 H1..H30 (+boy) senkron guncelleme: fbMCode'a gonderme
+        o_iActiveHNo    := WORD_TO_INT(_fbIpo.wM - WORD#9200);
+        o_bHOffsetValid := TRUE;
+    ELSIF (_fbIpo.wM &gt;= WORD#9251) AND (_fbIpo.wM &lt;= WORD#9280) THEN
+        // G44 H1..H30 (-boy) senkron guncelleme: fbMCode'a gonderme
+        o_iActiveHNo    := -WORD_TO_INT(_fbIpo.wM - WORD#9250);
+        o_bHOffsetValid := TRUE;
     ELSIF (_fbIpo.wM &gt;= WORD#9100) AND (_fbIpo.wM &lt;= WORD#9151) THEN
         // Alt program (makro O9100..O9151) girisi: yigina ekle, fbMCode'a gonderme
         IF NOT _bInternalMProcessed THEN
@@ -2625,9 +2660,11 @@ VAR_OUTPUT
     o_lrPathVel        : LREAL;         // Anlik yol hizi [u/s]
     o_bWorkOffsetValid : BOOL;          // 1 cevrimlik tetik: interpolator G54..G59 (M9054..M9059) isledi
     o_iWorkOffset      : INT;           // Interpolator tarafindan islenen aktif ofset (1=G54..6=G59)
+    o_bHOffsetValid    : BOOL;          // 1 cevrimlik tetik: interpolator G43/G44/G49 (M9200..M9280) isledi
+    o_iActiveHNo       : INT   := 0;    // Interpolator aktif H no (0=G49, +1..+30=G43, -1..-30=G44)
     o_iActiveMacroNo   : INT   := 0;    // Interpolator tarafindan islenen aktif makro no (0=Ana Program, 9100..9151=o9xxx.cnc)
     o_bMActive         : BOOL;          // Kullanici M-kodu aktif (fbMCode.i_bIpoMActive)
-    o_wM               : WORD;          // Aktif kullanici M-kodu no (fbMCode.i_wIpoM; M9054..M9059 ve M9100..M9199 haric)
+    o_wM               : WORD;          // Aktif kullanici M-kodu no (fbMCode.i_wIpoM; M9054..M9059, M9100..M9199, M9200..M9280 haric)
     o_lrMK             : LREAL;         // Aktif M-kodunun K parametresi (or. M3 S18000 -&gt; 18000.0)
     o_lrML             : LREAL;         // Aktif M-kodunun L parametresi
     o_bError           : BOOL;          // Hata aktif
@@ -2699,6 +2736,7 @@ VAR_TEMP
     _bIpoQuickStop          : BOOL;
     _bIpoHoldFreeze         : BOOL;
     _bIsInternalWorkOffsetM : BOOL;
+    _bIsInternalHOffsetM    : BOOL;
     _bIsInternalMacroM      : BOOL;
     _bAcknInternalMacro     : BOOL;
     _bIpoAcknM              : BOOL;

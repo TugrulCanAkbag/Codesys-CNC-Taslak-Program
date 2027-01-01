@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2027-01-01T15:30:00" />
-  <contentHeader name="CodesysCncStatusFB" modificationDateTime="2027-01-01T15:30:00">
+  <contentHeader name="CodesysCncStatusFB" modificationDateTime="2027-01-01T16:00:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -347,28 +347,12 @@ END_TYPE</xhtml>
                 </array>
               </type>
             </variable>
-            <variable name="i_bHActive">
-              <type>
-                <BOOL />
-              </type>
-              <initialValue>
-                <simpleValue value="FALSE" />
-              </initialValue>
-            </variable>
             <variable name="i_iActiveHNo">
               <type>
                 <INT />
               </type>
               <initialValue>
                 <simpleValue value="0" />
-              </initialValue>
-            </variable>
-            <variable name="i_lrActiveHValue">
-              <type>
-                <LREAL />
-              </type>
-              <initialValue>
-                <simpleValue value="0.0" />
               </initialValue>
             </variable>
             <variable name="i_bDActive">
@@ -491,6 +475,7 @@ END_TYPE</xhtml>
 //       i_iActToolNo      := RetainGVL.ActToolNo,
 //       i_alrToolLength   := RetainGVL.alrToolLength,
 //       i_alrToolDiameter := RetainGVL.alrToolDiameter,
+//       i_iActiveHNo      := RetainGVL.iActiveHNo,
 //       o_stStatus        =&gt; HMI.stStatus
 //   );
 //
@@ -499,6 +484,7 @@ END_TYPE</xhtml>
 //  301 : Gecersiz aktif koordinat ofset no (0..4) - MCS (0) varsayildi
 //  302 : Gecersiz aktif takim no (0..30) - boy/yaricap 0.0 varsayildi
 //  303 : Gecersiz Gantry modu (0..2) - Slave WCS=MCS varsayildi
+//  304 : Gecersiz aktif H telafi no (-30..30) - H pasif (0.0) varsayildi
 // ============================================================================
 
 _udiHataNo := 0;
@@ -540,17 +526,31 @@ ELSE
     _udiHataNo                   := 301;
 END_CASE;
 
-// 3. Aktif H (G43 Takim Boy Telafisi) ve D (G41/G42 Takim Yaricap Telafisi)
-IF i_bHActive THEN
+// 3. Aktif H (G43/G44 Takim Boy Telafisi) ve D (G41/G42 Takim Yaricap Telafisi)
+// i_iActiveHNo: 0=G49/Pasif, +1..+30=G43 H1..H30 (+boy), -1..-30=G44 H1..H30 (-boy)
+IF (i_iActiveHNo &gt;= 1) AND (i_iActiveHNo &lt;= 30) THEN
     o_stStatus.bHActive       := TRUE;
     o_stStatus.iActiveHNo     := i_iActiveHNo;
-    o_stStatus.lrActiveHValue := i_lrActiveHValue;
-    _lrAktifHDeger            := i_lrActiveHValue;
+    o_stStatus.lrActiveHValue := i_alrToolLength[i_iActiveHNo];
+    _lrAktifHDeger            := o_stStatus.lrActiveHValue;
+ELSIF (i_iActiveHNo &lt;= -1) AND (i_iActiveHNo &gt;= -30) THEN
+    o_stStatus.bHActive       := TRUE;
+    o_stStatus.iActiveHNo     := -i_iActiveHNo;
+    o_stStatus.lrActiveHValue := -i_alrToolLength[-i_iActiveHNo];
+    _lrAktifHDeger            := o_stStatus.lrActiveHValue;
+ELSIF i_iActiveHNo = 0 THEN
+    o_stStatus.bHActive       := FALSE;
+    o_stStatus.iActiveHNo     := 0;
+    o_stStatus.lrActiveHValue := 0.0;
+    _lrAktifHDeger            := 0.0;
 ELSE
     o_stStatus.bHActive       := FALSE;
     o_stStatus.iActiveHNo     := 0;
     o_stStatus.lrActiveHValue := 0.0;
     _lrAktifHDeger            := 0.0;
+    IF _udiHataNo = 0 THEN
+        _udiHataNo := 304;
+    END_IF;
 END_IF;
 
 IF i_bDActive THEN
@@ -563,7 +563,7 @@ ELSE
     o_stStatus.lrActiveDValue := 0.0;
 END_IF;
 
-// 4. Mutlak Is Parcasi Koordinatlari (WCS = MCS - WorkOffset - G43 H)
+// 4. Mutlak Is Parcasi Koordinatlari (WCS = MCS - WorkOffset - G43/G44 H)
 o_stStatus.stAbsolutePos.lrX := o_stStatus.stMachinePos.lrX - _stAktifOfset.lrX;
 o_stStatus.stAbsolutePos.lrY := o_stStatus.stMachinePos.lrY - _stAktifOfset.lrY;
 o_stStatus.stAbsolutePos.lrZ := o_stStatus.stMachinePos.lrZ - _stAktifOfset.lrZ - _lrAktifHDeger;
@@ -630,6 +630,7 @@ CASE _udiHataNo OF
     301: out_ErrorString := '301: Gecersiz aktif koordinat ofset no (0..4)';
     302: out_ErrorString := '302: Gecersiz aktif takim no (0..30)';
     303: out_ErrorString := '303: Gecersiz Gantry modu (0..2)';
+    304: out_ErrorString := '304: Gecersiz aktif H telafi no (-30..30)';
 ELSE
     out_ErrorString := 'Bilinmeyen CncStatus hatasi';
 END_CASE;</xhtml>
@@ -658,9 +659,7 @@ VAR_INPUT
     i_iActToolNo      : INT := 0;                     // RetainGVL.ActToolNo (0..30)
     i_alrToolLength   : ARRAY[1..30] OF LREAL;        // RetainGVL.alrToolLength [mm]
     i_alrToolDiameter : ARRAY[1..30] OF LREAL;        // RetainGVL.alrToolDiameter [mm]
-    i_bHActive        : BOOL := FALSE;                // G43 H boy telafisi aktif mi (ileride G43 H baglantisi)
-    i_iActiveHNo      : INT := 0;                     // Aktif H numarasi
-    i_lrActiveHValue  : LREAL := 0.0;                 // Aktif H telafi degeri [mm]
+    i_iActiveHNo      : INT := 0;                     // RetainGVL.iActiveHNo (0=G49, +1..+30=G43, -1..-30=G44)
     i_bDActive        : BOOL := FALSE;                // G41/G42 D yaricap telafisi aktif mi (ileride D baglantisi)
     i_iActiveDNo      : INT := 0;                     // Aktif D numarasi
     i_lrActiveDValue  : LREAL := 0.0;                 // Aktif D telafi degeri [mm]
@@ -669,7 +668,7 @@ END_VAR
 VAR_OUTPUT
     o_stStatus        : ST_CncStatus;                 // Tum canli CNC izleme verileri (HMI.stStatus)
     o_bError          : BOOL;                         // Hata aktif
-    o_udiErrorID      : UDINT;                        // Hata kodu (0=Yok, 301..303=aralik hatasi)
+    o_udiErrorID      : UDINT;                        // Hata kodu (0=Yok, 301..304=aralik hatasi)
     out_ErrorString   : STRING := 'Hata yok';         // Hata kodunun okunabilir metin aciklamasi
 END_VAR
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-26T22:40:00" />
-  <contentHeader name="CodesysRetainGVL" modificationDateTime="2026-12-31T23:30:00">
+  <contentHeader name="CodesysRetainGVL" modificationDateTime="2027-01-01T16:00:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -808,6 +808,14 @@ END_TYPE</xhtml>
             <simpleValue value="0" />
           </initialValue>
         </variable>
+        <variable name="iActiveHNo">
+          <type>
+            <INT />
+          </type>
+          <initialValue>
+            <simpleValue value="0" />
+          </initialValue>
+        </variable>
         <variable name="lrSpindleTargetRpm">
           <type>
             <LREAL />
@@ -1021,6 +1029,9 @@ VAR_GLOBAL PERSISTENT RETAIN
 
     // Son Secili Is Parcasi Koordinat Sistemi (0=MCS, 1=G54, 2=G55, 3=G56, 4=G57)
     iActiveWorkOffset : INT := 0;
+
+    // Son Aktif Takim Boy Telafisi H No (0=G49/Pasif, +1..+30=G43 H1..H30, -1..-30=G44 H1..H30)
+    iActiveHNo : INT := 0;
 
     // Spindle Hedef Devri [RPM] (M3/M4 S.. ile guncellenir)
     lrSpindleTargetRpm : LREAL := 0.0;
