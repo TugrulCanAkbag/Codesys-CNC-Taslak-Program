@@ -3522,22 +3522,30 @@ END_VAR</xhtml>
                   <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
 // mWriteMakroCagri - Ortak Yardimci: N.. O9xxx{} Alt Program Cagri Yazici
 // ============================================================================
+// Interpolator senkronlu aktif alt program takibi icin her makro cagrisinin
+// hemen oncesine M91xx (giris) ve hemen sonrasina M9199 (cikis) enjekte edilir.
+// fbIpo bu dahili M-kodlarini fbMCode'a gondermeden otomatik onaylar.
+//
 // G100..G149 (i_iToolNo = -1):
-//   N[no] O91xx{}
+//   1) N[no] M91xx                     (interpolator aktif alt programi yigina ekler)
+//   2) N[no] O91xx{}                   (makro alt programi calistir)
+//   3) N[no] M9199                     (alt program bitis -&gt; yigindan cikar)
 // M6 T&lt;n&gt; / M7 T&lt;n&gt; (i_iToolNo &gt;= 0):
 //   1) N[no] G75                       (onceki hareketleri tamamla)
 //   2) N[no] G36 O$COMMANDTOOLNO$ D&lt;n&gt; (CommandToolNo := &lt;n&gt;)
 //   3) N[no] G75                       (1 tarama bekle -&gt; fbToolMgr CmdToolPos/Len/Dia gunceller)
-//   4) N[no] O9150{} veya O9151{}      (makro alt programi calistir)
-//   5) N[no] G75                       (makro fiziksel bitis ve SetToolNo senkronu)
-//   6) N[no] G36 O$COMMANDTOOLNO$ D-1  (CommandToolNo := -1 / NULL)
+//   4) N[no] M9150 veya M9151          (interpolator aktif alt programi yigina ekler)
+//   5) N[no] O9150{} veya O9151{}      (makro alt programi calistir)
+//   6) N[no] M9199                     (alt program bitis -&gt; yigindan cikar)
+//   7) N[no] G75                       (makro fiziksel bitis ve SetToolNo senkronu)
+//   8) N[no] G36 O$COMMANDTOOLNO$ D-1  (CommandToolNo := -1 / NULL)
 // ============================================================================
 
 _sMakroAdi := CONCAT('O', INT_TO_STRING(i_iMacroNo));
 
 IF i_iToolNo &gt;= 0 THEN
-    // 6 alt cumle toplam en fazla 40 token: 5 + 9 + 5 + 6 + 5 + 10 = 40
-    IF (_iCikisSayisi + 40) &gt; 96 THEN
+    // 8 alt cumle toplam en fazla 50 token: 5 + 9 + 5 + 5 + 6 + 5 + 5 + 10 = 50
+    IF (_iCikisSayisi + 50) &gt; 96 THEN
         _bHata          := TRUE;
         _wHataKodu      := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
         _stHataKonum    := _stSatirKonum;
@@ -3616,7 +3624,22 @@ IF i_iToolNo &gt;= 0 THEN
     _aCikisTampon[_iCikisSayisi] := _stToken;
     _iCikisSayisi                := _iCikisSayisi + 1;
 
-    // 4) N.. O9150{} veya O9151{}
+    // 4) N.. M9150 veya M9151 (interpolator aktif makro giris bildirimi)
+    mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_byHarfM), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.number;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetNumber(fNumber   := INT_TO_LREAL(i_iMacroNo));
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    // 5) N.. O9150{} veya O9151{}
     mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
 
     _stToken.tokenType           := SMC_TOKENTYPE.identifier;
@@ -3637,7 +3660,22 @@ IF i_iToolNo &gt;= 0 THEN
     _aCikisTampon[_iCikisSayisi] := _stToken;
     _iCikisSayisi                := _iCikisSayisi + 1;
 
-    // 5) N.. G75
+    // 6) N.. M9199 (interpolator aktif makro cikis bildirimi)
+    mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_byHarfM), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.number;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetNumber(fNumber   := 9199.0);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    // 7) N.. G75
     mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
 
     _stToken.tokenType           := SMC_TOKENTYPE.identifier;
@@ -3652,7 +3690,7 @@ IF i_iToolNo &gt;= 0 THEN
     _aCikisTampon[_iCikisSayisi] := _stToken;
     _iCikisSayisi                := _iCikisSayisi + 1;
 
-    // 6) N.. G36 O$COMMANDTOOLNO$ D-1 (CommandToolNo := -1 / NULL)
+    // 8) N.. G36 O$COMMANDTOOLNO$ D-1 (CommandToolNo := -1 / NULL)
     mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
 
     _stToken.tokenType           := SMC_TOKENTYPE.identifier;
@@ -3697,7 +3735,8 @@ IF i_iToolNo &gt;= 0 THEN
     _aCikisTampon[_iCikisSayisi] := _stToken;
     _iCikisSayisi                := _iCikisSayisi + 1;
 ELSE
-    IF (_iCikisSayisi + 6) &gt; 96 THEN
+    // 3 alt cumle toplam en fazla 16 token: 5 + 6 + 5 = 16
+    IF (_iCikisSayisi + 16) &gt; 96 THEN
         _bHata          := TRUE;
         _wHataKodu      := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
         _stHataKonum    := _stSatirKonum;
@@ -3707,6 +3746,22 @@ ELSE
         RETURN;
     END_IF;
 
+    // 1) N.. M91xx (interpolator aktif makro giris bildirimi)
+    mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_byHarfM), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.number;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetNumber(fNumber   := INT_TO_LREAL(i_iMacroNo));
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    // 2) N.. O91xx{}
     mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
 
     // O9xxx
@@ -3727,6 +3782,21 @@ ELSE
     _stToken.tokenType           := SMC_TOKENTYPE.operator;
     _stToken.srcPos              := _stSatirKonum;
     _stToken.SetString(pbyString := ADR(_bySagSuslu), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    // 3) N.. M9199 (interpolator aktif makro cikis bildirimi)
+    mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_byHarfM), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.number;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetNumber(fNumber   := 9199.0);
     _aCikisTampon[_iCikisSayisi] := _stToken;
     _iCikisSayisi                := _iCikisSayisi + 1;
 END_IF;

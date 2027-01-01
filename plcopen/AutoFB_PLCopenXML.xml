@@ -1222,6 +1222,14 @@ END_VAR</xhtml>
                 <INT />
               </type>
             </variable>
+            <variable name="o_iActiveMacroNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
             <variable name="o_bMActive">
               <type>
                 <BOOL />
@@ -1375,6 +1383,32 @@ END_VAR</xhtml>
               <type>
                 <derived name="SMC_POSINFO" />
               </type>
+            </variable>
+            <variable name="_aiMacroStack">
+              <type>
+                <array>
+                  <dimension lower="0" upper="15" />
+                  <baseType>
+                    <INT />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_iMacroDepth">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_bInternalMProcessed">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
             </variable>
             <variable name="_fbRtrigStart">
               <type>
@@ -1579,6 +1613,16 @@ END_VAR</xhtml>
               </type>
             </variable>
             <variable name="_bIsInternalWorkOffsetM">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bIsInternalMacroM">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bAcknInternalMacro">
               <type>
                 <BOOL />
               </type>
@@ -2310,10 +2354,18 @@ END_CASE;
 _fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := i_stConfig.tTimeout);
 
 // 4.1 SMC_Interpolator (SMC_ControlAxisByPos'tan ONCE cagrilir)
-// Ic ofset senkron kodlari (M9054..M9059 -&gt; G54..G59) otomatik onaylanir;
+// Ic ofset senkron kodlari (M9054..M9059 -&gt; G54..G59) ve ic makro senkron
+// kodlari (M9100..M9151 giris, M9199 cikis) otomatik onaylanir;
 // diger tum M-kodlari harici fbMCode (i_bAcknM / MFinish) onayini bekler.
 _bIsInternalWorkOffsetM := (_fbIpo.wM &gt;= WORD#9054) AND (_fbIpo.wM &lt;= WORD#9059);
-_bIpoAcknM              := _bIsInternalWorkOffsetM OR i_bAcknM;
+_bIsInternalMacroM      := ((_fbIpo.wM &gt;= WORD#9100) AND (_fbIpo.wM &lt;= WORD#9151))
+                           OR (_fbIpo.wM = WORD#9199);
+_bAcknInternalMacro     := _bIsInternalMacroM AND (_iState = 20)
+                           AND (NOT _bAnyStopIpo) AND (NOT _bIpoHoldFreeze);
+IF _bAcknInternalMacro OR (_fbIpo.wM = WORD#0) THEN
+    _bInternalMProcessed := FALSE;
+END_IF;
+_bIpoAcknM              := _bIsInternalWorkOffsetM OR _bAcknInternalMacro OR i_bAcknM;
 
 _fbIpo(
     bExecute                  := _bIpoExec,
@@ -2340,18 +2392,40 @@ _fbGetMParam(
     bEnable      := _bIpoExec
 );
 
-// 4.1.2 Interpolator senkronlu ofset (M9054..M9059) ve kullanici M-kodu ayirimi
+// 4.1.2 Interpolator senkronlu ofset (M9054..M9059), makro (M9100..M9151/M9199) ve kullanici M-kodu ayirimi
 o_bWorkOffsetValid := FALSE;
 o_bMActive         := FALSE;
 o_wM               := WORD#0;
 o_lrMK             := 0.0;
 o_lrML             := 0.0;
 
+IF (_iState &lt;&gt; 20) AND (_iState &lt;&gt; 30) AND (_iState &lt;&gt; 70) THEN
+    _iMacroDepth         := 0;
+    _bInternalMProcessed := FALSE;
+END_IF;
+
 IF ((_iState = 20) OR (_iState = 30)) AND (_fbIpo.wM &lt;&gt; WORD#0) THEN
     IF (_fbIpo.wM &gt;= WORD#9054) AND (_fbIpo.wM &lt;= WORD#9059) THEN
         // G54..G59 senkron ofseti: yalnizca ofseti guncelle, fbMCode'a gonderme
         o_iWorkOffset      := WORD_TO_INT(_fbIpo.wM - WORD#9053);
         o_bWorkOffsetValid := TRUE;
+    ELSIF (_fbIpo.wM &gt;= WORD#9100) AND (_fbIpo.wM &lt;= WORD#9151) THEN
+        // Alt program (makro O9100..O9151) girisi: yigina ekle, fbMCode'a gonderme
+        IF NOT _bInternalMProcessed THEN
+            IF _iMacroDepth &lt; 16 THEN
+                _aiMacroStack[_iMacroDepth] := WORD_TO_INT(_fbIpo.wM);
+                _iMacroDepth                := _iMacroDepth + 1;
+            END_IF;
+            _bInternalMProcessed := TRUE;
+        END_IF;
+    ELSIF _fbIpo.wM = WORD#9199 THEN
+        // Alt program (makro) cikisi: yigindan cikar, fbMCode'a gonderme
+        IF NOT _bInternalMProcessed THEN
+            IF _iMacroDepth &gt; 0 THEN
+                _iMacroDepth := _iMacroDepth - 1;
+            END_IF;
+            _bInternalMProcessed := TRUE;
+        END_IF;
     ELSE
         // Kullanici M-kodu (M3, M4, M5, M6, M8, M30, M9000=M00, ozel M-kodlari)
         o_bMActive := TRUE;
@@ -2451,6 +2525,11 @@ IF ((_iState = 20) OR (_iState = 30) OR (_iState = 70)) AND _fbIpo.bWorking THEN
 ELSE
     o_diActiveLine := -1;
 END_IF;
+IF _iMacroDepth &gt; 0 THEN
+    o_iActiveMacroNo := _aiMacroStack[_iMacroDepth - 1];
+ELSE
+    o_iActiveMacroNo := 0;
+END_IF;
 o_lrPathVel    := _fbIpo.dVel;
 o_bError       := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0) OR i_bPathError;
 
@@ -2546,8 +2625,9 @@ VAR_OUTPUT
     o_lrPathVel        : LREAL;         // Anlik yol hizi [u/s]
     o_bWorkOffsetValid : BOOL;          // 1 cevrimlik tetik: interpolator G54..G59 (M9054..M9059) isledi
     o_iWorkOffset      : INT;           // Interpolator tarafindan islenen aktif ofset (1=G54..6=G59)
+    o_iActiveMacroNo   : INT   := 0;    // Interpolator tarafindan islenen aktif makro no (0=Ana Program, 9100..9151=o9xxx.cnc)
     o_bMActive         : BOOL;          // Kullanici M-kodu aktif (fbMCode.i_bIpoMActive)
-    o_wM               : WORD;          // Aktif kullanici M-kodu no (fbMCode.i_wIpoM; M9054..M9059 haric)
+    o_wM               : WORD;          // Aktif kullanici M-kodu no (fbMCode.i_wIpoM; M9054..M9059 ve M9100..M9199 haric)
     o_lrMK             : LREAL;         // Aktif M-kodunun K parametresi (or. M3 S18000 -&gt; 18000.0)
     o_lrML             : LREAL;         // Aktif M-kodunun L parametresi
     o_bError           : BOOL;          // Hata aktif
@@ -2558,27 +2638,30 @@ VAR_OUTPUT
 END_VAR
 
 VAR
-    _iState          : INT   := 0;
-    _iPrevState      : INT   := -1;
-    _iLatchedGantry  : INT   := 0;
-    _iLatchedMode    : INT   := 1;
-    _bGantryRouted   : BOOL  := FALSE;
-    _bGantryLostStop : BOOL  := FALSE;
-    _bStartLockout   : BOOL  := FALSE;
-    _bProgramDone    : BOOL  := FALSE;
-    _bResetCancel    : BOOL  := FALSE;
-    _udiPendingError : UDINT := 0;
-    _piLatchedStart  : SMC_POSINFO;
+    _iState              : INT   := 0;
+    _iPrevState          : INT   := -1;
+    _iLatchedGantry      : INT   := 0;
+    _iLatchedMode        : INT   := 1;
+    _bGantryRouted       : BOOL  := FALSE;
+    _bGantryLostStop     : BOOL  := FALSE;
+    _bStartLockout       : BOOL  := FALSE;
+    _bProgramDone        : BOOL  := FALSE;
+    _bResetCancel        : BOOL  := FALSE;
+    _udiPendingError     : UDINT := 0;
+    _piLatchedStart      : SMC_POSINFO;
+    _aiMacroStack        : ARRAY[0..15] OF INT;
+    _iMacroDepth         : INT   := 0;
+    _bInternalMProcessed : BOOL  := FALSE;
 
-    _fbRtrigStart    : R_TRIG;
-    _fbRtrigStop     : R_TRIG;
-    _fbRtrigReset    : R_TRIG;
-    _fbTonTimeout    : TON;
+    _fbRtrigStart        : R_TRIG;
+    _fbRtrigStop         : R_TRIG;
+    _fbRtrigReset        : R_TRIG;
+    _fbTonTimeout        : TON;
 
-    _fbIpo           : SMC_Interpolator;
-    _fbGetMParam     : SMC_GetMParameters;
-    _fbCtrl          : ARRAY[1..4] OF SMC_ControlAxisByPos;
-    _fbStop          : ARRAY[1..4] OF MC_Stop;
+    _fbIpo               : SMC_Interpolator;
+    _fbGetMParam         : SMC_GetMParameters;
+    _fbCtrl              : ARRAY[1..4] OF SMC_ControlAxisByPos;
+    _fbStop              : ARRAY[1..4] OF MC_Stop;
 END_VAR
 
 VAR_TEMP
@@ -2616,14 +2699,16 @@ VAR_TEMP
     _bIpoQuickStop          : BOOL;
     _bIpoHoldFreeze         : BOOL;
     _bIsInternalWorkOffsetM : BOOL;
+    _bIsInternalMacroM      : BOOL;
+    _bAcknInternalMacro     : BOOL;
     _bIpoAcknM              : BOOL;
-    _poqIpoIn        : POINTER TO SMC_OutQueue;
-    _bAllowCtrl      : BOOL;
-    _bEnableCtrl     : BOOL;
-    _eCtrlStatus     : SMC_INT_STATUS;
-    _abCmdCtrl       : ARRAY[1..4] OF BOOL;
-    _alrSetPos       : ARRAY[1..4] OF LREAL;
-    _abCmdStop       : ARRAY[1..4] OF BOOL;
+    _poqIpoIn               : POINTER TO SMC_OutQueue;
+    _bAllowCtrl             : BOOL;
+    _bEnableCtrl            : BOOL;
+    _eCtrlStatus            : SMC_INT_STATUS;
+    _abCmdCtrl              : ARRAY[1..4] OF BOOL;
+    _alrSetPos              : ARRAY[1..4] OF LREAL;
+    _abCmdStop              : ARRAY[1..4] OF BOOL;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>

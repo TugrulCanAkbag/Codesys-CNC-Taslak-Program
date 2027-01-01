@@ -1,0 +1,704 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2027-01-01T15:30:00" />
+  <contentHeader name="CodesysCncStatusFB" modificationDateTime="2027-01-01T15:30:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation xmlns="" />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name="ST_AxisPos4">
+        <baseType>
+          <struct>
+            <variable name="lrX">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrY">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrZ">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrSlave">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_AxisPos4 :
+STRUCT
+    lrX     : LREAL := 0.0; // X ekseni pozisyonu [mm]
+    lrY     : LREAL := 0.0; // Y ekseni pozisyonu [mm]
+    lrZ     : LREAL := 0.0; // Z ekseni pozisyonu [mm]
+    lrSlave : LREAL := 0.0; // Slave ekseni pozisyonu [mm]
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">55c27478-cd12-4c31-ba76-858199cd08d5</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_CncStatus">
+        <baseType>
+          <struct>
+            <variable name="stMachinePos">
+              <type>
+                <derived name="ST_AxisPos4" />
+              </type>
+            </variable>
+            <variable name="stAbsolutePos">
+              <type>
+                <derived name="ST_AxisPos4" />
+              </type>
+            </variable>
+            <variable name="iActiveWorkOffset">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="sActiveWorkOffset">
+              <type>
+                <string length="8" />
+              </type>
+              <initialValue>
+                <simpleValue value="'MCS'" />
+              </initialValue>
+            </variable>
+            <variable name="sMainFileName">
+              <type>
+                <string length="120" />
+              </type>
+              <initialValue>
+                <simpleValue value="''" />
+              </initialValue>
+            </variable>
+            <variable name="sActiveFileName">
+              <type>
+                <string length="120" />
+              </type>
+              <initialValue>
+                <simpleValue value="''" />
+              </initialValue>
+            </variable>
+            <variable name="bInSubProgram">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="diDecodedLine">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="diActiveLine">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="iActToolNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="lrActToolLen">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrActToolRadius">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="bHActive">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="iActiveHNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="lrActiveHValue">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="bDActive">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="iActiveDNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="lrActiveDValue">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_CncStatus :
+STRUCT
+    stMachinePos      : ST_AxisPos4;        // Makine koordinati (MCS - Axis_*.fActPosition) [mm]
+    stAbsolutePos     : ST_AxisPos4;        // Is parcasi koordinati (WCS - G54..G57 ve G43 H uygulanmis) [mm]
+    iActiveWorkOffset : INT := 0;           // Aktif koordinat ofset no (0=MCS, 1=G54, 2=G55, 3=G56, 4=G57)
+    sActiveWorkOffset : STRING(8) := 'MCS'; // Aktif koordinat ofset metni ('MCS','G54'..'G57')
+    sMainFileName     : STRING(120) := '';  // Ana G-Code dosya ismi (or. test.nc veya MDI.nc)
+    sActiveFileName   : STRING(120) := '';  // Aktif calisan dosya ismi (subprogram ise o9xxx.cnc, degilse ana dosya)
+    bInSubProgram     : BOOL := FALSE;      // TRUE = su an alt program (makro) calisiyor
+    diDecodedLine     : DINT := 0;          // Toplam okunan (Look-Ahead) satir no (1-bazli; pasifken 0)
+    diActiveLine      : DINT := 0;          // Aktif islenen satir no (1-bazli; pasifken 0)
+    iActToolNo        : INT := 0;           // Aktif takim numarasi (0..30)
+    lrActToolLen      : LREAL := 0.0;       // Aktif takim boyu [mm]
+    lrActToolRadius   : LREAL := 0.0;       // Aktif takim yaricapi [mm] (cap / 2)
+    bHActive          : BOOL := FALSE;      // G43 H takim boy telafisi aktif mi
+    iActiveHNo        : INT := 0;           // Aktif H numarasi (pasifken 0)
+    lrActiveHValue    : LREAL := 0.0;       // Aktifse H degeri [mm] (pasifken 0.0)
+    bDActive          : BOOL := FALSE;      // G41/G42 D takim yaricap telafisi aktif mi
+    iActiveDNo        : INT := 0;           // Aktif D numarasi (pasifken 0)
+    lrActiveDValue    : LREAL := 0.0;       // Aktifse D degeri [mm] (pasifken 0.0)
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">0be7d1a1-bd10-456a-81bf-031fb6a07ac4</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
+    <pous>
+      <pou name="fbCncStatus" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_astWorkOffset">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <derived name="ST_WorkOffset" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="i_iActiveWorkOff">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="i_iGantryMode">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="i_sMainFileName">
+              <type>
+                <string length="120" />
+              </type>
+            </variable>
+            <variable name="i_iActiveMacroNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="i_bPathActive">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="i_diDecodedLine0">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="i_diActiveLine0">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="-1" />
+              </initialValue>
+            </variable>
+            <variable name="i_iActToolNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="i_alrToolLength">
+              <type>
+                <array>
+                  <dimension lower="1" upper="30" />
+                  <baseType>
+                    <LREAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="i_alrToolDiameter">
+              <type>
+                <array>
+                  <dimension lower="1" upper="30" />
+                  <baseType>
+                    <LREAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="i_bHActive">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="i_iActiveHNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="i_lrActiveHValue">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="i_bDActive">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="i_iActiveDNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="i_lrActiveDValue">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_stStatus">
+              <type>
+                <derived name="ST_CncStatus" />
+              </type>
+            </variable>
+            <variable name="o_bError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_udiErrorID">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="out_ErrorString">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Hata yok'" />
+              </initialValue>
+            </variable>
+          </outputVars>
+          <inOutVars>
+            <variable name="io_AxisX">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+            <variable name="io_AxisY">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+            <variable name="io_AxisZ">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+            <variable name="io_AxisSlave">
+              <type>
+                <derived name="AXIS_REF_SM3" />
+              </type>
+            </variable>
+          </inOutVars>
+          <tempVars>
+            <variable name="_stAktifOfset">
+              <type>
+                <derived name="ST_WorkOffset" />
+              </type>
+            </variable>
+            <variable name="_lrAktifHDeger">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="_udiHataNo">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+          </tempVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// fbCncStatus - CNC Canli Durum ve Koordinat Izleme Blogu (EtherCAT_Task)
+// ============================================================================
+// Tum HMI izleme verilerini tek bir ST_CncStatus yapisinda toplar:
+//   1. Axis X / Y / Z / Slave MachinePos (MCS - Axis_*.fActPosition)
+//   2. Axis X / Y / Z / Slave AbsolutePos (WCS - aktif G54..G57 ve G43 H)
+//   3. Ana dosya ismi ve aktif calisan dosya ismi (subprogram ise o9xxx.cnc)
+//   4. Toplam okunan satir no (Look-Ahead, 1-bazli) ve aktif satir no (1-bazli)
+//   5. Aktif takim numarasi, boyu ve yaricapi (cap / 2)
+//   6. Aktifse H (G43) ve D (G41/G42) telafi degerleri
+//
+// Motion_PRG (EtherCAT_Task) ornek cagri (P8_CncStatus):
+//   fbStatus(
+//       io_AxisX          := Axis_X,
+//       io_AxisY          := Axis_Y,
+//       io_AxisZ          := Axis_Z,
+//       io_AxisSlave      := Axis_Slave,
+//       i_astWorkOffset   := RetainGVL.stWorkOffset,
+//       i_iActiveWorkOff  := RetainGVL.iActiveWorkOffset,
+//       i_iGantryMode     := RetainGVL.iGantryMode,
+//       i_sMainFileName   := HMI.sFileName,
+//       i_iActiveMacroNo  := fbAutoMotion.o_iActiveMacroNo,
+//       i_bPathActive     := AutoPath_PRG.fbAutoPath.o_bActive,
+//       i_diDecodedLine0  := AutoPath_PRG.fbAutoPath.o_diDecodedLine,
+//       i_diActiveLine0   := fbAutoMotion.o_diActiveLine,
+//       i_iActToolNo      := RetainGVL.ActToolNo,
+//       i_alrToolLength   := RetainGVL.alrToolLength,
+//       i_alrToolDiameter := RetainGVL.alrToolDiameter,
+//       o_stStatus        =&gt; HMI.stStatus
+//   );
+//
+// HATA KODLARI (o_udiErrorID / out_ErrorString):
+//    0 : Hata yok
+//  301 : Gecersiz aktif koordinat ofset no (0..4) - MCS (0) varsayildi
+//  302 : Gecersiz aktif takim no (0..30) - boy/yaricap 0.0 varsayildi
+//  303 : Gecersiz Gantry modu (0..2) - Slave WCS=MCS varsayildi
+// ============================================================================
+
+_udiHataNo := 0;
+
+// 1. Makine Koordinatlari (MCS - dogrudan gercek eksen pozisyonu fActPosition)
+o_stStatus.stMachinePos.lrX     := io_AxisX.fActPosition;
+o_stStatus.stMachinePos.lrY     := io_AxisY.fActPosition;
+o_stStatus.stMachinePos.lrZ     := io_AxisZ.fActPosition;
+o_stStatus.stMachinePos.lrSlave := io_AxisSlave.fActPosition;
+
+// 2. Aktif Is Parcasi Koordinat Ofseti (0=MCS, 1=G54 .. 4=G57)
+_stAktifOfset.lrX := 0.0;
+_stAktifOfset.lrY := 0.0;
+_stAktifOfset.lrZ := 0.0;
+
+CASE i_iActiveWorkOff OF
+    0:
+        o_stStatus.iActiveWorkOffset := 0;
+        o_stStatus.sActiveWorkOffset := 'MCS';
+    1:
+        o_stStatus.iActiveWorkOffset := 1;
+        o_stStatus.sActiveWorkOffset := 'G54';
+        _stAktifOfset                := i_astWorkOffset[1];
+    2:
+        o_stStatus.iActiveWorkOffset := 2;
+        o_stStatus.sActiveWorkOffset := 'G55';
+        _stAktifOfset                := i_astWorkOffset[2];
+    3:
+        o_stStatus.iActiveWorkOffset := 3;
+        o_stStatus.sActiveWorkOffset := 'G56';
+        _stAktifOfset                := i_astWorkOffset[3];
+    4:
+        o_stStatus.iActiveWorkOffset := 4;
+        o_stStatus.sActiveWorkOffset := 'G57';
+        _stAktifOfset                := i_astWorkOffset[4];
+ELSE
+    o_stStatus.iActiveWorkOffset := 0;
+    o_stStatus.sActiveWorkOffset := 'MCS';
+    _udiHataNo                   := 301;
+END_CASE;
+
+// 3. Aktif H (G43 Takim Boy Telafisi) ve D (G41/G42 Takim Yaricap Telafisi)
+IF i_bHActive THEN
+    o_stStatus.bHActive       := TRUE;
+    o_stStatus.iActiveHNo     := i_iActiveHNo;
+    o_stStatus.lrActiveHValue := i_lrActiveHValue;
+    _lrAktifHDeger            := i_lrActiveHValue;
+ELSE
+    o_stStatus.bHActive       := FALSE;
+    o_stStatus.iActiveHNo     := 0;
+    o_stStatus.lrActiveHValue := 0.0;
+    _lrAktifHDeger            := 0.0;
+END_IF;
+
+IF i_bDActive THEN
+    o_stStatus.bDActive       := TRUE;
+    o_stStatus.iActiveDNo     := i_iActiveDNo;
+    o_stStatus.lrActiveDValue := i_lrActiveDValue;
+ELSE
+    o_stStatus.bDActive       := FALSE;
+    o_stStatus.iActiveDNo     := 0;
+    o_stStatus.lrActiveDValue := 0.0;
+END_IF;
+
+// 4. Mutlak Is Parcasi Koordinatlari (WCS = MCS - WorkOffset - G43 H)
+o_stStatus.stAbsolutePos.lrX := o_stStatus.stMachinePos.lrX - _stAktifOfset.lrX;
+o_stStatus.stAbsolutePos.lrY := o_stStatus.stMachinePos.lrY - _stAktifOfset.lrY;
+o_stStatus.stAbsolutePos.lrZ := o_stStatus.stMachinePos.lrZ - _stAktifOfset.lrZ - _lrAktifHDeger;
+
+CASE i_iGantryMode OF
+    0: o_stStatus.stAbsolutePos.lrSlave := o_stStatus.stMachinePos.lrSlave;
+    1: o_stStatus.stAbsolutePos.lrSlave := o_stStatus.stMachinePos.lrSlave - _stAktifOfset.lrX;
+    2: o_stStatus.stAbsolutePos.lrSlave := o_stStatus.stMachinePos.lrSlave - _stAktifOfset.lrY;
+ELSE
+    o_stStatus.stAbsolutePos.lrSlave := o_stStatus.stMachinePos.lrSlave;
+    IF _udiHataNo = 0 THEN
+        _udiHataNo := 303;
+    END_IF;
+END_CASE;
+
+// 5. Ana Dosya Ismi ve Aktif Calisan Dosya Ismi (subprogram ise o9xxx.cnc)
+o_stStatus.sMainFileName := i_sMainFileName;
+
+IF (i_iActiveMacroNo &gt;= 9100) AND (i_iActiveMacroNo &lt;= 9151) THEN
+    o_stStatus.bInSubProgram   := TRUE;
+    o_stStatus.sActiveFileName := CONCAT(CONCAT('o', INT_TO_STRING(i_iActiveMacroNo)), '.cnc');
+ELSE
+    o_stStatus.bInSubProgram   := FALSE;
+    o_stStatus.sActiveFileName := i_sMainFileName;
+END_IF;
+
+// 6. Toplam Okunan Satir No (Look-Ahead) ve Aktif Satir No (1-bazli; pasifken 0)
+IF i_bPathActive AND (i_diDecodedLine0 &gt;= 0) THEN
+    o_stStatus.diDecodedLine := i_diDecodedLine0 + 1;
+ELSE
+    o_stStatus.diDecodedLine := 0;
+END_IF;
+
+IF i_diActiveLine0 &gt;= 0 THEN
+    o_stStatus.diActiveLine := i_diActiveLine0 + 1;
+ELSE
+    o_stStatus.diActiveLine := 0;
+END_IF;
+
+// 7. Aktif Takim Numarasi, Boyu ve Yaricapi (Cap / 2)
+IF (i_iActToolNo &gt;= 1) AND (i_iActToolNo &lt;= 30) THEN
+    o_stStatus.iActToolNo      := i_iActToolNo;
+    o_stStatus.lrActToolLen    := i_alrToolLength[i_iActToolNo];
+    o_stStatus.lrActToolRadius := i_alrToolDiameter[i_iActToolNo] * 0.5;
+ELSIF i_iActToolNo = 0 THEN
+    o_stStatus.iActToolNo      := 0;
+    o_stStatus.lrActToolLen    := 0.0;
+    o_stStatus.lrActToolRadius := 0.0;
+ELSE
+    o_stStatus.iActToolNo      := i_iActToolNo;
+    o_stStatus.lrActToolLen    := 0.0;
+    o_stStatus.lrActToolRadius := 0.0;
+    IF _udiHataNo = 0 THEN
+        _udiHataNo := 302;
+    END_IF;
+END_IF;
+
+// 8. Hata Cikislarini Guncelle
+o_udiErrorID := _udiHataNo;
+o_bError     := (_udiHataNo &lt;&gt; 0);
+
+CASE _udiHataNo OF
+    0:   out_ErrorString := 'Hata yok';
+    301: out_ErrorString := '301: Gecersiz aktif koordinat ofset no (0..4)';
+    302: out_ErrorString := '302: Gecersiz aktif takim no (0..30)';
+    303: out_ErrorString := '303: Gecersiz Gantry modu (0..2)';
+ELSE
+    out_ErrorString := 'Bilinmeyen CncStatus hatasi';
+END_CASE;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbCncStatus
+VAR_IN_OUT
+    io_AxisX          : AXIS_REF_SM3; // X ekseni (fActPosition -&gt; MachinePos.lrX)
+    io_AxisY          : AXIS_REF_SM3; // Y ekseni (fActPosition -&gt; MachinePos.lrY)
+    io_AxisZ          : AXIS_REF_SM3; // Z ekseni (fActPosition -&gt; MachinePos.lrZ)
+    io_AxisSlave      : AXIS_REF_SM3; // Slave ekseni (fActPosition -&gt; MachinePos.lrSlave)
+END_VAR
+
+VAR_INPUT
+    i_astWorkOffset   : ARRAY[1..4] OF ST_WorkOffset; // RetainGVL.stWorkOffset (1=G54..4=G57)
+    i_iActiveWorkOff  : INT := 0;                     // RetainGVL.iActiveWorkOffset (0=MCS, 1=G54..4=G57)
+    i_iGantryMode     : INT := 0;                     // RetainGVL.iGantryMode (0=Yok, 1=X+Slave, 2=Y+Slave)
+    i_sMainFileName   : STRING(120);                  // HMI.sFileName (ana dosya veya MDI.nc)
+    i_iActiveMacroNo  : INT := 0;                     // fbAutoMotion.o_iActiveMacroNo (0=Ana, 9100..9151=o9xxx.cnc)
+    i_bPathActive     : BOOL := FALSE;                // AutoPath_PRG.fbAutoPath.o_bActive
+    i_diDecodedLine0  : DINT := 0;                    // AutoPath_PRG.fbAutoPath.o_diDecodedLine (0-bazli)
+    i_diActiveLine0   : DINT := -1;                   // fbAutoMotion.o_diActiveLine (0-bazli, -1=pasif)
+    i_iActToolNo      : INT := 0;                     // RetainGVL.ActToolNo (0..30)
+    i_alrToolLength   : ARRAY[1..30] OF LREAL;        // RetainGVL.alrToolLength [mm]
+    i_alrToolDiameter : ARRAY[1..30] OF LREAL;        // RetainGVL.alrToolDiameter [mm]
+    i_bHActive        : BOOL := FALSE;                // G43 H boy telafisi aktif mi (ileride G43 H baglantisi)
+    i_iActiveHNo      : INT := 0;                     // Aktif H numarasi
+    i_lrActiveHValue  : LREAL := 0.0;                 // Aktif H telafi degeri [mm]
+    i_bDActive        : BOOL := FALSE;                // G41/G42 D yaricap telafisi aktif mi (ileride D baglantisi)
+    i_iActiveDNo      : INT := 0;                     // Aktif D numarasi
+    i_lrActiveDValue  : LREAL := 0.0;                 // Aktif D telafi degeri [mm]
+END_VAR
+
+VAR_OUTPUT
+    o_stStatus        : ST_CncStatus;                 // Tum canli CNC izleme verileri (HMI.stStatus)
+    o_bError          : BOOL;                         // Hata aktif
+    o_udiErrorID      : UDINT;                        // Hata kodu (0=Yok, 301..303=aralik hatasi)
+    out_ErrorString   : STRING := 'Hata yok';         // Hata kodunun okunabilir metin aciklamasi
+END_VAR
+
+VAR_TEMP
+    _stAktifOfset     : ST_WorkOffset;
+    _lrAktifHDeger    : LREAL;
+    _udiHataNo        : UDINT;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">47790d10-644e-4203-ae86-ce3dc8635753</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure xmlns="">
+        <Folder Name="StatusControl">
+          <Object Name="ST_AxisPos4" ObjectId="55c27478-cd12-4c31-ba76-858199cd08d5" />
+          <Object Name="ST_CncStatus" ObjectId="0be7d1a1-bd10-456a-81bf-031fb6a07ac4" />
+          <Object Name="fbCncStatus" ObjectId="47790d10-644e-4203-ae86-ce3dc8635753" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
