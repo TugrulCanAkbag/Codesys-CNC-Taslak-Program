@@ -1,10 +1,11 @@
-O9151 (ORNEK M7 TAKIM MAKROSU - $CommandToolNo$, $ActToolNo$, $SetToolNo$)
+O9151 (ORNEK M7 TAKIM MAKROSU - 30'LUK TAKIM TABLOSU)
 N10 G20 L70 K{$CommandToolNo$ = $ActToolNo$}
 N20 G04 P200
-N25 G53 G0 Y{20.0 + $CommandToolNo$ * 10.0}
-N30 M7
-N40 G75
-N50 G36 O$SetToolNo$ D$CommandToolNo$
-N60 G04 P200
+N25 G20 L40 K{$CommandToolNo$ = 0}
+N30 G53 G0 X$CmdToolPosX$ Y$CmdToolPosY$
+N40 M7
+N50 G75
+N60 G36 O$SetToolNo$ D$CommandToolNo$
+N65 G04 P200
 N70 G75
 N80 M99

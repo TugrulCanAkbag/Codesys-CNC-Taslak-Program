@@ -1,8 +1,10 @@
-(Takim Yonetimi + Makro Alt Program Dogrulama Testi - Test A)
+(Takim Tablosu [1..30] + Makro Alt Program Dogrulama Testi - Test A)
 (Klasorler: _cnc/test_tool_macro.nc ve _cnc/Macros/o9100.cnc, o9101.cnc, o9150.cnc, o9151.cnc)
+(Ornek RetainGVL.stToolPos degerleri [soft limitler: X 0..500, Y 0..700, Z -970..0]:)
+(  stToolPos[2] = X100 Y50 Z-30 | stToolPos[3] = X150 Y50 Z-30)
+(  stToolPos[5] = X200 Y50 Z-30 | stToolPos[7] = X250 Y50 Z-30)
 (Baslangic onerisi: RetainGVL.ActToolNo := 0, G54 = X100 Y100 Z-50 veya X0 Y0 Z0)
 (Beklenen ActToolNo sirasi: 0 -> 7 -> 2 -> 3 -> [3 atlanir] -> 0 -> 5)
-(Beklenen O9150 X MCS: T7=120, T3=80, T3=atla, T0=50, T5=100 | O9151 Y MCS: T2=40)
 N10 G54 G90 G17 G49
 N20 G0 X0.000 Y0.000 Z-10.000
 N30 G100

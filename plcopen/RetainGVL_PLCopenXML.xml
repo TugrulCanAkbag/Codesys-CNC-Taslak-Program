@@ -824,6 +824,36 @@ END_TYPE</xhtml>
             <simpleValue value="0" />
           </initialValue>
         </variable>
+        <variable name="stToolPos">
+          <type>
+            <array>
+              <dimension lower="1" upper="30" />
+              <baseType>
+                <derived name="ST_ToolPos" />
+              </baseType>
+            </array>
+          </type>
+        </variable>
+        <variable name="alrToolLength">
+          <type>
+            <array>
+              <dimension lower="1" upper="30" />
+              <baseType>
+                <LREAL />
+              </baseType>
+            </array>
+          </type>
+        </variable>
+        <variable name="alrToolDiameter">
+          <type>
+            <array>
+              <dimension lower="1" upper="30" />
+              <baseType>
+                <LREAL />
+              </baseType>
+            </array>
+          </type>
+        </variable>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
             <Attributes xmlns="">
@@ -997,6 +1027,15 @@ VAR_GLOBAL PERSISTENT RETAIN
 
     // Aktif Takim Numarasi (0 = bos spindle; RETAIN PERSISTENT - enerji kesintisi/resette korunur)
     ActToolNo : INT := 0;
+
+    // Takim Degistirme Magazin Cep Pozisyonlari (1..30, X/Y/Z [mm])
+    stToolPos : ARRAY[1..30] OF ST_ToolPos;
+
+    // Takim Boy Tablosu (1..30 [mm])
+    alrToolLength : ARRAY[1..30] OF LREAL;
+
+    // Takim Cap Tablosu (1..30 [mm])
+    alrToolDiameter : ARRAY[1..30] OF LREAL;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>

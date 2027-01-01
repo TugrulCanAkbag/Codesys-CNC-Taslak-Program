@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
   <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2027-01-01T12:10:00" />
-  <contentHeader name="CodesysToolMgrFB" modificationDateTime="2027-01-01T12:10:00">
+  <contentHeader name="CodesysToolMgrFB" modificationDateTime="2027-01-01T15:00:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -20,7 +20,54 @@
     </addData>
   </contentHeader>
   <types>
-    <dataTypes />
+    <dataTypes>
+      <dataType name="ST_ToolPos">
+        <baseType>
+          <struct>
+            <variable name="lrX">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrY">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="lrZ">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_ToolPos :
+STRUCT
+    lrX : LREAL := 0.0; // Takim tutucu / magazin cep X pozisyonu [mm]
+    lrY : LREAL := 0.0; // Takim tutucu / magazin cep Y pozisyonu [mm]
+    lrZ : LREAL := 0.0; // Takim tutucu / magazin cep Z pozisyonu [mm]
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">3646da7b-4893-41d0-90c0-e628b105b83c</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
     <pous>
       <pou name="fbToolMgr" pouType="functionBlock">
         <interface>
@@ -41,6 +88,36 @@
                 <simpleValue value="FALSE" />
               </initialValue>
             </variable>
+            <variable name="i_astToolPos">
+              <type>
+                <array>
+                  <dimension lower="1" upper="30" />
+                  <baseType>
+                    <derived name="ST_ToolPos" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="i_alrToolLength">
+              <type>
+                <array>
+                  <dimension lower="1" upper="30" />
+                  <baseType>
+                    <LREAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="i_alrToolDiameter">
+              <type>
+                <array>
+                  <dimension lower="1" upper="30" />
+                  <baseType>
+                    <LREAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
           </inputVars>
           <outputVars>
             <variable name="o_pVarList">
@@ -55,6 +132,36 @@
             <variable name="o_bCommandToolValid">
               <type>
                 <BOOL />
+              </type>
+            </variable>
+            <variable name="o_stActToolPos">
+              <type>
+                <derived name="ST_ToolPos" />
+              </type>
+            </variable>
+            <variable name="o_lrActToolLen">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="o_lrActToolDia">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="o_stCmdToolPos">
+              <type>
+                <derived name="ST_ToolPos" />
+              </type>
+            </variable>
+            <variable name="o_lrCmdToolLen">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="o_lrCmdToolDia">
+              <type>
+                <LREAL />
               </type>
             </variable>
             <variable name="o_bError">
@@ -97,7 +204,7 @@
             <variable name="_aVarList">
               <type>
                 <array>
-                  <dimension lower="0" upper="2" />
+                  <dimension lower="0" upper="12" />
                   <baseType>
                     <derived name="SMC_SINGLEVAR" />
                   </baseType>
@@ -124,19 +231,25 @@
         <body>
           <ST>
             <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
-// fbToolMgr - Takim Degiskenleri ve SMC_VARLIST Yoneticisi (FileReadTask)
+// fbToolMgr - Takim Tablosu (1..30) ve SMC_VARLIST Yoneticisi (FileReadTask)
 // ============================================================================
-// Uc temel takim degiskenini yonetir ve SMC_ReadNcFile2.pvl uzerinden tum
-// G-Code programlari ile O9150/O9151 makrolarinin erisimine acar:
-//   - $CommandToolNo$ -&gt; ToolGVL.CommandToolNo (INT, -1=NULL, kalici degil)
-//   - $ActToolNo$     -&gt; RetainGVL.ActToolNo   (INT, RETAIN PERSISTENT, 0=bos)
-//   - $SetToolNo$     -&gt; ToolGVL.SetToolNo     (INT, -1=NULL, &gt;=0 yazilinca
-//                        RetainGVL.ActToolNo'yu gunceller ve -1'e doner)
+// Takim degiskenlerini ve 30'luk takim tablolarini (stToolPos, alrToolLength,
+// alrToolDiameter) yonetir; SMC_ReadNcFile2.pvl uzerinden G-Code programlari
+// ve O9150/O9151 makrolarinin erisimine 13 degisken acar:
+//   - $CommandToolNo$ -&gt; ToolGVL.CommandToolNo (INT, -1=NULL, 0..30)
+//   - $ActToolNo$     -&gt; RetainGVL.ActToolNo   (INT, RETAIN PERSISTENT, 0..30)
+//   - $SetToolNo$     -&gt; ToolGVL.SetToolNo     (INT, -1=NULL; 0..30 yazilinca
+//                        RetainGVL.ActToolNo guncellenir ve -1'e doner)
+//   - $ActToolPosX/Y/Z$, $ActToolLen$, $ActToolDia$ (ActToolNo 1..30 verileri)
+//   - $CmdToolPosX/Y/Z$, $CmdToolLen$, $CmdToolDia$ (CommandToolNo 1..30 verileri)
 //
 // AutoPath_PRG icinde fbAutoPath'ten once cagrilir:
 //   fbTool(
 //       i_bAutoActive     := fbAutoPath.o_bActive,
 //       i_bReset          := IO.bNcReset,
+//       i_astToolPos      := RetainGVL.stToolPos,
+//       i_alrToolLength   := RetainGVL.alrToolLength,
+//       i_alrToolDiameter := RetainGVL.alrToolDiameter,
 //       io_iCommandToolNo := ToolGVL.CommandToolNo,
 //       io_iActToolNo     := RetainGVL.ActToolNo,
 //       io_iSetToolNo     := ToolGVL.SetToolNo
@@ -144,46 +257,125 @@
 //   fbAutoPath(..., i_pVarList := fbTool.o_pVarList);
 // ============================================================================
 
-// 1. SetToolNo &gt;= 0 ise ActToolNo'yu guncelle ve SetToolNo'yu NULL (-1) yap
-//    (HMI, PLC lojigi veya G-Code 'G36 O$SetToolNo$ D..' ile tetiklenebilir)
-IF io_iSetToolNo &gt;= 0 THEN
-    io_iActToolNo := io_iSetToolNo;
-    io_iSetToolNo := -1;
-END_IF;
-
-// 2. NcReset veya program bitisi/iptalinde CommandToolNo'yu NULL (-1) yap
-//    NOT: RetainGVL.ActToolNo (io_iActToolNo) ASLA sifirlanmaz!
+// 1. Kenar algilama ve NcReset ile hata temizleme
 _fbResetKenar(CLK := i_bReset);
 _fbAutoBitisKenar(CLK := i_bAutoActive);
 
+IF _fbResetKenar.Q THEN
+    o_bError        := FALSE;
+    o_udiErrorID    := 0;
+    out_ErrorString := 'Hata yok';
+END_IF;
+
+// 2. SetToolNo 0..30 ise ActToolNo'yu guncelle ve SetToolNo'yu NULL (-1) yap
+//    (HMI, PLC lojigi veya G-Code 'G36 O$SetToolNo$ D..' ile tetiklenebilir)
+IF io_iSetToolNo &lt;&gt; -1 THEN
+    IF (io_iSetToolNo &gt;= 0) AND (io_iSetToolNo &lt;= 30) THEN
+        io_iActToolNo   := io_iSetToolNo;
+        io_iSetToolNo   := -1;
+        o_bError        := FALSE;
+        o_udiErrorID    := 0;
+        out_ErrorString := 'Hata yok';
+    ELSE
+        io_iSetToolNo   := -1;
+        o_bError        := TRUE;
+        o_udiErrorID    := 304;
+        out_ErrorString := '304: SetToolNo aralik disi (0..30)';
+    END_IF;
+END_IF;
+
+// 3. NcReset veya program bitisi/iptalinde CommandToolNo'yu NULL (-1) yap
+//    NOT: RetainGVL.ActToolNo (io_iActToolNo) ASLA sifirlanmaz!
 IF _fbResetKenar.Q OR _fbAutoBitisKenar.Q THEN
     io_iCommandToolNo := -1;
 END_IF;
 
-// 3. SMC_ReadNcFile2.pvl icin G-Code degisken tablosunu her taramada guncelle
-//    (CODESYS kurali: strVarName BUYUK HARF olmalidir; G-Code tarafi
-//     $CommandToolNo$, $ActToolNo$, $SetToolNo$ buyuk/kucuk harf duyarsizdir)
-_aVarList[0].strVarName := 'COMMANDTOOLNO';
-_aVarList[0].eVarType   := SMC_VARTYPE.SMC_TYPE_INT;
-_aVarList[0].pAdr       := ADR(io_iCommandToolNo);
+// 4. Aktif takimin (ActToolNo: 1..30) cep X/Y/Z, boy ve cap verilerini yansit
+IF (io_iActToolNo &gt;= 1) AND (io_iActToolNo &lt;= 30) THEN
+    o_stActToolPos := i_astToolPos[io_iActToolNo];
+    o_lrActToolLen := i_alrToolLength[io_iActToolNo];
+    o_lrActToolDia := i_alrToolDiameter[io_iActToolNo];
+ELSE
+    o_stActToolPos.lrX := 0.0;
+    o_stActToolPos.lrY := 0.0;
+    o_stActToolPos.lrZ := 0.0;
+    o_lrActToolLen     := 0.0;
+    o_lrActToolDia     := 0.0;
+END_IF;
 
-_aVarList[1].strVarName := 'ACTTOOLNO';
-_aVarList[1].eVarType   := SMC_VARTYPE.SMC_TYPE_INT;
-_aVarList[1].pAdr       := ADR(io_iActToolNo);
+// 5. Istenen takimin (CommandToolNo: 1..30) cep X/Y/Z, boy ve cap verilerini yansit
+IF (io_iCommandToolNo &gt;= 1) AND (io_iCommandToolNo &lt;= 30) THEN
+    o_stCmdToolPos := i_astToolPos[io_iCommandToolNo];
+    o_lrCmdToolLen := i_alrToolLength[io_iCommandToolNo];
+    o_lrCmdToolDia := i_alrToolDiameter[io_iCommandToolNo];
+ELSE
+    o_stCmdToolPos.lrX := 0.0;
+    o_stCmdToolPos.lrY := 0.0;
+    o_stCmdToolPos.lrZ := 0.0;
+    o_lrCmdToolLen     := 0.0;
+    o_lrCmdToolDia     := 0.0;
+END_IF;
 
-_aVarList[2].strVarName := 'SETTOOLNO';
-_aVarList[2].eVarType   := SMC_VARTYPE.SMC_TYPE_INT;
-_aVarList[2].pAdr       := ADR(io_iSetToolNo);
+// 6. SMC_ReadNcFile2.pvl icin G-Code degisken tablosunu her taramada guncelle
+//    (CODESYS kurali: strVarName BUYUK HARF olmalidir; G-Code tarafi duyarsizdir)
+_aVarList[0].strVarName  := 'COMMANDTOOLNO';
+_aVarList[0].eVarType    := SMC_VARTYPE.SMC_TYPE_INT;
+_aVarList[0].pAdr        := ADR(io_iCommandToolNo);
 
-_stVarList.wNumberVars  := 3;
-_stVarList.psvVarList   := ADR(_aVarList[0]);
+_aVarList[1].strVarName  := 'ACTTOOLNO';
+_aVarList[1].eVarType    := SMC_VARTYPE.SMC_TYPE_INT;
+_aVarList[1].pAdr        := ADR(io_iActToolNo);
 
-// 4. Cikislar
+_aVarList[2].strVarName  := 'SETTOOLNO';
+_aVarList[2].eVarType    := SMC_VARTYPE.SMC_TYPE_INT;
+_aVarList[2].pAdr        := ADR(io_iSetToolNo);
+
+_aVarList[3].strVarName  := 'ACTTOOLPOSX';
+_aVarList[3].eVarType    := SMC_VARTYPE.SMC_TYPE_LREAL;
+_aVarList[3].pAdr        := ADR(o_stActToolPos.lrX);
+
+_aVarList[4].strVarName  := 'ACTTOOLPOSY';
+_aVarList[4].eVarType    := SMC_VARTYPE.SMC_TYPE_LREAL;
+_aVarList[4].pAdr        := ADR(o_stActToolPos.lrY);
+
+_aVarList[5].strVarName  := 'ACTTOOLPOSZ';
+_aVarList[5].eVarType    := SMC_VARTYPE.SMC_TYPE_LREAL;
+_aVarList[5].pAdr        := ADR(o_stActToolPos.lrZ);
+
+_aVarList[6].strVarName  := 'ACTTOOLLEN';
+_aVarList[6].eVarType    := SMC_VARTYPE.SMC_TYPE_LREAL;
+_aVarList[6].pAdr        := ADR(o_lrActToolLen);
+
+_aVarList[7].strVarName  := 'ACTTOOLDIA';
+_aVarList[7].eVarType    := SMC_VARTYPE.SMC_TYPE_LREAL;
+_aVarList[7].pAdr        := ADR(o_lrActToolDia);
+
+_aVarList[8].strVarName  := 'CMDTOOLPOSX';
+_aVarList[8].eVarType    := SMC_VARTYPE.SMC_TYPE_LREAL;
+_aVarList[8].pAdr        := ADR(o_stCmdToolPos.lrX);
+
+_aVarList[9].strVarName  := 'CMDTOOLPOSY';
+_aVarList[9].eVarType    := SMC_VARTYPE.SMC_TYPE_LREAL;
+_aVarList[9].pAdr        := ADR(o_stCmdToolPos.lrY);
+
+_aVarList[10].strVarName := 'CMDTOOLPOSZ';
+_aVarList[10].eVarType   := SMC_VARTYPE.SMC_TYPE_LREAL;
+_aVarList[10].pAdr       := ADR(o_stCmdToolPos.lrZ);
+
+_aVarList[11].strVarName := 'CMDTOOLLEN';
+_aVarList[11].eVarType   := SMC_VARTYPE.SMC_TYPE_LREAL;
+_aVarList[11].pAdr       := ADR(o_lrCmdToolLen);
+
+_aVarList[12].strVarName := 'CMDTOOLDIA';
+_aVarList[12].eVarType   := SMC_VARTYPE.SMC_TYPE_LREAL;
+_aVarList[12].pAdr       := ADR(o_lrCmdToolDia);
+
+_stVarList.wNumberVars   := 13;
+_stVarList.psvVarList    := ADR(_aVarList[0]);
+
+// 7. Cikislar
 o_pVarList          := ADR(_stVarList);
-o_bCommandToolValid := (io_iCommandToolNo &gt;= 0);
-o_bError            := FALSE;
-o_udiErrorID        := 0;
-out_ErrorString     := 'Hata yok';</xhtml>
+o_bCommandToolValid := (io_iCommandToolNo &gt;= 0) AND (io_iCommandToolNo &lt;= 30);</xhtml>
           </ST>
         </body>
         <addData>
@@ -191,26 +383,35 @@ out_ErrorString     := 'Hata yok';</xhtml>
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbToolMgr
 VAR_INPUT
-    i_bAutoActive : BOOL := FALSE; // fbAutoPath.o_bActive (program bitis/iptalinde CommandToolNo := -1)
-    i_bReset      : BOOL := FALSE; // IO.bNcReset (yukselen kenarda CommandToolNo := -1; ActToolNo korunur)
+    i_bAutoActive     : BOOL := FALSE;                // fbAutoPath.o_bActive (program bitis/iptalinde CommandToolNo := -1)
+    i_bReset          : BOOL := FALSE;                // IO.bNcReset (yukselen kenarda CommandToolNo := -1 ve hata temizler)
+    i_astToolPos      : ARRAY[1..30] OF ST_ToolPos;   // RetainGVL.stToolPos (takim 1..30 magazin cep X/Y/Z pozisyonlari)
+    i_alrToolLength   : ARRAY[1..30] OF LREAL;        // RetainGVL.alrToolLength (takim 1..30 boy degerleri [mm])
+    i_alrToolDiameter : ARRAY[1..30] OF LREAL;        // RetainGVL.alrToolDiameter (takim 1..30 cap degerleri [mm])
 END_VAR
 
 VAR_OUTPUT
-    o_pVarList          : POINTER TO SMC_VARLIST; // fbFileRead.i_pVarList baglantisi
-    o_bCommandToolValid : BOOL;                   // TRUE = CommandToolNo &gt;= 0, FALSE = NULL (-1)
-    o_bError            : BOOL;                   // Hata aktif
-    o_udiErrorID        : UDINT;                  // Hata kodu (0 = Hata yok)
-    out_ErrorString     : STRING := 'Hata yok';   // Hata kodunun okunabilir metin aciklamasi
+    o_pVarList          : POINTER TO SMC_VARLIST;     // fbFileRead.i_pVarList baglantisi (13 G-Code degiskeni)
+    o_bCommandToolValid : BOOL;                       // TRUE = CommandToolNo 0..30, FALSE = NULL (-1)
+    o_stActToolPos      : ST_ToolPos;                 // Aktif takimin (ActToolNo 1..30) cep X/Y/Z pozisyonu
+    o_lrActToolLen      : LREAL;                      // Aktif takimin boyu [mm]
+    o_lrActToolDia      : LREAL;                      // Aktif takimin capi [mm]
+    o_stCmdToolPos      : ST_ToolPos;                 // Istenen takimin (CommandToolNo 1..30) cep X/Y/Z pozisyonu
+    o_lrCmdToolLen      : LREAL;                      // Istenen takimin boyu [mm]
+    o_lrCmdToolDia      : LREAL;                      // Istenen takimin capi [mm]
+    o_bError            : BOOL;                       // Hata aktif
+    o_udiErrorID        : UDINT;                      // Hata kodu (0=Yok, 304=SetToolNo aralik disi 0..30)
+    out_ErrorString     : STRING := 'Hata yok';       // Hata kodunun okunabilir metin aciklamasi
 END_VAR
 
 VAR_IN_OUT
-    io_iCommandToolNo : INT; // ToolGVL.CommandToolNo (-1 = NULL, M6/M7 T.. ile yuklenir)
-    io_iActToolNo     : INT; // RetainGVL.ActToolNo (RETAIN PERSISTENT, asla sifirlanmaz)
-    io_iSetToolNo     : INT; // ToolGVL.SetToolNo (-1 = NULL; &gt;= 0 ise ActToolNo guncellenir)
+    io_iCommandToolNo : INT; // ToolGVL.CommandToolNo (-1 = NULL, M6/M7 T0..T30 ile yuklenir)
+    io_iActToolNo     : INT; // RetainGVL.ActToolNo (RETAIN PERSISTENT, 0..30, asla sifirlanmaz)
+    io_iSetToolNo     : INT; // ToolGVL.SetToolNo (-1 = NULL; 0..30 ise ActToolNo guncellenir)
 END_VAR
 
 VAR
-    _aVarList         : ARRAY[0..2] OF SMC_SINGLEVAR;
+    _aVarList         : ARRAY[0..12] OF SMC_SINGLEVAR;
     _stVarList        : SMC_VARLIST;
     _fbResetKenar     : R_TRIG;
     _fbAutoBitisKenar : F_TRIG;
@@ -256,10 +457,10 @@ END_VAR</xhtml>
             <InterfaceAsPlainText xmlns="">
               <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
 VAR_GLOBAL
-    // M6/M7 T[no] ile istenen gecici takim numarasi (-1 = NULL / bos, 0 = Takim 0)
+    // M6/M7 T[0..30] ile istenen gecici takim numarasi (-1 = NULL / bos, 0 = Takim 0)
     CommandToolNo : INT := -1;
 
-    // Yeni aktif takim yazma komutu (-1 = NULL; &gt;= 0 yazilinca fbToolMgr ActToolNo'yu gunceller ve -1 yapar)
+    // Yeni aktif takim yazma komutu (-1 = NULL; 0..30 yazilinca fbToolMgr ActToolNo'yu gunceller ve -1 yapar)
     SetToolNo     : INT := -1;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
@@ -273,6 +474,7 @@ END_VAR</xhtml>
     <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
       <ProjectStructure xmlns="">
         <Folder Name="ToolControl">
+          <Object Name="ST_ToolPos" ObjectId="3646da7b-4893-41d0-90c0-e628b105b83c" />
           <Object Name="ToolGVL" ObjectId="c1ab0d7e-bb79-4325-97e5-c242eaad90eb" />
           <Object Name="fbToolMgr" ObjectId="ff8311a2-8d96-4e9d-87f9-4254bcdc0657" />
         </Folder>
