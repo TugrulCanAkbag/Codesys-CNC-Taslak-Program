@@ -2738,17 +2738,18 @@ IF _bCaptureFault THEN
 END_IF;
 
 // Gecikmeli SWEndSwitchActive yukseltmesi (hata yakalama cevriminden 1 cevrim sonra gelirse)
-IF (_iFaultKind = 4) AND (_iFaultSlotLatched &gt;= 1) AND (_iFaultSlotLatched &lt;= 4)
-AND _fbReadAxisErr[_iFaultSlotLatched].SWEndSwitchActive THEN
-    _iFaultKind := 1;
-    IF o_wSmcErrorID = SMC_ERROR.SMC_NO_ERROR THEN
-        o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
-    END_IF;
-    IF ABS(_alrSlotPosLim[_iFaultSlotLatched] - _alrSlotPos[_iFaultSlotLatched])
-    &lt;= ABS(_alrSlotPos[_iFaultSlotLatched] - _alrSlotNegLim[_iFaultSlotLatched]) THEN
-        _sFaultDir := '+';
-    ELSE
-        _sFaultDir := '-';
+IF (_iFaultKind = 4) AND (_iFaultSlotLatched &gt;= 1) AND (_iFaultSlotLatched &lt;= 4) THEN
+    IF _fbReadAxisErr[_iFaultSlotLatched].SWEndSwitchActive THEN
+        _iFaultKind := 1;
+        IF o_wSmcErrorID = SMC_ERROR.SMC_NO_ERROR THEN
+            o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+        END_IF;
+        IF ABS(_alrSlotPosLim[_iFaultSlotLatched] - _alrSlotPos[_iFaultSlotLatched])
+        &lt;= ABS(_alrSlotPos[_iFaultSlotLatched] - _alrSlotNegLim[_iFaultSlotLatched]) THEN
+            _sFaultDir := '+';
+        ELSE
+            _sFaultDir := '-';
+        END_IF;
     END_IF;
 END_IF;
 
