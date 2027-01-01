@@ -353,6 +353,16 @@ END_TYPE</xhtml>
                 </array>
               </type>
             </variable>
+            <variable name="_aSatirMakroTakim">
+              <type>
+                <array>
+                  <dimension lower="0" upper="3" />
+                  <baseType>
+                    <INT />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
             <variable name="_iSatirMakroSayisi">
               <type>
                 <INT />
@@ -478,6 +488,22 @@ END_TYPE</xhtml>
                 <simpleValue value="84" />
               </initialValue>
             </variable>
+            <variable name="_byHarfO">
+              <type>
+                <BYTE />
+              </type>
+              <initialValue>
+                <simpleValue value="79" />
+              </initialValue>
+            </variable>
+            <variable name="_byHarfD">
+              <type>
+                <BYTE />
+              </type>
+              <initialValue>
+                <simpleValue value="68" />
+              </initialValue>
+            </variable>
             <variable name="_byEksi">
               <type>
                 <BYTE />
@@ -534,6 +560,14 @@ END_TYPE</xhtml>
                 <simpleValue value="'RETURN'" />
               </initialValue>
             </variable>
+            <variable name="_sVarCommandTool">
+              <type>
+                <string length="16" />
+              </type>
+              <initialValue>
+                <simpleValue value="'COMMANDTOOLNO'" />
+              </initialValue>
+            </variable>
           </localVars>
           <addData>
             <data name="http://www.3s-software.com/plcopenxml/pouinheritance" handleUnknown="implementation">
@@ -554,7 +588,7 @@ END_TYPE</xhtml>
 //   mInitWorkOffset      : Program basinda RetainGVL.iActiveWorkOffset enjekte eder
 //   mSpindle_S_To_K      : M3/M4 S18000 / S18000 M3 -&gt; M3/M4 K18000 (M5 S0 dahil)
 //   mProgramStop_M00     : M0 / M00 -&gt; M9000 (fbMCode tekrar Start bekler)
-//   mMakroCagri_G_M      : G100..G149 -&gt; O9100..O9149{}, M6 -&gt; O9150{}, M7 -&gt; O9151{}, M99 -&gt; RETURN
+//   mMakroCagri_G_M      : G100..G149 -&gt; O9100..O9149{}, M6 T&lt;n&gt; -&gt; O9150{}, M7 T&lt;n&gt; -&gt; O9151{}, M99 -&gt; RETURN
 //   mFeed_MmMin_To_MmSec : i_bFeedMmPerMin=TRUE ise F[mm/dk] -&gt; F[mm/dk / 60]
 //   mOffset_G54_G57      : G54..G57 -&gt; G54 X.. Y.. Z.. + M9054..M9057 (senkron ofset)
 //   mToolCancel_G49      : G49 -&gt; G43 I0 J0 K0
@@ -563,7 +597,7 @@ END_TYPE</xhtml>
 //   mPassOtherG          : Coklu-G satirinda diger G komutlarinin aktarimi
 //   mWriteSatirBasi      : Ortak '/' ve N[numara] cumle baslangic token yazici
 //   mWriteG54XYZ         : Ortak G54 X.. Y.. Z.. token yazici
-//   mWriteMakroCagri     : Ortak N.. O9xxx{} alt program cagri token yazici
+//   mWriteMakroCagri     : Ortak N.. O9xxx{} (+ G75/G36 CommandToolNo) alt program cagri yazici
 // ============================================================================
 
 _fbResetKenar(CLK := i_bReset);
@@ -1237,10 +1271,13 @@ WHILE (_uiDongu &lt; 16) AND (NOT _bTamamlandi) AND (NOT _bHata) DO
             END_IF;
         END_IF;
 
-        // 5.4 Satir sonu makro alt program cagrilari (N.. O9xxx{})
+        // 5.4 Satir sonu makro alt program cagrilari (N.. O9xxx{} + M6/M7 icin G75/G36)
         IF (NOT _bHata) AND (_iSatirMakroSayisi &gt; 0) THEN
             FOR _iIndeks := 0 TO _iSatirMakroSayisi - 1 DO
-                mWriteMakroCagri(i_iMacroNo := _aSatirMakroNo[_iIndeks]);
+                mWriteMakroCagri(
+                    i_iMacroNo := _aSatirMakroNo[_iIndeks],
+                    i_iToolNo  := _aSatirMakroTakim[_iIndeks]
+                );
                 IF _bHata THEN
                     errorPos := _stHataKonum;
                     EXIT;
@@ -2175,6 +2212,31 @@ END_VAR</xhtml>
                       <BOOL />
                     </type>
                   </variable>
+                  <variable name="_bTBulundu">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_bTGecerli">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_iTNo">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_bTKaldircak">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_bTTokenSil">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
                 </localVars>
               </interface>
               <body>
@@ -2182,12 +2244,48 @@ END_VAR</xhtml>
                   <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
 // mMakroCagri_G_M - Fanuc Makro Alt Program Cagrilari ve M99 (RETURN)
 // ============================================================================
-//   G100..G149 -&gt; O9100..O9149{} (kendi icinden tekrar cagirirsa hata 302)
-//   M6 / M06   -&gt; O9150{} (O9150 icinde gelirse gercek M6 olarak gecer)
-//   M7 / M07   -&gt; O9151{} (O9151 icinde gelirse gercek M7 olarak gecer)
-//   M99        -&gt; Alt program icinde (i_iDepth &gt; 0) N.. RETURN'a donusur
+//   G100..G149        -&gt; O9100..O9149{} (kendi icinden tekrar cagirirsa hata 302)
+//   M6 T&lt;n&gt; / T&lt;n&gt; M6 -&gt; CommandToolNo:=&lt;n&gt; + O9150{} + CommandToolNo:=-1
+//   M7 T&lt;n&gt; / T&lt;n&gt; M7 -&gt; CommandToolNo:=&lt;n&gt; + O9151{} + CommandToolNo:=-1
+//     - Ayni satirda gecerli T&lt;n&gt; yoksa hata 303 uretir (tek basina M6/M7 calismaz).
+//     - O9150 icinde M6 ve O9151 icinde M7 gercek M kodu olarak gecer (T gerekmez).
+//     - M6/M7 makro cagrisi olmayan satirlarda (or. G4 T1.5) T'ye dokunulmaz.
+//   M99               -&gt; Alt program icinde (i_iDepth &gt; 0) N.. RETURN'a donusur
 // ============================================================================
 
+// 1. Ayni satirda T&lt;no&gt; kelimesini tara (yalnizca M6/M7 makro cagrisi varsa kullanilir)
+_bTBulundu   := FALSE;
+_bTGecerli   := FALSE;
+_iTNo        := -1;
+_bTKaldircak := FALSE;
+
+FOR _iIndeks := 0 TO _iGirisSayisi - 1 DO
+    IF _aGirisTampon[_iIndeks].tokenType = SMC_TOKENTYPE.identifier THEN
+        _aGirisTampon[_iIndeks].GetString(pbyString =&gt; _pbyMetin, iSize =&gt; _iMetinUzunluk);
+        IF (_iMetinUzunluk = 1) AND (_pbyMetin &lt;&gt; 0)
+           AND_THEN ((_pbyMetin^ = 84) OR (_pbyMetin^ = 116)) THEN // 'T' veya 't'
+            IF _bTBulundu THEN
+                // Ayni satirda birden fazla T kelimesi belirsizdir
+                _bTGecerli := FALSE;
+            ELSE
+                _bTBulundu := TRUE;
+                IF ((_iIndeks + 1) &lt; _iGirisSayisi)
+                   AND (_aGirisTampon[_iIndeks + 1].tokenType = SMC_TOKENTYPE.number) THEN
+                    _aGirisTampon[_iIndeks + 1].GetNumber(fNumber =&gt; _lrSayi);
+                    IF (_lrSayi &gt;= 0.0) AND (_lrSayi &lt;= 32767.0) THEN
+                        _iSayiInt := LREAL_TO_INT(_lrSayi);
+                        IF ABS(_lrSayi - INT_TO_LREAL(_iSayiInt)) &lt; 0.0001 THEN
+                            _bTGecerli := TRUE;
+                            _iTNo      := _iSayiInt;
+                        END_IF;
+                    END_IF;
+                END_IF;
+            END_IF;
+        END_IF;
+    END_IF;
+END_FOR;
+
+// 2. Satirdaki G100..G149, M6, M7 ve M99 komutlarini isle
 _iYazmaIndeks := 0;
 _iIndeks      := 0;
 WHILE _iIndeks &lt; _iGirisSayisi DO
@@ -2234,9 +2332,10 @@ WHILE _iIndeks &lt; _iGirisSayisi DO
                             out_ErrorString := '301: WorkOffset satir makro cagri limiti asildi (max 4)';
                             RETURN;
                         ELSE
-                            _aSatirMakroNo[_iSatirMakroSayisi] := _iHedefMakro;
-                            _iSatirMakroSayisi                 := _iSatirMakroSayisi + 1;
-                            _bTokenKaldir                      := TRUE;
+                            _aSatirMakroNo[_iSatirMakroSayisi]    := _iHedefMakro;
+                            _aSatirMakroTakim[_iSatirMakroSayisi] := -1;
+                            _iSatirMakroSayisi                    := _iSatirMakroSayisi + 1;
+                            _bTokenKaldir                         := TRUE;
                         END_IF;
                     END_IF;
                 END_IF;
@@ -2264,7 +2363,27 @@ WHILE _iIndeks &lt; _iGirisSayisi DO
 
                     // O9150 icinde M6 veya O9151 icinde M7 gelirse gercek M kodu olarak birak
                     IF NOT _bOzyineleme THEN
-                        IF _iSatirMakroSayisi &gt;= 4 THEN
+                        IF NOT _bTBulundu THEN
+                            _bHata       := TRUE;
+                            _wHataKodu   := SMC_ERROR.SMC_DEC_INVALID_SYNTAX;
+                            _stHataKonum := _aGirisTampon[_iIndeks].srcPos;
+                            o_bError     := TRUE;
+                            o_udiErrorID := 303;
+                            IF _iHedefMakro = 9150 THEN
+                                out_ErrorString := '303: M6 icin takim numarasi (T) belirtilmedi';
+                            ELSE
+                                out_ErrorString := '303: M7 icin takim numarasi (T) belirtilmedi';
+                            END_IF;
+                            RETURN;
+                        ELSIF NOT _bTGecerli THEN
+                            _bHata          := TRUE;
+                            _wHataKodu      := SMC_ERROR.SMC_DEC_INVALID_SYNTAX;
+                            _stHataKonum    := _aGirisTampon[_iIndeks].srcPos;
+                            o_bError        := TRUE;
+                            o_udiErrorID    := 303;
+                            out_ErrorString := '303: M6/M7 icin gecersiz takim numarasi (T)';
+                            RETURN;
+                        ELSIF _iSatirMakroSayisi &gt;= 4 THEN
                             _bHata          := TRUE;
                             _wHataKodu      := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
                             _stHataKonum    := _aGirisTampon[_iIndeks].srcPos;
@@ -2273,9 +2392,11 @@ WHILE _iIndeks &lt; _iGirisSayisi DO
                             out_ErrorString := '301: WorkOffset satir makro cagri limiti asildi (max 4)';
                             RETURN;
                         ELSE
-                            _aSatirMakroNo[_iSatirMakroSayisi] := _iHedefMakro;
-                            _iSatirMakroSayisi                 := _iSatirMakroSayisi + 1;
-                            _bTokenKaldir                      := TRUE;
+                            _aSatirMakroNo[_iSatirMakroSayisi]    := _iHedefMakro;
+                            _aSatirMakroTakim[_iSatirMakroSayisi] := _iTNo;
+                            _iSatirMakroSayisi                    := _iSatirMakroSayisi + 1;
+                            _bTokenKaldir                         := TRUE;
+                            _bTKaldircak                          := TRUE;
                         END_IF;
                     END_IF;
                 END_IF;
@@ -2294,7 +2415,37 @@ WHILE _iIndeks &lt; _iGirisSayisi DO
     END_IF;
 END_WHILE;
 
-_iGirisSayisi := _iYazmaIndeks;</xhtml>
+_iGirisSayisi := _iYazmaIndeks;
+
+// 3. M6/M7 makro cagrisi tarafindan tuketilen T&lt;no&gt; token ciftini satirdan ayikla
+//    (M6/M7 makro cagrisi olmayan satirlarda G4 T1.5 gibi kullanimlara dokunulmaz)
+IF _bTKaldircak THEN
+    _iYazmaIndeks := 0;
+    _iIndeks      := 0;
+    WHILE _iIndeks &lt; _iGirisSayisi DO
+        _bTTokenSil := FALSE;
+        IF ((_iIndeks + 1) &lt; _iGirisSayisi)
+           AND (_aGirisTampon[_iIndeks].tokenType = SMC_TOKENTYPE.identifier)
+           AND (_aGirisTampon[_iIndeks + 1].tokenType = SMC_TOKENTYPE.number) THEN
+            _aGirisTampon[_iIndeks].GetString(pbyString =&gt; _pbyMetin, iSize =&gt; _iMetinUzunluk);
+            IF (_iMetinUzunluk = 1) AND (_pbyMetin &lt;&gt; 0)
+               AND_THEN ((_pbyMetin^ = 84) OR (_pbyMetin^ = 116)) THEN // 'T' veya 't'
+                _bTTokenSil := TRUE;
+            END_IF;
+        END_IF;
+
+        IF _bTTokenSil THEN
+            _iIndeks := _iIndeks + 2;
+        ELSE
+            IF _iYazmaIndeks &lt;&gt; _iIndeks THEN
+                _aGirisTampon[_iYazmaIndeks] := _aGirisTampon[_iIndeks];
+            END_IF;
+            _iYazmaIndeks := _iYazmaIndeks + 1;
+            _iIndeks      := _iIndeks + 1;
+        END_IF;
+    END_WHILE;
+    _iGirisSayisi := _iYazmaIndeks;
+END_IF;</xhtml>
                 </ST>
               </body>
               <addData>
@@ -2312,6 +2463,11 @@ VAR
     _iHedefMakro   : INT;
     _bOzyineleme   : BOOL;
     _bTokenKaldir  : BOOL;
+    _bTBulundu     : BOOL;
+    _bTGecerli     : BOOL;
+    _iTNo          : INT;
+    _bTKaldircak   : BOOL;
+    _bTTokenSil    : BOOL;
 END_VAR</xhtml>
                   </InterfaceAsPlainText>
                 </data>
@@ -3339,6 +3495,14 @@ END_VAR</xhtml>
                       <INT />
                     </type>
                   </variable>
+                  <variable name="i_iToolNo">
+                    <type>
+                      <INT />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="-1" />
+                    </initialValue>
+                  </variable>
                 </inputVars>
                 <localVars>
                   <variable name="_sMakroAdi">
@@ -3358,44 +3522,198 @@ END_VAR</xhtml>
                   <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
 // mWriteMakroCagri - Ortak Yardimci: N.. O9xxx{} Alt Program Cagri Yazici
 // ============================================================================
-// G100..G149 (-&gt; O9100..O9149{}), M6 (-&gt; O9150{}) ve M7 (-&gt; O9151{}) icin
-// CODESYS SMC_NCTokenParser'in bekledigi N[no] O9xxx{} cumlesini uretir.
+// G100..G149 (i_iToolNo = -1):
+//   N[no] O91xx{}
+// M6 T&lt;n&gt; / M7 T&lt;n&gt; (i_iToolNo &gt;= 0):
+//   1) N[no] G75                       (onceki hareketleri tamamla)
+//   2) N[no] G36 O$COMMANDTOOLNO$ D&lt;n&gt; (CommandToolNo := &lt;n&gt;)
+//   3) N[no] O9150{} veya O9151{}      (makro alt programi calistir)
+//   4) N[no] G75                       (makro fiziksel bitis ve SetToolNo senkronu)
+//   5) N[no] G36 O$COMMANDTOOLNO$ D-1  (CommandToolNo := -1 / NULL)
 // ============================================================================
-
-IF (_iCikisSayisi + 6) &gt; 96 THEN
-    _bHata          := TRUE;
-    _wHataKodu      := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
-    _stHataKonum    := _stSatirKonum;
-    o_bError        := TRUE;
-    o_udiErrorID    := 301;
-    out_ErrorString := '301: WorkOffset cikti tamponu asildi (max 96 token)';
-    RETURN;
-END_IF;
 
 _sMakroAdi := CONCAT('O', INT_TO_STRING(i_iMacroNo));
 
-mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+IF i_iToolNo &gt;= 0 THEN
+    // 5 alt cumle toplam en fazla 35 token: 5 + 9 + 6 + 5 + 10 = 35
+    IF (_iCikisSayisi + 35) &gt; 96 THEN
+        _bHata          := TRUE;
+        _wHataKodu      := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
+        _stHataKonum    := _stSatirKonum;
+        o_bError        := TRUE;
+        o_udiErrorID    := 301;
+        out_ErrorString := '301: WorkOffset cikti tamponu asildi (max 96 token)';
+        RETURN;
+    END_IF;
 
-// O9xxx
-_stToken.tokenType           := SMC_TOKENTYPE.identifier;
-_stToken.srcPos              := _stSatirKonum;
-_stToken.SetString(pbyString := ADR(_sMakroAdi), iSize := LEN(_sMakroAdi));
-_aCikisTampon[_iCikisSayisi] := _stToken;
-_iCikisSayisi                := _iCikisSayisi + 1;
+    // 1) N.. G75
+    mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
 
-// '{'
-_stToken.tokenType           := SMC_TOKENTYPE.operator;
-_stToken.srcPos              := _stSatirKonum;
-_stToken.SetString(pbyString := ADR(_bySolSuslu), iSize := 1);
-_aCikisTampon[_iCikisSayisi] := _stToken;
-_iCikisSayisi                := _iCikisSayisi + 1;
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_byHarfG), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
 
-// '}'
-_stToken.tokenType           := SMC_TOKENTYPE.operator;
-_stToken.srcPos              := _stSatirKonum;
-_stToken.SetString(pbyString := ADR(_bySagSuslu), iSize := 1);
-_aCikisTampon[_iCikisSayisi] := _stToken;
-_iCikisSayisi                := _iCikisSayisi + 1;
+    _stToken.tokenType           := SMC_TOKENTYPE.number;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetNumber(fNumber   := 75.0);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    // 2) N.. G36 O$COMMANDTOOLNO$ D&lt;i_iToolNo&gt;
+    mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_byHarfG), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.number;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetNumber(fNumber   := 36.0);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_byHarfO), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.variable;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_sVarCommandTool), iSize := LEN(_sVarCommandTool));
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_byHarfD), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.number;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetNumber(fNumber   := INT_TO_LREAL(i_iToolNo));
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    // 3) N.. O9150{} veya O9151{}
+    mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_sMakroAdi), iSize := LEN(_sMakroAdi));
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.operator;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_bySolSuslu), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.operator;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_bySagSuslu), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    // 4) N.. G75
+    mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_byHarfG), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.number;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetNumber(fNumber   := 75.0);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    // 5) N.. G36 O$COMMANDTOOLNO$ D-1 (CommandToolNo := -1 / NULL)
+    mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_byHarfG), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.number;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetNumber(fNumber   := 36.0);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_byHarfO), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.variable;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_sVarCommandTool), iSize := LEN(_sVarCommandTool));
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_byHarfD), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.operator;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_byEksi), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    _stToken.tokenType           := SMC_TOKENTYPE.number;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetNumber(fNumber   := 1.0);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+ELSE
+    IF (_iCikisSayisi + 6) &gt; 96 THEN
+        _bHata          := TRUE;
+        _wHataKodu      := SMC_ERROR.SMC_RNCF_BUFFER_TOO_SMALL;
+        _stHataKonum    := _stSatirKonum;
+        o_bError        := TRUE;
+        o_udiErrorID    := 301;
+        out_ErrorString := '301: WorkOffset cikti tamponu asildi (max 96 token)';
+        RETURN;
+    END_IF;
+
+    mWriteSatirBasi(i_stEmitPos := _stSatirKonum, i_bSatirAtla := _bSatirAtla, i_lrNNo := _lrSatirNNo);
+
+    // O9xxx
+    _stToken.tokenType           := SMC_TOKENTYPE.identifier;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_sMakroAdi), iSize := LEN(_sMakroAdi));
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    // '{'
+    _stToken.tokenType           := SMC_TOKENTYPE.operator;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_bySolSuslu), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+
+    // '}'
+    _stToken.tokenType           := SMC_TOKENTYPE.operator;
+    _stToken.srcPos              := _stSatirKonum;
+    _stToken.SetString(pbyString := ADR(_bySagSuslu), iSize := 1);
+    _aCikisTampon[_iCikisSayisi] := _stToken;
+    _iCikisSayisi                := _iCikisSayisi + 1;
+END_IF;
 
 _bMakroCagriGonderildi := TRUE;</xhtml>
                 </ST>
@@ -3406,6 +3724,7 @@ _bMakroCagriGonderildi := TRUE;</xhtml>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD mWriteMakroCagri
 VAR_INPUT
     i_iMacroNo : INT;
+    i_iToolNo  : INT := -1;
 END_VAR
 VAR
     _sMakroAdi : STRING(16);
@@ -3435,7 +3754,7 @@ VAR_OUTPUT
     o_stActiveOffset     : ST_WorkOffset; // Son cozumlenen offsetin X/Y/Z degerleri
     o_udiOffsetChangeSeq : UDINT := 0; // G-Code icinde G54..G57 okundukca artan degisim sayaci
     o_bError             : BOOL; // Hata aktif
-    o_udiErrorID         : UDINT; // Hata kodu (0=Yok, 301=Tampon tasmasi, 302=Makro ozyineleme)
+    o_udiErrorID         : UDINT; // Hata kodu (0=Yok, 301=Tampon tasmasi, 302=Makro ozyineleme, 303=M6/M7 takim no eksik/gecersiz)
     out_ErrorString      : STRING := 'Hata yok'; // Hata kodunun okunabilir metin aciklamasi
 END_VAR
 
@@ -3465,6 +3784,7 @@ VAR
     _iAktifSpindleYon      : INT := 0;
     _bSatirSonuM00         : BOOL := FALSE;
     _aSatirMakroNo         : ARRAY[0..3] OF INT;
+    _aSatirMakroTakim      : ARRAY[0..3] OF INT;
     _iSatirMakroSayisi     : INT := 0;
     _bSatirSonuM99         : BOOL := FALSE;
     _bBaslikIslendi        : BOOL := FALSE;
@@ -3481,6 +3801,8 @@ VAR
     _byHarfM               : BYTE := 77;
     _byHarfN               : BYTE := 78;
     _byHarfT               : BYTE := 84;
+    _byHarfO               : BYTE := 79;
+    _byHarfD               : BYTE := 68;
     _byEksi                : BYTE := 45;
     _bySlas                : BYTE := 47;
     _bySolSuslu            : BYTE := 123;
@@ -3488,6 +3810,7 @@ VAR
     _sAnahtarSub           : STRING(16) := 'SUBPROGRAM';
     _sAnahtarEndSub        : STRING(16) := 'END_SUBPROGRAM';
     _sAnahtarReturn        : STRING(16) := 'RETURN';
+    _sVarCommandTool       : STRING(16) := 'COMMANDTOOLNO';
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
@@ -3615,8 +3938,9 @@ END_VAR</xhtml>
 // (ana program + alt program derinlikleri: 0..15) tek blokta yonetir.
 // Derinlikler arasi ortak durum (_stOrtak: aktif ofset ve makro cagri yigini)
 // tum _aDonusturucu[0..15] orneklerine i_pShared ile paylastirilir:
-//   - G100..G149 -&gt; O9100..O9149{}, M6 -&gt; O9150{}, M7 -&gt; O9151{}
-//   - O9150 icinde M6 ve O9151 icinde M7 gercek M kodu olarak gecer.
+//   - G100..G149 -&gt; O9100..O9149{}, M6 T&lt;n&gt; -&gt; O9150{}, M7 T&lt;n&gt; -&gt; O9151{}
+//   - M6/M7 icin ayni satirda gecerli T&lt;n&gt; zorunludur (yoksa hata 303);
+//     O9150 icinde M6 ve O9151 icinde M7 gercek M kodu olarak gecer.
 //   - Look-Ahead sirasinda io_iActiveWorkOffset (RetainGVL) DEGISTIRILMEZ;
 //     fbIpo M9054..M9057 geldiginde gercek aktif ofseti gunceller.
 // AutoPath_PRG icinde fbFileRead'den hemen once cagrilir:
@@ -3627,7 +3951,7 @@ END_VAR</xhtml>
 //       i_bFeedMmPerMin      := RetainGVL.bFeedMmPerMin,
 //       i_bReset             := IO.bNcReset
 //   );
-//   fbAutoPath(..., i_bUseTokenMod := TRUE, i_aTokenMod := fbWorkOffset.o_aTokenMod);
+//   fbAutoPath(..., i_bUseTokenMod := TRUE, i_aTokenMod := fbWorkOffset.o_aTokenMod, i_pVarList := fbTool.o_pVarList);
 // ============================================================================
 
 o_bError        := FALSE;
@@ -3682,7 +4006,7 @@ VAR_OUTPUT
     o_iActiveOffset  : INT; // Aktif ofset no (0=MCS, 1=G54..4=G57)
     o_stActiveOffset : ST_WorkOffset; // Aktif ofsetin X/Y/Z degerleri
     o_bError         : BOOL; // Hata aktif
-    o_udiErrorID     : UDINT; // Hata kodu (0=Yok, 301=Tampon tasmasi, 302=Makro ozyineleme)
+    o_udiErrorID     : UDINT; // Hata kodu (0=Yok, 301=Tampon tasmasi, 302=Makro ozyineleme, 303=M6/M7 takim no eksik/gecersiz)
     out_ErrorString  : STRING := 'Hata yok'; // Hata kodunun okunabilir metin aciklamasi
 END_VAR
 

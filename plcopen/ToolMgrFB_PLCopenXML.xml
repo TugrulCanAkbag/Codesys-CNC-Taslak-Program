@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2027-01-01T12:10:00" />
+  <contentHeader name="CodesysToolMgrFB" modificationDateTime="2027-01-01T12:10:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation xmlns="" />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="fbToolMgr" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bAutoActive">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="i_bReset">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_pVarList">
+              <type>
+                <pointer>
+                  <baseType>
+                    <derived name="SMC_VARLIST" />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="o_bCommandToolValid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_bError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="o_udiErrorID">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="out_ErrorString">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Hata yok'" />
+              </initialValue>
+            </variable>
+          </outputVars>
+          <inOutVars>
+            <variable name="io_iCommandToolNo">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="io_iActToolNo">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="io_iSetToolNo">
+              <type>
+                <INT />
+              </type>
+            </variable>
+          </inOutVars>
+          <localVars>
+            <variable name="_aVarList">
+              <type>
+                <array>
+                  <dimension lower="0" upper="2" />
+                  <baseType>
+                    <derived name="SMC_SINGLEVAR" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_stVarList">
+              <type>
+                <derived name="SMC_VARLIST" />
+              </type>
+            </variable>
+            <variable name="_fbResetKenar">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbAutoBitisKenar">
+              <type>
+                <derived name="F_TRIG" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// fbToolMgr - Takim Degiskenleri ve SMC_VARLIST Yoneticisi (FileReadTask)
+// ============================================================================
+// Uc temel takim degiskenini yonetir ve SMC_ReadNcFile2.pvl uzerinden tum
+// G-Code programlari ile O9150/O9151 makrolarinin erisimine acar:
+//   - $CommandToolNo$ -&gt; ToolGVL.CommandToolNo (INT, -1=NULL, kalici degil)
+//   - $ActToolNo$     -&gt; RetainGVL.ActToolNo   (INT, RETAIN PERSISTENT, 0=bos)
+//   - $SetToolNo$     -&gt; ToolGVL.SetToolNo     (INT, -1=NULL, &gt;=0 yazilinca
+//                        RetainGVL.ActToolNo'yu gunceller ve -1'e doner)
+//
+// AutoPath_PRG icinde fbAutoPath'ten once cagrilir:
+//   fbTool(
+//       i_bAutoActive     := fbAutoPath.o_bActive,
+//       i_bReset          := IO.bNcReset,
+//       io_iCommandToolNo := ToolGVL.CommandToolNo,
+//       io_iActToolNo     := RetainGVL.ActToolNo,
+//       io_iSetToolNo     := ToolGVL.SetToolNo
+//   );
+//   fbAutoPath(..., i_pVarList := fbTool.o_pVarList);
+// ============================================================================
+
+// 1. SetToolNo &gt;= 0 ise ActToolNo'yu guncelle ve SetToolNo'yu NULL (-1) yap
+//    (HMI, PLC lojigi veya G-Code 'G36 O$SetToolNo$ D..' ile tetiklenebilir)
+IF io_iSetToolNo &gt;= 0 THEN
+    io_iActToolNo := io_iSetToolNo;
+    io_iSetToolNo := -1;
+END_IF;
+
+// 2. NcReset veya program bitisi/iptalinde CommandToolNo'yu NULL (-1) yap
+//    NOT: RetainGVL.ActToolNo (io_iActToolNo) ASLA sifirlanmaz!
+_fbResetKenar(CLK := i_bReset);
+_fbAutoBitisKenar(CLK := i_bAutoActive);
+
+IF _fbResetKenar.Q OR _fbAutoBitisKenar.Q THEN
+    io_iCommandToolNo := -1;
+END_IF;
+
+// 3. SMC_ReadNcFile2.pvl icin G-Code degisken tablosunu her taramada guncelle
+//    (CODESYS kurali: strVarName BUYUK HARF olmalidir; G-Code tarafi
+//     $CommandToolNo$, $ActToolNo$, $SetToolNo$ buyuk/kucuk harf duyarsizdir)
+_aVarList[0].strVarName := 'COMMANDTOOLNO';
+_aVarList[0].eVarType   := SMC_VARTYPE.SMC_TYPE_INT;
+_aVarList[0].pAdr       := ADR(io_iCommandToolNo);
+
+_aVarList[1].strVarName := 'ACTTOOLNO';
+_aVarList[1].eVarType   := SMC_VARTYPE.SMC_TYPE_INT;
+_aVarList[1].pAdr       := ADR(io_iActToolNo);
+
+_aVarList[2].strVarName := 'SETTOOLNO';
+_aVarList[2].eVarType   := SMC_VARTYPE.SMC_TYPE_INT;
+_aVarList[2].pAdr       := ADR(io_iSetToolNo);
+
+_stVarList.wNumberVars  := 3;
+_stVarList.psvVarList   := ADR(_aVarList[0]);
+
+// 4. Cikislar
+o_pVarList          := ADR(_stVarList);
+o_bCommandToolValid := (io_iCommandToolNo &gt;= 0);
+o_bError            := FALSE;
+o_udiErrorID        := 0;
+out_ErrorString     := 'Hata yok';</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbToolMgr
+VAR_INPUT
+    i_bAutoActive : BOOL := FALSE; // fbAutoPath.o_bActive (program bitis/iptalinde CommandToolNo := -1)
+    i_bReset      : BOOL := FALSE; // IO.bNcReset (yukselen kenarda CommandToolNo := -1; ActToolNo korunur)
+END_VAR
+
+VAR_OUTPUT
+    o_pVarList          : POINTER TO SMC_VARLIST; // fbFileRead.i_pVarList baglantisi
+    o_bCommandToolValid : BOOL;                   // TRUE = CommandToolNo &gt;= 0, FALSE = NULL (-1)
+    o_bError            : BOOL;                   // Hata aktif
+    o_udiErrorID        : UDINT;                  // Hata kodu (0 = Hata yok)
+    out_ErrorString     : STRING := 'Hata yok';   // Hata kodunun okunabilir metin aciklamasi
+END_VAR
+
+VAR_IN_OUT
+    io_iCommandToolNo : INT; // ToolGVL.CommandToolNo (-1 = NULL, M6/M7 T.. ile yuklenir)
+    io_iActToolNo     : INT; // RetainGVL.ActToolNo (RETAIN PERSISTENT, asla sifirlanmaz)
+    io_iSetToolNo     : INT; // ToolGVL.SetToolNo (-1 = NULL; &gt;= 0 ise ActToolNo guncellenir)
+END_VAR
+
+VAR
+    _aVarList         : ARRAY[0..2] OF SMC_SINGLEVAR;
+    _stVarList        : SMC_VARLIST;
+    _fbResetKenar     : R_TRIG;
+    _fbAutoBitisKenar : F_TRIG;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">ff8311a2-8d96-4e9d-87f9-4254bcdc0657</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/globalvars" handleUnknown="implementation">
+      <globalVars name="ToolGVL">
+        <variable name="CommandToolNo">
+          <type>
+            <INT />
+          </type>
+          <initialValue>
+            <simpleValue value="-1" />
+          </initialValue>
+        </variable>
+        <variable name="SetToolNo">
+          <type>
+            <INT />
+          </type>
+          <initialValue>
+            <simpleValue value="-1" />
+          </initialValue>
+        </variable>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes xmlns="">
+              <Attribute Name="qualified_only" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+VAR_GLOBAL
+    // M6/M7 T[no] ile istenen gecici takim numarasi (-1 = NULL / bos, 0 = Takim 0)
+    CommandToolNo : INT := -1;
+
+    // Yeni aktif takim yazma komutu (-1 = NULL; &gt;= 0 yazilinca fbToolMgr ActToolNo'yu gunceller ve -1 yapar)
+    SetToolNo     : INT := -1;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">c1ab0d7e-bb79-4325-97e5-c242eaad90eb</ObjectId>
+          </data>
+        </addData>
+      </globalVars>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure xmlns="">
+        <Folder Name="ToolControl">
+          <Object Name="ToolGVL" ObjectId="c1ab0d7e-bb79-4325-97e5-c242eaad90eb" />
+          <Object Name="fbToolMgr" ObjectId="ff8311a2-8d96-4e9d-87f9-4254bcdc0657" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

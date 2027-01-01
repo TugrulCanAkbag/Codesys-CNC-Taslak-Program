@@ -816,6 +816,14 @@ END_TYPE</xhtml>
             <simpleValue value="0.0" />
           </initialValue>
         </variable>
+        <variable name="ActToolNo">
+          <type>
+            <INT />
+          </type>
+          <initialValue>
+            <simpleValue value="0" />
+          </initialValue>
+        </variable>
         <addData>
           <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
             <Attributes xmlns="">
@@ -986,6 +994,9 @@ VAR_GLOBAL PERSISTENT RETAIN
 
     // Spindle Hedef Devri [RPM] (M3/M4 S.. ile guncellenir)
     lrSpindleTargetRpm : LREAL := 0.0;
+
+    // Aktif Takim Numarasi (0 = bos spindle; RETAIN PERSISTENT - enerji kesintisi/resette korunur)
+    ActToolNo : INT := 0;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>

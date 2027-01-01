@@ -225,6 +225,15 @@ END_TYPE</xhtml>
                 </array>
               </type>
             </variable>
+            <variable name="i_pVarList">
+              <type>
+                <pointer>
+                  <baseType>
+                    <derived name="SMC_VARLIST" />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
           </inputVars>
           <outputVars>
             <variable name="o_bReady">
@@ -675,6 +684,7 @@ CASE _iState OF
                 bExecute        := TRUE,
                 bAbort          := FALSE,
                 sFileName       := _sFullPath,
+                pvl             := i_pVarList,
                 fDefaultVel     := i_stConfig.lrDefaultVelG1,
                 fDefaultAccel   := i_stConfig.lrDefaultAccG1,
                 fDefaultDecel   := ABS(i_stConfig.lrDefaultDecG1),
@@ -992,6 +1002,7 @@ VAR_INPUT
     i_stLimitZ      : ST_SoftLimit;  // RetainGVL.stAxisSoftLimits[2] (Z)
     i_bUseTokenMod  : BOOL := FALSE; // Opsiyonel: SMC_ITokenModifier kullan (or. G54..G57)
     i_aTokenMod     : ARRAY[0..15] OF SMC_ITokenModifier; // Opsiyonel: fbWorkOffsetMgr.o_aTokenMod
+    i_pVarList      : POINTER TO SMC_VARLIST; // Opsiyonel: fbToolMgr.o_pVarList ($CommandToolNo$, $ActToolNo$, $SetToolNo$)
 END_VAR
 
 VAR_OUTPUT
