@@ -132609,6 +132609,1028 @@
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">f6895007-dbd0-4a37-abdb-45d6b4fd7e1e</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
+        <Single Name="Name" Type="string">G43_Status_Trace</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">f7aa3620-8073-4c91-b6ec-86ed9eb60303</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639344292420472823</Single>
+      </Single>
+      <Single Name="Object" Type="{f7aa3620-8073-4c91-b6ec-86ed9eb60303}" Method="IArchivable">
+        <Dictionary Type="System.Collections.Hashtable" Name="TraceDataConfig" />
+        <Dictionary Type="System.Collections.Hashtable" Name="TraceOutputConfig" />
+        <Single Name="TraceSettings" Type="{8aaaee37-d2e1-4e99-b58f-acd4f8bf698f}" Method="IArchivable">
+          <Single Name="AutoSave" Type="bool">False</Single>
+          <Null Name="AutoSaveFileName" />
+          <Single Name="RefreshDuration" Type="int">250</Single>
+          <Single Name="BufferPerVariable" Type="uint">60001</Single>
+          <Single Name="HorizontalOrder" Type="bool">True</Single>
+          <Single Name="OverrideRTSBufferSize" Type="bool">False</Single>
+        </Single>
+        <Null Name="RecordList" />
+        <Single Name="Record" Type="{988743cb-81f4-49a7-8a04-2490e2ab1c5e}" Method="IArchivable">
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="VariableList" Type="{adcdd50b-433c-4999-986a-b4c67e7333be}" Method="IArchivable">
+            <List Name="InnerList" Type="System.Collections.ArrayList">
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.stMachinePos.lrZ</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-65536</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">18fc4f05-bffc-4fcc-9da8-53cdc1f72313</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.stAbsolutePos.lrZ</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-16776961</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">3926b5bb-ef19-4213-9e39-ada1d3845045</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.lrActiveHValue</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-16744448</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">a2fcac48-10dd-4e7a-970c-8b787127707c</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">RetainGVL.iActiveHNo</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-23296</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">44ea3adc-9e76-4779-96b0-c4459cc1a437</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.bHActive</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-8388480</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">ec921858-aea8-42d7-99d5-f080a584e2ab</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.stMachinePos.lrX</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-16776961</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">4723f944-de60-45a4-932a-2c08d0007de9</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.stAbsolutePos.lrX</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-16744320</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">645d4d8b-089b-4096-abd5-fb609ab51207</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.stMachinePos.lrY</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-23296</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">6f602217-3778-4c53-ada8-6592f9aeaec8</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.stAbsolutePos.lrY</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-8388480</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">0ad8d05e-03c5-4a58-bc7a-c1960a7e609c</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.iActiveWorkOffset</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-16744448</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">700b96d9-f856-4a8e-be08-9fecfcf2850f</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.iActToolNo</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-16776961</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">db5b6209-9470-4e88-8206-b7278674ea37</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.lrActToolLen</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-16744448</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">d372f141-cef8-4b59-abd9-2a2f95116270</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.lrActToolRadius</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-23296</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">35233ecd-6c13-4459-933b-14557c28a818</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.bInSubProgram</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-8388480</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">a223a5e2-242d-47a6-a614-6c3e38267da8</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">Motion_PRG.fbAutoMotion.o_iActiveMacroNo</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-65536</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">1ed0552c-d26f-4f92-8908-7e00f27f6450</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.diDecodedLine</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-16744320</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">41304640-3ed3-4c73-8cb1-09f8bf97a7f2</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">HMI.stStatus.diActiveLine</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-16776961</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">b0b0b2ff-1fc8-4465-b15b-a011268477dd</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">AutoPath_PRG.fbWorkOffset.o_udiErrorID</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-65536</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">9ce93c4d-ac42-4ebb-a54f-8746b6ddd85b</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+              <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+                <Single Name="VariableName" Type="string">AutoPath_PRG.fbAutoPath.o_udiErrorID</Single>
+                <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+                <Single Name="GraphColor" Type="int">-23296</Single>
+                <Single Name="GraphName" Type="string"></Single>
+                <Single Name="GraphType" Type="int">1</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="MaxWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+                <Single Name="MaxColor" Type="int">-65536</Single>
+                <Single Name="MinWarningArea" Type="float">0</Single>
+                <Single Name="ActivateMinWarning" Type="bool">False</Single>
+                <Single Name="MinColor" Type="int">-16777216</Single>
+                <Single Name="YAxis" Type="int">0</Single>
+                <Single Name="guid" Type="System.Guid">2881871f-8635-4953-819e-10e763e93a05</Single>
+                <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                  <Single Name="Mode" Type="int">0</Single>
+                  <Single Name="Min" Type="double">-12</Single>
+                  <Single Name="Max" Type="double">12</Single>
+                  <Single Name="Range" Type="double">24</Single>
+                  <Single Name="DrawDesc" Type="bool">False</Single>
+                  <Single Name="Desc" Type="string"></Single>
+                  <Single Name="Col" Type="int">-16777216</Single>
+                  <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                    <Single Name="Name" Type="string">Arial</Single>
+                    <Single Name="Size" Type="float">8</Single>
+                    <Single Name="Flags" Type="uint">0</Single>
+                  </Single>
+                  <Single Name="Grid" Type="bool">True</Single>
+                  <Single Name="GridCol" Type="int">-8355712</Single>
+                  <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                  <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                  <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                </Single>
+                <Single Name="Enabled" Type="bool">True</Single>
+              </Single>
+            </List>
+          </Single>
+          <Single Name="TriggerVariable" Type="string"></Single>
+          <Single Name="TriggerEdge" Type="{33a32e6c-d512-4195-9e73-520baca05512}">None</Single>
+          <Single Name="TriggerLevel" Type="string"></Single>
+          <Single Name="TriggerPosition" Type="byte">51</Single>
+          <Single Name="TriggerFlags" Type="{7be0d640-5118-4d1b-bbfd-95754f90c80d}">Undefined</Single>
+          <Single Name="TaskName" Type="string">EtherCAT_Task</Single>
+          <Single Name="BufferEntries" Type="uint">2000</Single>
+          <Single Name="EveryNCycles" Type="uint">1</Single>
+          <Single Name="guidPOU" Type="System.Guid">910e4686-20f1-4503-b2ef-bbd5e717a71c</Single>
+          <Single Name="Comment" Type="string">G43/G44/G49 Takim Boy Telafisi ve CncStatusFB (MCS/WCS/SubProgram/Takim) Dogrulama Trace</Single>
+          <Single Name="Condition" Type="string"></Single>
+          <Single Name="MicroSeconds" Type="bool">False</Single>
+          <Single Name="Autostart" Type="bool">False</Single>
+          <Single Name="GenerateVisuCode" Type="bool">False</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="Selected" Type="bool">False</Single>
+          <Single Name="RecordName" Type="string">G43_Status_Trace</Single>
+          <Single Name="PostTriggerSamples" Type="uint">51</Single>
+          <Single Name="Appearance" Type="{99dff181-10ad-4b60-af8a-66ab1d5eebe9}" Method="IArchivable">
+            <Single Name="tAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">0</Single>
+              <Single Name="Max" Type="double">30000</Single>
+              <Single Name="Range" Type="double">30000</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1000</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+            <Single Name="yAxisCommon" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+            <Single Name="diagSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+          </Single>
+          <Single Name="WrittenWithVersionGE_V3420" Type="bool">True</Single>
+          <Single Name="WrittenWithVersionGE_V3510" Type="bool">True</Single>
+          <Single Name="TimeAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">0</Single>
+            <Single Name="Max" Type="double">30000</Single>
+            <Single Name="Range" Type="double">30000</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1000</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Diagrams" Type="{09c4e4de-82a7-4bc3-b8ac-0eed481c722d}" Method="IArchivable">
+            <List2 Name="Diagrams">
+              <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+                <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+                  <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+                    <Single Name="Col" Type="int">-1</Single>
+                    <Single Name="ColSel" Type="int">-657956</Single>
+                  </Single>
+                  <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                    <Single Name="Mode" Type="int">0</Single>
+                    <Single Name="Min" Type="double">-250</Single>
+                    <Single Name="Max" Type="double">220</Single>
+                    <Single Name="Range" Type="double">470</Single>
+                    <Single Name="DrawDesc" Type="bool">False</Single>
+                    <Single Name="Desc" Type="string"></Single>
+                    <Single Name="Col" Type="int">-16777216</Single>
+                    <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                      <Single Name="Name" Type="string">Arial</Single>
+                      <Single Name="Size" Type="float">8</Single>
+                      <Single Name="Flags" Type="uint">0</Single>
+                    </Single>
+                    <Single Name="Grid" Type="bool">True</Single>
+                    <Single Name="GridCol" Type="int">-8355712</Single>
+                    <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                    <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                    <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                  </Single>
+                </Single>
+                <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+                  <List2 Name="Variables">
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">18fc4f05-bffc-4fcc-9da8-53cdc1f72313</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">3926b5bb-ef19-4213-9e39-ada1d3845045</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">a2fcac48-10dd-4e7a-970c-8b787127707c</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">44ea3adc-9e76-4779-96b0-c4459cc1a437</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">ec921858-aea8-42d7-99d5-f080a584e2ab</Single>
+                    </Single>
+                  </List2>
+                </Single>
+                <Single Name="Name" Type="string">Z_MCS_ve_WCS_Karsilastirma</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+              </Single>
+              <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+                <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+                  <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+                    <Single Name="Col" Type="int">-1</Single>
+                    <Single Name="ColSel" Type="int">-657956</Single>
+                  </Single>
+                  <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                    <Single Name="Mode" Type="int">0</Single>
+                    <Single Name="Min" Type="double">-10</Single>
+                    <Single Name="Max" Type="double">180</Single>
+                    <Single Name="Range" Type="double">190</Single>
+                    <Single Name="DrawDesc" Type="bool">False</Single>
+                    <Single Name="Desc" Type="string"></Single>
+                    <Single Name="Col" Type="int">-16777216</Single>
+                    <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                      <Single Name="Name" Type="string">Arial</Single>
+                      <Single Name="Size" Type="float">8</Single>
+                      <Single Name="Flags" Type="uint">0</Single>
+                    </Single>
+                    <Single Name="Grid" Type="bool">True</Single>
+                    <Single Name="GridCol" Type="int">-8355712</Single>
+                    <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                    <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                    <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                  </Single>
+                </Single>
+                <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+                  <List2 Name="Variables">
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">4723f944-de60-45a4-932a-2c08d0007de9</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">645d4d8b-089b-4096-abd5-fb609ab51207</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">6f602217-3778-4c53-ada8-6592f9aeaec8</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">0ad8d05e-03c5-4a58-bc7a-c1960a7e609c</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">700b96d9-f856-4a8e-be08-9fecfcf2850f</Single>
+                    </Single>
+                  </List2>
+                </Single>
+                <Single Name="Name" Type="string">XY_MCS_ve_WCS</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+              </Single>
+              <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+                <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+                  <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+                    <Single Name="Col" Type="int">-1</Single>
+                    <Single Name="ColSel" Type="int">-657956</Single>
+                  </Single>
+                  <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                    <Single Name="Mode" Type="int">0</Single>
+                    <Single Name="Min" Type="double">-5</Single>
+                    <Single Name="Max" Type="double">100</Single>
+                    <Single Name="Range" Type="double">105</Single>
+                    <Single Name="DrawDesc" Type="bool">False</Single>
+                    <Single Name="Desc" Type="string"></Single>
+                    <Single Name="Col" Type="int">-16777216</Single>
+                    <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                      <Single Name="Name" Type="string">Arial</Single>
+                      <Single Name="Size" Type="float">8</Single>
+                      <Single Name="Flags" Type="uint">0</Single>
+                    </Single>
+                    <Single Name="Grid" Type="bool">True</Single>
+                    <Single Name="GridCol" Type="int">-8355712</Single>
+                    <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                    <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                    <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                  </Single>
+                </Single>
+                <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+                  <List2 Name="Variables">
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">db5b6209-9470-4e88-8206-b7278674ea37</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">d372f141-cef8-4b59-abd9-2a2f95116270</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">35233ecd-6c13-4459-933b-14557c28a818</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">a223a5e2-242d-47a6-a614-6c3e38267da8</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">1ed0552c-d26f-4f92-8908-7e00f27f6450</Single>
+                    </Single>
+                  </List2>
+                </Single>
+                <Single Name="Name" Type="string">Takim_ve_SubProgram</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+              </Single>
+              <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+                <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+                  <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+                    <Single Name="Col" Type="int">-1</Single>
+                    <Single Name="ColSel" Type="int">-657956</Single>
+                  </Single>
+                  <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+                    <Single Name="Mode" Type="int">0</Single>
+                    <Single Name="Min" Type="double">-5</Single>
+                    <Single Name="Max" Type="double">320</Single>
+                    <Single Name="Range" Type="double">325</Single>
+                    <Single Name="DrawDesc" Type="bool">False</Single>
+                    <Single Name="Desc" Type="string"></Single>
+                    <Single Name="Col" Type="int">-16777216</Single>
+                    <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                      <Single Name="Name" Type="string">Arial</Single>
+                      <Single Name="Size" Type="float">8</Single>
+                      <Single Name="Flags" Type="uint">0</Single>
+                    </Single>
+                    <Single Name="Grid" Type="bool">True</Single>
+                    <Single Name="GridCol" Type="int">-8355712</Single>
+                    <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+                    <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+                    <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+                  </Single>
+                </Single>
+                <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+                  <List2 Name="Variables">
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">41304640-3ed3-4c73-8cb1-09f8bf97a7f2</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">b0b0b2ff-1fc8-4465-b15b-a011268477dd</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">9ce93c4d-ac42-4ebb-a54f-8746b6ddd85b</Single>
+                    </Single>
+                    <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                      <Single Name="Visible" Type="bool">True</Single>
+                      <Single Name="ReferencedVarGuid" Type="System.Guid">2881871f-8635-4953-819e-10e763e93a05</Single>
+                    </Single>
+                  </List2>
+                </Single>
+                <Single Name="Name" Type="string">Satir_ve_Hata</Single>
+                <Single Name="Visible" Type="bool">True</Single>
+              </Single>
+            </List2>
+          </Single>
+        </Single>
+        <Single Name="AppGuid" Type="System.Guid">674fb551-8979-4aeb-95c3-beedfbcb1c20</Single>
+        <Single Name="DownloadGuid" Type="System.Guid">78147382-e192-4881-9f90-1b01d44a70e6</Single>
+        <Single Name="ExitGuid" Type="System.Guid">52962a35-9f14-4eb5-9d06-c58c5d1d8616</Single>
+        <Dictionary Type="System.Collections.Hashtable" Name="VisuCodeGuids" />
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">f3d9e2b0-8101-4e30-9c01-800000000001</Single>
         <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">Tool_Macro_Trace</Single>
@@ -154767,7 +155789,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639344283388678100</Single>
+        <Single Name="Timestamp" Type="long">639344333106985387</Single>
       </Single>
       <Single Name="Object" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -154811,6 +155833,9 @@ VAR_GLOBAL
 	stStatus            : ST_CncStatus;
 	bStatusError        : BOOL;
 	sStatusErrorString  : STRING;
+	
+	stAlarms : ST_SystemAlarms;
+	
 END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">05e123e6-80e8-4760-b00f-1ff94a63e502_Decl_LineIds</Single>
           </Single>
@@ -155222,7 +156247,7 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">d746aaf8-d852-41ac-9e5a-05004db4a770</Single>
+        <Single Name="Guid" Type="System.Guid">2a5897f0-5412-4fdb-ae8e-30c5ec5ab7a4</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">AutoControl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
@@ -155248,7 +156273,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639344282513496564</Single>
+        <Single Name="Timestamp" Type="long">639344332739076859</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -155265,7 +156290,7 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">fe8622ee-8bbd-447e-a5b5-3539f4808f94</Single>
+        <Single Name="Guid" Type="System.Guid">0b51a650-be5e-49ac-aacf-088dd7e92905</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">AxisControl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
@@ -155291,7 +156316,7 @@ END_VAR</Single>
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639343595190532340</Single>
+        <Single Name="Timestamp" Type="long">639344332867478492</Single>
       </Single>
       <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
         <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
@@ -155609,6 +156634,49 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">cbbaaf45-fce3-484f-a43f-c682c99ebaa7</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="Name" Type="string">SystemAlarm</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">829a18f2-c514-4f6e-9634-1df173429203</Single>
+            </Key>
+            <Value>
+              <Single Type="{829a18f2-c514-4f6e-9634-1df173429203}" Method="IArchivable">
+                <Dictionary Type="{fa2ee218-a39b-4b6d-b249-49dbddbd168a}" Name="ParentObjects">
+                  <Entry>
+                    <Key>
+                      <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+                    </Key>
+                    <Value>
+                      <Single Type="System.Guid">85eccc1b-6dfc-4b37-9ca7-8f042ee7614d</Single>
+                    </Value>
+                  </Entry>
+                </Dictionary>
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">738bea1e-99bb-4f04-90bb-a7a567e74e3a</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639344332970778727</Single>
+      </Single>
+      <Single Name="Object" Type="{738bea1e-99bb-4f04-90bb-a7a567e74e3a}" Method="IArchivable">
+        <Single Name="StructuredViewGuid" Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">85eccc1b-6dfc-4b37-9ca7-8f042ee7614d</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">2_FB</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">7df946cb-05eb-4da6-aea4-60f3bb7a413c</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
         <Single Name="Name" Type="string">ToolControl</Single>
@@ -155724,7 +156792,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639344283496334026</Single>
+        <Single Name="Timestamp" Type="long">639344289947060833</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -155743,7 +156811,9 @@ fbWorkOffset(
     i_alrToolLength      := RetainGVL.alrToolLength,
     i_iActiveHNo         := RetainGVL.iActiveHNo,
     i_bFeedMmPerMin      := RetainGVL.bFeedMmPerMin,
-    i_bReset             := IO.bNcReset
+    i_bReset             := IO.bNcReset,
+    o_bError             =&gt; HMI.bWorkOffsetError,
+    out_ErrorString      =&gt; HMI.sWorkOffsetErrorString
 );
 
 fbTool(
@@ -155787,7 +156857,7 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">aa9e69f0-e056-4f3c-a4b1-fbf415e13e4e_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">268</Single>
+        <Single Name="UniqueIdGenerator" Type="string">278</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
@@ -155833,7 +156903,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639344284826176819</Single>
+        <Single Name="Timestamp" Type="long">639344333936901375</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -155847,7 +156917,8 @@ P5_Mpg();
 P6_Auto();
 P7_MCode();
 P8_CncStatus();
-P3_Gantry();</Single>
+P3_Gantry();
+P9_SystemAlarms();</Single>
             <Single Name="LineInfoPersistence" Type="string">ddcb1b88-2495-403e-9f31-21f33997b195_Impl_LineIds</Single>
           </Single>
         </Single>
@@ -155866,6 +156937,8 @@ VAR
 	fbAutoMpgSim  	: fbMpgSim;
 	fbCncDurum 	 	: fbCncStatus;
 	fbAutoMCode     : fbMCode;
+	fbAlarmlar 		: fbSystemAlarm;
+	
     bMFinish        : BOOL;
 	
 	tonMDelay : TON;
@@ -155874,7 +156947,7 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">ddcb1b88-2495-403e-9f31-21f33997b195_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">553</Single>
+        <Single Name="UniqueIdGenerator" Type="string">556</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
@@ -156092,7 +157165,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">d746aaf8-d852-41ac-9e5a-05004db4a770</Single>
+                      <Single Type="System.Guid">2a5897f0-5412-4fdb-ae8e-30c5ec5ab7a4</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -156104,7 +157177,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639344282513746574</Single>
+        <Single Name="Timestamp" Type="long">639344332739416871</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -156137,7 +157210,7 @@ END_TYPE</Single>
         </Single>
         <Single Name="UniqueIdGenerator" Type="string">23</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">d746aaf8-d852-41ac-9e5a-05004db4a770</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">2a5897f0-5412-4fdb-ae8e-30c5ec5ab7a4</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -156182,7 +157255,7 @@ END_TYPE</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">d746aaf8-d852-41ac-9e5a-05004db4a770</Single>
+                      <Single Type="System.Guid">2a5897f0-5412-4fdb-ae8e-30c5ec5ab7a4</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -156195,7 +157268,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639344282513556565</Single>
+        <Single Name="Timestamp" Type="long">639344332739196866</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -156732,7 +157805,7 @@ END_VAR</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">d746aaf8-d852-41ac-9e5a-05004db4a770</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">2a5897f0-5412-4fdb-ae8e-30c5ec5ab7a4</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -156777,7 +157850,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">d746aaf8-d852-41ac-9e5a-05004db4a770</Single>
+                      <Single Type="System.Guid">2a5897f0-5412-4fdb-ae8e-30c5ec5ab7a4</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -156790,7 +157863,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639344282513646561</Single>
+        <Single Name="Timestamp" Type="long">639344332739316864</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -156853,6 +157926,59 @@ END_IF;
 // 2. GANTRY EKSEN YONLENDIRME VE EKSEN DURUMLARININ OKUNMASI
 // ============================================================================
 // Slot indeksleri: 1=Axis_X, 2=Axis_Y, 3=Axis_Z, 4=Axis_VirtualMaster
+_fbReadAxisErr[1](Axis := io_AxisX,         Enable := TRUE);
+_fbReadAxisErr[2](Axis := io_AxisY,         Enable := TRUE);
+_fbReadAxisErr[3](Axis := io_AxisZ,         Enable := TRUE);
+_fbReadAxisErr[4](Axis := io_VirtualMaster, Enable := TRUE);
+
+_abSlotPowered[1] := io_AxisX.bRegulatorRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+_abSlotFault[1]   := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
+_alrSlotPos[1]    := io_AxisX.fSetPosition;
+_alrSlotVel[1]    := io_AxisX.fSetVelocity;
+_alrSlotPosLim[1] := io_AxisX.fSWLimitPositive;
+_alrSlotNegLim[1] := io_AxisX.fSWLimitNegative;
+IF _fbReadAxisErr[1].AxisErrorID &lt;&gt; 0 THEN
+    _adwSlotDrvErr[1] := _fbReadAxisErr[1].AxisErrorID;
+ELSE
+    _adwSlotDrvErr[1] := io_AxisX.dwErrorID;
+END_IF;
+
+_abSlotPowered[2] := io_AxisY.bRegulatorRealState AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+_abSlotFault[2]   := io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
+_alrSlotPos[2]    := io_AxisY.fSetPosition;
+_alrSlotVel[2]    := io_AxisY.fSetVelocity;
+_alrSlotPosLim[2] := io_AxisY.fSWLimitPositive;
+_alrSlotNegLim[2] := io_AxisY.fSWLimitNegative;
+IF _fbReadAxisErr[2].AxisErrorID &lt;&gt; 0 THEN
+    _adwSlotDrvErr[2] := _fbReadAxisErr[2].AxisErrorID;
+ELSE
+    _adwSlotDrvErr[2] := io_AxisY.dwErrorID;
+END_IF;
+
+_abSlotPowered[3] := io_AxisZ.bRegulatorRealState AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+_abSlotFault[3]   := io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
+_alrSlotPos[3]    := io_AxisZ.fSetPosition;
+_alrSlotVel[3]    := io_AxisZ.fSetVelocity;
+_alrSlotPosLim[3] := io_AxisZ.fSWLimitPositive;
+_alrSlotNegLim[3] := io_AxisZ.fSWLimitNegative;
+IF _fbReadAxisErr[3].AxisErrorID &lt;&gt; 0 THEN
+    _adwSlotDrvErr[3] := _fbReadAxisErr[3].AxisErrorID;
+ELSE
+    _adwSlotDrvErr[3] := io_AxisZ.dwErrorID;
+END_IF;
+
+_abSlotPowered[4] := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
+_abSlotFault[4]   := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
+_alrSlotPos[4]    := io_VirtualMaster.fSetPosition;
+_alrSlotVel[4]    := io_VirtualMaster.fSetVelocity;
+_alrSlotPosLim[4] := io_VirtualMaster.fSWLimitPositive;
+_alrSlotNegLim[4] := io_VirtualMaster.fSWLimitNegative;
+IF _fbReadAxisErr[4].AxisErrorID &lt;&gt; 0 THEN
+    _adwSlotDrvErr[4] := _fbReadAxisErr[4].AxisErrorID;
+ELSE
+    _adwSlotDrvErr[4] := io_VirtualMaster.dwErrorID;
+END_IF;
+
 IF _iState = 0 THEN
     _iGantryUse := i_iGantryMode;
 ELSE
@@ -156876,42 +158002,24 @@ ELSE
     _iSlotY       := 2;
 END_CASE;
 
-// Aktif X ve Y kanallarinin durumunu ve pozisyonunu oku
+// Aktif X, Y ve Z kanallarinin durumunu ve pozisyonunu oku
+_bAllPowered  := _abSlotPowered[_iSlotX] AND _abSlotPowered[_iSlotY] AND _abSlotPowered[3];
+_bAnyFault    := _abSlotFault[_iSlotX]   OR  _abSlotFault[_iSlotY]   OR  _abSlotFault[3];
+_bAxesVelZero := (ABS(_alrSlotVel[_iSlotX]) &lt;= 0.05)
+             AND (ABS(_alrSlotVel[_iSlotY]) &lt;= 0.05)
+             AND (ABS(_alrSlotVel[3])       &lt;= 0.05);
+_lrCurPosX    := _alrSlotPos[_iSlotX];
+_lrCurPosY    := _alrSlotPos[_iSlotY];
+
 CASE _iSlotX OF
-    1:
-        _bAllPowered    := io_AxisX.bRegulatorRealState AND (io_AxisX.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-        _bAnyFault      := io_AxisX.bError OR (io_AxisX.nAxisState = SMC_AXIS_STATE.errorstop);
-        _bAllStandstill := (io_AxisX.nAxisState = SMC_AXIS_STATE.standstill);
-        _bAxesVelZero   := (ABS(io_AxisX.fSetVelocity) &lt;= 0.05);
-        _lrCurPosX      := io_AxisX.fSetPosition;
-    4:
-        _bAllPowered    := io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-        _bAnyFault      := io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
-        _bAllStandstill := (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
-        _bAxesVelZero   := (ABS(io_VirtualMaster.fSetVelocity) &lt;= 0.05);
-        _lrCurPosX      := io_VirtualMaster.fSetPosition;
+    1: _bAllStandstill := (io_AxisX.nAxisState = SMC_AXIS_STATE.standstill);
+    4: _bAllStandstill := (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
 END_CASE;
-
 CASE _iSlotY OF
-    2:
-        _bAllPowered    := _bAllPowered AND io_AxisY.bRegulatorRealState AND (io_AxisY.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-        _bAnyFault      := _bAnyFault OR io_AxisY.bError OR (io_AxisY.nAxisState = SMC_AXIS_STATE.errorstop);
-        _bAllStandstill := _bAllStandstill AND (io_AxisY.nAxisState = SMC_AXIS_STATE.standstill);
-        _bAxesVelZero   := _bAxesVelZero AND (ABS(io_AxisY.fSetVelocity) &lt;= 0.05);
-        _lrCurPosY      := io_AxisY.fSetPosition;
-    4:
-        _bAllPowered    := _bAllPowered AND io_VirtualMaster.bRegulatorRealState AND (io_VirtualMaster.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-        _bAnyFault      := _bAnyFault OR io_VirtualMaster.bError OR (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.errorstop);
-        _bAllStandstill := _bAllStandstill AND (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
-        _bAxesVelZero   := _bAxesVelZero AND (ABS(io_VirtualMaster.fSetVelocity) &lt;= 0.05);
-        _lrCurPosY      := io_VirtualMaster.fSetPosition;
+    2: _bAllStandstill := _bAllStandstill AND (io_AxisY.nAxisState = SMC_AXIS_STATE.standstill);
+    4: _bAllStandstill := _bAllStandstill AND (io_VirtualMaster.nAxisState = SMC_AXIS_STATE.standstill);
 END_CASE;
-
-// Z ekseni her zaman dogrudan kontrol edilir
-_bAllPowered    := _bAllPowered AND io_AxisZ.bRegulatorRealState AND (io_AxisZ.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
-_bAnyFault      := _bAnyFault OR io_AxisZ.bError OR (io_AxisZ.nAxisState = SMC_AXIS_STATE.errorstop);
 _bAllStandstill := _bAllStandstill AND (io_AxisZ.nAxisState = SMC_AXIS_STATE.standstill);
-_bAxesVelZero   := _bAxesVelZero AND (ABS(io_AxisZ.fSetVelocity) &lt;= 0.05);
 
 // Gantry kaybinda VirtualMaster fbGantry tarafindan durdurulur; diger aktif eksenler kontrol edilir
 IF _bGantryLostStop THEN
@@ -156957,8 +158065,9 @@ _bCanQuickStop := (NOT _bAnyFault)
 // ============================================================================
 // 3. DURUM MAKINESI (CASE)
 // ============================================================================
-_bEntry     := (_iState &lt;&gt; _iPrevState);
-_iPrevState := _iState;
+_bEntry        := (_iState &lt;&gt; _iPrevState);
+_iPrevState    := _iState;
+_bCaptureFault := FALSE;
 
 CASE _iState OF
 
@@ -156977,9 +158086,16 @@ CASE _iState OF
         _piLatchedStart.dZ := io_AxisZ.fSetPosition;
 
         IF _fbRtrigReset.Q THEN
-            o_udiErrorID  := 0;
-            o_wSmcErrorID := SMC_ERROR.SMC_NO_ERROR;
-            _bProgramDone := FALSE;
+            o_udiErrorID       := 0;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bProgramDone      := FALSE;
         END_IF;
 
         IF _fbRtrigStart.Q THEN
@@ -157008,6 +158124,13 @@ CASE _iState OF
                 // Tum on kontroller gecti: fbFileRead'i baslat
                 o_udiErrorID       := 0;
                 o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+                o_diErrorLine      := 0;
+                _sFaultAxis        := '';
+                _sFaultDir         := '';
+                _iFaultKind        := 0;
+                _iFaultSlotLatched := 0;
+                _iFaultMacroNo     := 0;
+                _dwFaultDrvID      := 0;
                 _iLatchedGantry    := i_iGantryMode;
                 _iLatchedMode      := i_iMode;
                 _bGantryRouted     := (i_iGantryMode = 1) OR (i_iGantryMode = 2);
@@ -157030,17 +158153,26 @@ CASE _iState OF
 
         IF i_bReset THEN
             // NcReset en ust oncelik: hatasiz iptal et ve fbFileRead'i sifirla
-            _bGantryRouted   := FALSE;
-            _bGantryLostStop := FALSE;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
-            _iState          := 75;
+            _bGantryRouted     := FALSE;
+            _bGantryLostStop   := FALSE;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bStartLockout     := i_bStart;
+            _iState            := 75;
         ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
             _udiPendingError := 204;
+            _bCaptureFault   := TRUE;
             _iState          := 75;
         ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
             _udiPendingError := 203;
+            _bCaptureFault   := TRUE;
             _iState          := 75;
         ELSIF i_bPathError THEN
             _udiPendingError := 201;
@@ -157067,11 +158199,18 @@ CASE _iState OF
         IF i_bReset THEN
             // NcReset: eksenler saglikliysa once 70'te bQuick_Stop ile yol ustunde frenle,
             // ariza / enerji kesintisi / Gantry kaybi varsa dogrudan 72'de eksenleri birak
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
-            _bIpoQuickStop   := TRUE;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            _bStartLockout     := i_bStart;
+            _bIpoQuickStop     := TRUE;
             IF _bCanQuickStop THEN
                 _iState := 70;
             ELSE
@@ -157086,28 +158225,33 @@ CASE _iState OF
             _bIpoHoldFreeze  := TRUE;
             _bGantryLostStop := TRUE;
             _udiPendingError := 204;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             _udiPendingError := 203;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF (NOT _bEntry) AND _fbIpo.bError THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             o_wSmcErrorID    := _fbIpo.wErrorID;
             _udiPendingError := 202;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF (NOT _bEntry) AND _bAnyCtrlError THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             o_wSmcErrorID    := _wCtrlErrID;
             _udiPendingError := 205;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF (NOT _bEntry) AND _bAnyCtrlAborted THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             _udiPendingError := 207;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF i_bPathError THEN
             _bIpoQuickStop   := TRUE;
@@ -157144,11 +158288,18 @@ CASE _iState OF
         _poqIpoIn     := i_poqDataIn;
 
         IF i_bReset THEN
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
-            _bIpoQuickStop   := TRUE;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            _bStartLockout     := i_bStart;
+            _bIpoQuickStop     := TRUE;
             IF _bCanQuickStop THEN
                 _iState := 70;
             ELSE
@@ -157162,28 +158313,33 @@ CASE _iState OF
             _bIpoHoldFreeze  := TRUE;
             _bGantryLostStop := TRUE;
             _udiPendingError := 204;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             _udiPendingError := 203;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF _fbIpo.bError THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             o_wSmcErrorID    := _fbIpo.wErrorID;
             _udiPendingError := 202;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF _bAnyCtrlError THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             o_wSmcErrorID    := _wCtrlErrID;
             _udiPendingError := 205;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF _bAnyCtrlAborted THEN
             _bIpoQuickStop   := TRUE;
             _bIpoHoldFreeze  := TRUE;
             _udiPendingError := 207;
+            _bCaptureFault   := TRUE;
             _iState          := 72;
         ELSIF i_bPathError THEN
             _bIpoQuickStop   := TRUE;
@@ -157221,10 +158377,17 @@ CASE _iState OF
 
         // NcReset bu adimda aktifse iptal bayragini koru; eksenler saglikliysa bQuick_Stop bitene kadar bekle
         IF i_bReset THEN
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            _bStartLockout     := i_bStart;
         END_IF;
 
         IF _bGantryRouted AND (NOT i_bGantryActive) THEN
@@ -157232,12 +158395,14 @@ CASE _iState OF
             _bGantryLostStop := TRUE;
             IF NOT _bResetCancel THEN
                 _udiPendingError := 204;
+                _bCaptureFault   := TRUE;
             END_IF;
             _iState := 72;
         ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
             _bIpoHoldFreeze := TRUE;
             IF (NOT _bResetCancel) AND (_udiPendingError = 0) THEN
                 _udiPendingError := 203;
+                _bCaptureFault   := TRUE;
             END_IF;
             _iState := 72;
         ELSIF _fbIpo.bError OR _bAnyCtrlError OR _bAnyCtrlAborted THEN
@@ -157253,6 +158418,7 @@ CASE _iState OF
                 ELSE
                     _udiPendingError := 207;
                 END_IF;
+                _bCaptureFault := TRUE;
             END_IF;
             _iState := 72;
         ELSIF _fbIpo.bDone OR (NOT _fbIpo.bBusy)
@@ -157284,12 +158450,19 @@ CASE _iState OF
         _poqIpoIn       := i_poqDataIn;
 
         IF i_bReset THEN
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _bGantryRouted   := FALSE;
-            _bGantryLostStop := FALSE;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bGantryRouted     := FALSE;
+            _bGantryLostStop   := FALSE;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            _bStartLockout     := i_bStart;
         ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
             _bGantryLostStop := TRUE;
             IF _udiPendingError = 0 THEN
@@ -157327,13 +158500,20 @@ CASE _iState OF
         _poqIpoIn       := i_poqDataIn;
 
         IF i_bReset THEN
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _bGantryRouted   := FALSE;
-            _bGantryLostStop := FALSE;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
-            _iState          := 74;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bGantryRouted     := FALSE;
+            _bGantryLostStop   := FALSE;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            _bStartLockout     := i_bStart;
+            _iState            := 74;
         ELSIF _bGantryRouted AND (NOT i_bGantryActive) AND (NOT _bGantryLostStop) THEN
             _bGantryLostStop := TRUE;
             IF _udiPendingError = 0 THEN
@@ -157369,12 +158549,19 @@ CASE _iState OF
         _poqIpoIn    := 0;
 
         IF i_bReset THEN
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _bGantryRouted   := FALSE;
-            _bGantryLostStop := FALSE;
-            _bResetCancel    := TRUE;
-            _udiPendingError := 0;
-            _bStartLockout   := i_bStart;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bGantryRouted     := FALSE;
+            _bGantryLostStop   := FALSE;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            _bStartLockout     := i_bStart;
         END_IF;
 
         IF (NOT _bEntry) AND (NOT _fbIpo.bBusy)
@@ -157398,10 +158585,17 @@ CASE _iState OF
         _poqIpoIn    := 0;
 
         IF i_bReset THEN
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _udiPendingError := 0;
-            _bResetCancel    := TRUE;
-            _bStartLockout   := i_bStart;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _udiPendingError   := 0;
+            _bResetCancel      := TRUE;
+            _bStartLockout     := i_bStart;
         END_IF;
 
         IF (NOT _bEntry) AND i_bPathReady AND (NOT i_bPathActive) THEN
@@ -157439,20 +158633,129 @@ CASE _iState OF
         _poqIpoIn  := 0;
 
         IF _fbRtrigReset.Q THEN
-            o_udiErrorID     := 0;
-            o_wSmcErrorID    := SMC_ERROR.SMC_NO_ERROR;
-            _udiPendingError := 0;
-            _bGantryRouted   := FALSE;
-            _bGantryLostStop := FALSE;
-            _bResetCancel    := FALSE;
-            _bProgramDone    := FALSE;
-            _bStartLockout   := i_bStart;
-            _iState          := 0;
+            o_udiErrorID       := 0;
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _udiPendingError   := 0;
+            _bGantryRouted     := FALSE;
+            _bGantryLostStop   := FALSE;
+            _bResetCancel      := FALSE;
+            _bProgramDone      := FALSE;
+            _bStartLockout     := i_bStart;
+            _iState            := 0;
         END_IF;
 
 ELSE
     _iState := 0;
 END_CASE;
+
+// ============================================================================
+// 3.1 HATA ANINDA SATIR NO, AKTIF MAKRO, ARIZALI EKSEN VE LIMIT YONU TESHISI
+// ============================================================================
+IF _bCaptureFault THEN
+    IF _fbIpo.iActObjectSourceNo &gt;= 0 THEN
+        o_diErrorLine := _fbIpo.iActObjectSourceNo + 1;
+    END_IF;
+    IF _iMacroDepth &gt; 0 THEN
+        _iFaultMacroNo := _aiMacroStack[_iMacroDepth - 1];
+    ELSE
+        _iFaultMacroNo := 0;
+    END_IF;
+
+    // Arizali aktif kanali tespit et (once eksen/ctrl hatasi, sonra enerji kesintisi)
+    _iFaultSlot := 0;
+    IF _abSlotFault[_iSlotX] OR _fbCtrl[_iSlotX].bError THEN
+        _iFaultSlot := _iSlotX;
+    ELSIF _abSlotFault[_iSlotY] OR _fbCtrl[_iSlotY].bError THEN
+        _iFaultSlot := _iSlotY;
+    ELSIF _abSlotFault[3] OR _fbCtrl[3].bError THEN
+        _iFaultSlot := 3;
+    ELSIF NOT _abSlotPowered[_iSlotX] THEN
+        _iFaultSlot := _iSlotX;
+    ELSIF NOT _abSlotPowered[_iSlotY] THEN
+        _iFaultSlot := _iSlotY;
+    ELSIF NOT _abSlotPowered[3] THEN
+        _iFaultSlot := 3;
+    END_IF;
+
+    _iFaultSlotLatched := _iFaultSlot;
+    IF _iFaultSlot &gt; 0 THEN
+        IF _iFaultSlot = _iSlotX THEN
+            _sFaultAxis := 'X';
+        ELSIF _iFaultSlot = _iSlotY THEN
+            _sFaultAxis := 'Y';
+        ELSE
+            _sFaultAxis := 'Z';
+        END_IF;
+
+        IF _fbCtrl[_iFaultSlot].bError THEN
+            o_wSmcErrorID := _fbCtrl[_iFaultSlot].iErrorID;
+        END_IF;
+        _dwFaultDrvID := _adwSlotDrvErr[_iFaultSlot];
+
+        IF _fbReadAxisErr[_iFaultSlot].SWEndSwitchActive
+        OR (_fbCtrl[_iFaultSlot].bError AND (_fbCtrl[_iFaultSlot].iErrorID = SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED)) THEN
+            _iFaultKind := 1;
+            IF o_wSmcErrorID = SMC_ERROR.SMC_NO_ERROR THEN
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+            END_IF;
+            IF ABS(_alrSlotVel[_iFaultSlot]) &gt; 0.001 THEN
+                IF _alrSlotVel[_iFaultSlot] &gt; 0.0 THEN
+                    _sFaultDir := '+';
+                ELSE
+                    _sFaultDir := '-';
+                END_IF;
+            ELSIF ABS(_alrSlotPosLim[_iFaultSlot] - _alrSlotPos[_iFaultSlot])
+               &lt;= ABS(_alrSlotPos[_iFaultSlot] - _alrSlotNegLim[_iFaultSlot]) THEN
+                _sFaultDir := '+';
+            ELSE
+                _sFaultDir := '-';
+            END_IF;
+            IF _udiPendingError = 205 THEN
+                _udiPendingError := 203;
+            END_IF;
+        ELSIF _fbCtrl[_iFaultSlot].bError AND (_fbCtrl[_iFaultSlot].iErrorID = SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED) THEN
+            _iFaultKind := 2;
+            IF _alrSlotVel[_iFaultSlot] &gt; 0.001 THEN
+                _sFaultDir := '+';
+            ELSIF _alrSlotVel[_iFaultSlot] &lt; -0.001 THEN
+                _sFaultDir := '-';
+            ELSE
+                _sFaultDir := '';
+            END_IF;
+            IF _udiPendingError = 205 THEN
+                _udiPendingError := 203;
+            END_IF;
+        ELSIF (NOT _abSlotPowered[_iFaultSlot]) AND (NOT _abSlotFault[_iFaultSlot]) THEN
+            _iFaultKind := 3;
+            _sFaultDir  := '';
+        ELSE
+            _iFaultKind := 4;
+            _sFaultDir  := '';
+        END_IF;
+    END_IF;
+END_IF;
+
+// Gecikmeli SWEndSwitchActive yukseltmesi (hata yakalama cevriminden 1 cevrim sonra gelirse)
+IF (_iFaultKind = 4) AND (_iFaultSlotLatched &gt;= 1) AND (_iFaultSlotLatched &lt;= 4)
+AND _fbReadAxisErr[_iFaultSlotLatched].SWEndSwitchActive THEN
+    _iFaultKind := 1;
+    IF o_wSmcErrorID = SMC_ERROR.SMC_NO_ERROR THEN
+        o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+    END_IF;
+    IF ABS(_alrSlotPosLim[_iFaultSlotLatched] - _alrSlotPos[_iFaultSlotLatched])
+    &lt;= ABS(_alrSlotPos[_iFaultSlotLatched] - _alrSlotNegLim[_iFaultSlotLatched]) THEN
+        _sFaultDir := '+';
+    ELSE
+        _sFaultDir := '-';
+    END_IF;
+END_IF;
 
 // ============================================================================
 // 4. ZAMANLAYICI, SMC_Interpolator, SMC_ControlAxisByPos VE MC_Stop
@@ -157656,6 +158959,20 @@ END_IF;
 o_lrPathVel    := _fbIpo.dVel;
 o_bError       := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0) OR i_bPathError;
 
+_sLineTag := '';
+IF o_diErrorLine &gt; 0 THEN
+    IF _iFaultMacroNo &gt;= 9100 THEN
+        _sLineTag := CONCAT(CONCAT(CONCAT(' [o', INT_TO_STRING(_iFaultMacroNo)), ' L='), CONCAT(DINT_TO_STRING(o_diErrorLine), ']'));
+    ELSE
+        _sLineTag := CONCAT(CONCAT(' [L=', DINT_TO_STRING(o_diErrorLine)), ']');
+    END_IF;
+END_IF;
+
+_sAxisTag := '';
+IF LEN(_sFaultAxis) &gt; 0 THEN
+    _sAxisTag := CONCAT(CONCAT(CONCAT(' (', _sFaultAxis), _sFaultDir), ')');
+END_IF;
+
 CASE o_udiErrorID OF
     0:
         IF i_bPathError AND (LEN(i_sPathErrorString) &gt; 0) AND (i_sPathErrorString &lt;&gt; 'Hata yok') THEN
@@ -157688,20 +159005,35 @@ CASE o_udiErrorID OF
         END_IF;
     202:
         IF o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR THEN
-            out_ErrorString := CONCAT(CONCAT('202: Interpolator hatasi [SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID))), ']');
+            out_ErrorString := CONCAT(CONCAT('202: Interpolator hatasi SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID))), _sLineTag);
         ELSE
-            out_ErrorString := '202: Interpolator (SMC_Interpolator) hatasi olustu';
+            out_ErrorString := CONCAT('202: Interpolator hatasi olustu', _sLineTag);
         END_IF;
-    203: out_ErrorString := '203: Auto calisma sirasinda eksen hatasi veya enerji kesintisi';
-    204: out_ErrorString := '204: Auto sirasinda Gantry kuplaji bozuldu - hareket durduruldu';
+    203:
+        CASE _iFaultKind OF
+            1: out_ErrorString := CONCAT(CONCAT('203: Yazilim limiti asildi', _sAxisTag), _sLineTag);
+            2: out_ErrorString := CONCAT(CONCAT('203: Donanim limiti asildi', _sAxisTag), _sLineTag);
+            3: out_ErrorString := CONCAT(CONCAT('203: Eksen enerjisi kesildi', _sAxisTag), _sLineTag);
+            4:
+                IF o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR THEN
+                    out_ErrorString := CONCAT(CONCAT(CONCAT('203: Eksen hatasi', _sAxisTag), CONCAT(' SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID)))), _sLineTag);
+                ELSIF _dwFaultDrvID &lt;&gt; 0 THEN
+                    out_ErrorString := CONCAT(CONCAT(CONCAT('203: Eksen hatasi', _sAxisTag), CONCAT(' Drv=', DWORD_TO_STRING(_dwFaultDrvID))), _sLineTag);
+                ELSE
+                    out_ErrorString := CONCAT(CONCAT('203: Eksen hatasi', _sAxisTag), _sLineTag);
+                END_IF;
+        ELSE
+            out_ErrorString := CONCAT('203: Auto sirasinda eksen hatasi veya enerji kesintisi', _sLineTag);
+        END_CASE;
+    204: out_ErrorString := CONCAT('204: Auto sirasinda Gantry kuplaji bozuldu', _sLineTag);
     205:
         IF o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR THEN
-            out_ErrorString := CONCAT(CONCAT('205: ControlAxisByPos hatasi [SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID))), ']');
+            out_ErrorString := CONCAT(CONCAT(CONCAT('205: ControlAxisByPos hatasi', _sAxisTag), CONCAT(' SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID)))), _sLineTag);
         ELSE
-            out_ErrorString := '205: Eksen surme (SMC_ControlAxisByPos) hatasi olustu';
+            out_ErrorString := CONCAT(CONCAT('205: ControlAxisByPos hatasi', _sAxisTag), _sLineTag);
         END_IF;
     206: out_ErrorString := '206: Auto baslatma, durus veya reset zaman asimi (tTimeout)';
-    207: out_ErrorString := '207: Auto hareketi harici bir komut tarafindan kesildi';
+    207: out_ErrorString := CONCAT('207: Auto hareketi harici komutla kesildi', _sLineTag);
 ELSE
     out_ErrorString := 'Bilinmeyen AutoMotion hatasi';
 END_CASE;</Single>
@@ -157758,25 +159090,32 @@ VAR_OUTPUT
     o_bError           : BOOL;          // Hata aktif
     o_udiErrorID       : UDINT;         // Hata/uyari kodu (0 = Hata yok)
     o_wSmcErrorID      : SMC_ERROR;     // Ham SoftMotion SMC_ERROR kodu
+    o_diErrorLine      : DINT  := 0;    // Hata aninda kilitlenen 1-bazli G-Code satir no (0 = yok)
     out_ErrorString    : STRING;        // Hata/uyari kodunun okunabilir metin aciklamasi
     o_iState           : INT;           // Durum makinesi adimi (0..90)
 END_VAR
 
 VAR
-    _iState              : INT   := 0;
-    _iPrevState          : INT   := -1;
-    _iLatchedGantry      : INT   := 0;
-    _iLatchedMode        : INT   := 1;
-    _bGantryRouted       : BOOL  := FALSE;
-    _bGantryLostStop     : BOOL  := FALSE;
-    _bStartLockout       : BOOL  := FALSE;
-    _bProgramDone        : BOOL  := FALSE;
-    _bResetCancel        : BOOL  := FALSE;
-    _udiPendingError     : UDINT := 0;
+    _iState              : INT        := 0;
+    _iPrevState          : INT        := -1;
+    _iLatchedGantry      : INT        := 0;
+    _iLatchedMode        : INT        := 1;
+    _bGantryRouted       : BOOL       := FALSE;
+    _bGantryLostStop     : BOOL       := FALSE;
+    _bStartLockout       : BOOL       := FALSE;
+    _bProgramDone        : BOOL       := FALSE;
+    _bResetCancel        : BOOL       := FALSE;
+    _udiPendingError     : UDINT      := 0;
+    _sFaultAxis          : STRING(16) := '';
+    _sFaultDir           : STRING(2)  := '';
+    _iFaultKind          : INT        := 0;
+    _iFaultSlotLatched   : INT        := 0;
+    _iFaultMacroNo       : INT        := 0;
+    _dwFaultDrvID        : DWORD      := 0;
     _piLatchedStart      : SMC_POSINFO;
     _aiMacroStack        : ARRAY[0..15] OF INT;
-    _iMacroDepth         : INT   := 0;
-    _bInternalMProcessed : BOOL  := FALSE;
+    _iMacroDepth         : INT        := 0;
+    _bInternalMProcessed : BOOL       := FALSE;
 
     _fbRtrigStart        : R_TRIG;
     _fbRtrigStop         : R_TRIG;
@@ -157787,6 +159126,7 @@ VAR
     _fbGetMParam         : SMC_GetMParameters;
     _fbCtrl              : ARRAY[1..4] OF SMC_ControlAxisByPos;
     _fbStop              : ARRAY[1..4] OF MC_Stop;
+    _fbReadAxisErr       : ARRAY[1..4] OF MC_ReadAxisError;
 END_VAR
 
 VAR_TEMP
@@ -157809,6 +159149,17 @@ VAR_TEMP
     _bAnyStopError          : BOOL;
     _bCanQuickStop          : BOOL;
     _wCtrlErrID             : SMC_ERROR;
+    _bCaptureFault          : BOOL;
+    _iFaultSlot             : INT;
+    _abSlotPowered          : ARRAY[1..4] OF BOOL;
+    _abSlotFault            : ARRAY[1..4] OF BOOL;
+    _alrSlotPos             : ARRAY[1..4] OF LREAL;
+    _alrSlotVel             : ARRAY[1..4] OF LREAL;
+    _alrSlotPosLim          : ARRAY[1..4] OF LREAL;
+    _alrSlotNegLim          : ARRAY[1..4] OF LREAL;
+    _adwSlotDrvErr          : ARRAY[1..4] OF DWORD;
+    _sLineTag               : STRING(24);
+    _sAxisTag               : STRING(24);
     _lrCurPosX              : LREAL;
     _lrCurPosY              : LREAL;
 
@@ -157839,12 +159190,12 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">a3c7e903-4b28-4d62-9f11-8c3e5a7b2003_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">1035</Single>
+        <Single Name="UniqueIdGenerator" Type="string">1313</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">d746aaf8-d852-41ac-9e5a-05004db4a770</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">2a5897f0-5412-4fdb-ae8e-30c5ec5ab7a4</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -157889,7 +159240,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">d746aaf8-d852-41ac-9e5a-05004db4a770</Single>
+                      <Single Type="System.Guid">2a5897f0-5412-4fdb-ae8e-30c5ec5ab7a4</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -157902,7 +159253,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639344282513696573</Single>
+        <Single Name="Timestamp" Type="long">639344332739376863</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -157997,7 +159348,7 @@ END_VAR</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">d746aaf8-d852-41ac-9e5a-05004db4a770</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">2a5897f0-5412-4fdb-ae8e-30c5ec5ab7a4</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -158042,7 +159393,7 @@ END_VAR</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">fe8622ee-8bbd-447e-a5b5-3539f4808f94</Single>
+                      <Single Type="System.Guid">0b51a650-be5e-49ac-aacf-088dd7e92905</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -158054,7 +159405,7 @@ END_VAR</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343595190637457</Single>
+        <Single Name="Timestamp" Type="long">639344332867598550</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -158075,7 +159426,7 @@ END_TYPE</Single>
         </Single>
         <Single Name="UniqueIdGenerator" Type="string">11</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">fe8622ee-8bbd-447e-a5b5-3539f4808f94</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">0b51a650-be5e-49ac-aacf-088dd7e92905</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -158120,7 +159471,7 @@ END_TYPE</Single>
                       <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
                     </Key>
                     <Value>
-                      <Single Type="System.Guid">fe8622ee-8bbd-447e-a5b5-3539f4808f94</Single>
+                      <Single Type="System.Guid">0b51a650-be5e-49ac-aacf-088dd7e92905</Single>
                     </Value>
                   </Entry>
                 </Dictionary>
@@ -158133,7 +159484,7 @@ END_TYPE</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639343595190617458</Single>
+        <Single Name="Timestamp" Type="long">639344332867558480</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
@@ -158187,6 +159538,19 @@ _fbRtrigMoveAbs(CLK := i_bMoveAbs);
 _fbRtrigMoveRel(CLK := i_bMoveRel);
 _fbRtrigSetPos(CLK  := i_bSetPos);
 
+_fbReadAxisErr(Axis := io_Axis, Enable := TRUE);
+
+_wMoveErrID := SMC_ERROR.SMC_NO_ERROR;
+IF _fbJog.Error THEN
+    _wMoveErrID := _fbJog.ErrorId;
+ELSIF _fbInch.Error THEN
+    _wMoveErrID := _fbInch.ErrorId;
+ELSIF _fbMoveAbs.Error THEN
+    _wMoveErrID := _fbMoveAbs.ErrorID;
+ELSIF _fbMoveRel.Error THEN
+    _wMoveErrID := _fbMoveRel.ErrorID;
+END_IF;
+
 _bAxisFault  := io_Axis.bError OR (io_Axis.nAxisState = SMC_AXIS_STATE.errorstop);
 _bPowered    := _fbPower.Status AND (io_Axis.nAxisState &lt;&gt; SMC_AXIS_STATE.power_off);
 _bStandstill := (io_Axis.nAxisState = SMC_AXIS_STATE.standstill);
@@ -158201,13 +159565,46 @@ IF _bAxisFault AND (_iState &lt;&gt; 80) AND (_iState &lt;&gt; 90) THEN
     IF o_udiErrorID = 0 THEN
         o_udiErrorID := 201;
     END_IF;
+    IF _fbReadAxisErr.SWEndSwitchActive OR (_wMoveErrID = SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED) THEN
+        _iFaultKind   := 1;
+        o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+        IF ABS(io_Axis.fSetVelocity) &gt; 0.001 THEN
+            IF io_Axis.fSetVelocity &gt; 0.0 THEN
+                _sFaultDir := '+';
+            ELSE
+                _sFaultDir := '-';
+            END_IF;
+        ELSIF ABS(io_Axis.fSWLimitPositive - io_Axis.fSetPosition)
+           &lt;= ABS(io_Axis.fSetPosition - io_Axis.fSWLimitNegative) THEN
+            _sFaultDir := '+';
+        ELSE
+            _sFaultDir := '-';
+        END_IF;
+    ELSIF _wMoveErrID = SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED THEN
+        _iFaultKind   := 2;
+        o_wSmcErrorID := SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED;
+        IF io_Axis.fSetVelocity &gt; 0.001 THEN
+            _sFaultDir := '+';
+        ELSIF io_Axis.fSetVelocity &lt; -0.001 THEN
+            _sFaultDir := '-';
+        ELSE
+            _sFaultDir := '';
+        END_IF;
+    ELSE
+        _iFaultKind   := 0;
+        _sFaultDir    := '';
+        o_wSmcErrorID := _wMoveErrID;
+    END_IF;
     _iState := 90;
 END_IF;
 
 // Reset yukselen kenari: hatayi sil, eksen arizaliysa MC_Reset adimina (80) gec
 IF _fbRtrigReset.Q THEN
-    o_bDone      := FALSE;
-    o_udiErrorID := 0;
+    o_bDone       := FALSE;
+    o_udiErrorID  := 0;
+    o_wSmcErrorID := SMC_ERROR.SMC_NO_ERROR;
+    _iFaultKind   := 0;
+    _sFaultDir    := '';
     IF _bAxisFault THEN
         _iState := 80;
     ELSIF _bInSync THEN
@@ -158469,10 +159866,23 @@ CASE _iState OF
             _lrActiveStopJerk := i_stConfig.lrJerk;
             _iState           := 70;
         ELSIF (NOT _bEntry) AND (_fbJog.Error OR _fbJog.CommandAborted) THEN
-            _bCmdJogPos  := FALSE;
-            _bCmdJogNeg  := FALSE;
-            o_udiErrorID := 302;
-            _iState      := 90;
+            _bCmdJogPos := FALSE;
+            _bCmdJogNeg := FALSE;
+            IF _fbJog.Error AND (_fbJog.ErrorId = SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+                _iFaultKind   := 1;
+                IF i_bJogPos THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSIF _fbJog.Error AND (_fbJog.ErrorId = SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED;
+                _iFaultKind   := 2;
+                IF i_bJogPos THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSE
+                o_udiErrorID  := 302;
+                o_wSmcErrorID := _fbJog.ErrorId;
+            END_IF;
+            _iState := 90;
         ELSIF (NOT _bCmdJogPos) AND (NOT _bCmdJogNeg) AND (NOT _fbJog.Busy) AND _bStandstill THEN
             _iState := 20;
         END_IF;
@@ -158512,8 +159922,21 @@ CASE _iState OF
         ELSIF (NOT _bEntry) AND (_fbInch.Error OR _fbInch.CommandAborted) THEN
             _bCmdInchPos := FALSE;
             _bCmdInchNeg := FALSE;
-            o_udiErrorID := 308;
-            _iState      := 90;
+            IF _fbInch.Error AND (_fbInch.ErrorId = SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+                _iFaultKind   := 1;
+                IF i_bJogPos THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSIF _fbInch.Error AND (_fbInch.ErrorId = SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED;
+                _iFaultKind   := 2;
+                IF i_bJogPos THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSE
+                o_udiErrorID  := 308;
+                o_wSmcErrorID := _fbInch.ErrorId;
+            END_IF;
+            _iState := 90;
         ELSIF (NOT i_bJogPos) AND (NOT i_bJogNeg) AND (NOT _fbInch.Busy) AND _bStandstill THEN
             _iState := 20;
         ELSIF (NOT _bEntry) AND (_bCmdInchPos OR _bCmdInchNeg) AND (NOT _fbInch.Busy) AND _bStandstill THEN
@@ -158550,8 +159973,21 @@ CASE _iState OF
             _iState           := 70;
         ELSIF (NOT _bEntry) AND (_fbMoveAbs.Error OR _fbMoveAbs.CommandAborted) THEN
             _bCmdMoveAbs := FALSE;
-            o_udiErrorID := 303;
-            _iState      := 90;
+            IF _fbMoveAbs.Error AND (_fbMoveAbs.ErrorID = SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+                _iFaultKind   := 1;
+                IF _lrCmdTarget &gt;= io_Axis.fSetPosition THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSIF _fbMoveAbs.Error AND (_fbMoveAbs.ErrorID = SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED;
+                _iFaultKind   := 2;
+                IF _lrCmdTarget &gt;= io_Axis.fSetPosition THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSE
+                o_udiErrorID  := 303;
+                o_wSmcErrorID := _fbMoveAbs.ErrorID;
+            END_IF;
+            _iState := 90;
         ELSIF (NOT _bEntry) AND _fbMoveAbs.Done AND _bStandstill THEN
             _bCmdMoveAbs := FALSE;
             o_bDone      := TRUE;
@@ -158588,8 +160024,21 @@ CASE _iState OF
             _iState           := 70;
         ELSIF (NOT _bEntry) AND (_fbMoveRel.Error OR _fbMoveRel.CommandAborted) THEN
             _bCmdMoveRel := FALSE;
-            o_udiErrorID := 304;
-            _iState      := 90;
+            IF _fbMoveRel.Error AND (_fbMoveRel.ErrorID = SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+                _iFaultKind   := 1;
+                IF _lrCmdDist &gt;= 0.0 THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSIF _fbMoveRel.Error AND (_fbMoveRel.ErrorID = SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED) THEN
+                o_udiErrorID  := 201;
+                o_wSmcErrorID := SMC_ERROR.SMC_DI_HWLIMITS_EXCEEDED;
+                _iFaultKind   := 2;
+                IF _lrCmdDist &gt;= 0.0 THEN _sFaultDir := '+'; ELSE _sFaultDir := '-'; END_IF;
+            ELSE
+                o_udiErrorID  := 304;
+                o_wSmcErrorID := _fbMoveRel.ErrorID;
+            END_IF;
+            _iState := 90;
         ELSIF (NOT _bEntry) AND _fbMoveRel.Done AND _bStandstill THEN
             _bCmdMoveRel := FALSE;
             o_bDone      := TRUE;
@@ -158689,7 +160138,16 @@ CASE _iState OF
     // ------------------------------------------------------------------------
     90:
         // Reset yukselen kenari bolum 2'den adim 80 / 10 / 0'a yonlendirir
-        ;
+        IF (_iFaultKind = 0) AND _fbReadAxisErr.SWEndSwitchActive THEN
+            _iFaultKind   := 1;
+            o_wSmcErrorID := SMC_ERROR.SMC_DI_SWLIMITS_EXCEEDED;
+            IF ABS(io_Axis.fSWLimitPositive - io_Axis.fSetPosition)
+            &lt;= ABS(io_Axis.fSetPosition - io_Axis.fSWLimitNegative) THEN
+                _sFaultDir := '+';
+            ELSE
+                _sFaultDir := '-';
+            END_IF;
+        END_IF;
 
 END_CASE;
 
@@ -158789,7 +160247,12 @@ o_bError        := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0);
 o_bBusy         := (_iState = 10) OR (_iState = 30) OR (_iState = 35) OR (_iState = 40)
                 OR (_iState = 50) OR (_iState = 60) OR (_iState = 70)
                 OR (_iState = 75) OR (_iState = 80);
-o_dwAxisErrorID := io_Axis.dwErrorID;
+IF _fbReadAxisErr.AxisErrorID &lt;&gt; 0 THEN
+    o_dwAxisErrorID := _fbReadAxisErr.AxisErrorID;
+ELSE
+    o_dwAxisErrorID := io_Axis.dwErrorID;
+END_IF;
+o_bSwLimitError := (_iState = 90) AND (_iFaultKind = 1);
 o_lrActPos      := io_Axis.fActPosition;
 o_lrActVel      := io_Axis.fActVelocity;
 
@@ -158801,7 +160264,29 @@ CASE o_udiErrorID OF
     104: out_ErrorString := '104: Eksen senkron (Gantry) modunda - bagimsiz hareket engellendi';
     105: out_ErrorString := '105: Reset/Hata sonrasi Jog kilitli - Jog bitini FALSE yapin';
     106: out_ErrorString := '106: Aktif modda Jog/IncJog izni yok (Jog veya IncJog secin)';
-    201: out_ErrorString := '201: Eksen / surucu hatasi (bError / errorstop)';
+    201:
+        CASE _iFaultKind OF
+            1:
+                IF LEN(_sFaultDir) &gt; 0 THEN
+                    out_ErrorString := CONCAT(CONCAT('201: Yazilim limiti asildi (', _sFaultDir), ')');
+                ELSE
+                    out_ErrorString := '201: Yazilim limiti asildi';
+                END_IF;
+            2:
+                IF LEN(_sFaultDir) &gt; 0 THEN
+                    out_ErrorString := CONCAT(CONCAT('201: Donanim limiti asildi (', _sFaultDir), ')');
+                ELSE
+                    out_ErrorString := '201: Donanim limiti asildi';
+                END_IF;
+        ELSE
+            IF o_dwAxisErrorID &lt;&gt; 0 THEN
+                out_ErrorString := CONCAT(CONCAT('201: Eksen / surucu hatasi [Drv=', DWORD_TO_STRING(o_dwAxisErrorID)), ']');
+            ELSIF o_wSmcErrorID &lt;&gt; SMC_ERROR.SMC_NO_ERROR THEN
+                out_ErrorString := CONCAT(CONCAT('201: Eksen hatasi [SMC=', DWORD_TO_STRING(TO_DWORD(o_wSmcErrorID))), ']');
+            ELSE
+                out_ErrorString := '201: Eksen / surucu hatasi (bError / errorstop)';
+            END_IF;
+        END_CASE;
     202: out_ErrorString := '202: Calisma aninda eksen enerjisi (Power) dustu';
     301: out_ErrorString := '301: MC_Power fonksiyon blogu hatasi';
     302: out_ErrorString := '302: MC_Jog hareket hatasi veya CommandAborted';
@@ -158847,7 +160332,9 @@ VAR_OUTPUT
     o_bError         : BOOL;          // Hata aktif
     o_udiErrorID     : UDINT;         // Hata kodu (0 = Hata yok)
     out_ErrorString  : STRING;        // Hata kodunun okunabilir metin aciklamasi
-    o_dwAxisErrorID  : DWORD;         // SoftMotion / surucu hata kodu (io_Axis.dwErrorID)
+    o_dwAxisErrorID  : DWORD;         // SoftMotion / surucu hata kodu (MC_ReadAxisError / io_Axis.dwErrorID)
+    o_bSwLimitError  : BOOL;          // Eksen yazilim limiti asildi (SWEndSwitchActive)
+    o_wSmcErrorID    : SMC_ERROR;     // SoftMotion SMC_ERROR kodu (SW/HW limit veya hareket FB hatasi)
     o_iState         : INT;           // Durum makinesi adimi (0..90)
     o_lrActPos       : LREAL;         // Anlik eksen pozisyonu
     o_lrActVel       : LREAL;         // Anlik eksen hizi
@@ -158859,23 +160346,26 @@ END_VAR
 
 VAR
     // --- Durum Makinesi Degiskenleri ---
-    _iState           : INT   := 0;
-    _iPrevState       : INT   := -1;
-    _bEntry           : BOOL  := FALSE;
-    _iCmdSelect       : INT   := 0;
-    _lrCmdTarget      : LREAL := 0.0;
-    _lrCmdDist        : LREAL := 0.0;
-    _lrCmdVel         : LREAL := 50.0;
-    _lrCmdInchDist    : LREAL := 1.0;
-    _lrActiveStopDec  : LREAL := 2000.0;
-    _lrActiveStopJerk : LREAL := 5000.0;
+    _iState           : INT       := 0;
+    _iPrevState       : INT       := -1;
+    _bEntry           : BOOL      := FALSE;
+    _iCmdSelect       : INT       := 0;
+    _lrCmdTarget      : LREAL     := 0.0;
+    _lrCmdDist        : LREAL     := 0.0;
+    _lrCmdVel         : LREAL     := 50.0;
+    _lrCmdInchDist    : LREAL     := 1.0;
+    _lrActiveStopDec  : LREAL     := 2000.0;
+    _lrActiveStopJerk : LREAL     := 5000.0;
+    _iFaultKind       : INT       := 0;
+    _sFaultDir        : STRING(2) := '';
+    _wMoveErrID       : SMC_ERROR;
 
     // --- Anlik Durum Bayraklari ---
     _bAxisFault       : BOOL;
     _bPowered         : BOOL;
     _bStandstill      : BOOL;
     _bInSync          : BOOL;
-    _bJogLockout      : BOOL  := FALSE; // Reset/Hata/Durus sonrasi Jog bitleri birakilana kadar kilit
+    _bJogLockout      : BOOL      := FALSE; // Reset/Hata/Durus sonrasi Jog bitleri birakilana kadar kilit
     _bReqJog          : BOOL;
     _bAnyMoveReq      : BOOL;
     _bRunTimeout      : BOOL;
@@ -158898,6 +160388,7 @@ VAR
     _fbRtrigSetPos    : R_TRIG;
     _fbTonTimeout     : TON;
 
+    _fbReadAxisErr    : MC_ReadAxisError;
     _fbPower          : MC_Power;
     _fbReset          : MC_Reset;
     _fbStop           : MC_Stop;
@@ -158910,12 +160401,12 @@ END_VAR</Single>
             <Single Name="LineInfoPersistence" Type="string">b2c3d4e5-2102-4e10-8b02-200000000002_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">763</Single>
+        <Single Name="UniqueIdGenerator" Type="string">903</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">fe8622ee-8bbd-447e-a5b5-3539f4808f94</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">0b51a650-be5e-49ac-aacf-088dd7e92905</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Controller_1</Single>
         <Single Type="string">PLC Logic</Single>
@@ -163448,6 +164939,301 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">f1a2b3c4-9101-4e10-9a01-900000000001</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
+        <Single Name="Name" Type="string">ST_SystemAlarms</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">24568a24-c491-472c-a21f-ee5d33859fab</Single>
+            </Key>
+            <Value>
+              <Single Type="{24568a24-c491-472c-a21f-ee5d33859fab}" Method="IArchivable">
+                <Single Name="MemoryReserveForOnlineChange" Type="int">0</Single>
+                <Single Name="ExcludeFromBuild" Type="bool">False</Single>
+                <Single Name="External" Type="bool">False</Single>
+                <Single Name="EnableSystemCall" Type="bool">False</Single>
+                <Single Name="CompilerDefines" Type="string"></Single>
+                <Single Name="LinkAlways" Type="bool">False</Single>
+                <Array Name="Undefines" Type="string" />
+              </Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">829a18f2-c514-4f6e-9634-1df173429203</Single>
+            </Key>
+            <Value>
+              <Single Type="{829a18f2-c514-4f6e-9634-1df173429203}" Method="IArchivable">
+                <Dictionary Type="{fa2ee218-a39b-4b6d-b249-49dbddbd168a}" Name="ParentObjects">
+                  <Entry>
+                    <Key>
+                      <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+                    </Key>
+                    <Value>
+                      <Single Type="System.Guid">cbbaaf45-fce3-484f-a43f-c682c99ebaa7</Single>
+                    </Value>
+                  </Entry>
+                </Dictionary>
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639344332970908735</Single>
+      </Single>
+      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">TYPE ST_SystemAlarms :
+STRUCT
+    // --- Genel Ozet ---
+    bAnyAlarm    : BOOL   := FALSE;       // Sistemde en az 1 aktif alarm var
+    iActiveCount : INT    := 0;           // Ayni anda aktif toplam alarm sayisi
+
+    // --- Eksen Kontrol Alarmlari (fbAxisControl) ---
+    bAxisX       : BOOL   := FALSE;
+    sAxisX       : STRING := 'Alarm Yok';
+    bAxisY       : BOOL   := FALSE;
+    sAxisY       : STRING := 'Alarm Yok';
+    bAxisZ       : BOOL   := FALSE;
+    sAxisZ       : STRING := 'Alarm Yok';
+    bAxisSlave   : BOOL   := FALSE;
+    sAxisSlave   : STRING := 'Alarm Yok';
+    bAxisVirtual : BOOL   := FALSE;
+    sAxisVirtual : STRING := 'Alarm Yok';
+
+    // --- Mod ve Manuel Hareket Alarmlari ---
+    bMode        : BOOL   := FALSE;
+    sMode        : STRING := 'Alarm Yok';
+    bMpg         : BOOL   := FALSE;
+    sMpg         : STRING := 'Alarm Yok';
+
+    // --- Gantry ve Home Alarmlari ---
+    bGantry      : BOOL   := FALSE;
+    sGantry      : STRING := 'Alarm Yok';
+    bGantryHome  : BOOL   := FALSE;
+    sGantryHome  : STRING := 'Alarm Yok';
+    bHome        : BOOL   := FALSE;
+    sHome        : STRING := 'Alarm Yok';
+
+    // --- Auto / CNC Calisma Alarmlari ---
+    bAutoMotion  : BOOL   := FALSE;
+    sAutoMotion  : STRING := 'Alarm Yok';
+    bAutoMpgSim  : BOOL   := FALSE;
+    sAutoMpgSim  : STRING := 'Alarm Yok';
+    bAutoMCode   : BOOL   := FALSE;
+    sAutoMCode   : STRING := 'Alarm Yok';
+    bFileRead    : BOOL   := FALSE;
+    sFileRead    : STRING := 'Alarm Yok';
+    bWorkOffset  : BOOL   := FALSE;
+    sWorkOffset  : STRING := 'Alarm Yok';
+    bToolMgr     : BOOL   := FALSE;
+    sToolMgr     : STRING := 'Alarm Yok';
+    bCncStatus   : BOOL   := FALSE;
+    sCncStatus   : STRING := 'Alarm Yok';
+END_STRUCT
+END_TYPE</Single>
+            <Single Name="LineInfoPersistence" Type="string">f1a2b3c4-9101-4e10-9a01-900000000001_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">49</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">cbbaaf45-fce3-484f-a43f-c682c99ebaa7</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">2_FB</Single>
+        <Single Type="string">SystemAlarm</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">f1a2b3c4-9102-4e10-9a02-900000000002</Single>
+        <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
+        <Single Name="Name" Type="string">fbSystemAlarm</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">24568a24-c491-472c-a21f-ee5d33859fab</Single>
+            </Key>
+            <Value>
+              <Single Type="{24568a24-c491-472c-a21f-ee5d33859fab}" Method="IArchivable">
+                <Single Name="MemoryReserveForOnlineChange" Type="int">0</Single>
+                <Single Name="ExcludeFromBuild" Type="bool">False</Single>
+                <Single Name="External" Type="bool">False</Single>
+                <Single Name="EnableSystemCall" Type="bool">False</Single>
+                <Single Name="CompilerDefines" Type="string"></Single>
+                <Single Name="LinkAlways" Type="bool">False</Single>
+                <Array Name="Undefines" Type="string" />
+              </Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">829a18f2-c514-4f6e-9634-1df173429203</Single>
+            </Key>
+            <Value>
+              <Single Type="{829a18f2-c514-4f6e-9634-1df173429203}" Method="IArchivable">
+                <Dictionary Type="{fa2ee218-a39b-4b6d-b249-49dbddbd168a}" Name="ParentObjects">
+                  <Entry>
+                    <Key>
+                      <Single Type="System.Guid">d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84</Single>
+                    </Key>
+                    <Value>
+                      <Single Type="System.Guid">cbbaaf45-fce3-484f-a43f-c682c99ebaa7</Single>
+                    </Value>
+                  </Entry>
+                </Dictionary>
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">6f9dac99-8de1-4efc-8465-68ac443b7d08</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+          <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639344332970808749</Single>
+      </Single>
+      <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
+        <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
+        <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">// ============================================================================
+// fbSystemAlarm - Tum CNC Alt Sistemlerinin Bagimsiz Alarm Toplayici Blogu
+// ============================================================================
+// Her alt sistem kendi BOOL + STRING kanalina yazilir; bir alarm digerini ezmez.
+// Alarm aktif degilse ilgili STRING alani 'Alarm Yok' olur.
+// ============================================================================
+_iAktifSayisi    := 0;
+_bDosyaOkumaHata := i_bFileReadErr OR (i_udiFileReadErrID &lt;&gt; 0);
+
+// 1. Eksen Kontrol Alarmlari (5 eksen)
+mKanalGuncelle(i_bHata := i_bAxisXErr,       i_sHataMetni := i_sAxisXErr,       io_bAlarm := o_stAlarms.bAxisX,       io_sAlarmMetni := o_stAlarms.sAxisX,       io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bAxisYErr,       i_sHataMetni := i_sAxisYErr,       io_bAlarm := o_stAlarms.bAxisY,       io_sAlarmMetni := o_stAlarms.sAxisY,       io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bAxisZErr,       i_sHataMetni := i_sAxisZErr,       io_bAlarm := o_stAlarms.bAxisZ,       io_sAlarmMetni := o_stAlarms.sAxisZ,       io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bAxisSlaveErr,   i_sHataMetni := i_sAxisSlaveErr,   io_bAlarm := o_stAlarms.bAxisSlave,   io_sAlarmMetni := o_stAlarms.sAxisSlave,   io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bAxisVirtualErr, i_sHataMetni := i_sAxisVirtualErr, io_bAlarm := o_stAlarms.bAxisVirtual, io_sAlarmMetni := o_stAlarms.sAxisVirtual, io_iAktifSayisi := _iAktifSayisi);
+
+// 2. Mod ve Manuel Hareket Alarmlari
+mKanalGuncelle(i_bHata := i_bModeErr,        i_sHataMetni := i_sModeErr,        io_bAlarm := o_stAlarms.bMode,        io_sAlarmMetni := o_stAlarms.sMode,        io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bMpgErr,         i_sHataMetni := i_sMpgErr,         io_bAlarm := o_stAlarms.bMpg,         io_sAlarmMetni := o_stAlarms.sMpg,         io_iAktifSayisi := _iAktifSayisi);
+
+// 3. Gantry ve Home Alarmlari
+mKanalGuncelle(i_bHata := i_bGantryErr,      i_sHataMetni := i_sGantryErr,      io_bAlarm := o_stAlarms.bGantry,      io_sAlarmMetni := o_stAlarms.sGantry,      io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bGantryHomeErr,  i_sHataMetni := i_sGantryHomeErr,  io_bAlarm := o_stAlarms.bGantryHome,  io_sAlarmMetni := o_stAlarms.sGantryHome,  io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bHomeErr,        i_sHataMetni := i_sHomeErr,        io_bAlarm := o_stAlarms.bHome,        io_sAlarmMetni := o_stAlarms.sHome,        io_iAktifSayisi := _iAktifSayisi);
+
+// 4. Auto / CNC Calisma Alarmlari
+mKanalGuncelle(i_bHata := i_bAutoMotionErr,  i_sHataMetni := i_sAutoMotionErr,  io_bAlarm := o_stAlarms.bAutoMotion,  io_sAlarmMetni := o_stAlarms.sAutoMotion,  io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bAutoMpgSimErr,  i_sHataMetni := i_sAutoMpgSimErr,  io_bAlarm := o_stAlarms.bAutoMpgSim,  io_sAlarmMetni := o_stAlarms.sAutoMpgSim,  io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bAutoMCodeErr,   i_sHataMetni := i_sAutoMCodeErr,   io_bAlarm := o_stAlarms.bAutoMCode,   io_sAlarmMetni := o_stAlarms.sAutoMCode,   io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := _bDosyaOkumaHata,  i_sHataMetni := i_sFileReadErr,    io_bAlarm := o_stAlarms.bFileRead,    io_sAlarmMetni := o_stAlarms.sFileRead,    io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bWorkOffsetErr,  i_sHataMetni := i_sWorkOffsetErr,  io_bAlarm := o_stAlarms.bWorkOffset,  io_sAlarmMetni := o_stAlarms.sWorkOffset,  io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bToolMgrErr,     i_sHataMetni := i_sToolMgrErr,     io_bAlarm := o_stAlarms.bToolMgr,     io_sAlarmMetni := o_stAlarms.sToolMgr,     io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bCncStatusErr,   i_sHataMetni := i_sCncStatusErr,   io_bAlarm := o_stAlarms.bCncStatus,   io_sAlarmMetni := o_stAlarms.sCncStatus,   io_iAktifSayisi := _iAktifSayisi);
+
+// 5. Ozet ve Standart Blok Cikislari
+o_stAlarms.iActiveCount := _iAktifSayisi;
+o_stAlarms.bAnyAlarm    := (_iAktifSayisi &gt; 0);
+o_iActiveAlarmCount     := _iAktifSayisi;
+o_bAnyAlarm             := o_stAlarms.bAnyAlarm;
+
+o_bError        := FALSE;
+o_udiErrorID    := 0;
+out_ErrorString := 'Hata yok';</Single>
+            <Single Name="LineInfoPersistence" Type="string">f1a2b3c4-9102-4e10-9a02-900000000002_Impl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">FUNCTION_BLOCK fbSystemAlarm
+VAR_INPUT
+    // --- Eksen Kontrol (fbAxisControl) ---
+    i_bAxisXErr        : BOOL;
+    i_sAxisXErr        : STRING;
+    i_bAxisYErr        : BOOL;
+    i_sAxisYErr        : STRING;
+    i_bAxisZErr        : BOOL;
+    i_sAxisZErr        : STRING;
+    i_bAxisSlaveErr    : BOOL;
+    i_sAxisSlaveErr    : STRING;
+    i_bAxisVirtualErr  : BOOL;
+    i_sAxisVirtualErr  : STRING;
+
+    // --- Mod ve Manuel Hareket ---
+    i_bModeErr         : BOOL;
+    i_sModeErr         : STRING;
+    i_bMpgErr          : BOOL;
+    i_sMpgErr          : STRING;
+
+    // --- Gantry ve Home ---
+    i_bGantryErr       : BOOL;
+    i_sGantryErr       : STRING;
+    i_bGantryHomeErr   : BOOL;
+    i_sGantryHomeErr   : STRING;
+    i_bHomeErr         : BOOL;
+    i_sHomeErr         : STRING;
+
+    // --- Auto / CNC Calisma ---
+    i_bAutoMotionErr   : BOOL;
+    i_sAutoMotionErr   : STRING;
+    i_bAutoMpgSimErr   : BOOL;
+    i_sAutoMpgSimErr   : STRING;
+    i_bAutoMCodeErr    : BOOL;
+    i_sAutoMCodeErr    : STRING;
+    i_bFileReadErr     : BOOL;
+    i_udiFileReadErrID : UDINT := 0; // fbFileRead.o_udiErrorID (IDLE'da korunan hata teshisi icin)
+    i_sFileReadErr     : STRING;
+    i_bWorkOffsetErr   : BOOL;
+    i_sWorkOffsetErr   : STRING;
+    i_bToolMgrErr      : BOOL;
+    i_sToolMgrErr      : STRING;
+    i_bCncStatusErr    : BOOL;
+    i_sCncStatusErr    : STRING;
+END_VAR
+
+VAR_OUTPUT
+    o_stAlarms          : ST_SystemAlarms; // Tum alt sistemlerin ayri BOOL + STRING alarm tablosu
+    o_bAnyAlarm         : BOOL;            // Sistemde en az 1 aktif alarm var
+    o_iActiveAlarmCount : INT;             // Ayni anda aktif toplam alarm sayisi
+    o_bError            : BOOL;            // Blok ic hatasi (her zaman FALSE)
+    o_udiErrorID        : UDINT;           // Blok ic hata kodu (0)
+    out_ErrorString     : STRING := 'Hata yok';
+END_VAR
+
+VAR_TEMP
+    _iAktifSayisi    : INT;
+    _bDosyaOkumaHata : BOOL;
+END_VAR</Single>
+            <Single Name="LineInfoPersistence" Type="string">f1a2b3c4-9102-4e10-9a02-900000000002_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">102</Single>
+        <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
+        <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
+        <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">cbbaaf45-fce3-484f-a43f-c682c99ebaa7</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">2_FB</Single>
+        <Single Type="string">SystemAlarm</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
         <Single Name="Guid" Type="System.Guid">3646da7b-4893-41d0-90c0-e628b105b83c</Single>
         <Single Name="ParentGuid" Type="System.Guid">b67e0ce2-34e8-45b8-8f31-8d5e7d4cb682</Single>
         <Single Name="Name" Type="string">ST_ToolPos</Single>
@@ -164983,6 +166769,162 @@ HMI.ActLine := HMI.stStatus.diActiveLine;
         <Single Type="string">Application</Single>
         <Single Type="string">3_PRG</Single>
         <Single Type="string">Motion_PRG</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">90c031f9-2f16-4fc5-b09a-39a8352471a2</Single>
+        <Single Name="ParentGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
+        <Single Name="Name" Type="string">P9_SystemAlarms</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">8ac092e5-3128-4e26-9e7e-11016c6684f2</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639344333356881575</Single>
+      </Single>
+      <Single Name="Object" Type="{8ac092e5-3128-4e26-9e7e-11016c6684f2}" Method="IArchivable">
+        <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">// Action: P9_SystemAlarms
+fbAlarmlar(
+    // Eksen Kontrol (5 eksen)
+    i_bAxisXErr        := fbAxisX.o_bError,
+    i_sAxisXErr        := fbAxisX.out_ErrorString,
+    i_bAxisYErr        := fbAxisY.o_bError,
+    i_sAxisYErr        := fbAxisY.out_ErrorString,
+    i_bAxisZErr        := fbAxisZ.o_bError,
+    i_sAxisZErr        := fbAxisZ.out_ErrorString,
+    i_bAxisSlaveErr    := fbAxisSlave.o_bError,
+    i_sAxisSlaveErr    := fbAxisSlave.out_ErrorString,
+    i_bAxisVirtualErr  := fbAxisVirtual.o_bError,
+    i_sAxisVirtualErr  := fbAxisVirtual.out_ErrorString,
+
+    // Mod ve Manuel Hareket
+    i_bModeErr         := fbMode.o_bError,
+    i_sModeErr         := fbMode.out_ErrorString,
+    i_bMpgErr          := MPG.fbMpg.o_bError,
+    i_sMpgErr          := MPG.fbMpg.out_ErrorString,
+
+    // Gantry ve Home
+    i_bGantryErr       := Gantry.fbGantry.o_bError,
+    i_sGantryErr       := Gantry.fbGantry.out_ErrorString,
+    i_bGantryHomeErr   := Gantry.fbGantryHome.o_bError,
+    i_sGantryHomeErr   := Gantry.fbGantryHome.out_ErrorString,
+    i_bHomeErr         := Gantry.fbHome.o_bError,
+    i_sHomeErr         := Gantry.fbHome.out_ErrorString,
+
+    // Auto / CNC Calisma
+    i_bAutoMotionErr   := fbAutoMotion.o_bError,
+    i_sAutoMotionErr   := fbAutoMotion.out_ErrorString,
+    i_bAutoMpgSimErr   := fbAutoMpgSim.o_bError,
+    i_sAutoMpgSimErr   := fbAutoMpgSim.out_ErrorString,
+    i_bAutoMCodeErr    := fbAutoMCode.o_bError,
+    i_sAutoMCodeErr    := fbAutoMCode.out_ErrorString,
+    i_bFileReadErr     := AutoPath_PRG.fbAutoPath.o_bError,
+    i_udiFileReadErrID := AutoPath_PRG.fbAutoPath.o_udiErrorID,
+    i_sFileReadErr     := AutoPath_PRG.fbAutoPath.out_ErrorString,
+    i_bWorkOffsetErr   := AutoPath_PRG.fbWorkOffset.o_bError,
+    i_sWorkOffsetErr   := AutoPath_PRG.fbWorkOffset.out_ErrorString,
+    i_bToolMgrErr      := AutoPath_PRG.fbTool.o_bError,
+    i_sToolMgrErr      := AutoPath_PRG.fbTool.out_ErrorString,
+    i_bCncStatusErr    := fbCncDurum.o_bError,
+    i_sCncStatusErr    := fbCncDurum.out_ErrorString,
+
+    o_stAlarms         =&gt; HMI.stAlarms
+);</Single>
+            <Single Name="LineInfoPersistence" Type="string">90c031f9-2f16-4fc5-b09a-39a8352471a2_Impl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">47</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">ddcb1b88-2495-403e-9f31-21f33997b195</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">3_PRG</Single>
+        <Single Type="string">Motion_PRG</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">f1a2b3c4-9103-4e10-9a03-900000000003</Single>
+        <Single Name="ParentGuid" Type="System.Guid">f1a2b3c4-9102-4e10-9a02-900000000002</Single>
+        <Single Name="Name" Type="string">mKanalGuncelle</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
+          <Entry>
+            <Key>
+              <Single Type="System.Guid">24568a24-c491-472c-a21f-ee5d33859fab</Single>
+            </Key>
+            <Value>
+              <Single Type="{24568a24-c491-472c-a21f-ee5d33859fab}" Method="IArchivable">
+                <Single Name="MemoryReserveForOnlineChange" Type="int">0</Single>
+                <Single Name="ExcludeFromBuild" Type="bool">False</Single>
+                <Single Name="External" Type="bool">False</Single>
+                <Single Name="EnableSystemCall" Type="bool">False</Single>
+                <Single Name="CompilerDefines" Type="string"></Single>
+                <Single Name="LinkAlways" Type="bool">False</Single>
+                <Array Name="Undefines" Type="string" />
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+          <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639344332970868741</Single>
+      </Single>
+      <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
+        <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">// Tek alarm kanalini guncelle: hata yoksa 'Alarm Yok', varsa aciklamayi yaz
+IF i_bHata THEN
+    io_bAlarm := TRUE;
+    IF (LEN(i_sHataMetni) &gt; 0) AND (i_sHataMetni &lt;&gt; 'Hata yok') THEN
+        io_sAlarmMetni := i_sHataMetni;
+    ELSE
+        io_sAlarmMetni := 'Alarm aktif';
+    END_IF;
+    io_iAktifSayisi := io_iAktifSayisi + 1;
+ELSE
+    io_bAlarm      := FALSE;
+    io_sAlarmMetni := 'Alarm Yok';
+END_IF;</Single>
+            <Single Name="LineInfoPersistence" Type="string">f1a2b3c4-9103-4e10-9a03-900000000003_Impl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">METHOD mKanalGuncelle
+VAR_INPUT
+	i_bHata: BOOL;
+	i_sHataMetni: STRING;
+END_VAR
+VAR_IN_OUT
+	io_bAlarm: BOOL;
+	io_sAlarmMetni: STRING;
+	io_iAktifSayisi: INT;
+END_VAR
+</Single>
+            <Single Name="LineInfoPersistence" Type="string">f1a2b3c4-9103-4e10-9a03-900000000003_Decl_LineIds</Single>
+          </Single>
+        </Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">f1a2b3c4-9102-4e10-9a02-900000000002</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Controller_1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">2_FB</Single>
+        <Single Type="string">SystemAlarm</Single>
+        <Single Type="string">fbSystemAlarm</Single>
       </Array>
       <Single Name="Index" Type="int">-1</Single>
     </Single>
