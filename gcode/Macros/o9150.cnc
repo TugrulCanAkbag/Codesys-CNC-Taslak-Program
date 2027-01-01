@@ -3,6 +3,7 @@ O9150 (ORNEK M6 TAKIM DEGISIM MAKROSU - $CommandToolNo$, $ActToolNo$, $SetToolNo
 N10 G20 L90 K{$CommandToolNo$ = $ActToolNo$}
 N20 M5
 N30 G53 G0 Z0.000
+N35 G53 G0 X{50.0 + $CommandToolNo$ * 10.0} Y50.000
 N40 G04 P200
 N50 M6
 N60 G75
