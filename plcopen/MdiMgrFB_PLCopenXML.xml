@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
-  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2027-01-02T11:38:00" />
-  <contentHeader name="CodesysMdiMgrFB" modificationDateTime="2027-01-02T11:38:00">
+  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2027-01-02T12:06:00" />
+  <contentHeader name="CodesysMdiMgrFB" modificationDateTime="2027-01-02T12:06:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -196,10 +196,13 @@
                 <simpleValue value="0" />
               </initialValue>
             </variable>
-            <variable name="o_eFileError">
+            <variable name="o_udiFileError">
               <type>
-                <derived name="FILE.ERROR" />
+                <UDINT />
               </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
             </variable>
             <variable name="out_ErrorString">
               <type>
@@ -225,14 +228,6 @@
               </type>
               <initialValue>
                 <simpleValue value="-1" />
-              </initialValue>
-            </variable>
-            <variable name="_bCancelReq">
-              <type>
-                <BOOL />
-              </type>
-              <initialValue>
-                <simpleValue value="FALSE" />
               </initialValue>
             </variable>
             <variable name="_sFullPath">
@@ -297,21 +292,6 @@
                 <derived name="TON" />
               </type>
             </variable>
-            <variable name="_fbOpen">
-              <type>
-                <derived name="FILE.Open" />
-              </type>
-            </variable>
-            <variable name="_fbWrite">
-              <type>
-                <derived name="FILE.Write" />
-              </type>
-            </variable>
-            <variable name="_fbClose">
-              <type>
-                <derived name="FILE.Close" />
-              </type>
-            </variable>
           </localVars>
           <tempVars>
             <variable name="_bEntry">
@@ -339,6 +319,26 @@
                 <string length="32" />
               </type>
             </variable>
+            <variable name="_hFile">
+              <type>
+                <derived name="SysFile.RTS_IEC_HANDLE" />
+              </type>
+            </variable>
+            <variable name="_udiSysRes">
+              <type>
+                <derived name="SysFile.RTS_IEC_RESULT" />
+              </type>
+            </variable>
+            <variable name="_udiCloseRes">
+              <type>
+                <derived name="SysFile.RTS_IEC_RESULT" />
+              </type>
+            </variable>
+            <variable name="_udiWritten">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
           </tempVars>
         </interface>
         <body>
@@ -347,25 +347,27 @@
 // fbMdiMgr - Mod 6 (MDI) G-Code Dosya Yazici ve Baslatma Yoneticisi
 // ============================================================================
 // Yalnizca dusuk oncelikli FileReadTask (AutoPath_PRG) icinde cagrilir.
-// Gereken kutuphane: CAA File (FILE.Open, FILE.Write, FILE.Close, FILE.MODE, FILE.ERROR)
+// Gereken kutuphane: SysFile (SysFileOpen, SysFileWrite, SysFileClose)
+//   Not: Delta AX-3 runtime'da CAA File AsyncManager (5113) yerine
+//   SMC_ReadNCFile2'nin de kullandigi yerel SysFile API'si kullanilir.
 //
 // Calisma Akisi (Yaris-kosulsuz cross-task el sikisma):
 //   1. Mod 6 (i_bMdiMode=TRUE) ve sistem bostayken i_bStart yukselen kenari
 //      geldiginde HMI'daki tek satirlik (i_sCommand; ';' veya LF destekli)
 //      veya cok satirli (i_asLines[1..10]) MDI komutunu _abyFileBuf'a derler.
-//   2. CAA File ile asenkron olarak &lt;sProgramDir&gt;&lt;i_sMdiFileName&gt; (orn.
-//      '_cnc/MDI.nc') dosyasini olusturup/uzerine yazip guvenle kapatir.
-//   3. Dosya tamamen kapatildiktan sonra o_bAutoStart := TRUE yapar;
-//      Motion_PRG (P6_Auto) fbAutoMotion'i baslatip i_bAutoBusy := TRUE
-//      verdiginde o_bAutoStart temizlenir ve calisma bitene kadar izlenir.
+//   2. SysFileOpen(AM_WRITE) -&gt; SysFileWrite -&gt; SysFileClose ile tek taramada
+//      &lt;sProgramDir&gt;&lt;i_sMdiFileName&gt; (orn. '_cnc/MDI.nc') yazilip kapatilir.
+//      Handle her kosulda ayni taramada kapatilir (handle sizintisi sifir).
+//   3. Dosya kapatildiktan sonra o_bAutoStart := TRUE yapilir; Motion_PRG
+//      (P6_Auto) fbAutoMotion'i baslatip i_bAutoBusy := TRUE verdiginde
+//      o_bAutoStart temizlenir ve calisma bitene kadar izlenir.
 //   4. M30 otomatik EKLENMEZ (or. MDI'da 'M3 S12000' fener milini acik birakir;
 //      SMC_ReadNCFile2 dosya sonunda temizce bDone verir).
 //   5. Auto modunda (i_bMdiMode=FALSE) veya calisma sirasinda (i_bAutoBusy=TRUE,
 //      or. Hold/M00 devami) i_bStart sessizce yok sayilir.
 //
 // Durumlar (o_iState):
-//    0 = IDLE, 10 = OPEN, 20 = WRITE, 30 = CLOSE, 35 = CLOSE_ON_ERR,
-//   40 = TRIGGER_START, 50 = RUNNING, 90 = ERROR
+//    0 = IDLE, 10 = WRITE_FILE, 40 = TRIGGER_START, 50 = RUNNING, 90 = ERROR
 // ============================================================================
 
 _fbRtrigStart(CLK := i_bStart);
@@ -388,22 +390,18 @@ CASE _iState OF
     // ------------------------------------------------------------------------
     0:
         o_bAutoStart := FALSE;
-        _bCancelReq  := FALSE;
-        _fbOpen(xExecute := FALSE);
-        _fbWrite(xExecute := FALSE);
-        _fbClose(xExecute := FALSE);
 
         IF _fbRtrigReset.Q THEN
-            o_udiErrorID := 0;
-            o_eFileError := FILE.ERROR.NO_ERROR;
-            o_bDone      := FALSE;
+            o_udiErrorID   := 0;
+            o_udiFileError := 0;
+            o_bDone        := FALSE;
         END_IF;
 
         // Yalnizca Mod 6 (MDI) aktifken ve fbAutoMotion bostayken tetik al
         IF i_bMdiMode AND (NOT i_bAutoBusy) AND (NOT i_bReset) AND _fbRtrigStart.Q THEN
-            o_bDone      := FALSE;
-            o_udiErrorID := 0;
-            o_eFileError := FILE.ERROR.NO_ERROR;
+            o_bDone        := FALSE;
+            o_udiErrorID   := 0;
+            o_udiFileError := 0;
 
             IF NOT i_bAutoReady THEN
                 o_udiErrorID := 101;
@@ -433,166 +431,52 @@ CASE _iState OF
         END_IF;
 
     // ------------------------------------------------------------------------
-    // 10: OPEN - MDI.nc dosyasini yazma modunda ac / olustur (MWRITE)
+    // 10: WRITE_FILE - SysFile ile MDI.nc dosyasini olustur / yaz / kapat
     // ------------------------------------------------------------------------
     10:
-        _bRunTimeout := TRUE;
         o_bAutoStart := FALSE;
 
         IF i_bReset OR (NOT i_bMdiMode) THEN
-            _bCancelReq := TRUE;
-        END_IF;
+            _iState := 0;
+        ELSE
+            _udiSysRes := 0;
+            _hFile     := SysFile.SysFileOpen(
+                              szFile  := _sFullPath,
+                              am      := SysFile.ACCESS_MODE.AM_WRITE,
+                              pResult := ADR(_udiSysRes)
+                          );
 
-        _fbOpen(
-            xExecute   := TRUE,
-            sFileName  := _sFullPath,
-            eFileMode  := FILE.MODE.MWRITE,
-            xExclusive := FALSE
-        );
-
-        IF _fbOpen.xDone THEN
-            IF _bCancelReq THEN
-                _iState := 35;
+            IF (_hFile = SysFile.RTS_INVALID_HANDLE) OR (_udiSysRes &lt;&gt; 0) THEN
+                IF _hFile &lt;&gt; SysFile.RTS_INVALID_HANDLE THEN
+                    _udiCloseRes := SysFile.SysFileClose(hFile := _hFile);
+                END_IF;
+                o_udiErrorID   := 201;
+                o_udiFileError := TO_UDINT(_udiSysRes);
+                _iState        := 90;
             ELSE
-                _iState := 20;
-            END_IF;
-        ELSIF _fbOpen.xError THEN
-            IF NOT _bCancelReq THEN
-                o_udiErrorID := 201;
-                o_eFileError := _fbOpen.eError;
-            END_IF;
-            _fbOpen(xExecute := FALSE);
-            IF _bCancelReq THEN
-                _iState := 0;
-            ELSE
-                _iState := 90;
-            END_IF;
-        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
-            IF NOT _bCancelReq THEN
-                o_udiErrorID := 205;
-            END_IF;
-            _fbOpen(xExecute := FALSE);
-            IF _bCancelReq THEN
-                _iState := 0;
-            ELSE
-                _iState := 90;
-            END_IF;
-        END_IF;
+                _udiSysRes  := 0;
+                _udiWritten := TO_UDINT(SysFile.SysFileWrite(
+                                   hFile     := _hFile,
+                                   pbyBuffer := ADR(_abyFileBuf[0]),
+                                   ulSize    := DINT_TO_UDINT(_diBufLen),
+                                   pResult   := ADR(_udiSysRes)
+                               ));
 
-    // ------------------------------------------------------------------------
-    // 20: WRITE - Derlenmis G-Code tamponunu diske yaz
-    // ------------------------------------------------------------------------
-    20:
-        _bRunTimeout := TRUE;
-        o_bAutoStart := FALSE;
+                // Handle her kosulda ayni taramada kapatilir (handle sizintisi sifir)
+                _udiCloseRes := SysFile.SysFileClose(hFile := _hFile);
 
-        IF i_bReset OR (NOT i_bMdiMode) THEN
-            _bCancelReq := TRUE;
-        END_IF;
-
-        _fbWrite(
-            xExecute   := TRUE,
-            xAbort     := FALSE,
-            udiTimeOut := 2000000,
-            hFile      := _fbOpen.hFile,
-            pBuffer    := ADR(_abyFileBuf[0]),
-            szSize     := DINT_TO_UDINT(_diBufLen)
-        );
-
-        IF _fbWrite.xDone THEN
-            IF _bCancelReq THEN
-                _iState := 35;
-            ELSE
-                _iState := 30;
-            END_IF;
-        ELSIF _fbWrite.xError THEN
-            IF NOT _bCancelReq THEN
-                o_udiErrorID := 202;
-                o_eFileError := _fbWrite.eError;
-            END_IF;
-            _iState := 35;
-        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
-            IF NOT _bCancelReq THEN
-                o_udiErrorID := 205;
-            END_IF;
-            _iState := 35;
-        END_IF;
-
-    // ------------------------------------------------------------------------
-    // 30: CLOSE - Dosyayi kapat ve diske kesinlestir
-    // ------------------------------------------------------------------------
-    30:
-        _bRunTimeout := TRUE;
-        o_bAutoStart := FALSE;
-
-        IF i_bReset OR (NOT i_bMdiMode) THEN
-            _bCancelReq := TRUE;
-        END_IF;
-
-        _fbClose(
-            xExecute := TRUE,
-            hFile    := _fbOpen.hFile
-        );
-
-        IF _fbClose.xDone THEN
-            _fbOpen(xExecute := FALSE);
-            _fbWrite(xExecute := FALSE);
-            _fbClose(xExecute := FALSE);
-            IF _bCancelReq THEN
-                _iState := 0;
-            ELSE
-                o_udiExecCount := o_udiExecCount + 1;
-                _iState        := 40;
-            END_IF;
-        ELSIF _fbClose.xError THEN
-            IF NOT _bCancelReq THEN
-                o_udiErrorID := 203;
-                o_eFileError := _fbClose.eError;
-            END_IF;
-            _fbOpen(xExecute := FALSE);
-            _fbWrite(xExecute := FALSE);
-            _fbClose(xExecute := FALSE);
-            IF _bCancelReq THEN
-                _iState := 0;
-            ELSE
-                _iState := 90;
-            END_IF;
-        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
-            IF NOT _bCancelReq THEN
-                o_udiErrorID := 205;
-            END_IF;
-            _fbOpen(xExecute := FALSE);
-            _fbWrite(xExecute := FALSE);
-            _fbClose(xExecute := FALSE);
-            IF _bCancelReq THEN
-                _iState := 0;
-            ELSE
-                _iState := 90;
-            END_IF;
-        END_IF;
-
-    // ------------------------------------------------------------------------
-    // 35: CLOSE_ON_ERR - Hata/iptal durumunda acik handle sizintisini onle
-    // ------------------------------------------------------------------------
-    35:
-        _bRunTimeout := TRUE;
-        o_bAutoStart := FALSE;
-
-        _fbClose(
-            xExecute := TRUE,
-            hFile    := _fbOpen.hFile
-        );
-
-        IF _fbClose.xDone OR _fbClose.xError OR ((NOT _bEntry) AND _fbTonTimeout.Q) THEN
-            _fbOpen(xExecute := FALSE);
-            _fbWrite(xExecute := FALSE);
-            _fbClose(xExecute := FALSE);
-            IF _bCancelReq THEN
-                o_udiErrorID := 0;
-                o_eFileError := FILE.ERROR.NO_ERROR;
-                _iState      := 0;
-            ELSE
-                _iState := 90;
+                IF (_udiSysRes &lt;&gt; 0) OR (_udiWritten &lt;&gt; DINT_TO_UDINT(_diBufLen)) THEN
+                    o_udiErrorID   := 202;
+                    o_udiFileError := TO_UDINT(_udiSysRes);
+                    _iState        := 90;
+                ELSIF _udiCloseRes &lt;&gt; 0 THEN
+                    o_udiErrorID   := 203;
+                    o_udiFileError := TO_UDINT(_udiCloseRes);
+                    _iState        := 90;
+                ELSE
+                    o_udiExecCount := o_udiExecCount + 1;
+                    _iState        := 40;
+                END_IF;
             END_IF;
         END_IF;
 
@@ -639,14 +523,11 @@ CASE _iState OF
     // ------------------------------------------------------------------------
     90:
         o_bAutoStart := FALSE;
-        _fbOpen(xExecute := FALSE);
-        _fbWrite(xExecute := FALSE);
-        _fbClose(xExecute := FALSE);
 
         IF _fbRtrigReset.Q THEN
-            o_udiErrorID := 0;
-            o_eFileError := FILE.ERROR.NO_ERROR;
-            _iState      := 0;
+            o_udiErrorID   := 0;
+            o_udiFileError := 0;
+            _iState        := 0;
         END_IF;
 
 ELSE
@@ -660,13 +541,13 @@ _fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
 _fbTonStartAck(IN := (_iState = 40) AND (NOT _bEntry), PT := T#100MS);
 
 o_iState   := _iState;
-o_bWriting := (_iState = 10) OR (_iState = 20) OR (_iState = 30) OR (_iState = 35);
+o_bWriting := (_iState = 10);
 o_bBusy    := (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 90);
 o_bError   := (_iState = 90);
 
 _sFileErrKod := '';
-IF o_eFileError &lt;&gt; FILE.ERROR.NO_ERROR THEN
-    _sFileErrKod := CONCAT(' [FILE=', CONCAT(UDINT_TO_STRING(TO_UDINT(o_eFileError)), ']'));
+IF o_udiFileError &lt;&gt; 0 THEN
+    _sFileErrKod := CONCAT(' [SYS=', CONCAT(UDINT_TO_STRING(o_udiFileError), ']'));
 END_IF;
 
 CASE o_udiErrorID OF
@@ -679,7 +560,6 @@ CASE o_udiErrorID OF
     202: out_ErrorString := CONCAT('202: MDI.nc dosyasina yazilamadi', _sFileErrKod);
     203: out_ErrorString := CONCAT('203: MDI.nc dosyasi kapatilamadi', _sFileErrKod);
     204: out_ErrorString := '204: MDI baslatma zaman asimi (fbAutoMotion yanit vermedi)';
-    205: out_ErrorString := '205: MDI.nc dosya islemi zaman asimi';
 ELSE
     out_ErrorString := 'Bilinmeyen MDI hatasi';
 END_CASE;</xhtml>
@@ -944,7 +824,7 @@ VAR_INPUT
     i_bAutoReady    : BOOL        := TRUE;            // fbAutoPath.o_bReady (yol hazirlama IDLE)
     i_bAutoBusy     : BOOL        := FALSE;           // Motion_PRG.fbAutoMotion.o_bBusy
     i_bAutoError    : BOOL        := FALSE;           // Motion_PRG.fbAutoMotion.o_bError
-    i_tTimeout      : TIME        := T#3S;            // Dosya yazma ve baslatma el sikismasi zaman asimi
+    i_tTimeout      : TIME        := T#3S;            // Baslatma el sikismasi zaman asimi
 END_VAR
 
 VAR_OUTPUT
@@ -952,20 +832,19 @@ VAR_OUTPUT
     o_bBusy         : BOOL        := FALSE;           // MDI yazma veya calisma devam ediyor
     o_bWriting      : BOOL        := FALSE;           // MDI.nc dosyasi diske yaziliyor
     o_bDone         : BOOL        := FALSE;           // Son MDI komutu basariyla tamamlandi
-    o_iState        : INT         := 0;               // 0=IDLE, 10=OPEN, 20=WRITE, 30=CLOSE, 35=CLOSE_ERR, 40=TRIGGER, 50=RUNNING, 90=ERROR
+    o_iState        : INT         := 0;               // 0=IDLE, 10=WRITE_FILE, 40=TRIGGER, 50=RUNNING, 90=ERROR
     o_iLineCount    : INT         := 0;               // MDI.nc icine yazilan toplam satir sayisi
     o_udiExecCount  : UDINT       := 0;               // Basariyla yazilan MDI komut sayaci (teshis)
     o_sFullPath     : STRING(255) := '';              // Olusturulan tam dosya yolu (orn. '_cnc/MDI.nc')
     o_bError        : BOOL        := FALSE;           // Hata aktif
-    o_udiErrorID    : UDINT       := 0;               // Hata kodu (0=Yok, 101..104=Giris, 201..205=Dosya/Zaman asimi)
-    o_eFileError    : FILE.ERROR;                     // Ham CAA File hata kodu
+    o_udiErrorID    : UDINT       := 0;               // Hata kodu (0=Yok, 101..104=Giris, 201..204=Dosya/Zaman asimi)
+    o_udiFileError  : UDINT       := 0;               // Ham SysFile RTS_IEC_RESULT hata kodu (0=ERR_OK)
     out_ErrorString : STRING      := 'Hata yok';      // Okunabilir hata aciklamasi
 END_VAR
 
 VAR
     _iState        : INT         := 0;
     _iPrevState    : INT         := -1;
-    _bCancelReq    : BOOL        := FALSE;
     _sFullPath     : STRING(255) := '';
     _abyFileBuf    : ARRAY[0..1535] OF BYTE;
     _diBufLen      : DINT        := 0;
@@ -975,9 +854,6 @@ VAR
     _fbRtrigReset  : R_TRIG;
     _fbTonTimeout  : TON;
     _fbTonStartAck : TON;
-    _fbOpen        : FILE.Open;
-    _fbWrite       : FILE.Write;
-    _fbClose       : FILE.Close;
 END_VAR
 
 VAR_TEMP
@@ -986,6 +862,10 @@ VAR_TEMP
     _tTimeoutEff : TIME;
     _sKlasor     : STRING(122);
     _sFileErrKod : STRING(32);
+    _hFile       : SysFile.RTS_IEC_HANDLE;
+    _udiSysRes   : SysFile.RTS_IEC_RESULT;
+    _udiCloseRes : SysFile.RTS_IEC_RESULT;
+    _udiWritten  : UDINT;
 END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
