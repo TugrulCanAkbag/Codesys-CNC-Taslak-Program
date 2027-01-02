@@ -312,6 +312,22 @@
                 <simpleValue value="'Alarm Yok'" />
               </initialValue>
             </variable>
+            <variable name="bMdi">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="sMdi">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
           </struct>
         </baseType>
         <addData>
@@ -364,6 +380,8 @@ STRUCT
     sToolMgr     : STRING := 'Alarm Yok';
     bCncStatus   : BOOL   := FALSE;
     sCncStatus   : STRING := 'Alarm Yok';
+    bMdi         : BOOL   := FALSE;
+    sMdi         : STRING := 'Alarm Yok';
 END_STRUCT
 END_TYPE</xhtml>
             </InterfaceAsPlainText>
@@ -556,6 +574,22 @@ END_TYPE</xhtml>
                 <string />
               </type>
             </variable>
+            <variable name="i_bMdiErr">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="i_sMdiErr">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Alarm Yok'" />
+              </initialValue>
+            </variable>
           </inputVars>
           <outputVars>
             <variable name="o_stAlarms">
@@ -640,6 +674,7 @@ mKanalGuncelle(i_bHata := _bDosyaOkumaHata,  i_sHataMetni := i_sFileReadErr,    
 mKanalGuncelle(i_bHata := i_bWorkOffsetErr,  i_sHataMetni := i_sWorkOffsetErr,  io_bAlarm := o_stAlarms.bWorkOffset,  io_sAlarmMetni := o_stAlarms.sWorkOffset,  io_iAktifSayisi := _iAktifSayisi);
 mKanalGuncelle(i_bHata := i_bToolMgrErr,     i_sHataMetni := i_sToolMgrErr,     io_bAlarm := o_stAlarms.bToolMgr,     io_sAlarmMetni := o_stAlarms.sToolMgr,     io_iAktifSayisi := _iAktifSayisi);
 mKanalGuncelle(i_bHata := i_bCncStatusErr,   i_sHataMetni := i_sCncStatusErr,   io_bAlarm := o_stAlarms.bCncStatus,   io_sAlarmMetni := o_stAlarms.sCncStatus,   io_iAktifSayisi := _iAktifSayisi);
+mKanalGuncelle(i_bHata := i_bMdiErr,         i_sHataMetni := i_sMdiErr,         io_bAlarm := o_stAlarms.bMdi,         io_sAlarmMetni := o_stAlarms.sMdi,         io_iAktifSayisi := _iAktifSayisi);
 
 // 5. Ozet ve Standart Blok Cikislari
 o_stAlarms.iActiveCount := _iAktifSayisi;
@@ -767,6 +802,8 @@ VAR_INPUT
     i_sToolMgrErr      : STRING;
     i_bCncStatusErr    : BOOL;
     i_sCncStatusErr    : STRING;
+    i_bMdiErr          : BOOL   := FALSE;
+    i_sMdiErr          : STRING := 'Alarm Yok';
 END_VAR
 
 VAR_OUTPUT
