@@ -201,6 +201,14 @@ END_TYPE</xhtml>
                 <simpleValue value="FALSE" />
               </initialValue>
             </variable>
+            <variable name="sActiveDMode">
+              <type>
+                <string length="8" />
+              </type>
+              <initialValue>
+                <simpleValue value="'G40'" />
+              </initialValue>
+            </variable>
             <variable name="iActiveDNo">
               <type>
                 <INT />
@@ -236,12 +244,13 @@ STRUCT
     iActToolNo        : INT := 0;           // Aktif takim numarasi (0..30)
     lrActToolLen      : LREAL := 0.0;       // Aktif takim boyu [mm]
     lrActToolRadius   : LREAL := 0.0;       // Aktif takim yaricapi [mm] (cap / 2)
-    bHActive          : BOOL := FALSE;      // G43 H takim boy telafisi aktif mi
+    bHActive          : BOOL := FALSE;      // G43/G44 H takim boy telafisi aktif mi
     iActiveHNo        : INT := 0;           // Aktif H numarasi (pasifken 0)
     lrActiveHValue    : LREAL := 0.0;       // Aktifse H degeri [mm] (pasifken 0.0)
     bDActive          : BOOL := FALSE;      // G41/G42 D takim yaricap telafisi aktif mi
+    sActiveDMode      : STRING(8) := 'G40'; // Aktif D telafi modu ('G40', 'G41', 'G42')
     iActiveDNo        : INT := 0;           // Aktif D numarasi (pasifken 0)
-    lrActiveDValue    : LREAL := 0.0;       // Aktifse D degeri [mm] (pasifken 0.0)
+    lrActiveDValue    : LREAL := 0.0;       // Aktifse D yaricap degeri [mm] (cap / 2; pasifken 0.0)
 END_STRUCT
 END_TYPE</xhtml>
             </InterfaceAsPlainText>
@@ -355,28 +364,12 @@ END_TYPE</xhtml>
                 <simpleValue value="0" />
               </initialValue>
             </variable>
-            <variable name="i_bDActive">
-              <type>
-                <BOOL />
-              </type>
-              <initialValue>
-                <simpleValue value="FALSE" />
-              </initialValue>
-            </variable>
             <variable name="i_iActiveDNo">
               <type>
                 <INT />
               </type>
               <initialValue>
                 <simpleValue value="0" />
-              </initialValue>
-            </variable>
-            <variable name="i_lrActiveDValue">
-              <type>
-                <LREAL />
-              </type>
-              <initialValue>
-                <simpleValue value="0.0" />
               </initialValue>
             </variable>
           </inputVars>
@@ -476,6 +469,7 @@ END_TYPE</xhtml>
 //       i_alrToolLength   := RetainGVL.alrToolLength,
 //       i_alrToolDiameter := RetainGVL.alrToolDiameter,
 //       i_iActiveHNo      := RetainGVL.iActiveHNo,
+//       i_iActiveDNo      := fbAutoMotion.o_iActiveDNo,
 //       o_stStatus        =&gt; HMI.stStatus
 //   );
 //
@@ -485,6 +479,7 @@ END_TYPE</xhtml>
 //  302 : Gecersiz aktif takim no (0..30) - boy/yaricap 0.0 varsayildi
 //  303 : Gecersiz Gantry modu (0..2) - Slave WCS=MCS varsayildi
 //  304 : Gecersiz aktif H telafi no (-30..30) - H pasif (0.0) varsayildi
+//  305 : Gecersiz aktif D telafi no (-30..30) - D pasif (G40, 0.0) varsayildi
 // ============================================================================
 
 _udiHataNo := 0;
@@ -553,14 +548,30 @@ ELSE
     END_IF;
 END_IF;
 
-IF i_bDActive THEN
+// i_iActiveDNo: 0=G40/Pasif, +1..+30=G41 D1..D30 (sol), -1..-30=G42 D1..D30 (sag)
+IF (i_iActiveDNo &gt;= 1) AND (i_iActiveDNo &lt;= 30) THEN
     o_stStatus.bDActive       := TRUE;
+    o_stStatus.sActiveDMode   := 'G41';
     o_stStatus.iActiveDNo     := i_iActiveDNo;
-    o_stStatus.lrActiveDValue := i_lrActiveDValue;
-ELSE
+    o_stStatus.lrActiveDValue := i_alrToolDiameter[i_iActiveDNo] * 0.5;
+ELSIF (i_iActiveDNo &lt;= -1) AND (i_iActiveDNo &gt;= -30) THEN
+    o_stStatus.bDActive       := TRUE;
+    o_stStatus.sActiveDMode   := 'G42';
+    o_stStatus.iActiveDNo     := -i_iActiveDNo;
+    o_stStatus.lrActiveDValue := i_alrToolDiameter[-i_iActiveDNo] * 0.5;
+ELSIF i_iActiveDNo = 0 THEN
     o_stStatus.bDActive       := FALSE;
+    o_stStatus.sActiveDMode   := 'G40';
     o_stStatus.iActiveDNo     := 0;
     o_stStatus.lrActiveDValue := 0.0;
+ELSE
+    o_stStatus.bDActive       := FALSE;
+    o_stStatus.sActiveDMode   := 'G40';
+    o_stStatus.iActiveDNo     := 0;
+    o_stStatus.lrActiveDValue := 0.0;
+    IF _udiHataNo = 0 THEN
+        _udiHataNo := 305;
+    END_IF;
 END_IF;
 
 // 4. Mutlak Is Parcasi Koordinatlari (WCS = MCS - WorkOffset - G43/G44 H)
@@ -631,6 +642,7 @@ CASE _udiHataNo OF
     302: out_ErrorString := '302: Gecersiz aktif takim no (0..30)';
     303: out_ErrorString := '303: Gecersiz Gantry modu (0..2)';
     304: out_ErrorString := '304: Gecersiz aktif H telafi no (-30..30)';
+    305: out_ErrorString := '305: Gecersiz aktif D telafi no (-30..30)';
 ELSE
     out_ErrorString := 'Bilinmeyen CncStatus hatasi';
 END_CASE;</xhtml>
@@ -660,15 +672,13 @@ VAR_INPUT
     i_alrToolLength   : ARRAY[1..30] OF LREAL;        // RetainGVL.alrToolLength [mm]
     i_alrToolDiameter : ARRAY[1..30] OF LREAL;        // RetainGVL.alrToolDiameter [mm]
     i_iActiveHNo      : INT := 0;                     // RetainGVL.iActiveHNo (0=G49, +1..+30=G43, -1..-30=G44)
-    i_bDActive        : BOOL := FALSE;                // G41/G42 D yaricap telafisi aktif mi (ileride D baglantisi)
-    i_iActiveDNo      : INT := 0;                     // Aktif D numarasi
-    i_lrActiveDValue  : LREAL := 0.0;                 // Aktif D telafi degeri [mm]
+    i_iActiveDNo      : INT := 0;                     // fbAutoMotion.o_iActiveDNo (0=G40, +1..+30=G41, -1..-30=G42)
 END_VAR
 
 VAR_OUTPUT
     o_stStatus        : ST_CncStatus;                 // Tum canli CNC izleme verileri (HMI.stStatus)
     o_bError          : BOOL;                         // Hata aktif
-    o_udiErrorID      : UDINT;                        // Hata kodu (0=Yok, 301..304=aralik hatasi)
+    o_udiErrorID      : UDINT;                        // Hata kodu (0=Yok, 301..305=aralik hatasi)
     out_ErrorString   : STRING := 'Hata yok';         // Hata kodunun okunabilir metin aciklamasi
 END_VAR
 

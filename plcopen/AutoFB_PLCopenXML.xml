@@ -404,6 +404,11 @@ END_TYPE</xhtml>
                 <derived name="SMC_NcInterpreter" />
               </type>
             </variable>
+            <variable name="_fbToolRadiusCorr">
+              <type>
+                <derived name="SMC_ToolRadiusCorr" />
+              </type>
+            </variable>
             <variable name="_fbSmoothMerge">
               <type>
                 <derived name="SMC_SmoothMerge" />
@@ -430,6 +435,16 @@ END_TYPE</xhtml>
               </type>
             </variable>
             <variable name="_aBufInterp">
+              <type>
+                <array>
+                  <dimension lower="0" upper="49" />
+                  <baseType>
+                    <derived name="SMC_GeoInfo" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_aBufToolCorr">
               <type>
                 <array>
                   <dimension lower="0" upper="49" />
@@ -549,13 +564,14 @@ END_TYPE</xhtml>
 // ============================================================================
 // Yalnizca dusuk oncelikli FileReadTask (15 ms) icinde cagrilir.
 // Referans mimari (DosyaOkuma.xml / SM3_CNC 4.16.0.0) ile uyumlu zincir:
-//   SMC_ReadNcFile2 -> SMC_NcInterpreter -> SMC_SmoothMerge (G38 O1)
-//   -> SMC_SmoothPath (G51/G50) -> SMC_LimitDynamics (XYZ)
-//   -> [SMC_CheckForLimits (XYZ Look-Ahead, opsiyonel)]
-//   -> SMC_CheckVelocities -> o_poqDataOut
+//   SMC_ReadNcFile2 -&gt; SMC_NcInterpreter -&gt; SMC_ToolRadiusCorr (G41/G42/G40)
+//   -&gt; SMC_SmoothMerge (G38 O1) -&gt; SMC_SmoothPath (G51/G50) -&gt; SMC_LimitDynamics (XYZ)
+//   -&gt; [SMC_CheckForLimits (XYZ Look-Ahead, opsiyonel)]
+//   -&gt; SMC_CheckVelocities -&gt; o_poqDataOut
 //
 // Ozellikler:
-//   - Tum 4 ara tampon 50 elemanlidir (ARRAY[0..49] OF SMC_GeoInfo).
+//   - Tum 5 ara tampon 50 elemanlidir (ARRAY[0..49] OF SMC_GeoInfo).
+//   - SMC_ToolRadiusCorr spline oncesi (Interpreter hemen arkasinda) calisir.
 //   - 3 eksen (X, Y, Z) icin wAxis = 16#0007 (A ekseni yok).
 //   - i_bCheckLimits=TRUE iken SMC_CheckForLimits (ek tamponsuz, in-place)
 //     aktif eksenlerin (bEnable=TRUE) yazilim limitlerini Look-Ahead olarak denetler.
@@ -724,10 +740,29 @@ CASE _iState OF
                 EXIT;
             END_IF;
 
-            // 3. Kucuk ardisik G1 segmentlerini birlestir (SMC_SmoothMerge - G38 O1)
+            // 3. Takim yaricap telafisi (SMC_ToolRadiusCorr - G41/G42/G40; spline oncesi)
+            _fbToolRadiusCorr(
+                bExecute              := TRUE,
+                bAbort                := FALSE,
+                bAppend               := FALSE,
+                poqDataIn             := _fbInterpreter.poqDataOut,
+                nSizeOutQueue         := SIZEOF(_aBufToolCorr),
+                pbyBufferOutQueue     := ADR(_aBufToolCorr),
+                dAdditionalToolRadius := 0.0
+            );
+
+            IF _fbToolRadiusCorr.bError THEN
+                o_udiErrorID  := 209;
+                o_wSmcErrorID := _fbToolRadiusCorr.wErrorID;
+                o_diErrorLine := o_diDecodedLine;
+                _bPipeErr     := TRUE;
+                EXIT;
+            END_IF;
+
+            // 4. Kucuk ardisik G1 segmentlerini birlestir (SMC_SmoothMerge - G38 O1)
             _fbSmoothMerge(
                 bExecute                := TRUE,
-                poqDataIn               := _fbInterpreter.poqDataOut,
+                poqDataIn               := _fbToolRadiusCorr.poqDataOut,
                 nSizeOutQueue           := SIZEOF(_aBufMerge),
                 pbyBufferOutQueue       := ADR(_aBufMerge),
                 piMaxDifference         := _piMaxDiff,
@@ -745,7 +780,7 @@ CASE _iState OF
                 EXIT;
             END_IF;
 
-            // 4. Kose yumusatma (SMC_SmoothPath - G51/G50 bolgeleri)
+            // 5. Kose yumusatma (SMC_SmoothPath - G51/G50 bolgeleri)
             _fbSmoothPath(
                 bExecute                := TRUE,
                 poqDataIn               := _fbSmoothMerge.poqDataOut,
@@ -772,7 +807,7 @@ CASE _iState OF
                 EXIT;
             END_IF;
 
-            // 5. 3 eksen (X=Bit0, Y=Bit1, Z=Bit2 -> 16#0007) hiz ve ivme sinirlandirma
+            // 6. 3 eksen (X=Bit0, Y=Bit1, Z=Bit2 -&gt; 16#0007) hiz ve ivme sinirlandirma
             _fbLimitDyn(
                 bExecute             := TRUE,
                 poqDataIn            := _fbSmoothPath.poqDataOut,
@@ -794,7 +829,7 @@ CASE _iState OF
                 EXIT;
             END_IF;
 
-            // 6. Look-Ahead yazilim limiti kontrolu (SMC_CheckForLimits - in-place, opsiyonel)
+            // 7. Look-Ahead yazilim limiti kontrolu (SMC_CheckForLimits - in-place, opsiyonel)
             IF _bCheckLimitsLatched THEN
                 _fbCheckLimits(
                     bExecute  := TRUE,
@@ -824,7 +859,7 @@ CASE _iState OF
                 _poqForCheckVel := _fbLimitDyn.poqDataOut;
             END_IF;
 
-            // 7. Look-Ahead hiz profili hesapla (ardisik G1'lerde frenlemeden gecis)
+            // 8. Look-Ahead hiz profili hesapla (ardisik G1'lerde frenlemeden gecis)
             _fbCheckVel(
                 bExecute  := TRUE,
                 bAbort    := FALSE,
@@ -856,6 +891,7 @@ CASE _iState OF
 
         _fbReadFile(bExecute := FALSE, bAbort := TRUE);
         _fbInterpreter(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE, sentences := _fbReadFile.sentences);
+        _fbToolRadiusCorr(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
         // SMC_SmoothMerge'in SM3_CNC 4.16'da bAbort girisi yoktur; bBusy kontrolune dahil edilmez
         _fbSmoothMerge(bExecute := FALSE);
         _fbSmoothPath(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE);
@@ -865,6 +901,7 @@ CASE _iState OF
 
         _bPipeBusy := _fbReadFile.bBusy
                    OR _fbInterpreter.bBusy
+                   OR _fbToolRadiusCorr.bBusy
                    OR _fbSmoothPath.bBusy
                    OR _fbLimitDyn.bBusy
                    OR _fbCheckLimits.bBusy
@@ -887,6 +924,7 @@ CASE _iState OF
         _fbReadFile(bExecute := FALSE, bAbort := FALSE);
         // DosyaOkuma.xml ile ayni: Interpreter bAbort=TRUE tutulur (yarim cumlede asili kalmayi onler)
         _fbInterpreter(bExecute := FALSE, bAbort := TRUE, bAppend := FALSE, sentences := _fbReadFile.sentences);
+        _fbToolRadiusCorr(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
         _fbSmoothMerge(bExecute := FALSE);
         _fbSmoothPath(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
         _fbLimitDyn(bExecute := FALSE, bAbort := FALSE, bAppend := FALSE);
@@ -895,6 +933,7 @@ CASE _iState OF
 
         _bPipeBusy := _fbReadFile.bBusy
                    OR _fbInterpreter.bBusy
+                   OR _fbToolRadiusCorr.bBusy
                    OR _fbSmoothPath.bBusy
                    OR _fbLimitDyn.bBusy
                    OR _fbCheckLimits.bBusy
@@ -981,6 +1020,7 @@ CASE o_udiErrorID OF
         ELSE
             out_ErrorString := CONCAT('208: CheckForLimits hatasi', _sErrDetail);
         END_IF;
+    209: out_ErrorString := CONCAT('209: ToolRadiusCorr hatasi', _sErrDetail);
 ELSE
     out_ErrorString := 'Bilinmeyen AutoPath hatasi';
 END_CASE;</xhtml>
@@ -1040,6 +1080,7 @@ VAR
 
     _fbReadFile          : SMC_ReadNcFile2;
     _fbInterpreter       : SMC_NcInterpreter;
+    _fbToolRadiusCorr    : SMC_ToolRadiusCorr;
     _fbSmoothMerge       : SMC_SmoothMerge;
     _fbSmoothPath        : SMC_SmoothPath;
     _fbLimitDyn          : SMC_LimitDynamics;
@@ -1047,6 +1088,7 @@ VAR
     _fbCheckVel          : SMC_CheckVelocities;
 
     _aBufInterp          : ARRAY[0..49] OF SMC_GeoInfo;
+    _aBufToolCorr        : ARRAY[0..49] OF SMC_GeoInfo;
     _aBufMerge           : ARRAY[0..49] OF SMC_GeoInfo;
     _aBufSmooth          : ARRAY[0..49] OF SMC_GeoInfo;
     _aBufLimit           : ARRAY[0..49] OF SMC_GeoInfo;
@@ -1228,6 +1270,14 @@ END_VAR</xhtml>
               </type>
             </variable>
             <variable name="o_iActiveHNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="o_iActiveDNo">
               <type>
                 <INT />
               </type>
@@ -1464,6 +1514,14 @@ END_VAR</xhtml>
               </type>
             </variable>
             <variable name="_iMacroDepth">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iActiveDNo">
               <type>
                 <INT />
               </type>
@@ -1787,6 +1845,11 @@ END_VAR</xhtml>
               </type>
             </variable>
             <variable name="_bIsInternalHOffsetM">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bIsInternalDOffsetM">
               <type>
                 <BOOL />
               </type>
@@ -2760,13 +2823,18 @@ _fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := i_stConfig.tTimeout);
 
 // 4.1 SMC_Interpolator (SMC_ControlAxisByPos'tan ONCE cagrilir)
 // Ic ofset senkron kodlari (M9054..M9059 -&gt; G54..G59), ic H boy telafisi senkron
-// kodlari (M9200=G49, M9201..M9230=G43 H1..H30, M9251..M9280=G44 H1..H30) ve ic
-// makro senkron kodlari (M9100..M9151 giris, M9199 cikis) otomatik onaylanir;
-// diger tum M-kodlari harici fbMCode (i_bAcknM / MFinish) onayini bekler.
+// kodlari (M9200=G49, M9201..M9230=G43 H1..H30, M9251..M9280=G44 H1..H30), ic D
+// yaricap telafisi senkron kodlari (M9300=G40, M9301..M9330=G41 D1..D30,
+// M9351..M9380=G42 D1..D30) ve ic makro senkron kodlari (M9100..M9151 giris,
+// M9199 cikis) otomatik onaylanir; diger tum M-kodlari harici fbMCode
+// (i_bAcknM / MFinish) onayini bekler.
 _bIsInternalWorkOffsetM := (_fbIpo.wM &gt;= WORD#9054) AND (_fbIpo.wM &lt;= WORD#9059);
 _bIsInternalHOffsetM    := (_fbIpo.wM = WORD#9200)
                            OR ((_fbIpo.wM &gt;= WORD#9201) AND (_fbIpo.wM &lt;= WORD#9230))
                            OR ((_fbIpo.wM &gt;= WORD#9251) AND (_fbIpo.wM &lt;= WORD#9280));
+_bIsInternalDOffsetM    := (_fbIpo.wM = WORD#9300)
+                           OR ((_fbIpo.wM &gt;= WORD#9301) AND (_fbIpo.wM &lt;= WORD#9330))
+                           OR ((_fbIpo.wM &gt;= WORD#9351) AND (_fbIpo.wM &lt;= WORD#9380));
 _bIsInternalMacroM      := ((_fbIpo.wM &gt;= WORD#9100) AND (_fbIpo.wM &lt;= WORD#9151))
                            OR (_fbIpo.wM = WORD#9199);
 _bAcknInternalMacro     := _bIsInternalMacroM AND (_iState = 20)
@@ -2774,7 +2842,8 @@ _bAcknInternalMacro     := _bIsInternalMacroM AND (_iState = 20)
 IF _bAcknInternalMacro OR (_fbIpo.wM = WORD#0) THEN
     _bInternalMProcessed := FALSE;
 END_IF;
-_bIpoAcknM              := _bIsInternalWorkOffsetM OR _bIsInternalHOffsetM OR _bAcknInternalMacro OR i_bAcknM;
+_bIpoAcknM              := _bIsInternalWorkOffsetM OR _bIsInternalHOffsetM OR _bIsInternalDOffsetM
+                           OR _bAcknInternalMacro OR i_bAcknM;
 
 _fbIpo(
     bExecute                  := _bIpoExec,
@@ -2801,7 +2870,7 @@ _fbGetMParam(
     bEnable      := _bIpoExec
 );
 
-// 4.1.2 Interpolator senkronlu ofset (M9054..M9059), H telafi (M9200..M9280), makro ve kullanici M-kodu ayirimi
+// 4.1.2 Interpolator senkronlu ofset (M9054..M9059), H (M9200..M9280), D (M9300..M9380), makro ve kullanici M-kodu ayirimi
 o_bWorkOffsetValid := FALSE;
 o_bHOffsetValid    := FALSE;
 o_bMActive         := FALSE;
@@ -2811,6 +2880,7 @@ o_lrML             := 0.0;
 
 IF (_iState &lt;&gt; 20) AND (_iState &lt;&gt; 30) AND (_iState &lt;&gt; 70) THEN
     _iMacroDepth         := 0;
+    _iActiveDNo          := 0;
     _bInternalMProcessed := FALSE;
 END_IF;
 
@@ -2831,6 +2901,15 @@ IF ((_iState = 20) OR (_iState = 30)) AND (_fbIpo.wM &lt;&gt; WORD#0) THEN
         // G44 H1..H30 (-boy) senkron guncelleme: fbMCode'a gonderme
         o_iActiveHNo    := -WORD_TO_INT(_fbIpo.wM - WORD#9250);
         o_bHOffsetValid := TRUE;
+    ELSIF _fbIpo.wM = WORD#9300 THEN
+        // G40 / G41 D0 / G42 D0 senkron iptal: yalnizca D durumunu sifirla, fbMCode'a gonderme
+        _iActiveDNo := 0;
+    ELSIF (_fbIpo.wM &gt;= WORD#9301) AND (_fbIpo.wM &lt;= WORD#9330) THEN
+        // G41 D1..D30 (sol yaricap telafisi) senkron guncelleme: fbMCode'a gonderme
+        _iActiveDNo := WORD_TO_INT(_fbIpo.wM - WORD#9300);
+    ELSIF (_fbIpo.wM &gt;= WORD#9351) AND (_fbIpo.wM &lt;= WORD#9380) THEN
+        // G42 D1..D30 (sag yaricap telafisi) senkron guncelleme: fbMCode'a gonderme
+        _iActiveDNo := -WORD_TO_INT(_fbIpo.wM - WORD#9350);
     ELSIF (_fbIpo.wM &gt;= WORD#9100) AND (_fbIpo.wM &lt;= WORD#9151) THEN
         // Alt program (makro O9100..O9151) girisi: yigina ekle, fbMCode'a gonderme
         IF NOT _bInternalMProcessed THEN
@@ -2952,6 +3031,7 @@ IF _iMacroDepth &gt; 0 THEN
 ELSE
     o_iActiveMacroNo := 0;
 END_IF;
+o_iActiveDNo   := _iActiveDNo;
 o_lrPathVel    := _fbIpo.dVel;
 o_bError       := (_iState = 90) OR (o_udiErrorID &lt;&gt; 0) OR i_bPathError;
 
@@ -3078,9 +3158,10 @@ VAR_OUTPUT
     o_iWorkOffset      : INT;           // Interpolator tarafindan islenen aktif ofset (1=G54..6=G59)
     o_bHOffsetValid    : BOOL;          // 1 cevrimlik tetik: interpolator G43/G44/G49 (M9200..M9280) isledi
     o_iActiveHNo       : INT   := 0;    // Interpolator aktif H no (0=G49, +1..+30=G43, -1..-30=G44)
+    o_iActiveDNo       : INT   := 0;    // Interpolator aktif D no (0=G40, +1..+30=G41, -1..-30=G42)
     o_iActiveMacroNo   : INT   := 0;    // Interpolator tarafindan islenen aktif makro no (0=Ana Program, 9100..9151=o9xxx.cnc)
     o_bMActive         : BOOL;          // Kullanici M-kodu aktif (fbMCode.i_bIpoMActive)
-    o_wM               : WORD;          // Aktif kullanici M-kodu no (fbMCode.i_wIpoM; M9054..M9059, M9100..M9199, M9200..M9280 haric)
+    o_wM               : WORD;          // Aktif kullanici M-kodu no (fbMCode.i_wIpoM; M9054..M9059, M9100..M9199, M9200..M9280, M9300..M9380 haric)
     o_lrMK             : LREAL;         // Aktif M-kodunun K parametresi (or. M3 S18000 -&gt; 18000.0)
     o_lrML             : LREAL;         // Aktif M-kodunun L parametresi
     o_bError           : BOOL;          // Hata aktif
@@ -3111,6 +3192,7 @@ VAR
     _piLatchedStart      : SMC_POSINFO;
     _aiMacroStack        : ARRAY[0..15] OF INT;
     _iMacroDepth         : INT        := 0;
+    _iActiveDNo          : INT        := 0;
     _bInternalMProcessed : BOOL       := FALSE;
 
     _fbRtrigStart        : R_TRIG;
@@ -3172,6 +3254,7 @@ VAR_TEMP
     _bIpoHoldFreeze         : BOOL;
     _bIsInternalWorkOffsetM : BOOL;
     _bIsInternalHOffsetM    : BOOL;
+    _bIsInternalDOffsetM    : BOOL;
     _bIsInternalMacroM      : BOOL;
     _bAcknInternalMacro     : BOOL;
     _bIpoAcknM              : BOOL;
