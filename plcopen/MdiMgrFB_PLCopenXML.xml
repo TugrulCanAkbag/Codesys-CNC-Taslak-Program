@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
-  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2027-01-02T12:06:00" />
-  <contentHeader name="CodesysMdiMgrFB" modificationDateTime="2027-01-02T12:06:00">
+  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2027-01-02T12:18:00" />
+  <contentHeader name="CodesysMdiMgrFB" modificationDateTime="2027-01-02T12:18:00">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -55,32 +55,6 @@
               <initialValue>
                 <simpleValue value="'MDI.nc'" />
               </initialValue>
-            </variable>
-            <variable name="i_sCommand">
-              <type>
-                <string length="255" />
-              </type>
-              <initialValue>
-                <simpleValue value="''" />
-              </initialValue>
-            </variable>
-            <variable name="i_bUseLineArray">
-              <type>
-                <BOOL />
-              </type>
-              <initialValue>
-                <simpleValue value="FALSE" />
-              </initialValue>
-            </variable>
-            <variable name="i_asLines">
-              <type>
-                <array>
-                  <dimension lower="1" upper="10" />
-                  <baseType>
-                    <string length="120" />
-                  </baseType>
-                </array>
-              </type>
             </variable>
             <variable name="i_bAutoReady">
               <type>
@@ -213,6 +187,18 @@
               </initialValue>
             </variable>
           </outputVars>
+          <inOutVars>
+            <variable name="io_asCommand">
+              <type>
+                <array>
+                  <dimension lower="1" upper="50" />
+                  <baseType>
+                    <string length="120" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+          </inOutVars>
           <localVars>
             <variable name="_iState">
               <type>
@@ -241,7 +227,7 @@
             <variable name="_abyFileBuf">
               <type>
                 <array>
-                  <dimension lower="0" upper="1535" />
+                  <dimension lower="0" upper="8191" />
                   <baseType>
                     <BYTE />
                   </baseType>
@@ -344,7 +330,7 @@
         <body>
           <ST>
             <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
-// fbMdiMgr - Mod 6 (MDI) G-Code Dosya Yazici ve Baslatma Yoneticisi
+// fbMdiMgr - Mod 6 (MDI) G-Code Dosya Yazici ve Baslatma Yoneticisi (50 Satir)
 // ============================================================================
 // Yalnizca dusuk oncelikli FileReadTask (AutoPath_PRG) icinde cagrilir.
 // Gereken kutuphane: SysFile (SysFileOpen, SysFileWrite, SysFileClose)
@@ -353,8 +339,10 @@
 //
 // Calisma Akisi (Yaris-kosulsuz cross-task el sikisma):
 //   1. Mod 6 (i_bMdiMode=TRUE) ve sistem bostayken i_bStart yukselen kenari
-//      geldiginde HMI'daki tek satirlik (i_sCommand; ';' veya LF destekli)
-//      veya cok satirli (i_asLines[1..10]) MDI komutunu _abyFileBuf'a derler.
+//      geldiginde HMI.sMdiCommand[1..50] dizisini (io_asCommand, sifir kopyali
+//      referans) bastan sona tarar. Bos veya yalnizca bosluk/tab iceren satirlar
+//      otomatik atlanir; tek satir da 50 satir da (veya satir ici ';' bolumu)
+//      ayni dizi uzerinden _abyFileBuf (max 8192 byte) tamponuna derlenir.
 //   2. SysFileOpen(AM_WRITE) -&gt; SysFileWrite -&gt; SysFileClose ile tek taramada
 //      &lt;sProgramDir&gt;&lt;i_sMdiFileName&gt; (orn. '_cnc/MDI.nc') yazilip kapatilir.
 //      Handle her kosulda ayni taramada kapatilir (handle sizintisi sifir).
@@ -410,7 +398,7 @@ CASE _iState OF
                 o_udiErrorID := 103;
                 _iState      := 90;
             ELSE
-                mBuildBuffer();
+                mBuildBuffer(io_asSatirlar := io_asCommand);
                 IF _bBufOverflow THEN
                     o_udiErrorID := 104;
                     _iState      := 90;
@@ -555,7 +543,7 @@ CASE o_udiErrorID OF
     101: out_ErrorString := '101: Yol hazirlama (fbFileRead) hazir degil';
     102: out_ErrorString := '102: MDI komutu bos - G-Code girilmedi';
     103: out_ErrorString := '103: MDI dosya adi bos';
-    104: out_ErrorString := '104: MDI komut tamponu asildi (max 1536 byte)';
+    104: out_ErrorString := '104: MDI komut tamponu asildi (max 8192 byte)';
     201: out_ErrorString := CONCAT('201: MDI.nc dosyasi acilamadi', _sFileErrKod);
     202: out_ErrorString := CONCAT('202: MDI.nc dosyasina yazilamadi', _sFileErrKod);
     203: out_ErrorString := CONCAT('203: MDI.nc dosyasi kapatilamadi', _sFileErrKod);
@@ -569,6 +557,18 @@ END_CASE;</xhtml>
           <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
             <Method name="mBuildBuffer" ObjectId="1a036ada-725a-4aef-9965-4112112490b4">
               <interface>
+                <inOutVars>
+                  <variable name="io_asSatirlar">
+                    <type>
+                      <array>
+                        <dimension lower="1" upper="50" />
+                        <baseType>
+                          <string length="120" />
+                        </baseType>
+                      </array>
+                    </type>
+                  </variable>
+                </inOutVars>
                 <localVars>
                   <variable name="_iSatirIdx">
                     <type>
@@ -580,33 +580,30 @@ END_CASE;</xhtml>
               <body>
                 <ST>
                   <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
-// mBuildBuffer - HMI MDI girdisinden _abyFileBuf dosya icerigini olusturur
+// mBuildBuffer - 50 satirlik MDI dizisinden bos satirlari atlayarak _abyFileBuf olusturur
 // ============================================================================
 
 _diBufLen     := 0;
 _iLineCount   := 0;
 _bBufOverflow := FALSE;
 
-IF i_bUseLineArray THEN
-    FOR _iSatirIdx := 1 TO 10 DO
-        IF LEN(i_asLines[_iSatirIdx]) &gt; 0 THEN
-            mAppendText(i_sMetin := i_asLines[_iSatirIdx]);
-            IF _bBufOverflow THEN
-                EXIT;
-            END_IF;
+FOR _iSatirIdx := 1 TO 50 DO
+    IF LEN(io_asSatirlar[_iSatirIdx]) &gt; 0 THEN
+        mAppendText(i_sMetin := io_asSatirlar[_iSatirIdx]);
+        IF _bBufOverflow THEN
+            EXIT;
         END_IF;
-    END_FOR;
-ELSE
-    IF LEN(i_sCommand) &gt; 0 THEN
-        mAppendText(i_sMetin := i_sCommand);
     END_IF;
-END_IF;</xhtml>
+END_FOR;</xhtml>
                 </ST>
               </body>
               <addData>
                 <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
                   <InterfaceAsPlainText xmlns="">
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD mBuildBuffer
+VAR_IN_OUT
+    io_asSatirlar : ARRAY[1..50] OF STRING(120);
+END_VAR
 VAR
     _iSatirIdx : INT;
 END_VAR</xhtml>
@@ -621,7 +618,7 @@ END_VAR</xhtml>
                 <inputVars>
                   <variable name="i_sMetin">
                     <type>
-                      <string length="255" />
+                      <string length="120" />
                     </type>
                   </variable>
                 </inputVars>
@@ -653,7 +650,7 @@ END_VAR</xhtml>
                   <variable name="_abySatir">
                     <type>
                       <array>
-                        <dimension lower="0" upper="254" />
+                        <dimension lower="0" upper="119" />
                         <baseType>
                           <BYTE />
                         </baseType>
@@ -704,7 +701,8 @@ END_VAR</xhtml>
 // ============================================================================
 // - Parantezli yorum '(...)' icindeki ';' karakterleri satir bolucu sayilmaz.
 // - Her satirin basindaki ve sonundaki bosluk (32) / tab (9) temizlenir.
-// - Bos satirlar atlanir; dolu her satir CRLF (16#0D, 16#0A) ile sonlandirilir.
+// - Bos veya yalnizca bosluk iceren satirlar dosyaya EKLENMEZ;
+//   dolu her satir CRLF (16#0D, 16#0A) ile sonlandirilir.
 // ============================================================================
 
 IF _bBufOverflow THEN
@@ -715,8 +713,8 @@ _iUzunluk := LEN(i_sMetin);
 IF _iUzunluk &lt;= 0 THEN
     RETURN;
 END_IF;
-IF _iUzunluk &gt; 255 THEN
-    _iUzunluk := 255;
+IF _iUzunluk &gt; 120 THEN
+    _iUzunluk := 120;
 END_IF;
 
 _pbyOku       := ADR(i_sMetin);
@@ -753,7 +751,7 @@ FOR _iIndeks := 1 TO _iUzunluk + 1 DO
 
         IF _iSon &gt;= _iBas THEN
             _diYazUzunluk := INT_TO_DINT(_iSon - _iBas + 1);
-            IF (_diBufLen + _diYazUzunluk + 2) &gt; 1536 THEN
+            IF (_diBufLen + _diYazUzunluk + 2) &gt; 8192 THEN
                 _bBufOverflow := TRUE;
                 RETURN;
             END_IF;
@@ -774,7 +772,7 @@ FOR _iIndeks := 1 TO _iUzunluk + 1 DO
     ELSE
         // Yalnizca yazdirilabilir ASCII (&gt;=32) veya TAB (9) kopyalanir
         IF (_byKar &gt;= 32) OR (_byKar = 9) THEN
-            IF _iSatirLen &lt; 255 THEN
+            IF _iSatirLen &lt; 120 THEN
                 _abySatir[_iSatirLen] := _byKar;
                 _iSatirLen            := _iSatirLen + 1;
             END_IF;
@@ -788,14 +786,14 @@ END_FOR;</xhtml>
                   <InterfaceAsPlainText xmlns="">
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD mAppendText
 VAR_INPUT
-    i_sMetin : STRING(255);
+    i_sMetin : STRING(120);
 END_VAR
 VAR
     _iUzunluk     : INT;
     _iIndeks      : INT;
     _pbyOku       : POINTER TO BYTE;
     _byKar        : BYTE;
-    _abySatir     : ARRAY[0..254] OF BYTE;
+    _abySatir     : ARRAY[0..119] OF BYTE;
     _iSatirLen    : INT;
     _bYorumIcinde : BOOL;
     _bAyirici     : BOOL;
@@ -818,9 +816,6 @@ VAR_INPUT
     i_bReset        : BOOL;                           // IO.bNcReset (hata temizle / iptal)
     i_sProgramDir   : STRING(120) := '_cnc/';         // RetainGVL.stAutoCfg.sProgramDir
     i_sMdiFileName  : STRING(64)  := 'MDI.nc';        // Yazilacak MDI dosya adi (varsayilan 'MDI.nc')
-    i_sCommand      : STRING(255) := '';              // Tek satir veya ';' / LF ile ayrilmis MDI G-Code komutu
-    i_bUseLineArray : BOOL        := FALSE;           // FALSE = i_sCommand kullan, TRUE = i_asLines[1..10] kullan
-    i_asLines       : ARRAY[1..10] OF STRING(120);    // Cok satirli MDI editoru (i_bUseLineArray=TRUE iken)
     i_bAutoReady    : BOOL        := TRUE;            // fbAutoPath.o_bReady (yol hazirlama IDLE)
     i_bAutoBusy     : BOOL        := FALSE;           // Motion_PRG.fbAutoMotion.o_bBusy
     i_bAutoError    : BOOL        := FALSE;           // Motion_PRG.fbAutoMotion.o_bError
@@ -842,11 +837,15 @@ VAR_OUTPUT
     out_ErrorString : STRING      := 'Hata yok';      // Okunabilir hata aciklamasi
 END_VAR
 
+VAR_IN_OUT
+    io_asCommand    : ARRAY[1..50] OF STRING(120);    // HMI.sMdiCommand[1..50] (1..50 satir; bos satirlar atlanir)
+END_VAR
+
 VAR
     _iState        : INT         := 0;
     _iPrevState    : INT         := -1;
     _sFullPath     : STRING(255) := '';
-    _abyFileBuf    : ARRAY[0..1535] OF BYTE;
+    _abyFileBuf    : ARRAY[0..8191] OF BYTE;
     _diBufLen      : DINT        := 0;
     _iLineCount    : INT         := 0;
     _bBufOverflow  : BOOL        := FALSE;
