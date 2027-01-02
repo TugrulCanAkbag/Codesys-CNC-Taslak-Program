@@ -1,0 +1,1014 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Delta Electronics" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2027-01-02T11:38:00" />
+  <contentHeader name="CodesysMdiMgrFB" modificationDateTime="2027-01-02T11:38:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation xmlns="" />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="fbMdiMgr" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bMdiMode">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_bReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i_sProgramDir">
+              <type>
+                <string length="120" />
+              </type>
+              <initialValue>
+                <simpleValue value="'_cnc/'" />
+              </initialValue>
+            </variable>
+            <variable name="i_sMdiFileName">
+              <type>
+                <string length="64" />
+              </type>
+              <initialValue>
+                <simpleValue value="'MDI.nc'" />
+              </initialValue>
+            </variable>
+            <variable name="i_sCommand">
+              <type>
+                <string length="255" />
+              </type>
+              <initialValue>
+                <simpleValue value="''" />
+              </initialValue>
+            </variable>
+            <variable name="i_bUseLineArray">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="i_asLines">
+              <type>
+                <array>
+                  <dimension lower="1" upper="10" />
+                  <baseType>
+                    <string length="120" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="i_bAutoReady">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="i_bAutoBusy">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="i_bAutoError">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="i_tTimeout">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="T#3S" />
+              </initialValue>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="o_bAutoStart">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="o_bBusy">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="o_bWriting">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="o_bDone">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="o_iState">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="o_iLineCount">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="o_udiExecCount">
+              <type>
+                <UDINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="o_sFullPath">
+              <type>
+                <string length="255" />
+              </type>
+              <initialValue>
+                <simpleValue value="''" />
+              </initialValue>
+            </variable>
+            <variable name="o_bError">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="o_udiErrorID">
+              <type>
+                <UDINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="o_eFileError">
+              <type>
+                <derived name="FILE.ERROR" />
+              </type>
+            </variable>
+            <variable name="out_ErrorString">
+              <type>
+                <string />
+              </type>
+              <initialValue>
+                <simpleValue value="'Hata yok'" />
+              </initialValue>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="_iState">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iPrevState">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="-1" />
+              </initialValue>
+            </variable>
+            <variable name="_bCancelReq">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_sFullPath">
+              <type>
+                <string length="255" />
+              </type>
+              <initialValue>
+                <simpleValue value="''" />
+              </initialValue>
+            </variable>
+            <variable name="_abyFileBuf">
+              <type>
+                <array>
+                  <dimension lower="0" upper="1535" />
+                  <baseType>
+                    <BYTE />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="_diBufLen">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_iLineCount">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="_bBufOverflow">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_fbRtrigStart">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbRtrigReset">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="_fbTonTimeout">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="_fbTonStartAck">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="_fbOpen">
+              <type>
+                <derived name="FILE.Open" />
+              </type>
+            </variable>
+            <variable name="_fbWrite">
+              <type>
+                <derived name="FILE.Write" />
+              </type>
+            </variable>
+            <variable name="_fbClose">
+              <type>
+                <derived name="FILE.Close" />
+              </type>
+            </variable>
+          </localVars>
+          <tempVars>
+            <variable name="_bEntry">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bRunTimeout">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_tTimeoutEff">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="_sKlasor">
+              <type>
+                <string length="122" />
+              </type>
+            </variable>
+            <variable name="_sFileErrKod">
+              <type>
+                <string length="32" />
+              </type>
+            </variable>
+          </tempVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// fbMdiMgr - Mod 6 (MDI) G-Code Dosya Yazici ve Baslatma Yoneticisi
+// ============================================================================
+// Yalnizca dusuk oncelikli FileReadTask (AutoPath_PRG) icinde cagrilir.
+// Gereken kutuphane: CAA File (FILE.Open, FILE.Write, FILE.Close, FILE.MODE, FILE.ERROR)
+//
+// Calisma Akisi (Yaris-kosulsuz cross-task el sikisma):
+//   1. Mod 6 (i_bMdiMode=TRUE) ve sistem bostayken i_bStart yukselen kenari
+//      geldiginde HMI'daki tek satirlik (i_sCommand; ';' veya LF destekli)
+//      veya cok satirli (i_asLines[1..10]) MDI komutunu _abyFileBuf'a derler.
+//   2. CAA File ile asenkron olarak &lt;sProgramDir&gt;&lt;i_sMdiFileName&gt; (orn.
+//      '_cnc/MDI.nc') dosyasini olusturup/uzerine yazip guvenle kapatir.
+//   3. Dosya tamamen kapatildiktan sonra o_bAutoStart := TRUE yapar;
+//      Motion_PRG (P6_Auto) fbAutoMotion'i baslatip i_bAutoBusy := TRUE
+//      verdiginde o_bAutoStart temizlenir ve calisma bitene kadar izlenir.
+//   4. M30 otomatik EKLENMEZ (or. MDI'da 'M3 S12000' fener milini acik birakir;
+//      SMC_ReadNCFile2 dosya sonunda temizce bDone verir).
+//   5. Auto modunda (i_bMdiMode=FALSE) veya calisma sirasinda (i_bAutoBusy=TRUE,
+//      or. Hold/M00 devami) i_bStart sessizce yok sayilir.
+//
+// Durumlar (o_iState):
+//    0 = IDLE, 10 = OPEN, 20 = WRITE, 30 = CLOSE, 35 = CLOSE_ON_ERR,
+//   40 = TRIGGER_START, 50 = RUNNING, 90 = ERROR
+// ============================================================================
+
+_fbRtrigStart(CLK := i_bStart);
+_fbRtrigReset(CLK := i_bReset);
+
+IF i_tTimeout &gt; T#0MS THEN
+    _tTimeoutEff := i_tTimeout;
+ELSE
+    _tTimeoutEff := T#3S;
+END_IF;
+
+_bEntry      := (_iState &lt;&gt; _iPrevState);
+_iPrevState  := _iState;
+_bRunTimeout := FALSE;
+
+CASE _iState OF
+
+    // ------------------------------------------------------------------------
+    // 0: IDLE - Mod 6'da yeni MDI Start tetigi bekleniyor
+    // ------------------------------------------------------------------------
+    0:
+        o_bAutoStart := FALSE;
+        _bCancelReq  := FALSE;
+        _fbOpen(xExecute := FALSE);
+        _fbWrite(xExecute := FALSE);
+        _fbClose(xExecute := FALSE);
+
+        IF _fbRtrigReset.Q THEN
+            o_udiErrorID := 0;
+            o_eFileError := FILE.ERROR.NO_ERROR;
+            o_bDone      := FALSE;
+        END_IF;
+
+        // Yalnizca Mod 6 (MDI) aktifken ve fbAutoMotion bostayken tetik al
+        IF i_bMdiMode AND (NOT i_bAutoBusy) AND (NOT i_bReset) AND _fbRtrigStart.Q THEN
+            o_bDone      := FALSE;
+            o_udiErrorID := 0;
+            o_eFileError := FILE.ERROR.NO_ERROR;
+
+            IF NOT i_bAutoReady THEN
+                o_udiErrorID := 101;
+                _iState      := 90;
+            ELSIF LEN(i_sMdiFileName) = 0 THEN
+                o_udiErrorID := 103;
+                _iState      := 90;
+            ELSE
+                mBuildBuffer();
+                IF _bBufOverflow THEN
+                    o_udiErrorID := 104;
+                    _iState      := 90;
+                ELSIF _diBufLen &lt;= 0 THEN
+                    o_udiErrorID := 102;
+                    _iState      := 90;
+                ELSE
+                    _sKlasor := i_sProgramDir;
+                    IF (LEN(_sKlasor) &gt; 0) AND_THEN ((RIGHT(_sKlasor, 1) &lt;&gt; '/') AND (RIGHT(_sKlasor, 1) &lt;&gt; '\')) THEN
+                        _sKlasor := CONCAT(_sKlasor, '/');
+                    END_IF;
+                    _sFullPath   := CONCAT(_sKlasor, i_sMdiFileName);
+                    o_sFullPath  := _sFullPath;
+                    o_iLineCount := _iLineCount;
+                    _iState      := 10;
+                END_IF;
+            END_IF;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 10: OPEN - MDI.nc dosyasini yazma modunda ac / olustur (MWRITE)
+    // ------------------------------------------------------------------------
+    10:
+        _bRunTimeout := TRUE;
+        o_bAutoStart := FALSE;
+
+        IF i_bReset OR (NOT i_bMdiMode) THEN
+            _bCancelReq := TRUE;
+        END_IF;
+
+        _fbOpen(
+            xExecute   := TRUE,
+            sFileName  := _sFullPath,
+            eFileMode  := FILE.MODE.MWRITE,
+            xExclusive := FALSE
+        );
+
+        IF _fbOpen.xDone THEN
+            IF _bCancelReq THEN
+                _iState := 35;
+            ELSE
+                _iState := 20;
+            END_IF;
+        ELSIF _fbOpen.xError THEN
+            IF NOT _bCancelReq THEN
+                o_udiErrorID := 201;
+                o_eFileError := _fbOpen.eError;
+            END_IF;
+            _fbOpen(xExecute := FALSE);
+            IF _bCancelReq THEN
+                _iState := 0;
+            ELSE
+                _iState := 90;
+            END_IF;
+        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
+            IF NOT _bCancelReq THEN
+                o_udiErrorID := 205;
+            END_IF;
+            _fbOpen(xExecute := FALSE);
+            IF _bCancelReq THEN
+                _iState := 0;
+            ELSE
+                _iState := 90;
+            END_IF;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 20: WRITE - Derlenmis G-Code tamponunu diske yaz
+    // ------------------------------------------------------------------------
+    20:
+        _bRunTimeout := TRUE;
+        o_bAutoStart := FALSE;
+
+        IF i_bReset OR (NOT i_bMdiMode) THEN
+            _bCancelReq := TRUE;
+        END_IF;
+
+        _fbWrite(
+            xExecute   := TRUE,
+            xAbort     := FALSE,
+            udiTimeOut := 2000000,
+            hFile      := _fbOpen.hFile,
+            pBuffer    := ADR(_abyFileBuf[0]),
+            szSize     := DINT_TO_UDINT(_diBufLen)
+        );
+
+        IF _fbWrite.xDone THEN
+            IF _bCancelReq THEN
+                _iState := 35;
+            ELSE
+                _iState := 30;
+            END_IF;
+        ELSIF _fbWrite.xError THEN
+            IF NOT _bCancelReq THEN
+                o_udiErrorID := 202;
+                o_eFileError := _fbWrite.eError;
+            END_IF;
+            _iState := 35;
+        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
+            IF NOT _bCancelReq THEN
+                o_udiErrorID := 205;
+            END_IF;
+            _iState := 35;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 30: CLOSE - Dosyayi kapat ve diske kesinlestir
+    // ------------------------------------------------------------------------
+    30:
+        _bRunTimeout := TRUE;
+        o_bAutoStart := FALSE;
+
+        IF i_bReset OR (NOT i_bMdiMode) THEN
+            _bCancelReq := TRUE;
+        END_IF;
+
+        _fbClose(
+            xExecute := TRUE,
+            hFile    := _fbOpen.hFile
+        );
+
+        IF _fbClose.xDone THEN
+            _fbOpen(xExecute := FALSE);
+            _fbWrite(xExecute := FALSE);
+            _fbClose(xExecute := FALSE);
+            IF _bCancelReq THEN
+                _iState := 0;
+            ELSE
+                o_udiExecCount := o_udiExecCount + 1;
+                _iState        := 40;
+            END_IF;
+        ELSIF _fbClose.xError THEN
+            IF NOT _bCancelReq THEN
+                o_udiErrorID := 203;
+                o_eFileError := _fbClose.eError;
+            END_IF;
+            _fbOpen(xExecute := FALSE);
+            _fbWrite(xExecute := FALSE);
+            _fbClose(xExecute := FALSE);
+            IF _bCancelReq THEN
+                _iState := 0;
+            ELSE
+                _iState := 90;
+            END_IF;
+        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
+            IF NOT _bCancelReq THEN
+                o_udiErrorID := 205;
+            END_IF;
+            _fbOpen(xExecute := FALSE);
+            _fbWrite(xExecute := FALSE);
+            _fbClose(xExecute := FALSE);
+            IF _bCancelReq THEN
+                _iState := 0;
+            ELSE
+                _iState := 90;
+            END_IF;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 35: CLOSE_ON_ERR - Hata/iptal durumunda acik handle sizintisini onle
+    // ------------------------------------------------------------------------
+    35:
+        _bRunTimeout := TRUE;
+        o_bAutoStart := FALSE;
+
+        _fbClose(
+            xExecute := TRUE,
+            hFile    := _fbOpen.hFile
+        );
+
+        IF _fbClose.xDone OR _fbClose.xError OR ((NOT _bEntry) AND _fbTonTimeout.Q) THEN
+            _fbOpen(xExecute := FALSE);
+            _fbWrite(xExecute := FALSE);
+            _fbClose(xExecute := FALSE);
+            IF _bCancelReq THEN
+                o_udiErrorID := 0;
+                o_eFileError := FILE.ERROR.NO_ERROR;
+                _iState      := 0;
+            ELSE
+                _iState := 90;
+            END_IF;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 40: TRIGGER_START - Dosya hazir; fbAutoMotion'a Start el sikismasi ver
+    // ------------------------------------------------------------------------
+    40:
+        _bRunTimeout := TRUE;
+        o_bAutoStart := TRUE;
+
+        IF i_bReset OR (NOT i_bMdiMode) THEN
+            o_bAutoStart := FALSE;
+            _iState      := 0;
+        ELSIF i_bAutoBusy THEN
+            // fbAutoMotion komutu aldi ve calismaya basladi
+            o_bAutoStart := FALSE;
+            _iState      := 50;
+        ELSIF (NOT _bEntry) AND _fbTonStartAck.Q AND i_bAutoError THEN
+            // fbAutoMotion on kontrol reddi (or. eksen enerjisiz / gantry pasif):
+            // Cift alarm uretmeden fbAutoMotion'in kendi hatasini goster
+            o_bAutoStart := FALSE;
+            _iState      := 0;
+        ELSIF (NOT _bEntry) AND _fbTonTimeout.Q THEN
+            o_bAutoStart := FALSE;
+            o_udiErrorID := 204;
+            _iState      := 90;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 50: RUNNING - fbAutoMotion MDI.nc programini tamamlayana kadar izle
+    // ------------------------------------------------------------------------
+    50:
+        o_bAutoStart := FALSE;
+
+        IF NOT i_bAutoBusy THEN
+            IF (NOT i_bAutoError) AND (NOT i_bReset) AND i_bMdiMode THEN
+                o_bDone := TRUE;
+            END_IF;
+            _iState := 0;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 90: ERROR - Hata kilitli; i_bReset (bNcReset) ile temizlenir
+    // ------------------------------------------------------------------------
+    90:
+        o_bAutoStart := FALSE;
+        _fbOpen(xExecute := FALSE);
+        _fbWrite(xExecute := FALSE);
+        _fbClose(xExecute := FALSE);
+
+        IF _fbRtrigReset.Q THEN
+            o_udiErrorID := 0;
+            o_eFileError := FILE.ERROR.NO_ERROR;
+            _iState      := 0;
+        END_IF;
+
+ELSE
+    _iState := 0;
+END_CASE;
+
+// ============================================================================
+// ZAMANLAYICILAR VE CIKISLAR
+// ============================================================================
+_fbTonTimeout(IN := _bRunTimeout AND (NOT _bEntry), PT := _tTimeoutEff);
+_fbTonStartAck(IN := (_iState = 40) AND (NOT _bEntry), PT := T#100MS);
+
+o_iState   := _iState;
+o_bWriting := (_iState = 10) OR (_iState = 20) OR (_iState = 30) OR (_iState = 35);
+o_bBusy    := (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 90);
+o_bError   := (_iState = 90);
+
+_sFileErrKod := '';
+IF o_eFileError &lt;&gt; FILE.ERROR.NO_ERROR THEN
+    _sFileErrKod := CONCAT(' [FILE=', CONCAT(UDINT_TO_STRING(TO_UDINT(o_eFileError)), ']'));
+END_IF;
+
+CASE o_udiErrorID OF
+    0:   out_ErrorString := 'Hata yok';
+    101: out_ErrorString := '101: Yol hazirlama (fbFileRead) hazir degil';
+    102: out_ErrorString := '102: MDI komutu bos - G-Code girilmedi';
+    103: out_ErrorString := '103: MDI dosya adi bos';
+    104: out_ErrorString := '104: MDI komut tamponu asildi (max 1536 byte)';
+    201: out_ErrorString := CONCAT('201: MDI.nc dosyasi acilamadi', _sFileErrKod);
+    202: out_ErrorString := CONCAT('202: MDI.nc dosyasina yazilamadi', _sFileErrKod);
+    203: out_ErrorString := CONCAT('203: MDI.nc dosyasi kapatilamadi', _sFileErrKod);
+    204: out_ErrorString := '204: MDI baslatma zaman asimi (fbAutoMotion yanit vermedi)';
+    205: out_ErrorString := '205: MDI.nc dosya islemi zaman asimi';
+ELSE
+    out_ErrorString := 'Bilinmeyen MDI hatasi';
+END_CASE;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="mBuildBuffer" ObjectId="1a036ada-725a-4aef-9965-4112112490b4">
+              <interface>
+                <localVars>
+                  <variable name="_iSatirIdx">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// mBuildBuffer - HMI MDI girdisinden _abyFileBuf dosya icerigini olusturur
+// ============================================================================
+
+_diBufLen     := 0;
+_iLineCount   := 0;
+_bBufOverflow := FALSE;
+
+IF i_bUseLineArray THEN
+    FOR _iSatirIdx := 1 TO 10 DO
+        IF LEN(i_asLines[_iSatirIdx]) &gt; 0 THEN
+            mAppendText(i_sMetin := i_asLines[_iSatirIdx]);
+            IF _bBufOverflow THEN
+                EXIT;
+            END_IF;
+        END_IF;
+    END_FOR;
+ELSE
+    IF LEN(i_sCommand) &gt; 0 THEN
+        mAppendText(i_sMetin := i_sCommand);
+    END_IF;
+END_IF;</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                  <InterfaceAsPlainText xmlns="">
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD mBuildBuffer
+VAR
+    _iSatirIdx : INT;
+END_VAR</xhtml>
+                  </InterfaceAsPlainText>
+                </data>
+              </addData>
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="mAppendText" ObjectId="dae41b0e-4659-4662-bcb5-26f685927fe3">
+              <interface>
+                <inputVars>
+                  <variable name="i_sMetin">
+                    <type>
+                      <string length="255" />
+                    </type>
+                  </variable>
+                </inputVars>
+                <localVars>
+                  <variable name="_iUzunluk">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iIndeks">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_pbyOku">
+                    <type>
+                      <pointer>
+                        <baseType>
+                          <BYTE />
+                        </baseType>
+                      </pointer>
+                    </type>
+                  </variable>
+                  <variable name="_byKar">
+                    <type>
+                      <BYTE />
+                    </type>
+                  </variable>
+                  <variable name="_abySatir">
+                    <type>
+                      <array>
+                        <dimension lower="0" upper="254" />
+                        <baseType>
+                          <BYTE />
+                        </baseType>
+                      </array>
+                    </type>
+                  </variable>
+                  <variable name="_iSatirLen">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_bYorumIcinde">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_bAyirici">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="_iBas">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iSon">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_iKopya">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="_diYazUzunluk">
+                    <type>
+                      <DINT />
+                    </type>
+                  </variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// ============================================================================
+// mAppendText - Metni ';', CR veya LF sinirlarina gore satir satir _abyFileBuf'a ekler
+// ============================================================================
+// - Parantezli yorum '(...)' icindeki ';' karakterleri satir bolucu sayilmaz.
+// - Her satirin basindaki ve sonundaki bosluk (32) / tab (9) temizlenir.
+// - Bos satirlar atlanir; dolu her satir CRLF (16#0D, 16#0A) ile sonlandirilir.
+// ============================================================================
+
+IF _bBufOverflow THEN
+    RETURN;
+END_IF;
+
+_iUzunluk := LEN(i_sMetin);
+IF _iUzunluk &lt;= 0 THEN
+    RETURN;
+END_IF;
+IF _iUzunluk &gt; 255 THEN
+    _iUzunluk := 255;
+END_IF;
+
+_pbyOku       := ADR(i_sMetin);
+_iSatirLen    := 0;
+_bYorumIcinde := FALSE;
+
+// _iIndeks = _iUzunluk + 1 son satiri kapatmak icin sanal LF uretir
+FOR _iIndeks := 1 TO _iUzunluk + 1 DO
+    IF _iIndeks &lt;= _iUzunluk THEN
+        _byKar  := _pbyOku^;
+        _pbyOku := _pbyOku + 1;
+    ELSE
+        _byKar := 10;
+    END_IF;
+
+    IF _byKar = 40 THEN // '('
+        _bYorumIcinde := TRUE;
+    ELSIF _byKar = 41 THEN // ')'
+        _bYorumIcinde := FALSE;
+    END_IF;
+
+    _bAyirici := (_byKar = 10) OR (_byKar = 13) OR ((_byKar = 59) AND (NOT _bYorumIcinde));
+
+    IF _bAyirici THEN
+        _iBas := 0;
+        WHILE (_iBas &lt; _iSatirLen) AND_THEN ((_abySatir[_iBas] = 32) OR (_abySatir[_iBas] = 9)) DO
+            _iBas := _iBas + 1;
+        END_WHILE;
+
+        _iSon := _iSatirLen - 1;
+        WHILE (_iSon &gt;= _iBas) AND_THEN ((_abySatir[_iSon] = 32) OR (_abySatir[_iSon] = 9)) DO
+            _iSon := _iSon - 1;
+        END_WHILE;
+
+        IF _iSon &gt;= _iBas THEN
+            _diYazUzunluk := INT_TO_DINT(_iSon - _iBas + 1);
+            IF (_diBufLen + _diYazUzunluk + 2) &gt; 1536 THEN
+                _bBufOverflow := TRUE;
+                RETURN;
+            END_IF;
+
+            FOR _iKopya := _iBas TO _iSon DO
+                _abyFileBuf[_diBufLen] := _abySatir[_iKopya];
+                _diBufLen              := _diBufLen + 1;
+            END_FOR;
+            _abyFileBuf[_diBufLen] := 16#0D; // CR
+            _diBufLen              := _diBufLen + 1;
+            _abyFileBuf[_diBufLen] := 16#0A; // LF
+            _diBufLen              := _diBufLen + 1;
+            _iLineCount            := _iLineCount + 1;
+        END_IF;
+
+        _iSatirLen    := 0;
+        _bYorumIcinde := FALSE;
+    ELSE
+        // Yalnizca yazdirilabilir ASCII (&gt;=32) veya TAB (9) kopyalanir
+        IF (_byKar &gt;= 32) OR (_byKar = 9) THEN
+            IF _iSatirLen &lt; 255 THEN
+                _abySatir[_iSatirLen] := _byKar;
+                _iSatirLen            := _iSatirLen + 1;
+            END_IF;
+        END_IF;
+    END_IF;
+END_FOR;</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                  <InterfaceAsPlainText xmlns="">
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD mAppendText
+VAR_INPUT
+    i_sMetin : STRING(255);
+END_VAR
+VAR
+    _iUzunluk     : INT;
+    _iIndeks      : INT;
+    _pbyOku       : POINTER TO BYTE;
+    _byKar        : BYTE;
+    _abySatir     : ARRAY[0..254] OF BYTE;
+    _iSatirLen    : INT;
+    _bYorumIcinde : BOOL;
+    _bAyirici     : BOOL;
+    _iBas         : INT;
+    _iSon         : INT;
+    _iKopya       : INT;
+    _diYazUzunluk : DINT;
+END_VAR</xhtml>
+                  </InterfaceAsPlainText>
+                </data>
+              </addData>
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText xmlns="">
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK fbMdiMgr
+VAR_INPUT
+    i_bMdiMode      : BOOL;                           // fbMode.o_bMDI (Mod 6 aktif)
+    i_bStart        : BOOL;                           // MDI calistir tetigi (IO.bNcStart OR HMI.bMdiStart)
+    i_bReset        : BOOL;                           // IO.bNcReset (hata temizle / iptal)
+    i_sProgramDir   : STRING(120) := '_cnc/';         // RetainGVL.stAutoCfg.sProgramDir
+    i_sMdiFileName  : STRING(64)  := 'MDI.nc';        // Yazilacak MDI dosya adi (varsayilan 'MDI.nc')
+    i_sCommand      : STRING(255) := '';              // Tek satir veya ';' / LF ile ayrilmis MDI G-Code komutu
+    i_bUseLineArray : BOOL        := FALSE;           // FALSE = i_sCommand kullan, TRUE = i_asLines[1..10] kullan
+    i_asLines       : ARRAY[1..10] OF STRING(120);    // Cok satirli MDI editoru (i_bUseLineArray=TRUE iken)
+    i_bAutoReady    : BOOL        := TRUE;            // fbAutoPath.o_bReady (yol hazirlama IDLE)
+    i_bAutoBusy     : BOOL        := FALSE;           // Motion_PRG.fbAutoMotion.o_bBusy
+    i_bAutoError    : BOOL        := FALSE;           // Motion_PRG.fbAutoMotion.o_bError
+    i_tTimeout      : TIME        := T#3S;            // Dosya yazma ve baslatma el sikismasi zaman asimi
+END_VAR
+
+VAR_OUTPUT
+    o_bAutoStart    : BOOL        := FALSE;           // Dosya hazir: Mod 6'da fbAutoMotion.i_bStart'a baglanir
+    o_bBusy         : BOOL        := FALSE;           // MDI yazma veya calisma devam ediyor
+    o_bWriting      : BOOL        := FALSE;           // MDI.nc dosyasi diske yaziliyor
+    o_bDone         : BOOL        := FALSE;           // Son MDI komutu basariyla tamamlandi
+    o_iState        : INT         := 0;               // 0=IDLE, 10=OPEN, 20=WRITE, 30=CLOSE, 35=CLOSE_ERR, 40=TRIGGER, 50=RUNNING, 90=ERROR
+    o_iLineCount    : INT         := 0;               // MDI.nc icine yazilan toplam satir sayisi
+    o_udiExecCount  : UDINT       := 0;               // Basariyla yazilan MDI komut sayaci (teshis)
+    o_sFullPath     : STRING(255) := '';              // Olusturulan tam dosya yolu (orn. '_cnc/MDI.nc')
+    o_bError        : BOOL        := FALSE;           // Hata aktif
+    o_udiErrorID    : UDINT       := 0;               // Hata kodu (0=Yok, 101..104=Giris, 201..205=Dosya/Zaman asimi)
+    o_eFileError    : FILE.ERROR;                     // Ham CAA File hata kodu
+    out_ErrorString : STRING      := 'Hata yok';      // Okunabilir hata aciklamasi
+END_VAR
+
+VAR
+    _iState        : INT         := 0;
+    _iPrevState    : INT         := -1;
+    _bCancelReq    : BOOL        := FALSE;
+    _sFullPath     : STRING(255) := '';
+    _abyFileBuf    : ARRAY[0..1535] OF BYTE;
+    _diBufLen      : DINT        := 0;
+    _iLineCount    : INT         := 0;
+    _bBufOverflow  : BOOL        := FALSE;
+    _fbRtrigStart  : R_TRIG;
+    _fbRtrigReset  : R_TRIG;
+    _fbTonTimeout  : TON;
+    _fbTonStartAck : TON;
+    _fbOpen        : FILE.Open;
+    _fbWrite       : FILE.Write;
+    _fbClose       : FILE.Close;
+END_VAR
+
+VAR_TEMP
+    _bEntry      : BOOL;
+    _bRunTimeout : BOOL;
+    _tTimeoutEff : TIME;
+    _sKlasor     : STRING(122);
+    _sFileErrKod : STRING(32);
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId xmlns="">23c03895-d274-4227-873d-5e09f212cfed</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure xmlns="">
+        <Folder Name="MDI">
+          <Object Name="fbMdiMgr" ObjectId="23c03895-d274-4227-873d-5e09f212cfed">
+            <Object Name="mBuildBuffer" ObjectId="1a036ada-725a-4aef-9965-4112112490b4" />
+            <Object Name="mAppendText" ObjectId="dae41b0e-4659-4662-bcb5-26f685927fe3" />
+          </Object>
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
