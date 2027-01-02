@@ -1209,6 +1209,14 @@ END_VAR</xhtml>
                 <simpleValue value="FALSE" />
               </initialValue>
             </variable>
+            <variable name="i_bSingleBlock">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
           </inputVars>
           <outputVars>
             <variable name="o_bPathExecute">
@@ -1230,6 +1238,14 @@ END_VAR</xhtml>
               <type>
                 <BOOL />
               </type>
+            </variable>
+            <variable name="o_bSingleBlockWait">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
             </variable>
             <variable name="o_bDone">
               <type>
@@ -1530,6 +1546,22 @@ END_VAR</xhtml>
               </initialValue>
             </variable>
             <variable name="_bInternalMProcessed">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bSbWaitArmed">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="_bSbUserMWaiting">
               <type>
                 <BOOL />
               </type>
@@ -1839,6 +1871,21 @@ END_VAR</xhtml>
                 <BOOL />
               </type>
             </variable>
+            <variable name="_bIpoSingleStep">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bIpoWaitNextStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="_bIpoMoving">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
             <variable name="_bIsInternalWorkOffsetM">
               <type>
                 <BOOL />
@@ -1943,8 +1990,8 @@ END_VAR</xhtml>
 //
 // Durumlar (o_iState):
 //   0 = IDLE, 10 = WAIT_PATH, 20 = RUNNING, 30 = HOLD,
-//   70 = STOP_IPO, 72 = RELEASE_AXES, 73 = STOP_AXES, 74 = ABORT_IPO,
-//   75 = RESET_PATH, 90 = ERROR
+//   35 = SINGLE_BLOCK_WAIT, 70 = STOP_IPO, 72 = RELEASE_AXES,
+//   73 = STOP_AXES, 74 = ABORT_IPO, 75 = RESET_PATH, 90 = ERROR
 // ============================================================================
 
 // ============================================================================
@@ -2194,6 +2241,8 @@ CASE _iState OF
                 _bGantryRouted     := (i_iGantryMode = 1) OR (i_iGantryMode = 2);
                 _bGantryLostStop   := FALSE;
                 _bResetCancel      := FALSE;
+                _bSbWaitArmed      := FALSE;
+                _bSbUserMWaiting   := FALSE;
                 _piLatchedStart.dX := _lrCurPosX;
                 _piLatchedStart.dY := _lrCurPosY;
                 _piLatchedStart.dZ := io_AxisZ.fSetPosition;
@@ -2243,7 +2292,9 @@ CASE _iState OF
             _iState          := 75;
         ELSIF i_bPathActive AND (i_poqDataIn &lt;&gt; 0) THEN
             // fbFileRead aktif ve kuyruk hazir: SMC_Interpolator'u baslat (kuyruk dolana kadar IPO_INIT'te bekler)
-            _iState := 20;
+            _bSbWaitArmed    := FALSE;
+            _bSbUserMWaiting := FALSE;
+            _iState          := 20;
         END_IF;
 
     // ------------------------------------------------------------------------
@@ -2330,9 +2381,18 @@ CASE _iState OF
             // Feed Hold: yol uzerinde yumusak yavaslayip 30 (HOLD) adimina gec
             _bIpoSlowStop := TRUE;
             _iState       := 30;
+        ELSIF (NOT _bEntry) AND i_bSingleBlock AND _bSbWaitArmed
+              AND _fbIpo.bWorking
+              AND (_fbIpo.iStatus = SMC_INT_STATUS.IPO_WAIT)
+              AND (_fbIpo.wM = WORD#0)
+              AND (NOT _bAnyStopIpo)
+              AND (_lrOverrideEff &gt; 0.0)
+              AND (ABS(_fbIpo.dVel) &lt;= 0.001) THEN
+            // Single Block: satir/blok tam bitis noktasinda durdu -> sonraki Start beklenir
+            _iState := 35;
         END_IF;
 
-        IF (_iState = 20) OR (_iState = 30) OR (_iState = 70) THEN
+        IF (_iState = 20) OR (_iState = 30) OR (_iState = 35) OR (_iState = 70) THEN
             _bAllowCtrl := TRUE;
         END_IF;
 
@@ -2414,12 +2474,101 @@ CASE _iState OF
             _udiPendingError := 0;
             _iState          := 72;
         ELSIF (NOT i_bHold) AND _fbRtrigStart.Q THEN
-            // Hold birakildi ve Start verildi: kaldigi yerden devam
+            // Hold birakildi ve Start verildi: kaldigi yerden devam (Single Block aktifse bu satirin sonuna kadar gider)
             _bIpoSlowStop := FALSE;
+            _bSbWaitArmed := FALSE;
             _iState       := 20;
         END_IF;
 
         IF (_iState = 30) OR (_iState = 20) OR (_iState = 70) THEN
+            _bAllowCtrl := TRUE;
+        END_IF;
+
+    // ------------------------------------------------------------------------
+    // 35: SINGLE_BLOCK_WAIT - Tek satir sonu beklemesi (sonraki Start beklenir)
+    //     Guvenlik: Single Block burada kapatilsa bile eksen Start gelmeden yurumez.
+    // ------------------------------------------------------------------------
+    35:
+        _bPathExec := TRUE;
+        _bIpoExec  := TRUE;
+        _poqIpoIn  := i_poqDataIn;
+
+        IF i_bReset THEN
+            o_wSmcErrorID      := SMC_ERROR.SMC_NO_ERROR;
+            o_diErrorLine      := 0;
+            _sFaultAxis        := '';
+            _sFaultDir         := '';
+            _iFaultKind        := 0;
+            _iFaultSlotLatched := 0;
+            _iFaultMacroNo     := 0;
+            _dwFaultDrvID      := 0;
+            _bResetCancel      := TRUE;
+            _udiPendingError   := 0;
+            _bStartLockout     := i_bStart;
+            _bIpoQuickStop     := TRUE;
+            IF _bCanQuickStop THEN
+                _iState := 70;
+            ELSE
+                _bIpoHoldFreeze  := TRUE;
+                _bGantryRouted   := FALSE;
+                _bGantryLostStop := FALSE;
+                _iState          := 72;
+            END_IF;
+        ELSIF _bGantryRouted AND (NOT i_bGantryActive) THEN
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
+            _bGantryLostStop := TRUE;
+            _udiPendingError := 204;
+            _bCaptureFault   := TRUE;
+            _iState          := 72;
+        ELSIF _bAnyFault OR (NOT _bAllPowered) THEN
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
+            _udiPendingError := 203;
+            _bCaptureFault   := TRUE;
+            _iState          := 72;
+        ELSIF _fbIpo.bError THEN
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
+            o_wSmcErrorID    := _fbIpo.wErrorID;
+            _udiPendingError := 202;
+            _bCaptureFault   := TRUE;
+            _iState          := 72;
+        ELSIF _bAnyCtrlError THEN
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
+            o_wSmcErrorID    := _wCtrlErrID;
+            _udiPendingError := 205;
+            _bCaptureFault   := TRUE;
+            _iState          := 72;
+        ELSIF _bAnyCtrlAborted THEN
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
+            _udiPendingError := 207;
+            _bCaptureFault   := TRUE;
+            _iState          := 72;
+        ELSIF i_bPathError THEN
+            _bIpoQuickStop   := TRUE;
+            _udiPendingError := 201;
+            _iState          := 70;
+        ELSIF _fbRtrigStop.Q OR (i_iMode &lt;&gt; _iLatchedMode) THEN
+            _bIpoQuickStop   := TRUE;
+            _udiPendingError := 0;
+            _iState          := 70;
+        ELSIF _fbIpo.bDone THEN
+            _bIpoQuickStop   := TRUE;
+            _bIpoHoldFreeze  := TRUE;
+            _bProgramDone    := TRUE;
+            _udiPendingError := 0;
+            _iState          := 72;
+        ELSIF (NOT i_bHold) AND _fbRtrigStart.Q THEN
+            // Yeni Cycle Start geldi: sonraki tek satiri (veya Single Block kapaliysa surekli akisi) baslat
+            _bSbWaitArmed    := FALSE;
+            _bSbUserMWaiting := FALSE;
+            _iState          := 20;
+        END_IF;
+
+        IF (_iState = 35) OR (_iState = 20) OR (_iState = 70) THEN
             _bAllowCtrl := TRUE;
         END_IF;
 
@@ -2845,17 +2994,46 @@ END_IF;
 _bIpoAcknM              := _bIsInternalWorkOffsetM OR _bIsInternalHOffsetM OR _bIsInternalDOffsetM
                            OR _bAcknInternalMacro OR i_bAcknM;
 
+// Single Block: bSingleStep her blok sonunda hizi 0'a indirir; bWaitAtNextStop
+// yalnizca mevcut adim harekete basladiktan veya kullanici M-kodu onaylandiktan sonra
+// aktif olur (boylece ilk satirda veya ic M9054/M9201/M9301 kodlarinda takilmaz).
+IF _iState = 20 THEN
+    IF _bSbUserMWaiting AND i_bAcknM THEN
+        // Kullanici M-kodu (M3/M4/M5/M6/ozel M) bMFinish aldi: sonraki harekete gecmeden dur
+        _bSbWaitArmed    := TRUE;
+        _bSbUserMWaiting := FALSE;
+    ELSIF ((_fbIpo.wM = WORD#9000) OR (_fbIpo.wM = WORD#30)) AND i_bAcknM THEN
+        // M00 (kullanici zaten Start verdi) veya M30 (program sonu): cift bekleme yapma
+        _bSbWaitArmed    := FALSE;
+        _bSbUserMWaiting := FALSE;
+    ELSIF (_lrOverrideEff &lt;= 0.0) OR _bAnyStopIpo THEN
+        // Override=%0 (MpgSim durdu) veya bAvoidGaps sirasinda satir ortasinda sahte Single Block tetigi engellenir
+        _bSbWaitArmed    := FALSE;
+    END_IF;
+    _bIpoSingleStep   := i_bSingleBlock;
+    _bIpoWaitNextStop := i_bSingleBlock AND _bSbWaitArmed AND (_lrOverrideEff &gt; 0.0);
+ELSIF _iState = 35 THEN
+    _bIpoSingleStep   := i_bSingleBlock;
+    _bIpoWaitNextStop := TRUE;
+ELSIF _iState = 30 THEN
+    _bIpoSingleStep   := i_bSingleBlock;
+    _bIpoWaitNextStop := FALSE;
+ELSE
+    _bIpoSingleStep   := FALSE;
+    _bIpoWaitNextStop := FALSE;
+END_IF;
+
 _fbIpo(
     bExecute                  := _bIpoExec,
     poqDataIn                 := _poqIpoIn,
     bSlow_Stop                := _bIpoSlowStop,
     bEmergency_Stop           := _bAnyStopIpo OR _bIpoHoldFreeze,
-    bWaitAtNextStop           := FALSE,
+    bWaitAtNextStop           := _bIpoWaitNextStop,
     dOverride                 := _lrOverrideEff,
     iVelMode                  := _eVelMode,
     dwIpoTime                 := _dwIpoTime,
     bAbort                    := _bIpoAbort,
-    bSingleStep               := FALSE,
+    bSingleStep               := _bIpoSingleStep,
     bAcknM                    := _bIpoAcknM,
     bQuick_Stop               := _bIpoQuickStop,
     dQuickDeceleration        := i_stConfig.lrStopDec,
@@ -2878,13 +3056,15 @@ o_wM               := WORD#0;
 o_lrMK             := 0.0;
 o_lrML             := 0.0;
 
-IF (_iState &lt;&gt; 20) AND (_iState &lt;&gt; 30) AND (_iState &lt;&gt; 70) THEN
+IF (_iState &lt;&gt; 20) AND (_iState &lt;&gt; 30) AND (_iState &lt;&gt; 35) AND (_iState &lt;&gt; 70) THEN
     _iMacroDepth         := 0;
     _iActiveDNo          := 0;
     _bInternalMProcessed := FALSE;
+    _bSbWaitArmed        := FALSE;
+    _bSbUserMWaiting     := FALSE;
 END_IF;
 
-IF ((_iState = 20) OR (_iState = 30)) AND (_fbIpo.wM &lt;&gt; WORD#0) THEN
+IF ((_iState = 20) OR (_iState = 30) OR (_iState = 35)) AND (_fbIpo.wM &lt;&gt; WORD#0) THEN
     IF (_fbIpo.wM &gt;= WORD#9054) AND (_fbIpo.wM &lt;= WORD#9059) THEN
         // G54..G59 senkron ofseti: yalnizca ofseti guncelle, fbMCode'a gonderme
         o_iWorkOffset      := WORD_TO_INT(_fbIpo.wM - WORD#9053);
@@ -2931,11 +3111,28 @@ IF ((_iState = 20) OR (_iState = 30)) AND (_fbIpo.wM &lt;&gt; WORD#0) THEN
         // Kullanici M-kodu (M3, M4, M5, M6, M8, M30, M9000=M00, ozel M-kodlari)
         o_bMActive := TRUE;
         o_wM       := _fbIpo.wM;
+        IF (_iState = 20) AND (_fbIpo.wM &lt;&gt; WORD#9000) AND (_fbIpo.wM &lt;&gt; WORD#30) THEN
+            _bSbUserMWaiting := TRUE;
+        END_IF;
         IF _fbGetMParam.bMActive THEN
             o_lrMK := _fbGetMParam.dK;
             o_lrML := _fbGetMParam.dL;
         END_IF;
     END_IF;
+ELSE
+    _bSbUserMWaiting := FALSE;
+END_IF;
+
+// Single Block hareket baslangic tespiti: mevcut blok gercekten yurumeye basladigi anda
+// _bSbWaitArmed kilitlenir; boylece bWaitAtNextStop blok sonu durusunu kacirmadan yakalar.
+_bIpoMoving := _fbIpo.bWorking
+           AND ((ABS(_fbIpo.dVel) &gt; 0.001)
+                OR ((_fbIpo.iStatus &lt;&gt; SMC_INT_STATUS.IPO_INIT)
+                    AND (_fbIpo.iStatus &lt;&gt; SMC_INT_STATUS.IPO_WAIT)
+                    AND (_fbIpo.iStatus &lt;&gt; SMC_INT_STATUS.IPO_FINISHED)
+                    AND (_fbIpo.iStatus &lt;&gt; SMC_INT_STATUS.IPO_UNKNOWN)));
+IF (_iState = 20) AND _bIpoMoving THEN
+    _bSbWaitArmed := TRUE;
 END_IF;
 
 // 4.2 Aktif 3 eksen kanalina pozisyon ve enable yonlendir (1=X, 2=Y, 3=Z, 4=VirtualMaster)
@@ -3014,14 +3211,15 @@ _fbStop[4](Axis := io_VirtualMaster, Execute := _abCmdStop[4], Deceleration := i
 // ============================================================================
 // 5. CIKISLARIN VE out_ErrorString METNININ GUNCELLENMESI
 // ============================================================================
-o_iState       := _iState;
-o_bPathExecute := _bPathExec;
-o_piStartPos   := _piLatchedStart;
-o_bRunning     := (_iState = 20);
-o_bHeld        := (_iState = 30);
-o_bDone        := _bProgramDone;
-o_bBusy        := (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 90);
-IF ((_iState = 20) OR (_iState = 30) OR (_iState = 70)) AND _fbIpo.bWorking THEN
+o_iState           := _iState;
+o_bPathExecute     := _bPathExec;
+o_piStartPos       := _piLatchedStart;
+o_bRunning         := (_iState = 20);
+o_bHeld            := (_iState = 30);
+o_bSingleBlockWait := (_iState = 35);
+o_bDone            := _bProgramDone;
+o_bBusy            := (_iState &lt;&gt; 0) AND (_iState &lt;&gt; 90);
+IF ((_iState = 20) OR (_iState = 30) OR (_iState = 35) OR (_iState = 70)) AND _fbIpo.bWorking THEN
     o_diActiveLine := _fbIpo.iActObjectSourceNo;
 ELSE
     o_diActiveLine := -1;
@@ -3143,6 +3341,7 @@ VAR_INPUT
     i_poqDataIn        : POINTER TO SMC_OutQueue; // fbFileRead.o_poqDataOut
     i_stConfig         : ST_AutoConfig; // RetainGVL.stAutoCfg
     i_bAcknM           : BOOL := FALSE; // fbMCode.o_bAcknM baglantisi (kullanici M-kodu onayi)
+    i_bSingleBlock     : BOOL := FALSE; // fbMode.o_bSingleBlock (TRUE = Tek satir calisma modu)
 END_VAR
 
 VAR_OUTPUT
@@ -3150,6 +3349,7 @@ VAR_OUTPUT
     o_piStartPos       : SMC_POSINFO;   // fbFileRead.i_piStartPos baglantisi
     o_bRunning         : BOOL;          // Program aktif calisiyor (o_iState = 20)
     o_bHeld            : BOOL;          // Program Feed Hold beklemesinde (o_iState = 30)
+    o_bSingleBlockWait : BOOL := FALSE; // Single Block satir sonu beklemesinde (o_iState = 35)
     o_bDone            : BOOL;          // Program basariyla tamamlandi
     o_bBusy            : BOOL;          // Auto/MDI aktif/mesgul (fbMode ve bAnyAxisBusy)
     o_diActiveLine     : DINT  := -1;   // Su an islenen gercek G-Code satir no (-1 = pasif)
@@ -3194,6 +3394,8 @@ VAR
     _iMacroDepth         : INT        := 0;
     _iActiveDNo          : INT        := 0;
     _bInternalMProcessed : BOOL       := FALSE;
+    _bSbWaitArmed        : BOOL       := FALSE;
+    _bSbUserMWaiting     : BOOL       := FALSE;
 
     _fbRtrigStart        : R_TRIG;
     _fbRtrigStop         : R_TRIG;
@@ -3252,6 +3454,9 @@ VAR_TEMP
     _bIpoSlowStop           : BOOL;
     _bIpoQuickStop          : BOOL;
     _bIpoHoldFreeze         : BOOL;
+    _bIpoSingleStep         : BOOL;
+    _bIpoWaitNextStop       : BOOL;
+    _bIpoMoving             : BOOL;
     _bIsInternalWorkOffsetM : BOOL;
     _bIsInternalHOffsetM    : BOOL;
     _bIsInternalDOffsetM    : BOOL;

@@ -225,6 +225,14 @@ END_TYPE</xhtml>
                 <simpleValue value="0.0" />
               </initialValue>
             </variable>
+            <variable name="bSingleBlockWait">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
           </struct>
         </baseType>
         <addData>
@@ -251,6 +259,7 @@ STRUCT
     sActiveDMode      : STRING(8) := 'G40'; // Aktif D telafi modu ('G40', 'G41', 'G42')
     iActiveDNo        : INT := 0;           // Aktif D numarasi (pasifken 0)
     lrActiveDValue    : LREAL := 0.0;       // Aktifse D yaricap degeri [mm] (cap / 2; pasifken 0.0)
+    bSingleBlockWait  : BOOL := FALSE;      // Single Block satir sonu beklemesi aktif (sonraki Start bekleniyor)
 END_STRUCT
 END_TYPE</xhtml>
             </InterfaceAsPlainText>
@@ -372,6 +381,14 @@ END_TYPE</xhtml>
                 <simpleValue value="0" />
               </initialValue>
             </variable>
+            <variable name="i_bSingleBlockWait">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
           </inputVars>
           <outputVars>
             <variable name="o_stStatus">
@@ -450,27 +467,29 @@ END_TYPE</xhtml>
 //   4. Toplam okunan satir no (Look-Ahead, 1-bazli) ve aktif satir no (1-bazli)
 //   5. Aktif takim numarasi, boyu ve yaricapi (cap / 2)
 //   6. Aktifse H (G43) ve D (G41/G42) telafi degerleri
+//   7. Single Block satir sonu bekleme durumu (bSingleBlockWait)
 //
 // Motion_PRG (EtherCAT_Task) ornek cagri (P8_CncStatus):
 //   fbStatus(
-//       io_AxisX          := Axis_X,
-//       io_AxisY          := Axis_Y,
-//       io_AxisZ          := Axis_Z,
-//       io_AxisSlave      := Axis_Slave,
-//       i_astWorkOffset   := RetainGVL.stWorkOffset,
-//       i_iActiveWorkOff  := RetainGVL.iActiveWorkOffset,
-//       i_iGantryMode     := RetainGVL.iGantryMode,
-//       i_sMainFileName   := HMI.sFileName,
-//       i_iActiveMacroNo  := fbAutoMotion.o_iActiveMacroNo,
-//       i_bPathActive     := AutoPath_PRG.fbAutoPath.o_bActive,
-//       i_diDecodedLine0  := AutoPath_PRG.fbAutoPath.o_diDecodedLine,
-//       i_diActiveLine0   := fbAutoMotion.o_diActiveLine,
-//       i_iActToolNo      := RetainGVL.ActToolNo,
-//       i_alrToolLength   := RetainGVL.alrToolLength,
-//       i_alrToolDiameter := RetainGVL.alrToolDiameter,
-//       i_iActiveHNo      := RetainGVL.iActiveHNo,
-//       i_iActiveDNo      := fbAutoMotion.o_iActiveDNo,
-//       o_stStatus        =&gt; HMI.stStatus
+//       io_AxisX           := Axis_X,
+//       io_AxisY           := Axis_Y,
+//       io_AxisZ           := Axis_Z,
+//       io_AxisSlave       := Axis_Slave,
+//       i_astWorkOffset    := RetainGVL.stWorkOffset,
+//       i_iActiveWorkOff   := RetainGVL.iActiveWorkOffset,
+//       i_iGantryMode      := RetainGVL.iGantryMode,
+//       i_sMainFileName    := HMI.sFileName,
+//       i_iActiveMacroNo   := fbAutoMotion.o_iActiveMacroNo,
+//       i_bPathActive      := AutoPath_PRG.fbAutoPath.o_bActive,
+//       i_diDecodedLine0   := AutoPath_PRG.fbAutoPath.o_diDecodedLine,
+//       i_diActiveLine0    := fbAutoMotion.o_diActiveLine,
+//       i_iActToolNo       := RetainGVL.ActToolNo,
+//       i_alrToolLength    := RetainGVL.alrToolLength,
+//       i_alrToolDiameter  := RetainGVL.alrToolDiameter,
+//       i_iActiveHNo       := RetainGVL.iActiveHNo,
+//       i_iActiveDNo       := fbAutoMotion.o_iActiveDNo,
+//       i_bSingleBlockWait := fbAutoMotion.o_bSingleBlockWait,
+//       o_stStatus         =&gt; HMI.stStatus
 //   );
 //
 // HATA KODLARI (o_udiErrorID / out_ErrorString):
@@ -632,7 +651,10 @@ ELSE
     END_IF;
 END_IF;
 
-// 8. Hata Cikislarini Guncelle
+// 8. Single Block Bekleme Durumu
+o_stStatus.bSingleBlockWait := i_bSingleBlockWait;
+
+// 9. Hata Cikislarini Guncelle
 o_udiErrorID := _udiHataNo;
 o_bError     := (_udiHataNo &lt;&gt; 0);
 
@@ -660,19 +682,20 @@ VAR_IN_OUT
 END_VAR
 
 VAR_INPUT
-    i_astWorkOffset   : ARRAY[1..4] OF ST_WorkOffset; // RetainGVL.stWorkOffset (1=G54..4=G57)
-    i_iActiveWorkOff  : INT := 0;                     // RetainGVL.iActiveWorkOffset (0=MCS, 1=G54..4=G57)
-    i_iGantryMode     : INT := 0;                     // RetainGVL.iGantryMode (0=Yok, 1=X+Slave, 2=Y+Slave)
-    i_sMainFileName   : STRING(120);                  // HMI.sFileName (ana dosya veya MDI.nc)
-    i_iActiveMacroNo  : INT := 0;                     // fbAutoMotion.o_iActiveMacroNo (0=Ana, 9100..9151=o9xxx.cnc)
-    i_bPathActive     : BOOL := FALSE;                // AutoPath_PRG.fbAutoPath.o_bActive
-    i_diDecodedLine0  : DINT := 0;                    // AutoPath_PRG.fbAutoPath.o_diDecodedLine (0-bazli)
-    i_diActiveLine0   : DINT := -1;                   // fbAutoMotion.o_diActiveLine (0-bazli, -1=pasif)
-    i_iActToolNo      : INT := 0;                     // RetainGVL.ActToolNo (0..30)
-    i_alrToolLength   : ARRAY[1..30] OF LREAL;        // RetainGVL.alrToolLength [mm]
-    i_alrToolDiameter : ARRAY[1..30] OF LREAL;        // RetainGVL.alrToolDiameter [mm]
-    i_iActiveHNo      : INT := 0;                     // RetainGVL.iActiveHNo (0=G49, +1..+30=G43, -1..-30=G44)
-    i_iActiveDNo      : INT := 0;                     // fbAutoMotion.o_iActiveDNo (0=G40, +1..+30=G41, -1..-30=G42)
+    i_astWorkOffset    : ARRAY[1..4] OF ST_WorkOffset; // RetainGVL.stWorkOffset (1=G54..4=G57)
+    i_iActiveWorkOff   : INT := 0;                     // RetainGVL.iActiveWorkOffset (0=MCS, 1=G54..4=G57)
+    i_iGantryMode      : INT := 0;                     // RetainGVL.iGantryMode (0=Yok, 1=X+Slave, 2=Y+Slave)
+    i_sMainFileName    : STRING(120);                  // HMI.sFileName (ana dosya veya MDI.nc)
+    i_iActiveMacroNo   : INT := 0;                     // fbAutoMotion.o_iActiveMacroNo (0=Ana, 9100..9151=o9xxx.cnc)
+    i_bPathActive      : BOOL := FALSE;                // AutoPath_PRG.fbAutoPath.o_bActive
+    i_diDecodedLine0   : DINT := 0;                    // AutoPath_PRG.fbAutoPath.o_diDecodedLine (0-bazli)
+    i_diActiveLine0    : DINT := -1;                   // fbAutoMotion.o_diActiveLine (0-bazli, -1=pasif)
+    i_iActToolNo       : INT := 0;                     // RetainGVL.ActToolNo (0..30)
+    i_alrToolLength    : ARRAY[1..30] OF LREAL;        // RetainGVL.alrToolLength [mm]
+    i_alrToolDiameter  : ARRAY[1..30] OF LREAL;        // RetainGVL.alrToolDiameter [mm]
+    i_iActiveHNo       : INT := 0;                     // RetainGVL.iActiveHNo (0=G49, +1..+30=G43, -1..-30=G44)
+    i_iActiveDNo       : INT := 0;                     // fbAutoMotion.o_iActiveDNo (0=G40, +1..+30=G41, -1..-30=G42)
+    i_bSingleBlockWait : BOOL := FALSE;                // fbAutoMotion.o_bSingleBlockWait (Single Block bekleme durumu)
 END_VAR
 
 VAR_OUTPUT
